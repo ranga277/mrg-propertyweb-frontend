@@ -139,8 +139,16 @@
                             </v-btn>
                             <v-spacer></v-spacer>
                             <v-btn
+                              v-if="
+                                item.promotionPlanId != 1 &&
+                                promotionsList &&
+                                promotionsList.length != 0
+                              "
                               @click="updateStatus(item)"
-                              :disabled="!(n == promotionPlansList.length - 1) || isCompletedButtonDisabled"
+                              :disabled="
+                                !(n == promotionPlansList.length - 1) ||
+                                isCompletedButtonDisabled
+                              "
                               :color="primaryColor"
                               variant="outlined"
                               style="font-weight: bold"
@@ -1276,6 +1284,9 @@
         promotionPlanObj.promotionPlanId ==
         promotionPlansList[promotionPlansList.length - 1].promotionPlanId
       "
+      :isCompletedPlan="
+        promotionPlansList[promotionPlansList.length - 1].status == 'DONE'
+      "
       :isBuyerRequirementMode="isBuyerRequirementMode"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
       @Unsaved-changes="unsavedPromotion"
@@ -2105,6 +2116,7 @@ import PromotionDetailComponent from "@/components/properties/PromotionDetailCom
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
+import { mapGetters } from "vuex";
 
 export default {
   data() {
@@ -2230,7 +2242,7 @@ export default {
     propertyProjectDetailObj: Object,
     scrollNotNeeded: Boolean,
   },
-  emits: ["update-total",'logged-in'],
+  emits: ["update-total", "logged-in"],
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
@@ -2284,6 +2296,7 @@ export default {
     //this.getPromotionPlansList();
   },
   computed: {
+    ...mapGetters(["getUser"]),
     formattedTempBudget: {
       get() {
         // Format the numeric value with commas
@@ -2328,11 +2341,17 @@ export default {
     }, 1000);
     this.activatorRef = this.$refs.activatorRef;
     EventBus.on("Unsaved-changes-promo", this.unsavedPromotionAlert);
-    EventBus.on("promotion-unsaved-changes-to-complete-button", this.changeCompleteButtonVisibility);
+    EventBus.on(
+      "promotion-unsaved-changes-to-complete-button",
+      this.changeCompleteButtonVisibility
+    );
   },
   beforeUnmount() {
     EventBus.off("Unsaved-changes-promo", this.unsavedPromotionAlert);
-    EventBus.off("promotion-unsaved-changes-to-complete-button", this.changeCompleteButtonVisibility);
+    EventBus.off(
+      "promotion-unsaved-changes-to-complete-button",
+      this.changeCompleteButtonVisibility
+    );
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -2341,8 +2360,8 @@ export default {
     //   this.selectedTypeTab = item;
     //    this.refreshKey = Math.random();
     // },
-   handleGoogleLogin(loggedIn) {
-      this.$emit("logged-in", loggedIn); 
+    handleGoogleLogin(loggedIn) {
+      this.$emit("logged-in", loggedIn);
     },
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
@@ -2892,6 +2911,14 @@ export default {
             this.Alert.success("Promotion Plan created!", true);
             this.isAddButtonDisabled = false;
             this.getPromotionPlansList("NEW");
+            const time = Math.floor(new Date().getTime() / 1000);
+            this.createCommunicationTrail(
+              res.data.promotionDeadline,
+              res.data.promotionBudget,
+              res.data.pid,
+              "Promotion plan created",
+              time
+            );
             //this.selectedPlanTab = this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId;
 
             // this.deletedAttachments.forEach((element) => {
@@ -3041,6 +3068,12 @@ export default {
         //   `${today}T${this.promotionObj.publishTime}`
         // ).getTime();
         // this.promotionObj.publishTime = timeEpoch;
+        if (item.promotionDeadline == null || item.promotionDeadline == 0) {
+          item.promotionDeadline = 0;
+        } else {
+          const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
+          item.promotionDeadline = dateEpoch;
+        }
         const options = {
           data: item,
           id: this.pid,
@@ -3053,6 +3086,15 @@ export default {
             console.log(res.data);
             this.Alert.success("Promotion plan deleted!", true);
             this.getPromotionPlansList();
+            const time = Math.floor(new Date().getTime() / 1000);
+            
+            this.createCommunicationTrail(
+              item.promotionDeadline,
+              item.promotionBudget,
+              this.pid,
+              "Promotion plan deleted",
+              time
+            );
             //this.$emit("updatePromotionsList"), this.setProcessing(false);
             //this.$emit("Unsaved-changes", false);
             //EventBus.emit("Unsaved-changes", false);
@@ -3076,7 +3118,7 @@ export default {
       console.log("Update plan status:::::::::");
       this.setProcessing(true);
       var isCompleted = item.status == "DONE" ? false : true;
-      
+
       // if (item.status == "DONE") {
       //   isCompleted = true;
       // } else isCompleted = false;
@@ -3145,7 +3187,6 @@ export default {
           this.promotionPlansList[this.promotionPlansList.length - 1];
         this.isLastPromotionCompleted = lastPlan.status == "DONE";
 
-
         const promotionDeadlineDate =
           lastPlan.promotionDeadline.getTime() / 1000;
         const today = new Date();
@@ -3159,9 +3200,14 @@ export default {
         // console.log("Compair:::::::::", this.isLastPromotionDeadlinePassed);
       }
 
-      console.log('------>>',this.isLastPromotionCompleted, ' ::: > ' , this.isLastPromotionDeadlinePassed);
-      
-      if(!this.isLastPromotionDeadlinePassed){
+      console.log(
+        "------>>",
+        this.isLastPromotionCompleted,
+        " ::: > ",
+        this.isLastPromotionDeadlinePassed
+      );
+
+      if (!this.isLastPromotionDeadlinePassed) {
         this.selectedPlanTab =
           this.promotionPlansList[
             this.promotionPlansList.length - 1
@@ -3171,10 +3217,10 @@ export default {
           true
         );
         this.isAddButtonDisabled = false;
-      } else if(!this.isLastPromotionCompleted){
+      } else if (!this.isLastPromotionCompleted) {
         this.Alert.error(
-            "Cannot create a new plan until the current plan is inprogress !",
-            true
+          "Cannot create a new plan until the current plan is inprogress !",
+          true
         );
       } else {
         this.tempBudget = 0.0;
@@ -3576,7 +3622,55 @@ export default {
     },
     changeCompleteButtonVisibility(value) {
       this.isCompletedButtonDisabled = value;
-    }
+    },
+    async createCommunicationTrail(deadline, promotionBudget, pid, alert, time) {
+      this.setProcessing(true);
+      const promotionDeadlineDate = new Date(deadline * 1000);
+const year = promotionDeadlineDate.getFullYear();
+const month = String(promotionDeadlineDate.getMonth() + 1).padStart(2, '0');
+const day = String(promotionDeadlineDate.getDate()).padStart(2, '0');
+
+const formattedDeadline = `${year}.${month}.${day}`;
+      const options = {
+        data: {
+          propertyId: pid,
+          type: "Promotion",
+          // ownerId: this.propertyDetailObj.sellerId,
+
+          // ownerName: this.propertyDetailObj.sellerName,
+          ownerId: this.getUser.id,
+          ownerName: alert,
+          action: `Promotion Deadline: ${formattedDeadline}`,
+          comment: `Promotion Budget: ${
+            promotionBudget ? promotionBudget : ""
+          }`,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log("Promotion communication trail entry data", options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log("Promotion communication trail entry added!", response);
+          this.Alert.success("Entry added to Communication trail!", true);
+          this.showDialog = false;
+          EventBus.emit("promotion-entry-added");
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+    },
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();

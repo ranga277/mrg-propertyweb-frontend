@@ -67,7 +67,10 @@
             >
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Name
                     <div style="color: red">*</div>
                   </div>
@@ -100,7 +103,10 @@
               </v-col>
               <v-col cols="12" md="6" class="pb-0">
                 <div style="display: flex; align-items: center; gap: 10px">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Role Type
                     <div style="color: red">*</div>
                   </div>
@@ -131,12 +137,15 @@
                   </v-checkbox>
                 </div>
               </v-col>
-  
+
               <v-col cols="12" md="12" class="pb-0">
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="4">
                     <div style="display: flex; align-items: center; gap: 20px">
-                      <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Mobile Number
                         <div style="color: red">*</div>
                       </div>
@@ -171,7 +180,10 @@
                         gap: 2px;
                       "
                     >
-                      <div class="pb-2 mr-2 label-text-style" style="display: flex; gap: 5px">
+                      <div
+                        class="pb-2 mr-2 label-text-style"
+                        style="display: flex; gap: 5px"
+                      >
                         Whatsapp Number
                         <!-- <div style="color: red">*</div> -->
                       </div>
@@ -310,6 +322,7 @@
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
+                    :rules="getEmailTypeRules(item)"
                   ></v-select>
                   <!-- :rules="requiredRule"
                     required -->
@@ -324,7 +337,10 @@
               </v-col>
               <v-col cols="12" md="12" class="pb-0">
                 <div style="display: flex; gap: 3%">
-                  <div class="pb-2 mr-4 label-text-style" style="display: flex; gap: 5px">
+                  <div
+                    class="pb-2 mr-4 label-text-style"
+                    style="display: flex; gap: 5px"
+                  >
                     Address
                     <!-- <div style="color: red">*</div> -->
                   </div>
@@ -347,7 +363,10 @@
               >
                 <v-row class="d-flex align-center flex-wrap">
                   <v-col cols="12" md="6">
-                    <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                    <div
+                      class="pb-2 label-text-style"
+                      style="display: flex; gap: 5px"
+                    >
                       NIC / Passport Number / Business Registration Number
                       <!-- <div style="color: red">*</div> -->
                     </div>
@@ -427,7 +446,10 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Sales Division
                   <div style="color: red">*</div>
                 </div>
@@ -463,7 +485,10 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Property Category
                   <div style="color: red">*</div>
                 </div>
@@ -500,7 +525,10 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Property Sub Categories
                   <div style="color: red">*</div>
                 </div>
@@ -540,7 +568,10 @@
                 class="pb-0"
                 v-if="tabValue == StaffTypesEnums.BDE"
               >
-                <div class="pb-2 label-text-style" style="display: flex; gap: 5px">
+                <div
+                  class="pb-2 label-text-style"
+                  style="display: flex; gap: 5px"
+                >
                   Assign Price Range
                   <div style="color: red">*</div>
                 </div>
@@ -552,7 +583,10 @@
                     gap: 10px;
                   "
                 >
-                  <div class=" label-text-style" style="display: flex; align-items: center; gap: 10px">
+                  <div
+                    class="label-text-style"
+                    style="display: flex; align-items: center; gap: 10px"
+                  >
                     Min
                     <v-text-field
                       class="custom-error-field"
@@ -569,7 +603,10 @@
                       v-on:keypress="blockFirstZeroMin"
                     ></v-text-field>
                   </div>
-                  <div class=" label-text-style" style="display: flex; align-items: center; gap: 10px">
+                  <div
+                    class="label-text-style"
+                    style="display: flex; align-items: center; gap: 10px"
+                  >
                     Max
                     <v-text-field
                       class="custom-error-field"
@@ -839,7 +876,7 @@
             "
             class="secondary-txt-color mb-2"
           >
-            <div class=" label-text-style">Related Documents</div>
+            <div class="label-text-style">Related Documents</div>
             <div>
               <v-btn
                 @click="openDrawerNavigation"
@@ -1084,7 +1121,7 @@ export default {
           name: "",
         },
       ],
-      fieldOfficer : false,
+      fieldOfficer: false,
       whatsAppNumber: "",
       address: "",
       idNumber: "",
@@ -1719,17 +1756,13 @@ export default {
         this.mobileNumber &&
         this.tabValue &&
         this.hasAccess() &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          )) &&
+        this.validateFieldOfficer()
       ) {
         if (
           (this.tabValue == StaffTypesEnums.BDE &&
@@ -1764,7 +1797,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
-              fieldOfficer: this.fieldOfficer
+              fieldOfficer: this.fieldOfficer,
             },
           };
 
@@ -1780,11 +1813,11 @@ export default {
             (error) => {
               console.log(error);
               this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+                error.response
+                  ? error.response.data.fault.description
+                  : "Something went wrong !",
+                true
+              );
               this.setProcessing(false);
             }
           );
@@ -1802,17 +1835,13 @@ export default {
         this.mobileNumber &&
         this.tabValue &&
         this.hasAccess() &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          )) &&
+        this.validateFieldOfficer()
       ) {
         if (
           (this.tabValue == StaffTypesEnums.BDE &&
@@ -1848,7 +1877,7 @@ export default {
               propertyClass: this.propertyClass,
               transactionType: this.transactionType,
               categories: this.categories,
-              fieldOfficer: this.fieldOfficer
+              fieldOfficer: this.fieldOfficer,
             },
           };
 
@@ -1867,11 +1896,11 @@ export default {
             (error) => {
               console.log(error);
               this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+                error.response
+                  ? error.response.data.fault.description
+                  : "Something went wrong !",
+                true
+              );
               this.setProcessing(false);
             }
           );
@@ -2073,6 +2102,28 @@ export default {
         this.categories.push(element.value);
       }
     },
+    validateFieldOfficer() {
+      if (this.fieldOfficer === true) {
+        if (
+          this.emails.length > 0 &&
+          this.emails.filter((x) => x.type == "Primary").length > 0
+        ) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        return true;
+      }
+    },
+    getEmailTypeRules(item) {
+      return [
+        (v) => {
+          if (!item.name) return true; // No email input — skip validation
+          return !!v || "Select email type";
+        },
+      ];
+    },
   },
 };
 </script>
@@ -2112,7 +2163,7 @@ export default {
   color: white;
 }
 
-.label-text-style{
+.label-text-style {
   font-size: 15px;
 }
 </style>

@@ -141,6 +141,19 @@
                 />
               </v-col>
             </v-row> -->
+
+ <v-row class="d-flex">
+              <v-col cols="3" class="d-flex">
+                <v-chip color="#32C818" text-color="amber darken-2">Seller/Landlord</v-chip>
+              </v-col>
+              <v-col cols="3">
+                <p>{{ propertyDetailObj.sellerName }}</p>
+              </v-col>
+              <v-col cols="4" >
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd" class="mt-n5"></v-checkbox>
+              </v-col>
+            </v-row>
+
             <v-row class="d-flex" v-if="newEntryUserType == 'Seller'">
               <v-col cols="2" class="d-flex">
                 <v-chip color="#C8A218" text-color="amber darken-2"
@@ -197,7 +210,7 @@
               <v-col cols="12" class="d-flex align-center">
                 <v-chip-group>
                   <v-chip
-                    v-for="(invitee, index) in displayInvitees"
+                    v-for="(invitee, index) in userAddinginviteesList"
                     :key="invitee.email"
                     closable
                     @click:close="removeInvitee(index)"
@@ -362,12 +375,17 @@
       @set-locations-emitted="setLocationsTriggered"
     />
   </div>
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loadingVideo" />
+
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import EventBus from "@/commons/EventBus";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 
 
@@ -409,10 +427,16 @@ export default {
       showLoactionsDialog: false,
       selectedLocationObj: {},
 
+        
+      isSellereSelectd: false,
+      seller:null,
+
+userAddinginviteesList:[],
+
       locationPinValue: "",
       inputEmail: "",
       officerList: [],
-      previousFieldOfficerEmail: null,
+      previousFieldOfficerEmail: [],
       calendarList:[],
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
@@ -493,6 +517,70 @@ export default {
         this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }
     },
+        isSellereSelectd(newValue, oldValue) {
+      if (newValue != oldValue ) {
+        if (newValue) {
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+              
+
+
+                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                    this.eventData.inviteesList.push({ email: email.name });
+
+                  }
+
+                });
+            } else {
+               this.Alert.error("Seller primary email is empty", true);
+                 this.isSellereSelectd = false;
+              return;
+            }
+          } else {
+          this.Alert.error("Seller has no emails added", true);
+            this.isSellereSelectd = false;
+            return;
+          }
+
+        } else {
+          
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                
+
+
+                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
+                    (e) => e.email !== email.name
+                  );
+
+                });
+            }
+          }
+
+
+
+
+        }
+
+       
+
+      }
+
+    }
   },
   mounted() {
     if (this.newEntryUserType == "Seller") {
@@ -501,21 +589,46 @@ export default {
   },
   components: {
     SetAcceptableLocation,
+    LoadingComponent,
+  },
+    created() {
+    this.getSeller();
   },
 
   methods: {
-    addInvitee() {
-      this.eventData.inviteesList = this.eventData.inviteesList || [];
+        getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          this.seller = response.data;
+        },
+        (error) => {
+          console.log("Error getting seller", error);
+        }
+      );
+    },
+ addInvitee() {
+      // this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
-        this.eventData.inviteesList.push({ email: this.inputEmail });
+        // this.eventData.inviteesList.push({ email: this.inputEmail });
+         this.userAddinginviteesList.push({ email: this.inputEmail });
         this.inputEmail = ""; // Clear the input field after adding
       }
     },
-    removeInvitee(index) {
-      const emailToRemove = this.displayInvitees[index].email;
-      this.eventData.inviteesList = this.eventData.inviteesList?.filter(
-        (i) => i.email !== emailToRemove
-      );
+    // removeInvitee(index) {
+    //   const emailToRemove = this.displayInvitees[index].email;
+    //   this.eventData.inviteesList = this.eventData.inviteesList?.filter(
+    //     (i) => i.email !== emailToRemove
+    //   );
+    // },
+
+      removeInvitee(index) {
+      // this.eventData.inviteesList.splice(index, 1); // Remove item by index
+      this.userAddinginviteesList.splice(index, 1);
     },
     checkLogin() {
       this. initializeGapi();
@@ -607,6 +720,9 @@ export default {
       this.localDialogVisible = false;
       this.selectedLocation = {};
       this.locationPinValue = null;
+      this.SellereSelectd=false;
+      this.userAddinginviteesList=[],
+      this.previousFieldOfficerEmail=[],
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
@@ -636,7 +752,15 @@ export default {
       console.log("Form cleared!");
     },
     handleClick() {
+     
       // console.log(this.selectedCalendar);
+      this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
+      if(this.previousFieldOfficerEmail){
+
+        this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.previousFieldOfficerEmail];
+
+      }
+      
       this.$emit("appointment-create-clicked", this.eventData);
 
       // this.$emit("selected-calandar", this.selectedCalendar);
@@ -702,7 +826,7 @@ export default {
 
         (response) => {
           this.officerList = response.data.map((staff) => ({
-            satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+            // satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
             displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
           }));
@@ -716,29 +840,39 @@ export default {
       console.log("NEWOFFICER", newOfficer);
       if (!newOfficer || !newOfficer.staffEmails) return;
 
-      const primaryEmail = newOfficer.staffEmails.find(
-        (e) => e.type === "Primary"
-      )?.name;
+      // const primaryEmail = newOfficer.staffEmails.find(
+      //   (e) => e.type === "Primary"
+      // )?.name;
+      const primaryEmail = newOfficer.staffEmails.filter((e) => e.type === "Primary");
+      console.log(primaryEmail);
       if (!primaryEmail) return;
 
       // Remove previously added field officer (based on matching email)
-      if (
-        this.eventData.inviteesList?.length > 0 &&
-        this.previousFieldOfficerEmail
-      ) {
-        this.eventData.inviteesList = this.eventData.inviteesList.filter(
-          (invitee) => invitee.email !== this.previousFieldOfficerEmail
-        );
-      }
+      // if (
+      //   this.eventData.inviteesList?.length > 0 &&
+      //   this.previousFieldOfficerEmail
+      // ) {
+      //   this.eventData.inviteesList = this.eventData.inviteesList.filter(
+      //     (invitee) => invitee.email !== this.previousFieldOfficerEmail
+      //   );
+      // }
 
-      // Add the new one
-      this.eventData.inviteesList?.push({
-        email: primaryEmail,
-        role: "Field Officer", // tag only this one
-      });
+      // // Add the new one
+      // this.eventData.inviteesList?.push({
+      //   email: primaryEmail,
+      //   role: "Field Officer", // tag only this one
+      // });
 
       // Track this for removal later
-      this.previousFieldOfficerEmail = primaryEmail;
+      // this.previousFieldOfficerEmail = primaryEmail;
+
+      primaryEmail.forEach((emailObj) => {
+  this.previousFieldOfficerEmail.push({
+    email: emailObj.name, // assuming "name" is the email address
+    role: "Field Officer"
+  });
+});
+console.log(this.previousFieldOfficerEmail);
     },
   },
 };

@@ -212,7 +212,7 @@
                         <span>{{
                           formattedAppointment(appointment).date
                         }}</span>
-                        At
+                        at
                         <span>{{
                           formattedAppointment(appointment).time
                         }}</span>
@@ -275,10 +275,18 @@
 </div>
 
 <div class="ml-3 mt-1">
-    <span>
-      <strong>Location : </strong>
-      <a :href="selectedAppointment.location" target="_blank">{{ selectedAppointment.location }}</a>
-    </span>
+  <strong>Location: </strong>
+  <span v-if="selectedAppointment.location === noLocationMsg">
+    {{ selectedAppointment.location }}
+  </span>
+  <a
+    v-else
+    :href="selectedAppointment.location"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {{ selectedAppointment.location }}
+  </a>
 </div>
 
 <div class="ml-3 mt-1">
@@ -958,6 +966,11 @@ document, index
       </v-card-text>
     </v-card>
   </v-dialog>
+
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
+
 </template>
 
 <script>
@@ -986,6 +999,8 @@ import {
   selfActions as slfAc,
 } from "@/commons/CommonChipStyles";
 
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+
 export default {
   components: {
     AddAction,
@@ -993,9 +1008,12 @@ export default {
     AddBuyerAppointment,
     AddBuyerAppointmentSell,
     AudioPlay,
+    LoadingComponent
   },
   data() {
     return {
+      loading:false,
+      noLocationMsg:"<No location selected>",
       selectedAppointment: null,
       selectedCalendar: null,
       selectMenu: false,
@@ -1253,6 +1271,10 @@ export default {
       "offer-sheet-negotiate-terms-updated",
       this.getCommunicationTrailsCount
     );
+    EventBus.off(
+      "promotion-entry-added",
+      this.getCommunicationTrailsCount
+    );
   },
   mounted() {
     this.selfActions = slfAc[this.getUser.roles[0]];
@@ -1267,6 +1289,10 @@ export default {
 
     console.log("USER>>>>>", this.getUser, this.activeTab);
     this.getUserDetails();
+    EventBus.on(
+      "promotion-entry-added",
+      this.getCommunicationTrailsCount
+    );
 
     // if (this.activeTab === this.tabType.COMMUNICATION_TRAIL && !this.isBuyerRequirementMode) {
     //   this.initializeGapi();
@@ -1387,6 +1413,7 @@ export default {
         }),
       };
 
+
       Service.sendEmail(
         options,
         (response) => {
@@ -1397,6 +1424,7 @@ export default {
           });
         },
         (error) => {
+
           EventBus.emit("showToast", {
             type: "error",
             message: error,
@@ -1663,6 +1691,7 @@ export default {
         options,
         (response) => {
           console.log("Event created:", response);
+          this.createCommunicationTrailAppointment(dbresponse.appoinmentId, dbresponse.appointmentType, dbresponse.startDateTime)
 
           EventBus.emit("showToast", {
             type: "success",
@@ -1677,6 +1706,7 @@ export default {
               message: error,
               toastId: "00002",
             });
+            this.loading=false;
             console.error("Error resetting form:", error);
           }
 
@@ -1922,17 +1952,25 @@ export default {
     // },
 
     formattedAppointment(appointment) {
-      return {
-        date: appointment.startDateTime
-          ? new Date(appointment.startDateTime).toLocaleDateString("en-CA")
-          : appointment.start.date,
-        time: appointment.startDateTime
-          ? new Date(appointment.startDateTime).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          })
-          : "All Day",
-      };
+    return {
+  date: appointment.startDateTime
+    ? new Date(
+        appointment.startDateTime < 1e12
+          ? appointment.startDateTime * 1000
+          : appointment.startDateTime
+      ).toLocaleDateString("en-CA")
+    : "-",
+  time: appointment.startDateTime
+    ? new Date(
+        appointment.startDateTime < 1e12
+          ? appointment.startDateTime * 1000
+          : appointment.startDateTime
+      ).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "All Day",
+};
     },
     statusChanged(status) {
       if (status) {
@@ -2202,6 +2240,7 @@ export default {
           // ],
         },
       };
+      
       console.log(options.data);
       // this.setProcessing(false);
 
@@ -2223,6 +2262,43 @@ export default {
         }
       );
       this.clearDocumnts();
+    },
+      createCommunicationTrailAppointment(id, comment, time) {
+     
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Appoinment",
+          ownerId: id,
+          ownerName: "Appoinment Created",            
+          action: comment,
+          comment: "",
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.getCommunicationTrailsCount();
+          this.loading=false;
+      
+        },
+        (error) => {
+          console.error(error);
+          this.loading=false;
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+         
+        }
+      );
     },
     updateCommunicationTrail() {
       console.log(this.action.type);
@@ -2346,6 +2422,7 @@ export default {
       );
     },
     createAppointment(eventData, AppoinmentType) {
+     
       const appointmentTypeMap = {
         "Buyer-Appointment": "Buyer Appointment",
         "Buyer-LeaseAgreement": "Buyer Appointment-LeaseAgreement",
@@ -2391,13 +2468,15 @@ export default {
           summary: eventData.title,
           description: `${this.propertyDetailObj.propertyId}:${eventData.description}`,
           timeZone: "Asia/Colombo",
-          startDateTime: new Date(datetimeStart).getTime(),
-          endDateTime: new Date(datetimeEnd).getTime(),
-          location: `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`,
-          attendees: eventData.inviteesList.map((invitee) => ({
+          startDateTime: new Date(datetimeStart).getTime()/1000,
+          endDateTime: new Date(datetimeEnd).getTime()/1000,
+          location:eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude  ? `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`
+             :this.noLocationMsg,
+         
+          attendees:eventData.inviteesList? eventData.inviteesList.map((invitee) => ({
             ...invitee,
             role: invitee.role || "",
-          })),
+          })) : [] ,
           eventType: "default",
           creator: sessionStorage.getItem("userEmail"),
           organizer: eventData.selectedCalendar
@@ -2411,6 +2490,7 @@ export default {
               `${this.newEntryUserType} Appointment`,
         },
       };
+       this.loading=true;
       Service.createAppointment(
         options,
         (response) => {
@@ -2421,8 +2501,10 @@ export default {
             datetimeStart,
             datetimeEnd
           );
+          
         },
         (error) => {
+           this.loading=false;
           EventBus.emit("showToast", {
             type: "error",
             message:
@@ -2430,6 +2512,7 @@ export default {
             toastId: "00002",
           });
           console.error("Appointment Crate error", error);
+         
         }
       );
     },

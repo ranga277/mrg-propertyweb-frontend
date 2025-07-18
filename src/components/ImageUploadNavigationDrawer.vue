@@ -118,7 +118,7 @@ export default {
     },
     saveImages() {
       if (this.images.length > 0) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         for (let index = 0; index < this.images.length; index++) {
           const element = this.images[index];
           console.log("new: ", element);
@@ -251,7 +251,7 @@ export default {
             this.step = this.step + 1;
             if (imagesLength - 1 == this.step) this.successComplete();
           }
-          this.circularLoading = false;
+          
         },
         (error) => {
           this.setProcessing(false);
@@ -304,6 +304,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
             this.defaultImageUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           console.log(err);
@@ -313,6 +314,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },
@@ -328,6 +330,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
             this.defaultImageUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           console.log(err);
@@ -337,6 +340,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },
@@ -352,6 +356,7 @@ export default {
             EventBus.emit("refresh-data-after-defaultImageUploaderOpen");
             this.defaultImageUploaderOpen = false;
           }
+          this.circularLoading = false;
         },
         (err) => {
           console.log(err);
@@ -361,6 +366,7 @@ export default {
               : "Something went wrong !",
             true
           );
+          this.circularLoading = false;
         }
       );
     },

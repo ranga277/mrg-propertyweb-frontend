@@ -277,11 +277,11 @@ export default {
               key: "sourceType",
               minWidth: "75px",
             },
-        {
-          title: "Area / City",
-          key: "locationCity",
-          minWidth: "150px",
-        },
+        // {
+        //   title: "Area / City",
+        //   key: "locationCity",
+        //   minWidth: "150px",
+        // },
         {
           title: "State",
           key: "status",

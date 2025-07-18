@@ -508,12 +508,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-      " ref="unitDetailsSection">
+        cursor: pointer;
+      " ref="unitDetailsSection" @click="toggleSections('UNIT_DETAILS')">
       Unit Details
-      <v-icon v-if="showUnitDetails" @click.stop="toggleSections('UNIT_DETAILS')">
+      <v-icon v-if="showUnitDetails">
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('UNIT_DETAILS')">
+      <v-icon v-else>
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -859,12 +860,13 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-        " ref="rentDetailsSection">
+          cursor: pointer;
+        " ref="rentDetailsSection" @click="toggleSections('RENT_DETAILS')">
         For Rent
-        <v-icon v-if="showRentDetails" @click.stop="toggleSections('RENT_DETAILS')">
+        <v-icon v-if="showRentDetails">
           mdi-chevron-up
         </v-icon>
-        <v-icon v-else @click.stop="toggleSections('RENT_DETAILS')">
+        <v-icon v-else>
           mdi-chevron-down
         </v-icon>
       </v-row>
@@ -1019,12 +1021,13 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-        " ref="sellDetailsSection">
+          cursor: pointer;
+        " ref="sellDetailsSection" @click="toggleSections('SELL_DETAILS')">
         Price To Be Quoted
-        <v-icon v-if="showSellDetails" @click.stop="toggleSections('SELL_DETAILS')">
+        <v-icon v-if="showSellDetails" >
           mdi-chevron-up
         </v-icon>
-        <v-icon v-else @click.stop="toggleSections('SELL_DETAILS')">
+        <v-icon v-else >
           mdi-chevron-down
         </v-icon>
       </v-row>
@@ -1127,12 +1130,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-      " ref="contactDetailsSection">
+        cursor: pointer;
+      " ref="contactDetailsSection" @click="toggleSections('CONTACT_DETAILS')">
       Contact Person Details for Inspection
-      <v-icon v-if="showContactDetails" @click.stop="toggleSections('CONTACT_DETAILS')">
+      <v-icon v-if="showContactDetails" >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('CONTACT_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -1192,12 +1196,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-      " ref="promotionDetailsSection">
+        cursor: pointer;
+      " ref="promotionDetailsSection" @click="toggleSections('PROMOTION_DETAILS')">
       Promotional and Advertising Data
-      <v-icon v-if="showPromotionDetails" @click.stop="toggleSections('PROMOTION_DETAILS')">
+      <v-icon v-if="showPromotionDetails" >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('PROMOTION_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -1263,12 +1268,13 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-      " ref="otherDetailsSection">
+        cursor: pointer;
+      " ref="otherDetailsSection" @click="toggleSections('OTHER_DETAILS')">
       Other Data
-      <v-icon v-if="showOtherDetails" @click.stop="toggleSections('OTHER_DETAILS')">
+      <v-icon v-if="showOtherDetails" >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('OTHER_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>

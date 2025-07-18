@@ -367,7 +367,6 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        @update:modelValue="sourceChanged"
                         :rules="requiredRule"
                         required
                       ></v-select>
@@ -440,8 +439,7 @@
                   <v-row
                     class="rowContainerWrapper"
                     v-if="
-                      !this.$route.query.id &&
-                      !checkUserPermissions([UserRoleEnums.FRANCHISEE])
+                      !this.$route.query.id
                     "
                     style="display: flex; align-items: center"
                   >
@@ -695,7 +693,7 @@
                         <div style="color: red">*</div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="10">
+                    <v-col class="pa-0 custom-error-field" cols="12" md="10">
                       <div
                         style="
                           display: flex;
@@ -996,21 +994,21 @@
                   </v-row> -->
                 </div>
                 <v-row
-                    class="rowContainerWrapper"
-                    style="display: flex; align-items: center"
-                  >
-                    <v-col class="pa-0" cols="12" md="3">
-                      <v-row class="rowContainerWrapper" style="display: flex">
-                        <v-checkbox
-                          hide-details
-                          :color="primaryColor"
-                          v-model="requestObj.caRequired"
-                          density="compact"
-                          label="Commission Agreement Required"
-                        ></v-checkbox>
-                      </v-row>
-                    </v-col>
-                  </v-row>
+                  class="rowContainerWrapper"
+                  style="display: flex; align-items: center"
+                >
+                  <v-col class="pa-0" cols="12" md="3">
+                    <v-row class="rowContainerWrapper" style="display: flex">
+                      <v-checkbox
+                        hide-details
+                        :color="primaryColor"
+                        v-model="requestObj.caRequired"
+                        density="compact"
+                        label="Commission Agreement Required"
+                      ></v-checkbox>
+                    </v-row>
+                  </v-col>
+                </v-row>
                 <div
                   v-if="
                     requestObj.status !== PropertyStatusEnums.REGISTERED &&
@@ -2101,31 +2099,30 @@
                               Invoice Fee
                             </v-col>
                             <v-col class="pa-0" cols="12" md="3">
-                                  <v-text-field
-                                  v-model="
-                                    requestObj.rentInformation
-                                      .invoiceFeeFormatted
-                                  "
-                                  density="compact"
-                                  hide-details
-                                  variant="outlined"
-                                  placeholder="Enter Invoice Fee Amount"
-                                  @input="
-                                    invoiceFeeonInput(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                  v-on:keypress="
-                                    blockFirstZero(
-                                      $event,
-                                      requestObj.rentOrSell,
-                                      'invoiceFee'
-                                    )
-                                  "
-                                >
-                                </v-text-field>
+                              <v-text-field
+                                v-model="
+                                  requestObj.rentInformation.invoiceFeeFormatted
+                                "
+                                density="compact"
+                                hide-details
+                                variant="outlined"
+                                placeholder="Enter Invoice Fee Amount"
+                                @input="
+                                  invoiceFeeonInput(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                                v-on:keypress="
+                                  blockFirstZero(
+                                    $event,
+                                    requestObj.rentOrSell,
+                                    'invoiceFee'
+                                  )
+                                "
+                              >
+                              </v-text-field>
                             </v-col>
                           </v-row>
                         </div>
@@ -2682,7 +2679,6 @@
                         </v-textarea>
                       </v-col>
                     </v-row>
-                                        
                   </v-col>
 
                   <v-col class="px-0 pt-0" cols="12">
@@ -3140,6 +3136,10 @@
       </v-card>
     </v-dialog> -->
   </div>
+  <LoadingComponent
+    :loadingText="'Please Wait...'"
+    :loading="circularLoading"
+  />
 </template>
 
 <script>
@@ -3162,6 +3162,8 @@ import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json"
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import currencyCodes from "currency-codes";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
+import PropertyValidation from "@/utils/PropertyValidation.js";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -3325,6 +3327,8 @@ export default {
       sellerObj: {},
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
+      tempRequestObj: {},
+      circularLoading: false,
     };
   },
   mounted() {
@@ -3407,6 +3411,7 @@ export default {
     SetAcceptableLocation,
     ApartmentProjectInfo,
     AddItemDialog,
+    LoadingComponent,
   },
   created() {
     this.setType();
@@ -3697,9 +3702,15 @@ export default {
     },
     scrollIntoErrorField() {
       setTimeout(() => {
-        const errorField = document.querySelector(
-          ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
-        );
+        const errorField =
+          document.querySelector(
+            // Matches text fields, selects, etc.
+            ".custom-error-field .v-field--error:not(.v-field--disabled) .v-field__outline"
+          ) ||
+          document.querySelector(
+            // Matches checkbox group or other v-input-based components with errors
+            ".custom-error-field .v-input--error:not(.v-input--disabled)"
+          );
         if (errorField) {
           // Scroll the element into view smoothly and align it to the center
           errorField.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3727,7 +3738,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Save");
         // var obj = JSON.parse(JSON.stringify(this.requestObj));
@@ -3746,11 +3757,11 @@ export default {
             this.Alert.success("Apartment created!", true);
             //this.showConfirmationDialog(res.data);
             this.goToBackPage();
-            this.setProcessing(false);
+            this.circularLoading = false;
           },
           (err) => {
             this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         );
       }
@@ -3765,6 +3776,7 @@ export default {
         options,
         (res) => {
           this.requestObj = res.data;
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3858,9 +3870,7 @@ export default {
                   this.requestObj.rentInformation.sinkingFund
                 );
               this.requestObj.rentInformation.invoiceFeeFormatted =
-                this.invoiceformat(
-                  this.requestObj.rentInformation.invoiceFee
-                );
+                this.invoiceformat(this.requestObj.rentInformation.invoiceFee);
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             } else if (this.requestObj.rentOrSell == "BOTH") {
               // this.rentAgent = this.rentAgentsList.find(
@@ -3873,6 +3883,7 @@ export default {
               this.getAgent(this.requestObj.rentAgentId, "RENT");
             }
           }
+          this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
           this.setProcessing(false);
         },
         (err) => {
@@ -3902,7 +3913,7 @@ export default {
         this.validateRentOrSell() &&
         !this.commissionAgreementInformedMethodError
       ) {
-        this.setProcessing(true);
+        this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");
         this.updateActualValue("Update");
         if (this.requestObj.propertyId?.includes("-")) {
@@ -3984,12 +3995,13 @@ export default {
             //   const time = Math.floor(new Date().getTime() / 1000);
             //   this.createCommunicationTrail(type, comment, time);
             // }
+            this.validateAllData();
             this.goToBackPage();
-            this.setProcessing(false);
+            this.circularLoading = false;
           },
           (err) => {
             this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         );
       }
@@ -4553,64 +4565,65 @@ export default {
         this.requestObj[propertyKey] = parseFloat(input) || 0;
       }
     },
- invoiceFeeonInput(event, transactionType, propertyKey) {
-  let rawInput = event.target.value;
+    invoiceFeeonInput(event, transactionType, propertyKey) {
+      let rawInput = event.target.value;
 
-  // Only allow digits and one dot
-  let sanitized = rawInput.replace(/[^0-9.]/g, "");
+      // Only allow digits and one dot
+      let sanitized = rawInput.replace(/[^0-9.]/g, "");
 
-  // Prevent multiple dots
-  const parts = sanitized.split(".");
-  if (parts.length > 2) {
-    sanitized = parts[0] + "." + parts[1];
-  }
+      // Prevent multiple dots
+      const parts = sanitized.split(".");
+      if (parts.length > 2) {
+        sanitized = parts[0] + "." + parts[1];
+      }
 
-  let [integer, decimal] = sanitized.split(".");
+      let [integer, decimal] = sanitized.split(".");
 
-  // Handle empty input
-  if (!integer) integer = "0";
+      // Handle empty input
+      if (!integer) integer = "0";
 
-  // Remove leading zero if not followed by dot
-  if (
-    integer.length > 1 &&
-    integer.startsWith("0") &&
-    !sanitized.startsWith("0.")
-  ) {
-    integer = integer.replace(/^0+/, "");
-  }
+      // Remove leading zero if not followed by dot
+      if (
+        integer.length > 1 &&
+        integer.startsWith("0") &&
+        !sanitized.startsWith("0.")
+      ) {
+        integer = integer.replace(/^0+/, "");
+      }
 
-  // Add comma formatting
-  const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      // Add comma formatting
+      const formattedInt = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
-  // Limit decimal to 3 digits (you can increase or decrease as needed)
- if (decimal) {
+      // Limit decimal to 3 digits (you can increase or decrease as needed)
+      if (decimal) {
         decimal = decimal.substring(0, 2);
       }
 
+      // Final formatted string
+      const formattedValue =
+        decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
 
-  // Final formatted string
-  const formattedValue =
-    decimal !== undefined ? `${formattedInt}.${decimal}` : formattedInt;
+      // Parsed numeric value
+      const numericValue =
+        parseFloat(
+          sanitized.split(".")[0] +
+            "." +
+            (sanitized.split(".")[1] || "").substring(0, 2)
+        ) || 0;
 
-  // Parsed numeric value
- const numericValue = parseFloat(sanitized.split('.')[0] + '.' + (sanitized.split('.')[1] || '').substring(0, 2)) || 0;
-
-
-  // Set values
-  const formattedKey = propertyKey + "Formatted";
-  if (transactionType === "SELL") {
-    this.requestObj.sellInformation[formattedKey] = formattedValue;
-    this.requestObj.sellInformation[propertyKey] = numericValue;
-  } else if (transactionType === "RENT") {
-    this.requestObj.rentInformation[formattedKey] = formattedValue;
-    this.requestObj.rentInformation[propertyKey] = numericValue;
-  } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
-    this.requestObj[formattedKey] = formattedValue;
-    this.requestObj[propertyKey] = numericValue;
-  }
-},
-
-
+      // Set values
+      const formattedKey = propertyKey + "Formatted";
+      if (transactionType === "SELL") {
+        this.requestObj.sellInformation[formattedKey] = formattedValue;
+        this.requestObj.sellInformation[propertyKey] = numericValue;
+      } else if (transactionType === "RENT") {
+        this.requestObj.rentInformation[formattedKey] = formattedValue;
+        this.requestObj.rentInformation[propertyKey] = numericValue;
+      } else if (transactionType === "PROMOTIONAL_TARGET_BUDGET") {
+        this.requestObj[formattedKey] = formattedValue;
+        this.requestObj[propertyKey] = numericValue;
+      }
+    },
 
     blockFirstZero(event, transactionType, propertyKey) {
       if (transactionType == "SELL") {
@@ -4642,12 +4655,12 @@ export default {
       if (value == 0) return "";
       else return Math.round(value).toLocaleString("en-US");
     },
-     invoiceformat(value) {
+    invoiceformat(value) {
       if (value == 0) return "";
       else {
-         const parts = value.toString().split('.');
-  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
+        const parts = value.toString().split(".");
+        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return parts[1] ? `${integerPart}.${parts[1]}` : integerPart;
       }
     },
     getClosestAgent(pClass, tType, div, dis, prov, price, categories) {
@@ -5223,18 +5236,18 @@ export default {
         this.commissionAgreementInformedMethodError = false;
       }
     },
-    createCommunicationTrail(type, comment, time) {
-      this.setProcessing(true);
+    createCommunicationTrail(action, comment, time, { type = "Self" } = {}) {
+      this.circularLoading = true;
       const options = {
         data: {
           propertyId: this.requestObj.pid,
-          type: "Self",
+          type: type,
           // ownerId: this.propertyDetailObj.sellerId,
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: this.getUserDetails.fullName,
-          action: type,
+          action: action,
           comment: comment,
           actionAt: time,
           attachments: [],
@@ -5247,7 +5260,7 @@ export default {
         options,
         (response) => {
           console.log(response);
-          this.setProcessing(false);
+          this.circularLoading = false;
         },
         (error) => {
           console.log(error);
@@ -5256,7 +5269,7 @@ export default {
             message: error.response.data.fault.description,
             toastId: "00002",
           });
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
@@ -5343,6 +5356,82 @@ export default {
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    validateAllData() {
+      let changedData = [];
+
+      const validation = new PropertyValidation("APARTMENT");
+
+      try {
+        changedData = validation.validateApartment(
+          this.requestObj,
+          this.tempRequestObj,
+          {
+            filterCategoryList: this.filterCategoryList,
+            applicationList: [],
+            conditionList: [],
+            directionList: [],
+            solarTypeList: [],
+            categoryList: [],
+          }
+        );
+
+        this.changedData = changedData;
+
+        // --------------------------
+        let price;
+
+        if (this.requestObj.rentOrSell == "SELL") {
+          price = this.changedData.filter((e) => e.key === "Price");
+        } else {
+          price = this.changedData.filter((e) => e.key === "Rent Fee");
+        }
+
+        this.changedData = this.changedData.filter(
+          (e) => e.key !== "Price" && e.key !== "Rent Fee"
+        );
+
+        console.log("price", price, "\n ->", this.changedData);
+
+        if (this.changedData.length > 0) {
+          const action = "Property Details Updated";
+          const comment = this.changedData
+            .map(
+              (item) =>
+                `${item.key} Updated (  ${item.oldValue ?? "---"} ⮕ ${
+                  item.newValue
+                } )`
+            )
+            .join(", \n \n");
+
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
+        }
+
+        if (price.length > 0) {
+          const action =
+            this.requestObj.rentOrSell == "SELL"
+              ? "Price Changed"
+              : "Rent Fee Changed";
+          const comment = `${
+            this.requestObj.rentOrSell == "SELL" ? "Price" : "Rent Fee"
+          } changed from ${price[0].oldValue} to ${price[0].newValue}`;
+
+          this.createCommunicationTrail(
+            action,
+            comment,
+            Math.floor(new Date().getTime() / 1000),
+            { type: "System" }
+          );
+        }
+      } catch (error) {
+        console.error("Validation error:", error);
+        this.Alert.error("Validation failed: " + error.message, true);
+      }
     },
   },
 };

@@ -145,25 +145,26 @@
                   />
                 </v-col>
               </v-row> -->
-
-            <v-row class="d-flex">
+     <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#32C818" text-color="amber darken-2"
-                  >Seller/Landlord</v-chip
-                >
+                <v-chip color="#32C818" text-color="amber darken-2">Seller/Landlord</v-chip>
               </v-col>
               <v-col cols="4">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
+              <v-col cols="4">
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd" class="mt-n5"></v-checkbox>
+              </v-col>
             </v-row>
-            <v-row class="d-flex">
+         <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#1C6BF7" text-color="amber darken-2"
-                  >Buyer/Tenant</v-chip
-                >
+                <v-chip color="#1C6BF7" text-color="amber darken-2">Buyer/Tenant</v-chip>
               </v-col>
               <v-col cols="4">
-                <p>{{ appointmentDetails.buyer.displayText }}</p>
+                  <p>{{ appointmentDetails.buyer.displayText }}</p>
+              </v-col>
+              <v-col cols="4">
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isBuyerSelectd" class="mt-n5"/>
               </v-col>
             </v-row>
             <v-row
@@ -215,7 +216,7 @@
                   <v-chip-group>
                     
                     <v-chip
-                      v-for="(invitee, index) in eventData.inviteesList"
+                      v-for="(invitee, index) in userAddinginviteesList"
                       :key="invitee.email"
                       closable
                       @click:close="removeInvitee(index)"
@@ -485,6 +486,7 @@ export default {
         title: "",
         description: "",
         selectedCalendar: "",
+        seller:null,
 
         requestObj: {
           locationLatitude: null,
@@ -518,7 +520,10 @@ export default {
         addressTown: null,
         localAuthorityArea: "",
       },
+       isBuyerSelectd: false,
+      isSellereSelectd: false,
 
+userAddinginviteesList:[],
       locationPinValue: "",
       buyerLocationPinValue: "",
       inputEmail: "",
@@ -758,13 +763,156 @@ export default {
 
       }
     },
+        isBuyerSelectd(newValue, oldValue) {
+      if (newValue != oldValue) {
+        if (newValue) {
+          if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
+            if (
+              this.appointmentDetails.buyer.buyerEmails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.appointmentDetails.buyer.buyerEmails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                
+
+
+                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                    this.eventData.inviteesList.push({ email: email.name });
+
+                  }
+
+                });
+            } else {
+              this.Alert.error("The seller's primary email is empty.", true);
+              this.isBuyerSelectd = false;
+              return;
+            }
+          } else {
+            this.Alert.error("Buyer has no emails added", true);
+            this.isBuyerSelectd = false;
+            return;
+          }
+
+        } else {
+          
+          if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
+            if (
+              this.appointmentDetails.buyer.buyerEmails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.appointmentDetails.buyer.buyerEmails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                 
+
+
+                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
+                    (e) => e.email !== email.name
+                  );
+
+                });
+            }
+          }
+
+
+
+
+        }
+      }
+
+    },
+    isSellereSelectd(newValue, oldValue) {
+      if (newValue != oldValue ) {
+ if (newValue) {
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+              
+
+
+                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                    this.eventData.inviteesList.push({ email: email.name });
+
+                  }
+
+                });
+            } else {
+               this.Alert.error("Seller primary email is empty", true);
+                 this.isSellereSelectd = false;
+              return;
+            }
+          } else {
+          this.Alert.error("Seller has no emails added", true);
+            this.isSellereSelectd = false;
+            return;
+          }
+
+        } else {
+          
+          if (this.seller.emails.length > 0) {
+            if (
+              this.seller.emails.filter((email) => email.type === "Primary")
+                .length > 0
+            ) {
+
+              this.seller.emails
+                .filter((email) => email.type === "Primary")
+                .forEach((email) => {
+                
+
+
+                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
+                    (e) => e.email !== email.name
+                  );
+
+                });
+            }
+          }
+
+
+
+
+        }
+
+       
+
+      }
+
+    }
   },
 
   components: {
     SetAcceptableLocation,
   },
+    created() {
+    this.getSeller();
+  },
 
   methods: {
+       getSeller() {
+      const options = {
+        id: this.propertyDetailObj.sellerId,
+      };
+      console.log(options);
+      Service.getSeller(
+        options,
+        (response) => {
+          this.seller = response.data;
+        },
+        (error) => {
+          console.log("Error getting seller", error);
+        }
+      );
+    },
     ...mapActions(["setProcessing"]),
     async setData() {
 
@@ -911,14 +1059,16 @@ export default {
     //   );
     // },
     addInvitee() {
-      this.eventData.inviteesList = this.eventData.inviteesList || [];
+      // this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
-        this.eventData.inviteesList.push({ email: this.inputEmail });
+        // this.eventData.inviteesList.push({ email: this.inputEmail });
+         this.userAddinginviteesList.push({ email: this.inputEmail });
         this.inputEmail = ""; // Clear the input field after adding
       }
     },
-    removeInvitee(index) {
-      this.eventData.inviteesList.splice(index, 1); // Remove item by index
+  removeInvitee(index) {
+      // this.eventData.inviteesList.splice(index, 1); // Remove item by index
+      this.userAddinginviteesList.splice(index, 1);
     },
 
     resetForm() {
@@ -926,6 +1076,9 @@ export default {
       this.selectedLocation = {};
       this.locationPinValue = null;
       this.buyerLocationPinValue = null;
+      this.userAddinginviteesList=[],
+      this.isBuyerSelectd=false;
+      this.isSellereSelectd=false;
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
@@ -935,7 +1088,7 @@ export default {
           title: "",
           description: "",
           selectedCalendar: "",
-          Invitee: null,
+          inviteesList:[],
           requestObj: {
             locationLatitude: null,
             locationLongitude: null,
@@ -966,7 +1119,9 @@ export default {
         console.log("Form cleared!");
     },
     handleClick() {
-      console.log(this.eventData);
+   
+      this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
+   console.log(this.eventData);
       this.$emit("appointment-create-clicked", this.eventData);
 
       // this.$emit("selected-calandar", this.selectedCalendar);
