@@ -2774,9 +2774,9 @@ export default {
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
-          type: "Appoinment",
+          type: "Appointment",
           ownerId: id,
-          ownerName: "Appoinment Created",
+          ownerName: "Appointment Created",
           action: comment,
           comment: "",
           actionAt: time,
