@@ -819,7 +819,8 @@ export default {
 
             ...filterArray || []
           ],
-          orderFields: ["propertyId desc"],
+          // orderFields: ["propertyId desc"],
+          orderFields: ["updatedAt desc"],
         },
       };
 
