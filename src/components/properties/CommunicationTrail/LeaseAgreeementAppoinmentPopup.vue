@@ -125,7 +125,7 @@
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
               <v-col cols="4">
-                <v-checkbox label="Send Notification" hide-details color="red" v-model="isSellereSelectd"></v-checkbox>
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd" class="mt-n5"></v-checkbox>
               </v-col>
             </v-row>
             <v-row class="d-flex">
@@ -136,7 +136,7 @@
                 <p>{{ buyer.displayText }}</p>
               </v-col>
               <v-col cols="4">
-                <v-checkbox label="Send Notification" hide-details color="red" v-model="isBuyerSelectd" />
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isBuyerSelectd" />
               </v-col>
             </v-row>
 

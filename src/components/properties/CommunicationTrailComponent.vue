@@ -212,7 +212,7 @@
                         <span>{{
                           formattedAppointment(appointment).date
                         }}</span>
-                        At
+                        at
                         <span>{{
                           formattedAppointment(appointment).time
                         }}</span>
@@ -1681,6 +1681,7 @@ export default {
         options,
         (response) => {
           console.log("Event created:", response);
+          this.createCommunicationTrailAppointment(dbresponse.appoinmentId, dbresponse.appointmentType, dbresponse.startDateTime)
 
           EventBus.emit("showToast", {
             type: "success",
@@ -2228,6 +2229,7 @@ export default {
           // ],
         },
       };
+      
       console.log(options.data);
       // this.setProcessing(false);
 
@@ -2249,6 +2251,41 @@ export default {
         }
       );
       this.clearDocumnts();
+    },
+      createCommunicationTrailAppointment(id, comment, time) {
+     
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Appoinment",
+          ownerId: id,
+          ownerName: "Appoinment Created",            
+          action: comment,
+          comment: "",
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.getCommunicationTrailsCount();
+      
+        },
+        (error) => {
+          console.error(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+         
+        }
+      );
     },
     updateCommunicationTrail() {
       console.log(this.action.type);
@@ -2449,6 +2486,7 @@ export default {
             datetimeStart,
             datetimeEnd
           );
+          
         },
         (error) => {
           EventBus.emit("showToast", {
