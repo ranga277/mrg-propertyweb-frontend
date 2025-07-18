@@ -2780,7 +2780,7 @@ export default {
           ownerId: id,
           ownerName: "Appointment Created",
           action: comment,
-          comment: `Appointment Created : ${this.getReadableDateTime(time)}`,
+          comment: `Appointment Date : ${this.getReadableDateTime(time)}`,
           actionAt: Math.floor(new Date().getTime() / 1000),
           attachments: [],
         },
