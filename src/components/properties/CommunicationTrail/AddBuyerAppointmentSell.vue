@@ -31,7 +31,7 @@
             </v-btn>
           </div>
         </div>
-        <v-row class="rowContainerWrapper py-2" style="font-weight: bold">
+        <!-- <v-row class="rowContainerWrapper py-2" style="font-weight: bold">
           Pre marketing documentation clearance for Exclusive Properties
         </v-row>
         <div
@@ -43,15 +43,6 @@
           <div>Pre Marketing Documentation Checklist</div>
 
           <div class="d-flex align-center">
-            <!-- <v-btn
-              :disabled="!selectedBuyer"
-              class="ma-1 mt-n2 mb-n1 ml-3"
-              @click="addBuyerAppointment()"
-              v-if="!addAppointmet"
-            >
-              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-              Appointment
-            </v-btn> -->
 
             <v-btn
               :disabled="!selectedBuyer"
@@ -64,8 +55,8 @@
               <v-icon>mdi-open-in-new</v-icon>
             </v-btn>
           </div>
-        </div>
-        <v-row class="rowContainerWrapper py-2" style="font-weight: bold">
+        </div> -->
+        <!-- <v-row class="rowContainerWrapper py-2" style="font-weight: bold">
           Post price agreement transaction coordination on ongoing transactions
         </v-row>
         <div
@@ -89,7 +80,7 @@
               </v-btn>
 
             </div>
-        </div>
+        </div> -->
       </v-container>
     </v-row>
     <v-dialog
@@ -2247,7 +2238,7 @@ import {
   PropertyTypeEnums,
 } from "@/commons/enums";
 import { mapActions, mapGetters } from "vuex";
-import AddOffer from "./AddOffer.vue";
+// import AddOffer from "./AddOffer.vue";
 // import RichTextEditorPopup from "./popups/RichTextEditorPopup.vue";
 
 // import InvoicePopup from "./popups/InvoicePopup.vue";
@@ -2256,7 +2247,7 @@ export default {
   components: {
     BuyerAppointmentPopUp,
     // InventoryCreatePopup,
-    AddOffer,
+    // AddOffer,
     // InventoryViewPopup,
     // RichTextEditorPopup,
     // complianceChecklist,

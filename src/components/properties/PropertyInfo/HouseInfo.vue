@@ -547,17 +547,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="locationDetailsSection"
+      @click="toggleSections('LOCATION_DETAILS')"
     >
       House Location Details
       <v-icon
         v-if="showLocationDetails"
-        @click.stop="toggleSections('LOCATION_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('LOCATION_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -741,17 +742,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="houseDetailsSection"
+      @click="toggleSections('HOUSE_DETAILS')"
     >
       House Details
       <v-icon
         v-if="showHouseDetails"
-        @click.stop="toggleSections('HOUSE_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('HOUSE_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -1390,17 +1392,18 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
+          cursor: pointer;
         "
         ref="individualDetailsSection"
+        @click="toggleSections('INDIVIDUAL_DETAILS')"
       >
         Individual House Features
         <v-icon
           v-if="showIndividualDetails"
-          @click.stop="toggleSections('INDIVIDUAL_DETAILS')"
         >
           mdi-chevron-up
         </v-icon>
-        <v-icon v-else @click.stop="toggleSections('INDIVIDUAL_DETAILS')">
+        <v-icon v-else >
           mdi-chevron-down
         </v-icon>
       </v-row>
@@ -1987,17 +1990,18 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
+          cursor: pointer;
         "
         ref="rentDetailsSection"
+        @click="toggleSections('RENT_DETAILS')"
       >
         For Rent
         <v-icon
           v-if="showRentDetails"
-          @click.stop="toggleSections('RENT_DETAILS')"
         >
           mdi-chevron-up
         </v-icon>
-        <v-icon v-else @click.stop="toggleSections('RENT_DETAILS')">
+        <v-icon v-else >
           mdi-chevron-down
         </v-icon>
       </v-row>
@@ -2210,17 +2214,18 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
+          cursor: pointer;
         "
         ref="sellDetailsSection"
+        @click="toggleSections('SELL_DETAILS')"
       >
         Price To Be Quoted
         <v-icon
           v-if="showSellDetails"
-          @click.stop="toggleSections('SELL_DETAILS')"
         >
           mdi-chevron-up
         </v-icon>
-        <v-icon v-else @click.stop="toggleSections('SELL_DETAILS')">
+        <v-icon v-else >
           mdi-chevron-down
         </v-icon>
       </v-row>
@@ -2319,17 +2324,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="contactDetailsSection"
+      @click="toggleSections('CONTACT_DETAILS')"
     >
       Contact person details for inspection
       <v-icon
         v-if="showContactDetails"
-        @click.stop="toggleSections('CONTACT_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('CONTACT_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -2405,17 +2411,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="landmarkDetailsSection"
+      @click="toggleSections('LANDMARK_DETAILS')"
     >
       Landmarks and Other Details
       <v-icon
         v-if="showLandmarkDetails"
-        @click.stop="toggleSections('LANDMARK_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('LANDMARK_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -2545,17 +2552,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="promotionDetailsSection"
+      @click.stop="toggleSections('PROMOTION_DETAILS')"
     >
       Promotional and Advertising Data
       <v-icon
         v-if="showPromotionDetails"
-        @click.stop="toggleSections('PROMOTION_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('PROMOTION_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>
@@ -2634,17 +2642,18 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        cursor: pointer;
       "
       ref="otherDetailsSection"
+      @click="toggleSections('OTHER_DETAILS')"
     >
       Other Data
       <v-icon
         v-if="showOtherDetails"
-        @click.stop="toggleSections('OTHER_DETAILS')"
       >
         mdi-chevron-up
       </v-icon>
-      <v-icon v-else @click.stop="toggleSections('OTHER_DETAILS')">
+      <v-icon v-else >
         mdi-chevron-down
       </v-icon>
     </v-row>

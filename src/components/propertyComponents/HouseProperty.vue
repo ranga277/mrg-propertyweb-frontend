@@ -4320,7 +4320,7 @@
                                 <div
                                   class="rowContainerWrapper"
                                   @click="
-                                    addNewItem('Data', false, false, true)
+                                    addNewItem('Promotion', false, false, true) 
                                   "
                                   style="
                                     display: flex;

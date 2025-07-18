@@ -375,12 +375,17 @@
       @set-locations-emitted="setLocationsTriggered"
     />
   </div>
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loadingVideo" />
+
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import EventBus from "@/commons/EventBus";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 
 
@@ -584,6 +589,7 @@ userAddinginviteesList:[],
   },
   components: {
     SetAcceptableLocation,
+    LoadingComponent,
   },
     created() {
     this.getSeller();
@@ -746,6 +752,7 @@ userAddinginviteesList:[],
       console.log("Form cleared!");
     },
     handleClick() {
+     
       // console.log(this.selectedCalendar);
       this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
       if(this.previousFieldOfficerEmail){
