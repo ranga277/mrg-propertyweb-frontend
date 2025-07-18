@@ -603,6 +603,7 @@
               :isLatest="isLatest"
               :isCompletedPlan="isCompletedPlan"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
+              :promotionsList="promotionsList"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
               ref="childRef"

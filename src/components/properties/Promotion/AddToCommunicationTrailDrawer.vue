@@ -26,6 +26,66 @@
     </v-row>
     <v-divider style="flex: 0"></v-divider>
     <div class="pa-4" style="flex: 1 0 auto; overflow-y: auto; height: 100px">
+      <div class="mb-2" style="font-weight: bold">Selected Promotions</div>
+      <div class="mt-1">
+        <v-chip
+          v-for="item in selectedPromotions"
+          :key="item.promotionId"
+          class="ma-1"
+        >
+          {{
+            item.promotionType === "Paper Advertisement"
+              ? item.paperName
+              : item.promotionType === "Website Advertisement"
+              ? item.siteName
+              : item.promotionType === "Social Media"
+              ? item.platformName
+              : item.promotionType
+          }}
+        </v-chip>
+      </div>
+      <v-select
+        multiple
+        v-model="selectedPromotions"
+        hide-details
+        density="compact"
+        variant="outlined"
+        :items="promotionsList"
+        @update:modelValue="insidePromotionList"
+        class="mb-3"
+        label="Select promotions"
+      >
+        <!-- Dropdown items -->
+        <template v-slot:item="{ props, item }">
+          <v-list-item
+            v-bind="props"
+            :title="
+              item.raw.promotionType === 'Paper Advertisement'
+                ? item.raw.promotionType + ': ' + item.raw.paperName
+                : item.raw.promotionType === 'Website Advertisement'
+                ? item.raw.promotionType + ': ' + item.raw.siteName
+                : item.raw.promotionType === 'Social Media'
+                ? item.raw.promotionType + ': ' + item.raw.platformName
+                : item.raw.promotionType
+            "
+          ></v-list-item>
+        </template>
+
+        <template v-slot:selection="">
+          <!-- nothing is rendered -->
+        </template>
+      </v-select>
+
+      <div class="mb-2" style="font-weight: bold">Option</div>
+      <v-select
+        density="compact"
+        variant="outlined"
+        hide-details
+        v-model="option"
+        :items="['Update', 'Delete']"
+        class="multi-line-select mb-3"
+      >
+      </v-select>
       <div class="mb-2" style="font-weight: bold">Receiver</div>
       <v-text-field
         class="custom-error-field mb-3"
@@ -258,13 +318,21 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
+      selectedPromotions: [],
+      option: "",
+      referenceNo: "",
+      emailTempalteDetailBody: "",
     };
   },
   props: {
     showAddToCommunicationTrailDrawer: Boolean,
     promotionObj: Object,
     propertyId: String,
+    promotionsList: Array,
   },
+  // created() {
+  //   console.log("PromotionsList in Com Trail", this.promotionsList);
+  // },
   watch: {
     showAddToCommunicationTrailDrawer: function (val) {
       if (val) {
@@ -290,7 +358,7 @@ export default {
     },
     async saveChanges() {
       console.log("Inside save changes");
-
+      await this.generateReferenceNo();
       const time = Math.floor(new Date().getTime() / 1000);
       await this.createCommunicationTrail(
         this.receiverEmail,
@@ -313,66 +381,61 @@ export default {
       console.log("login user Email2  to promotion", this.userEmail);
 
       if (this.userEmail) {
-        switch (this.promotionObj.promotionType) {
-          case "Paper Advertisement":
-            this.emailTempalteDetailBody = `
+        this.selectedPromotions.forEach((element) => {
+          switch (element.promotionType) {
+            case "Paper Advertisement":
+              this.emailTempalteDetailBody += `
               <ul>
-                <li><strong>Property ID:</strong> ${this.propertyId}</li>
-                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
-                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
-                <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
+                <li><strong>Promotion ID:</strong> ${element.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${element.promotionType}</li>
+                <li><strong>Paper Name:</strong> ${element.paperName}</li>
               </ul>
-              <p>${this.comment}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
               `;
-            break;
+              break;
 
-          case "Website Advertisement":
-          case "Website Advertisement Promotions":
-            this.emailTempalteDetailBody = `
+            case "Website Advertisement":
+            case "Website Advertisement Promotions":
+              this.emailTempalteDetailBody += `
               <ul>
-                <li><strong>Property ID:</strong> ${this.propertyId}</li>
-                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
-                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
-                <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+                <li><strong>Promotion ID:</strong> ${element.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${element.promotionType}</li>
+                <li><strong>Site Name:</strong> ${element.siteName}</li>
               </ul>
-              <p>${this.comment}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
             `;
-            break;
+              break;
 
-          case "Social Media":
-            this.emailTempalteDetailBody = `
+            case "Social Media":
+              this.emailTempalteDetailBody += `
               <ul>
-               <li><strong>Property ID:</strong> ${this.propertyId}</li>
-                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
-                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
-                <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+               <li><strong>Promotion ID:</strong> ${element.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${element.promotionType}</li>
+                <li><strong>Platform Name:</strong> ${element.platformName}</li>
               </ul>
-              <p>${this.comment}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
             `;
-            break;
+              break;
 
-          default:
-            this.emailTempalteDetailBody = `
+            default:
+              this.emailTempalteDetailBody += `
               <ul>
-               <li><strong>Property ID:</strong> ${this.propertyId}</li>
-                <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
-                <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+               <li><strong>Promotion ID:</strong> ${element.promotionId}</li>
+                <li><strong>Promotion Type:</strong> ${element.promotionType}</li>
               </ul>
-              <p>${this.comment}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
             `;
-            break;
-        }
+              break;
+          }
+        });
+        this.emailTempalteDetailBody += `
+              <p><strong>Property ID: </strong>${this.propertyId}</p>
+              <p><strong>Reference No: </strong>${this.referenceNo}</p>
+              <p>${this.comment}</p>
+              <p>Regards,<br/>${this.getUser.username}</p>`;
 
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
           //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
-          "Subject:" + this.emailSubject,
+          "Subject:" + this.propertyId + " " + this.option + " Request",
           "MIME-Version: 1.0",
           // "Content-Type: text/html; charset=UTF-8",
           "Content-Type: multipart/mixed; boundary=" + boundary,
@@ -453,6 +516,8 @@ export default {
             this.primaryTo = [];
             this.ccTo = [];
             this.IccTo = null;
+            this.selectedPromotions = [],
+            this.option = "",
             this.closeNavigation();
           },
           (error) => {
@@ -509,9 +574,9 @@ export default {
 
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
-          ownerName: "Update Request",
+          ownerName: this.option + " Request",
           action: type,
-          comment: comment,
+          comment: "Reference No: " + this.referenceNo + "\n" + comment,
           actionAt: time,
           attachments: this.attachments,
         },
@@ -682,6 +747,15 @@ export default {
     isValidEmail(value) {
       const regex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
       return regex.test(value);
+    },
+    insidePromotionList() {
+      console.log("PromotionsList in Com Trail", this.promotionsList);
+    },
+    async generateReferenceNo() {
+      this.referenceNo = this.propertyId;
+      this.selectedPromotions.forEach((element) => {
+        this.referenceNo += "-" + element.promotionId;
+      });
     },
   },
 };

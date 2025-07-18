@@ -2197,7 +2197,7 @@ export default {
           this.createCommunicationTrailAppointment(
             dbresponse.appoinmentId,
             dbresponse.appointmentType,
-            dbresponse.startDateTime
+            
           );
 
           EventBus.emit("showToast", {
@@ -2771,7 +2771,7 @@ export default {
       );
       this.clearDocumnts();
     },
-    createCommunicationTrailAppointment(id, comment, time) {
+    createCommunicationTrailAppointment(id, comment) {
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
@@ -2780,7 +2780,7 @@ export default {
           ownerName: "Appointment Created",
           action: comment,
           comment: "",
-          actionAt: time,
+          actionAt: Math.floor(new Date().getTime() / 1000),
           attachments: [],
         },
       };

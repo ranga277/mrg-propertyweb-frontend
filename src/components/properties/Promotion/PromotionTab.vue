@@ -6320,7 +6320,9 @@
     :promotionObj="promotionObj"
     :propertyId="propertyDetailObj.propertyId"
     :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
+    :promotionsList="promotionsList"
     @close-navigation-drawer-emitted="closeNavigation"
+    
   />
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
@@ -6557,6 +6559,7 @@ export default {
     isCompletedPlan: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
+    promotionsList: Array
   },
   computed: {
     ...mapGetters(["getUser"]),
