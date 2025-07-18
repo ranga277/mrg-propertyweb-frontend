@@ -837,15 +837,26 @@ userAddinginviteesList:[],
       );
     },
     changeFieldOfficer(newOfficer) {
+     
       console.log("NEWOFFICER", newOfficer);
-      if (!newOfficer || !newOfficer.staffEmails) return;
+     
+      if (!newOfficer || !newOfficer.staffEmails){
+        this.Alert.error("Feield Officer primary email is empty", true);
+        this.eventData.fieldOfficer=null;
+        return;
+      } 
 
       // const primaryEmail = newOfficer.staffEmails.find(
       //   (e) => e.type === "Primary"
       // )?.name;
       const primaryEmail = newOfficer.staffEmails.filter((e) => e.type === "Primary");
       console.log(primaryEmail);
-      if (!primaryEmail) return;
+      if (!primaryEmail){
+        this.Alert.error("Feield Officer primary email is empty", true);
+         this.eventData.fieldOfficer=null;
+        return;
+
+      } 
 
       // Remove previously added field officer (based on matching email)
       // if (
