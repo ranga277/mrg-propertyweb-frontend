@@ -263,6 +263,7 @@
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
+                    :rules="getEmailTypeRules(item)"
                   ></v-select>
                   <!-- :rules="requiredRule"
                     required -->
@@ -1288,17 +1289,12 @@ export default {
         (!this.overseasNumber.contactNumber ||
           (this.overseasNumber.contactNumber &&
             this.overseasNumber.timeZone)) &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          ))
       ) {
         this.setProcessing(true);
         const contactNumbers = this.contactNumbers.filter(
@@ -1365,17 +1361,12 @@ export default {
         (!this.overseasNumber.contactNumber ||
           (this.overseasNumber.contactNumber &&
             this.overseasNumber.timeZone)) &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          ))
       ) {
         this.setProcessing(true);
         const contactNumbers = this.contactNumbers.filter(
@@ -1716,6 +1707,14 @@ export default {
       } else {
         return title;
       }
+    },
+    getEmailTypeRules(item) {
+      return [
+        (v) => {
+          if (!item.name) return true; // No email input — skip validation
+          return !!v || "Select email type";
+        },
+      ];
     },
   },
 };

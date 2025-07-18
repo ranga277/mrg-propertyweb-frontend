@@ -271,6 +271,7 @@
                     placeholder="Select email type"
                     style="width: min-content"
                     :disabled="!item.name"
+                    :rules="getEmailTypeRules(item)"
                   ></v-select>
                   <!-- :rules="requiredRule"
                     required -->
@@ -1008,6 +1009,33 @@
       :showDialog="showImageDialog"
       @close-dialog="closeImageDialog"
     />
+    <v-dialog v-model="showFODialog" max-width="368px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Primary email is required for a field officer
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeFODialog"
+            >
+              OK
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -1153,6 +1181,7 @@ export default {
       maxPriceError: false,
       minPriceErrorMsg: "",
       maxPriceErrorMsg: "",
+      showFODialog: false,
     };
   },
   mounted() {
@@ -1616,17 +1645,13 @@ export default {
         this.categories.length > 0 &&
         !this.minPriceError &&
         !this.maxPriceError &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          )) &&
+        this.validateFieldOfficer()
       ) {
         if (
           (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
@@ -1700,17 +1725,13 @@ export default {
         this.categories.length > 0 &&
         !this.minPriceError &&
         !this.maxPriceError &&
-        (this.emails.length > 0
-          ? this.emails.filter(
-              (x) => x.name == "" && (x.type == "" || x.type == null)
-            ).length > 0
-            ? true
-            : this.emails.filter(
-                (x) => x.name != "" && this.isValidEmail(x.name)
-              ).length > 0
-            ? true
-            : false
-          : true)
+        (this.emails.length === 0 ||
+          this.emails.every(
+            (x) =>
+              (!x.name && !x.type) || // skip blank row
+              (this.isValidEmail(x.name) && !!x.type) // validate if filled
+          )) &&
+        this.validateFieldOfficer()
       ) {
         if (
           (this.wholeCountry == false && this.allocatedAreasArray.length > 0) ||
@@ -2011,6 +2032,32 @@ export default {
         this.minPriceError = false;
         this.minPriceErrorMsg = "";
       }
+    },
+    validateFieldOfficer() {
+      if (this.fieldOfficer === true) {
+        if (
+          this.emails.length > 0 &&
+          this.emails.filter((x) => x.type == "Primary").length > 0
+        ) {
+          return true;
+        } else {
+          this.showFODialog = true;
+          return false;
+        }
+      } else {
+        return true;
+      }
+    },
+    closeFODialog(){
+      this.showFODialog = false;
+    },
+    getEmailTypeRules(item) {
+      return [
+        (v) => {
+          if (!item.name) return true; // No email input — skip validation
+          return !!v || "Select email type";
+        },
+      ];
     },
   },
 };

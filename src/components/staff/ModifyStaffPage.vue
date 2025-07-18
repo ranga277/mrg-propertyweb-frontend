@@ -1075,6 +1075,33 @@
       :showDialog="showImageDialog"
       @close-dialog="closeImageDialog"
     />
+    <v-dialog v-model="showFODialog" max-width="368px">
+      <v-card class="pa-2" style="border-radius: 5px">
+        <v-col
+          class="colContainerWrapper d-flex align-center justify-center pt-2"
+          style="flex: 0"
+        >
+          <div
+            class="mb-5"
+            style="font-size: 18px; display: flex; font-weight: bold"
+          >
+            Primary email is required for a field officer
+          </div>
+          <v-row
+            class="rowContainerWrapper d-flex align-center justify-center"
+            style="flex: 0"
+          >
+            <v-btn
+              color="white"
+              class="warning-button pl-8 pr-8 mx-2"
+              @click="closeFODialog"
+            >
+              OK
+            </v-btn>
+          </v-row>
+        </v-col>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -1246,6 +1273,7 @@ export default {
         "Please enter a valid email",
       formattedPriceMin: "",
       formattedPriceMax: "",
+      showFODialog: false,
     };
   },
   components: {
@@ -2110,11 +2138,15 @@ export default {
         ) {
           return true;
         } else {
+          this.showFODialog = true;
           return false;
         }
       } else {
         return true;
       }
+    },
+    closeFODialog(){
+      this.showFODialog = false;
     },
     getEmailTypeRules(item) {
       return [
