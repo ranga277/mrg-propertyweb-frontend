@@ -966,6 +966,11 @@ document, index
       </v-card-text>
     </v-card>
   </v-dialog>
+
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
+
 </template>
 
 <script>
@@ -994,6 +999,8 @@ import {
   selfActions as slfAc,
 } from "@/commons/CommonChipStyles";
 
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+
 export default {
   components: {
     AddAction,
@@ -1001,9 +1008,11 @@ export default {
     AddBuyerAppointment,
     AddBuyerAppointmentSell,
     AudioPlay,
+    LoadingComponent
   },
   data() {
     return {
+      loading:false,
       noLocationMsg:"<No location selected>",
       selectedAppointment: null,
       selectedCalendar: null,
@@ -1696,6 +1705,7 @@ export default {
               message: error,
               toastId: "00002",
             });
+            this.loading=false;
             console.error("Error resetting form:", error);
           }
 
@@ -2274,10 +2284,12 @@ export default {
         (response) => {
           console.log(response);
           this.getCommunicationTrailsCount();
+          this.loading=false;
       
         },
         (error) => {
           console.error(error);
+          this.loading=false;
           EventBus.emit("showToast", {
             type: "error",
             message: error.response.data.fault.description,
@@ -2409,6 +2421,7 @@ export default {
       );
     },
     createAppointment(eventData, AppoinmentType) {
+     
       const appointmentTypeMap = {
         "Buyer-Appointment": "Buyer Appointment",
         "Buyer-LeaseAgreement": "Buyer Appointment-LeaseAgreement",
@@ -2459,10 +2472,10 @@ export default {
           location:eventData.requestObj.locationLatitude && eventData.requestObj.locationLongitude  ? `https://maps.google.com/?q=${eventData.requestObj.locationLatitude},${eventData.requestObj.locationLongitude}`
              :this.noLocationMsg,
          
-          attendees: eventData.inviteesList.map((invitee) => ({
+          attendees:eventData.inviteesList? eventData.inviteesList.map((invitee) => ({
             ...invitee,
             role: invitee.role || "",
-          })),
+          })) : [] ,
           eventType: "default",
           creator: sessionStorage.getItem("userEmail"),
           organizer: eventData.selectedCalendar
@@ -2476,6 +2489,7 @@ export default {
               `${this.newEntryUserType} Appointment`,
         },
       };
+       this.loading=true;
       Service.createAppointment(
         options,
         (response) => {
@@ -2489,6 +2503,7 @@ export default {
           
         },
         (error) => {
+           this.loading=false;
           EventBus.emit("showToast", {
             type: "error",
             message:
@@ -2496,6 +2511,7 @@ export default {
             toastId: "00002",
           });
           console.error("Appointment Crate error", error);
+         
         }
       );
     },

@@ -10,7 +10,7 @@
     <v-card>
       <v-toolbar color="#0B7A89" density="compact" :flat="true">
         <v-toolbar-title
-          >Add {{ addItemObj.title ? addItemObj.title : "" }}</v-toolbar-title
+          >Add {{ addItemObj.title ? ( addItemObj.title=="Promotion" ? "Data" : addItemObj.title ): "" }}</v-toolbar-title
         >
         <v-btn icon="mdi-close" @click="cancel"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
@@ -131,6 +131,7 @@ export default {
       this.gated = false;
     },
     confirm() {
+      
       this.$refs.addItemRef.validate();
       if (this.inputMsg) {
         this.dialog = false;
