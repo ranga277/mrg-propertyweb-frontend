@@ -407,6 +407,7 @@ import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
 import { CommonEnums, EMAIL_ATTACHMENT} from "@/commons/enums";
+import globals from "@/globals";
 export default {
   data() {
     return {
@@ -755,12 +756,18 @@ export default {
         //       const Icc = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType]
         // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
         // : "";
+        let ccTemp="";
+        if(globals.DEFAULT_CALENDAR=="cal-prop-web"){
+         ccTemp= this.ccTo.join(",");
+        }else{
+          ccTemp=this.ccTo.join(",") + "," + this.IccTo.join(",");
+        }
 
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
           `From: ${this.senderName} <${this.userEmail}>`,
-          "Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Cc:" + ccTemp,
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
           // "Content-Type: text/html; charset=UTF-8",
