@@ -2542,7 +2542,7 @@
                           </v-col>
                           <v-col class="pa-0" cols="12" md="3">
                             <v-text-field
-                              v-model="requestObj.inspectionPersonName"
+                              v-model.trim="requestObj.inspectionPersonName"
                               density="compact"
                               variant="outlined"
                               hide-details
@@ -2559,7 +2559,7 @@
                           </v-col>
                           <v-col class="pa-0" cols="12" md="3">
                             <v-text-field
-                              v-model="requestObj.inspectionPersonContact"
+                              v-model.trim="requestObj.inspectionPersonContact"
                               density="compact"
                               variant="outlined"
                               hide-details
@@ -2576,7 +2576,7 @@
                           </v-col>
                           <v-col class="pa-0" cols="12" md="10">
                             <v-textarea
-                              v-model="requestObj.inspectionInstruction"
+                              v-model.trim="requestObj.inspectionInstruction"
                               rows="3"
                               density="compact"
                               variant="outlined"
@@ -2613,7 +2613,7 @@
                           variant="outlined"
                           hide-details
                           clearable
-                          v-model="requestObj.uniqueSellingProposition"
+                          v-model.trim="requestObj.uniqueSellingProposition"
                           placeholder="Unique Selling Proposition"
                         >
                         </v-textarea>
@@ -2633,7 +2633,7 @@
                           variant="outlined"
                           hide-details
                           clearable
-                          v-model="requestObj.technicalBrandedFeatures"
+                          v-model.trim="requestObj.technicalBrandedFeatures"
                           placeholder="Technical Branded Features"
                         >
                         </v-textarea>
@@ -2653,7 +2653,7 @@
                           variant="outlined"
                           hide-details
                           clearable
-                          v-model="requestObj.aestheticDesignFeatures"
+                          v-model.trim="requestObj.aestheticDesignFeatures"
                           placeholder="Aesthetic Design Features"
                         >
                         </v-textarea>
@@ -2673,7 +2673,7 @@
                           variant="outlined"
                           hide-details
                           clearable
-                          v-model="requestObj.inspectionArrangements"
+                          v-model.trim="requestObj.inspectionArrangements"
                           placeholder="Inspection Arrangements"
                         >
                         </v-textarea>

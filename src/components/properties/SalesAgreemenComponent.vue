@@ -1040,9 +1040,9 @@ this.loading=true
         console.log(">>>>>>>>> item.sellerName", this.seller);
         if (this.seller) {
           if (this.seller.type == "COOPERATE") {
-            return item.sellerName;
+            return item.sellerName.trim();
           } else {
-            return item.sellerSalutation + " " + item.sellerName;
+            return item.sellerSalutation.trim() + " " + item.sellerName.trim();
           }
         }
       } else {
@@ -1372,16 +1372,16 @@ reject(error);
           subject:
             "SALE OF HOUSE AT " +
             (this.propertyDetailObj.addressAssessmentNo
-              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              ? this.propertyDetailObj.addressAssessmentNo.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressStreetName
-              ? this.propertyDetailObj.addressStreetName + ", "
+              ? this.propertyDetailObj.addressStreetName.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressTown
-              ? this.propertyDetailObj.addressTown + " "
+              ? this.propertyDetailObj.addressTown.trim() + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
-            this.propertyDetailObj.sellerName
+            this.propertyDetailObj.sellerName.trim()
               ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
               : "") +
             (this.propertyDetailObj.propertyId
@@ -1394,13 +1394,13 @@ reject(error);
           subject:
             "LEASE OF HOUSE AT " +
             (this.propertyDetailObj.addressAssessmentNo
-              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              ? this.propertyDetailObj.addressAssessmentNo.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressStreetName
-              ? this.propertyDetailObj.addressStreetName + ", "
+              ? this.propertyDetailObj.addressStreetName.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressTown
-              ? this.propertyDetailObj.addressTown + " "
+              ? this.propertyDetailObj.addressTown.trim() + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
@@ -1444,13 +1444,13 @@ reject(error);
           subject:
             "SALE OF LAND AT " +
             (this.propertyDetailObj.addressAssessmentNo
-              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              ? this.propertyDetailObj.addressAssessmentNo.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressStreetName
-              ? this.propertyDetailObj.addressStreetName + ", "
+              ? this.propertyDetailObj.addressStreetName.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressTown
-              ? this.propertyDetailObj.addressTown + " "
+              ? this.propertyDetailObj.addressTown.trim() + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
@@ -1466,13 +1466,13 @@ reject(error);
           subject:
             "LEASE OF LAND AT " +
             (this.propertyDetailObj.addressAssessmentNo
-              ? this.propertyDetailObj.addressAssessmentNo + ", "
+              ? this.propertyDetailObj.addressAssessmentNo.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressStreetName
-              ? this.propertyDetailObj.addressStreetName + ", "
+              ? this.propertyDetailObj.addressStreetName.trim() + ", "
               : "") +
             (this.propertyDetailObj.addressTown
-              ? this.propertyDetailObj.addressTown + " "
+              ? this.propertyDetailObj.addressTown.trim() + " "
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
