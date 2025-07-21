@@ -603,6 +603,7 @@
               :isLatest="isLatest"
               :isCompletedPlan="isCompletedPlan"
               :promotionPlanId="promotionPlanObj.promotionPlanId"
+              :promotionPlanIndex="promotionPlanIndex"
               :promotionsList="promotionsList"
               @addButtonDisable="isAddButtonDisabled = false"
               @updatePromotionsList="updatePromotionsList"
@@ -794,6 +795,7 @@ export default {
     scrollNotNeeded: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
+    promotionPlanIndex: Number,
   },
   watch: {
     propertyDetailObj: function (val) {
