@@ -6546,6 +6546,7 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
+      referenceNo: "",
     };
   },
   props: {
@@ -7385,7 +7386,7 @@ export default {
                 this.initializeGapi();
                 this.NotifyAgentDialog = true;
                 const time = Math.floor(new Date().getTime() / 1000);
-                const referenceNo =
+                this.referenceNo =
                   this.propertyDetailObj.propertyId +
                   "-Promo_Plan_" +
                   this.promotionPlanIndex +
@@ -7395,7 +7396,7 @@ export default {
                   this.getReadableDateTime(time);
 
                 this.createCommunicationTrail(
-                  referenceNo,
+                  this.referenceNo,
                   this.pid,
                   "Promotion Ready to Publish!",
                   time
@@ -9274,7 +9275,8 @@ export default {
         this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         const commentHtml = this.promotionObj.comment?.trim()
-          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>`
+          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>
+          `
           : "";
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -9287,6 +9289,7 @@ export default {
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
                 <li><strong>Ad Schedule:</strong>  ${this.formattedDates}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9305,6 +9308,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the publication process.</p>
@@ -9328,6 +9332,7 @@ export default {
       <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
       <li><strong>Duration:</strong> ${times} ${type}</li>
       <li><strong>Frequency:</strong> ${frequency}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
       ${commentHtml}
     </ul>
     <p>Please proceed with the publication process.</p>
@@ -9400,6 +9405,7 @@ export default {
       <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
       <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
       <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
     </ul>
     <p><strong>Frequency:</strong></p>
     ${frequencyTable}
@@ -9434,6 +9440,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Ad Schedule Dates:</strong><br/>${formattedDateTimes}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9451,6 +9458,7 @@ export default {
                 <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the process.</p>
