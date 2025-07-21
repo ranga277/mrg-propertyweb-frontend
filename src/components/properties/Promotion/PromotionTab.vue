@@ -7351,6 +7351,16 @@ export default {
     //   this.getPromotion();
     //   //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     // },
+    getCurrentDate() {
+      const now = new Date();
+
+      // Example: get date in YYYY-MM-DD format
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0"); // Months are zero-based!
+      const day = String(now.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    },
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
@@ -7374,6 +7384,22 @@ export default {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
                 this.NotifyAgentDialog = true;
+                const time = Math.floor(new Date().getTime() / 1000);
+                const referenceNo =
+                  this.propertyDetailObj.propertyId +
+                  "-Promo_Plan_" +
+                  this.promotionPlanIndex +
+                  "-" +
+                  this.promotionObj.promotionId +
+                  "-" +
+                  this.getReadableDateTime(time);
+
+                this.createCommunicationTrail(
+                  referenceNo,
+                  this.pid,
+                  "Promotion Ready to Publish!",
+                  time
+                );
               } else {
                 return;
               }
