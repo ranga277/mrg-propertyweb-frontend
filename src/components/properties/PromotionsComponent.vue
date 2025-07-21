@@ -1288,6 +1288,7 @@
         promotionPlansList[promotionPlansList.length - 1].status == 'DONE'
       "
       :isBuyerRequirementMode="isBuyerRequirementMode"
+      :promotionPlanIndex="promotionPlanIndex"
       @updatePromotionsList="getPromotionPlan(promotionPlanObj.promotionPlanId)"
       @Unsaved-changes="unsavedPromotion"
       @logged-in="handleGoogleLogin"
@@ -2225,6 +2226,7 @@ export default {
       activatorRef: null,
       isUnsavedPromotion: false,
       isCompletedButtonDisabled: false,
+      promotionPlanIndex: 1,
     };
   },
   components: {
@@ -2394,6 +2396,7 @@ export default {
       this.tempBudget = this.promotionPlanObj.promotionBudget;
       this.tempTotalCost = this.promotionPlanObj.totalCost;
       this.checkIsSubmitted(item);
+      this.promotionPlanIndex = item.index + 1;
       // this.refreshKey = Math.random();
     },
     // checkboxValueChanged(key, value, index) {
@@ -2626,6 +2629,7 @@ export default {
             this.selectedPlanTab = emittedSelectedTab;
             console.log("After response", this.selectedTab);
             this.promotionPlansList = response.data;
+            this.promotionPlanIndex = this.promotionPlansList.length;
             // this.promotionsList.forEach((element) => {
             //   switch (element.promotionType) {
             //     case "Paper Advertisement":
@@ -3087,7 +3091,7 @@ export default {
             this.Alert.success("Promotion plan deleted!", true);
             this.getPromotionPlansList();
             const time = Math.floor(new Date().getTime() / 1000);
-            
+
             this.createCommunicationTrail(
               item.promotionDeadline,
               item.promotionBudget,
@@ -3623,14 +3627,23 @@ export default {
     changeCompleteButtonVisibility(value) {
       this.isCompletedButtonDisabled = value;
     },
-    async createCommunicationTrail(deadline, promotionBudget, pid, alert, time) {
+    async createCommunicationTrail(
+      deadline,
+      promotionBudget,
+      pid,
+      alert,
+      time
+    ) {
       this.setProcessing(true);
       const promotionDeadlineDate = new Date(deadline * 1000);
-const year = promotionDeadlineDate.getFullYear();
-const month = String(promotionDeadlineDate.getMonth() + 1).padStart(2, '0');
-const day = String(promotionDeadlineDate.getDate()).padStart(2, '0');
+      const year = promotionDeadlineDate.getFullYear();
+      const month = String(promotionDeadlineDate.getMonth() + 1).padStart(
+        2,
+        "0"
+      );
+      const day = String(promotionDeadlineDate.getDate()).padStart(2, "0");
 
-const formattedDeadline = `${year}.${month}.${day}`;
+      const formattedDeadline = `${year}.${month}.${day}`;
       const options = {
         data: {
           propertyId: pid,

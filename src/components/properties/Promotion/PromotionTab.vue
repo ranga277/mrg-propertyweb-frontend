@@ -77,7 +77,7 @@
             justify-content: end;
             align-items: center;
           "
-          v-if="!isSTAFF && isLatest"
+          v-if="!isSTAFF && isLatest && item.promotionId != 1"
         >
           <v-btn
             @click="
@@ -6321,8 +6321,8 @@
     :propertyId="propertyDetailObj.propertyId"
     :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
     :promotionsList="promotionsList"
+    :promotionPlanIndex="promotionPlanIndex"
     @close-navigation-drawer-emitted="closeNavigation"
-    
   />
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
@@ -6559,7 +6559,8 @@ export default {
     isCompletedPlan: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
-    promotionsList: Array
+    promotionsList: Array,
+    promotionPlanIndex: Number,
   },
   computed: {
     ...mapGetters(["getUser"]),
@@ -7124,7 +7125,12 @@ export default {
               false
             );
             const time = Math.floor(new Date().getTime() / 1000);
-            this.createCommunicationTrail(res.data.promotionId, res.data.pid, "Promotion created", time);
+            this.createCommunicationTrail(
+              res.data.promotionId,
+              res.data.pid,
+              "Promotion created",
+              time
+            );
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -7943,7 +7949,12 @@ export default {
             );
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             const time = Math.floor(new Date().getTime() / 1000);
-            this.createCommunicationTrail(this.item.promotionId, this.pid, "Promotion deleted", time);
+            this.createCommunicationTrail(
+              this.item.promotionId,
+              this.pid,
+              "Promotion deleted",
+              time
+            );
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
             (this.isFrequencyChanged = false),
@@ -9745,7 +9756,11 @@ export default {
       console.log("Inside save changes");
 
       const time = Math.floor(new Date().getTime() / 1000);
-      await this.createCommunicationTrail(this.agentEmail, this.promotionObj.pid, time);
+      await this.createCommunicationTrail(
+        this.agentEmail,
+        this.promotionObj.pid,
+        time
+      );
       await this.sendEmail();
     },
     async createCommunicationTrail(type, pid, alert, time) {
