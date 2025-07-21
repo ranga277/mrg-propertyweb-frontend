@@ -1044,7 +1044,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
-                          v-model="requestObj.addressAssessmentNo"
+                          v-model.trim="requestObj.addressAssessmentNo"
                           placeholder="Enter Assessment Number"
                           density="compact"
                           variant="outlined"
@@ -1059,7 +1059,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-textarea
-                          v-model="requestObj.addressStreetName"
+                          v-model.trim="requestObj.addressStreetName"
                           placeholder="Enter Street Name"
                           density="compact"
                           variant="outlined"
@@ -3626,7 +3626,7 @@
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
                                 <v-text-field
-                                  v-model="requestObj.inspectionPersonName"
+                                  v-model.trim="requestObj.inspectionPersonName"
                                   density="compact"
                                   variant="outlined"
                                   hide-details
@@ -3643,7 +3643,7 @@
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
                                 <v-text-field
-                                  v-model="requestObj.inspectionPersonContact"
+                                  v-model.trim="requestObj.inspectionPersonContact"
                                   density="compact"
                                   variant="outlined"
                                   hide-details
@@ -3661,7 +3661,7 @@
                               <v-col class="pa-0" cols="12" md="10">
                                 <v-textarea
                                   rows="3"
-                                  v-model="requestObj.inspectionInstruction"
+                                  v-model.trim="requestObj.inspectionInstruction"
                                   density="compact"
                                   variant="outlined"
                                   placeholder="Enter Inspection Person Instruction"
@@ -4210,7 +4210,7 @@
                                 variant="outlined"
                                 hide-details
                                 clearable
-                                v-model="requestObj.uniqueSellingProposition"
+                                v-model.trim="requestObj.uniqueSellingProposition"
                                 placeholder="Unique Selling Proposition"
                               >
                               </v-textarea>
@@ -4230,7 +4230,7 @@
                                 variant="outlined"
                                 hide-details
                                 clearable
-                                v-model="requestObj.technicalBrandedFeatures"
+                                v-model.trim="requestObj.technicalBrandedFeatures"
                                 placeholder="Technical Branded Features"
                               >
                               </v-textarea>
@@ -4250,7 +4250,7 @@
                                 variant="outlined"
                                 hide-details
                                 clearable
-                                v-model="requestObj.aestheticDesignFeatures"
+                                v-model.trim="requestObj.aestheticDesignFeatures"
                                 placeholder="Aesthetic Design Features"
                               >
                               </v-textarea>
@@ -4270,7 +4270,7 @@
                                 variant="outlined"
                                 hide-details
                                 clearable
-                                v-model="requestObj.inspectionArrangements"
+                                v-model.trim="requestObj.inspectionArrangements"
                                 placeholder="Inspection Arrangements"
                               >
                               </v-textarea>
@@ -4411,7 +4411,7 @@
                             </v-col>
                             <v-col class="pa-0" cols="12" md="10">
                               <v-textarea
-                                v-model="requestObj.description"
+                                v-model.trim="requestObj.description"
                                 placeholder="Comments"
                                 density="compact"
                                 variant="outlined"

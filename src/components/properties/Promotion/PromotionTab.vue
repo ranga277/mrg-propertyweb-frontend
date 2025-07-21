@@ -6546,6 +6546,7 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
+      referenceNo: "",
     };
   },
   props: {
@@ -7351,6 +7352,16 @@ export default {
     //   this.getPromotion();
     //   //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     // },
+    getCurrentDate() {
+      const now = new Date();
+
+      // Example: get date in YYYY-MM-DD format
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0"); // Months are zero-based!
+      const day = String(now.getDate()).padStart(2, "0");
+
+      return `${year}-${month}-${day}`;
+    },
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
@@ -7374,6 +7385,22 @@ export default {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
                 this.NotifyAgentDialog = true;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.referenceNo =
+                  this.propertyDetailObj.propertyId +
+                  "-Promo_Plan_" +
+                  this.promotionPlanIndex +
+                  "-" +
+                  this.promotionObj.promotionId +
+                  "-" +
+                  this.getReadableDateTime(time);
+
+                this.createCommunicationTrail(
+                  this.referenceNo,
+                  this.pid,
+                  "Promotion Ready to Publish!",
+                  time
+                );
               } else {
                 return;
               }
@@ -9248,7 +9275,8 @@ export default {
         this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         const commentHtml = this.promotionObj.comment?.trim()
-          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>`
+          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>
+          `
           : "";
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -9261,6 +9289,7 @@ export default {
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
                 <li><strong>Ad Schedule:</strong>  ${this.formattedDates}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9279,6 +9308,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the publication process.</p>
@@ -9302,6 +9332,7 @@ export default {
       <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
       <li><strong>Duration:</strong> ${times} ${type}</li>
       <li><strong>Frequency:</strong> ${frequency}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
       ${commentHtml}
     </ul>
     <p>Please proceed with the publication process.</p>
@@ -9374,6 +9405,7 @@ export default {
       <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
       <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
       <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
     </ul>
     <p><strong>Frequency:</strong></p>
     ${frequencyTable}
@@ -9408,6 +9440,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Ad Schedule Dates:</strong><br/>${formattedDateTimes}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9425,6 +9458,7 @@ export default {
                 <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the process.</p>
