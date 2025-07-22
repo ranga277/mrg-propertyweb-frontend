@@ -559,6 +559,11 @@
                     class="ml-auto"
                   >
                     <v-btn
+                      v-show="
+                        selectedCommunicationTrailEntry.type === 'Self' ||
+                        selectedCommunicationTrailEntry.type === 'Seller' ||
+                        selectedCommunicationTrailEntry.type === 'Buyer'
+                      "
                       style="color: #0000a0; padding: 3px"
                       min-width="100px"
                       @click="(updatedOn = true), getEnrty()"
@@ -577,6 +582,11 @@
                     class="ml-auto"
                   >
                     <v-btn
+                      v-show="
+                        selectedCommunicationTrailEntry.type === 'Self' ||
+                        selectedCommunicationTrailEntry.type === 'Seller' ||
+                        selectedCommunicationTrailEntry.type === 'Buyer'
+                      "
                       style="color: #0000a0"
                       min-width="100px"
                       @click="(updatedOn = true), getEnrty()"
@@ -593,6 +603,11 @@
                     "
                   >
                     <v-btn
+                      v-show="
+                        selectedCommunicationTrailEntry.type === 'Self' ||
+                        selectedCommunicationTrailEntry.type === 'Seller' ||
+                        selectedCommunicationTrailEntry.type === 'Buyer'
+                      "
                       style="color: red"
                       @click="updatedOn = false"
                       min-width="100px"
@@ -674,10 +689,69 @@
                   EntryAction="UPDATE"
                   @logged-in="handleGoogleLogin"
                 />
-                <div class="d-flex align-center">
+                <div class=" align-center">
                   <h4 class="mt-3 mr-3">Attachments</h4>
+                    <div class="d-flex align-center ml-2">
+                  <div class="mr-3">
+                    <strong>Call Recordings:</strong>
+                  </div>
+                   <div class="mr-2" style="margin-top: 10px">
+                  <v-btn
+                    @click="triggerFileInput('audioUploader')"
+                    style="height: 28px"
+                  >
+                    <v-img
+                      src="@/assets/img/communicationTrailAddAttachmentAudio.svg"
+                      width="25"
+                      height="25"
+                      contain
+                    />
+                  </v-btn>
+                  <input
+                    ref="audioUploader"
+                    type="file"
+                    accept="audio/*"
+                    multiple
+                    style="display: none"
+                    @change="handleFileUpload($event, 'audio')"
+                  />
+                </div>
 
-                  <div class="mr-2">
+                </div>
+
+               <div class="d-flex align-center ml-2">
+                <div>
+                  <strong class="mr-3">Screenshorts:</strong>
+                </div>
+                 <div class="mr-2" style="margin-top: 10px">
+                  <v-btn
+                    @click="triggerFileInput('imageUploader')"
+                    multiple
+                    style="height: 28px"
+                  >
+                    <v-img
+                      src="@/assets/img/communicationTrailAddAttachmentImage.svg"
+                      width="25"
+                      height="25"
+                      contain
+                    />
+                  </v-btn>
+                  <input
+                    ref="imageUploader"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    style="display: none"
+                    @change="
+                      handleFileUpload($event, 'image'), (attachment = 'image')
+                    "
+                  />
+                </div>
+
+
+               </div>
+
+                  <!-- <div class="mr-2">
                     <v-btn
                       @click="triggerFileInput('audioUploader')"
                       style="height: 28px"
@@ -718,8 +792,8 @@
                       style="display: none"
                       @change="handleFileUpload($event, 'image')"
                     />
-                  </div>
-                  <div class="mr-2">
+                  </div> -->
+                  <!-- <div class="mr-2">
                     <v-btn
                       @click="triggerFileInput('linkUploader')"
                       style="height: 28px"
@@ -738,7 +812,7 @@
                       style="display: none"
                       @change="handleFileUpload($event, 'link')"
                     />
-                  </div>
+                  </div> -->
                 </div>
 
                 <div class="d-flex align-center" style="margin-top: 10px">
@@ -829,7 +903,7 @@
                     </v-btn>
                   </div>
 
-                  <div v-if="isMediaTypePresent('link')">
+                  <!-- <div v-if="isMediaTypePresent('link')">
                     <v-btn class="ma-1" @click="attachment = 'link'">
                       <v-img
                         src="@/assets/img/linkAttachment.svg"
@@ -838,7 +912,7 @@
                         contain
                       />
                     </v-btn>
-                  </div>
+                  </div> -->
                 </div>
               </div>
               <div v-else>
@@ -1167,10 +1241,14 @@
               />
 
               <!-- Attachments -->
-              <div class="d-flex align-center">
-                <h4 class="mt-3 mr-3">Attachments</h4>
+              <div class="align-center">
+                <h3 class="mt-3 mr-3">Attachments </h3>
 
-                <div class="mr-2" style="margin-top: 10px">
+                <div class="d-flex align-center ml-2">
+                  <div class="mr-3">
+                    <strong>Call Recordings:</strong>
+                  </div>
+                   <div class="mr-2" style="margin-top: 10px">
                   <v-btn
                     @click="triggerFileInput('audioUploader')"
                     style="height: 28px"
@@ -1191,7 +1269,14 @@
                     @change="handleFileUpload($event, 'audio')"
                   />
                 </div>
-                <div class="mr-2" style="margin-top: 10px">
+
+                </div>
+
+               <div class="d-flex align-center ml-2">
+                <div>
+                  <strong class="mr-3">Screenshorts:</strong>
+                </div>
+                 <div class="mr-2" style="margin-top: 10px">
                   <v-btn
                     @click="triggerFileInput('imageUploader')"
                     multiple
@@ -1216,7 +1301,10 @@
                   />
                 </div>
 
-                <div class="mr-2" style="margin-top: 10px">
+
+               </div>
+               
+                <!-- <div class="mr-2" style="margin-top: 10px">
                   <v-btn
                     @click="triggerFileInput('linkUploader')"
                     multiple
@@ -1237,7 +1325,7 @@
                     style="display: none"
                     @change="handleFileUpload($event, 'link')"
                   />
-                </div>
+                </div> -->
               </div>
 
               <div class="d-flex align-center" style="margin-top: 10px">
@@ -2197,8 +2285,7 @@ export default {
           this.createCommunicationTrailAppointment(
             dbresponse.appoinmentId,
             dbresponse.appointmentType,
-            dbresponse.startDateTime,
-            
+            dbresponse.startDateTime
           );
 
           EventBus.emit("showToast", {
@@ -2575,7 +2662,7 @@ export default {
     getReadableTime(timestamp) {
       return CommonFunctions.getReadableTime(timestamp);
     },
-     
+
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
       this.newCommunicationTrailEntry = {
