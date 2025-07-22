@@ -144,7 +144,7 @@
                                 promotionsList &&
                                 promotionsList.length != 0
                               "
-                              @click="updateStatus(item)"
+                              @click="updateStatus(item, n)"
                               :disabled="
                                 !(n == promotionPlansList.length - 1) ||
                                 isCompletedButtonDisabled
@@ -1229,7 +1229,7 @@
                     </v-col>
                     <v-spacer></v-spacer>
                     <v-btn
-                      @click="actionButtonClicked(item)"
+                      @click="actionButtonClicked(item, n)"
                       :disabled="!(n == promotionPlansList.length - 1)"
                       :color="primaryColor"
                       variant="outlined"
@@ -1239,7 +1239,7 @@
                     >
                     <v-btn
                       v-if="promotionsList && promotionsList.length == 0"
-                      @click="deletePromotionPlan(item)"
+                      @click="deletePromotionPlan(item, n)"
                       :color="primaryColor"
                       variant="outlined"
                       style="font-weight: bold"
@@ -2770,7 +2770,7 @@ export default {
         }
       );
     },
-    async actionButtonClicked(item) {
+    async actionButtonClicked(item, n) {
       console.log("Action Update", item);
       if (item.promotionPlanId != 1) {
         console.log("Action Update", item);
@@ -2797,7 +2797,7 @@ export default {
           this.isOneSelected
         ) {
           this.isSubmitted = false;
-          this.update(item);
+          this.update(item, n);
 
           //this.isOneSelected = false;
           // Prevent saving if field is empty
@@ -2826,7 +2826,7 @@ export default {
           this.tempBudget > 0.0 &&
           this.isOneSelected
         ) {
-          this.save(item);
+          this.save(item, n);
 
           this.isSubmitted = false;
           //this.isOneSelected = false;
@@ -2861,7 +2861,7 @@ export default {
       }
     },
 
-    save(item) {
+    save(item, n) {
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
         if (item.promotionDeadline == null || item.promotionDeadline == 0) {
@@ -2935,6 +2935,7 @@ export default {
               `Promotion Budget: ${res.data.promotionBudget}`,
               res.data.pid,
               "Promotion plan created",
+              n,
               time
             );
             //this.selectedPlanTab = this.promotionPlansList[this.promotionPlansList.length - 1].promotionPlanId;
@@ -2953,7 +2954,7 @@ export default {
       }
     },
 
-    update(item) {
+    update(item, n) {
       console.log("Update plan:::::::::");
 
       if (this.$refs.formPromotionPlan.validate()) {
@@ -3069,6 +3070,7 @@ export default {
               `Promotion Budget: ${response.data.promotionBudget}`,
               response.data.pid,
               "Promotion plan updated",
+              n,
               time
             );
             this.setProcessing(false);
@@ -3096,7 +3098,7 @@ export default {
         );
       }
     },
-    deletePromotionPlan(item) {
+    deletePromotionPlan(item, n) {
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
         // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
@@ -3145,6 +3147,7 @@ export default {
               `Promotion Budget: ${item.promotionBudget}`,
               this.pid,
               "Promotion plan deleted",
+              n,
               time
             );
             //this.$emit("updatePromotionsList"), this.setProcessing(false);
@@ -3166,7 +3169,7 @@ export default {
         );
       }
     },
-    updateStatus(item) {
+    updateStatus(item, n) {
       console.log("Update plan status:::::::::");
       this.setProcessing(true);
       var isCompleted = item.status == "DONE" ? false : true;
@@ -3197,6 +3200,7 @@ export default {
             isCompleted
               ? "Promotion plan completed!"
               : "Promotion plan back to inprogress!",
+            n,
             time
           );
           this.setProcessing(false);
@@ -3550,7 +3554,7 @@ export default {
             return;
           } else {
             if (element.promotionType === type) {
-              subTypeObj.list.push(element);
+              //subTypeObj.list.push(element);
               if (isNaN(element.designCost)) {
                 element.designCost = 0;
               }
@@ -3690,10 +3694,16 @@ export default {
       promotionBudget,
       pid,
       alert,
+      n,
       time
     ) {
       this.setProcessing(true);
 
+      if (alert == "Promotion plan completed!") {
+        var summary = `\n\n${this.getCostSummaryText()}`;
+      } else {
+        summary = "";
+      }
       const options = {
         data: {
           propertyId: pid,
@@ -3703,8 +3713,10 @@ export default {
           // ownerName: this.propertyDetailObj.sellerName,
           ownerId: this.getUser.id,
           ownerName: alert,
-          action: deadline,
-          comment: `${promotionBudget ? promotionBudget : ""}`,
+          action: `Promotion Plan ${n + 1}`,
+          comment: `${deadline} \n${
+            promotionBudget ? promotionBudget : ""
+          } ${summary}`,
           actionAt: time,
           attachments: [],
         },
@@ -3732,6 +3744,89 @@ export default {
         }
       );
     },
+    getCostSummaryText() {
+      let summary = "";
+
+      // Newspaper Advertisement Promotions
+      const paper = this.getSelectedTypeTotal("Paper Advertisement");
+      if (paper?.list?.length > 0) {
+        summary += `Newspaper: ${this.getWithCommas(paper.fullTotal)}\n`;
+        paper.list.forEach((item) => {
+          const name = item.paperName || item.promotionId;
+          const total =
+            item.designCost + item.publisingCost + item.republishCost;
+          summary += `  - ${name}: ${this.getWithCommas(total)}\n`;
+        });
+      }
+
+      // Website Advertisement Promotions
+      const webPromotions = this.getSelectedTypeTotal(
+        "Website Advertisement Promotions"
+      );
+      if (webPromotions?.list?.length > 0) {
+        summary += `Website Advertisement Promotions: ${this.getWithCommas(
+          webPromotions.fullTotal
+        )}\n`;
+        webPromotions.list.forEach((item) => {
+          const name = item.siteName || item.promotionId;
+          const total =
+            item.designCost + item.publisingCost + item.republishCost;
+          summary += `  - ${name}: ${this.getWithCommas(total)}\n`;
+        });
+      }
+
+      // Website Advertisement
+      const web = this.getSelectedTypeTotal("Website Advertisement");
+      if (web?.list?.length > 0) {
+        summary += `Website Advertisement: ${this.getWithCommas(
+          web.fullTotal
+        )}\n`;
+        web.list.forEach((item) => {
+          const name = item.siteName || item.promotionId;
+          const total =
+            item.designCost + item.publisingCost + item.republishCost;
+          summary += `  - ${name}: ${this.getWithCommas(total)}\n`;
+        });
+      }
+
+      // Social Media
+      const social = this.getSelectedTypeTotal("Social Media");
+      if (social?.list?.length > 0) {
+        summary += `Social Media: ${this.getWithCommas(social.fullTotal)}\n`;
+        social.list.forEach((item) => {
+          const name = item.platformName || item.promotionId;
+          const total =
+            item.designCost + item.publisingCost + item.republishCost;
+          summary += `  - ${name}: ${this.getWithCommas(total)}\n`;
+        });
+      }
+
+      // ✅ Grouped common types
+      const commonTypes = [
+        "Onsite-Sign Board",
+        "Onsite-Banner",
+        "Onsite-Hoarding",
+        "Brochure",
+        "E-flyer",
+        "Google Ads",
+      ];
+
+      commonTypes.forEach((type) => {
+        const data = this.getSelectedTypeTotal(type);
+        if (data?.list?.length > 0) {
+          summary += `${type}: ${this.getWithCommas(data.fullTotal)}\n`;
+          data.list.forEach((item) => {
+            const name = item.promotionId;
+            const total =
+              item.designCost + item.publisingCost + item.republishCost;
+            summary += `  - ${name}: ${this.getWithCommas(total)}\n`;
+          });
+        }
+      });
+
+      return summary.trim();
+    },
+
     // refresh(obj) {
     //   if (obj) {
     //     this.getPromotionsList();

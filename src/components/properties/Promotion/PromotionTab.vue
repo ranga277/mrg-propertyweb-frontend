@@ -7355,11 +7355,11 @@ export default {
       const now = new Date();
 
       const year = now.getFullYear();
-      const monthName = now.toLocaleString('default', { month: 'short' }); // "Jul"
-      const day = String(now.getDate()).padStart(2, '0');
+      const monthName = now.toLocaleString("default", { month: "short" }); // "Jul"
+      const day = String(now.getDate()).padStart(2, "0");
 
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
 
       return `${year}${monthName}${day}-${hours}${minutes}`;
     },
