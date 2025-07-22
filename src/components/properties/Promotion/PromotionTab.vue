@@ -81,8 +81,7 @@
         >
           <v-btn
             @click="
-              showAddToCommunicationTrailDrawer =
-                !showAddToCommunicationTrailDrawer
+              showAddToCommunicationTrailDrawer =!showAddToCommunicationTrailDrawer , initializeGapi()
             "
             class="main-txt-color-class"
             variant="outlined"
