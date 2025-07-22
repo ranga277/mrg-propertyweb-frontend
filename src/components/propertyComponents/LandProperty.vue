@@ -6592,11 +6592,11 @@ export default {
           this.tempRequestObj,
           {
             filterCategoryList: this.filterCategoryList,
-            applicationList: [],
+            applicationList: this.applicationList,
             conditionList: [],
-            directionList: [],
+            directionList: this.directionList,
             solarTypeList: [],
-            categoryList: [],
+            categoryList: this.categoryList,
           }
         );
 
