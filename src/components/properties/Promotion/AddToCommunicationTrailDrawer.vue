@@ -329,6 +329,7 @@ export default {
     promotionObj: Object,
     propertyId: String,
     promotionsList: Array,
+    promotionPlanIndex: Number,
   },
   // created() {
   //   console.log("PromotionsList in Com Trail", this.promotionsList);
@@ -435,7 +436,11 @@ export default {
           "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
           //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
-          "Subject:" + this.propertyId + " " + this.option + " Request",
+          "Subject:" +
+            this.propertyId +
+            " Advertisement " +
+            this.option +
+            " Request",
           "MIME-Version: 1.0",
           // "Content-Type: text/html; charset=UTF-8",
           "Content-Type: multipart/mixed; boundary=" + boundary,
@@ -490,11 +495,11 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-        // EventBus.emit("showToast", {
-        //   type: "loading",
-        //   message: "Sending email...",
-        //   toastId: "00001",
-        // });
+        EventBus.emit("showToast", {
+          type: "loading",
+          message: "Sending email...",
+          toastId: "00001",
+        });
 
         Service.sendEmail(
           options,
@@ -516,9 +521,9 @@ export default {
             this.primaryTo = [];
             this.ccTo = [];
             this.IccTo = null;
-            this.selectedPromotions = [],
-            this.option = "",
-            this.closeNavigation();
+            (this.selectedPromotions = []),
+              (this.option = ""),
+              this.closeNavigation();
           },
           (error) => {
             EventBus.emit("loading-occured", false);
@@ -752,9 +757,14 @@ export default {
       console.log("PromotionsList in Com Trail", this.promotionsList);
     },
     async generateReferenceNo() {
-      this.referenceNo = this.propertyId;
-      this.selectedPromotions.forEach((element) => {
-        this.referenceNo += "-" + element.promotionId;
+      this.referenceNo =
+        this.propertyId + "-Promo_Plan_" + this.promotionPlanIndex + "-";
+      this.selectedPromotions.forEach((element, index) => {
+        if (index < this.selectedPromotions.length - 1) {
+          this.referenceNo += element.promotionId + ":";
+        } else {
+          this.referenceNo += element.promotionId;
+        }
       });
     },
   },

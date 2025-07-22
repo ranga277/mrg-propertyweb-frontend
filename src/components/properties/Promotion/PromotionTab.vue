@@ -77,7 +77,7 @@
             justify-content: end;
             align-items: center;
           "
-          v-if="!isSTAFF && isLatest"
+          v-if="!isSTAFF && isLatest && item.promotionId != 1"
         >
           <v-btn
             @click="
@@ -6321,8 +6321,8 @@
     :propertyId="propertyDetailObj.propertyId"
     :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
     :promotionsList="promotionsList"
+    :promotionPlanIndex="promotionPlanIndex"
     @close-navigation-drawer-emitted="closeNavigation"
-    
   />
   <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
@@ -6546,6 +6546,7 @@ export default {
       isDateTimesChanged: false,
       isCarriersChanged: false,
       onloadDatetimes: [],
+      referenceNo: "",
     };
   },
   props: {
@@ -6559,7 +6560,8 @@ export default {
     isCompletedPlan: Boolean,
     isBuyerRequirementMode: Boolean,
     propertyProjectDetailObj: Object,
-    promotionsList: Array
+    promotionsList: Array,
+    promotionPlanIndex: Number,
   },
   computed: {
     ...mapGetters(["getUser"]),
@@ -7124,7 +7126,12 @@ export default {
               false
             );
             const time = Math.floor(new Date().getTime() / 1000);
-            this.createCommunicationTrail(res.data.promotionId, res.data.pid, "Promotion created", time);
+            this.createCommunicationTrail(
+              res.data.promotionId,
+              res.data.pid,
+              "Promotion created",
+              time
+            );
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
@@ -7345,6 +7352,18 @@ export default {
     //   this.getPromotion();
     //   //this.$emit("updatePromotionsList", this.promotionObj.promotionId);
     // },
+    getCurrentDateTime() {
+      const now = new Date();
+
+      const year = now.getFullYear();
+      const monthName = now.toLocaleString('default', { month: 'short' }); // "Jul"
+      const day = String(now.getDate()).padStart(2, '0');
+
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+
+      return `${year}${monthName}${day}-${hours}${minutes}`;
+    },
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
@@ -7368,6 +7387,22 @@ export default {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
                 this.NotifyAgentDialog = true;
+                const time = Math.floor(new Date().getTime() / 1000);
+                this.referenceNo =
+                  this.propertyDetailObj.propertyId +
+                  "-Promo_Plan_" +
+                  this.promotionPlanIndex +
+                  "-" +
+                  this.promotionObj.promotionId +
+                  "-" +
+                  this.getCurrentDateTime();
+
+                this.createCommunicationTrail(
+                  this.referenceNo,
+                  this.pid,
+                  "Promotion Ready to Publish!",
+                  time
+                );
               } else {
                 return;
               }
@@ -7943,7 +7978,12 @@ export default {
             );
             this.$emit("updatePromotionsList", "DELETE OCCURED");
             const time = Math.floor(new Date().getTime() / 1000);
-            this.createCommunicationTrail(this.item.promotionId, this.pid, "Promotion deleted", time);
+            this.createCommunicationTrail(
+              this.item.promotionId,
+              this.pid,
+              "Promotion deleted",
+              time
+            );
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
             (this.isFrequencyChanged = false),
@@ -9237,7 +9277,8 @@ export default {
         this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         const commentHtml = this.promotionObj.comment?.trim()
-          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>`
+          ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>
+          `
           : "";
         switch (this.promotionObj.promotionType) {
           case "Paper Advertisement":
@@ -9250,6 +9291,7 @@ export default {
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Paper Name:</strong> ${this.promotionObj.paperName}</li>
                 <li><strong>Ad Schedule:</strong>  ${this.formattedDates}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9268,6 +9310,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the publication process.</p>
@@ -9291,6 +9334,7 @@ export default {
       <li><strong>Site Name:</strong> ${this.promotionObj.siteName}</li>
       <li><strong>Duration:</strong> ${times} ${type}</li>
       <li><strong>Frequency:</strong> ${frequency}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
       ${commentHtml}
     </ul>
     <p>Please proceed with the publication process.</p>
@@ -9363,6 +9407,7 @@ export default {
       <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
       <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
       <li><strong>Platform Name:</strong> ${this.promotionObj.platformName}</li>
+      <li><strong>Reference No:</strong> ${this.referenceNo}</li>
     </ul>
     <p><strong>Frequency:</strong></p>
     ${frequencyTable}
@@ -9397,6 +9442,7 @@ export default {
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
                 <li><strong>Ad Schedule Dates:</strong><br/>${formattedDateTimes}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
 
@@ -9414,6 +9460,7 @@ export default {
                 <li><strong>Property ID:</strong> ${this.propertyDetailObj.propertyId}</li>
                 <li><strong>Promotion ID:</strong> ${this.promotionObj.promotionId}</li>
                 <li><strong>Promotion Type:</strong> ${this.promotionObj.promotionType}</li>
+                <li><strong>Reference No:</strong> ${this.referenceNo}</li>
                 ${commentHtml}
               </ul>
               <p>Please proceed with the process.</p>
@@ -9745,7 +9792,11 @@ export default {
       console.log("Inside save changes");
 
       const time = Math.floor(new Date().getTime() / 1000);
-      await this.createCommunicationTrail(this.agentEmail, this.promotionObj.pid, time);
+      await this.createCommunicationTrail(
+        this.agentEmail,
+        this.promotionObj.pid,
+        time
+      );
       await this.sendEmail();
     },
     async createCommunicationTrail(type, pid, alert, time) {

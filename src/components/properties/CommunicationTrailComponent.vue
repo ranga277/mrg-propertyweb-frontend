@@ -2197,6 +2197,7 @@ export default {
           this.createCommunicationTrailAppointment(
             dbresponse.appoinmentId,
             dbresponse.appointmentType,
+            dbresponse.startDateTime,
             
           );
 
@@ -2574,6 +2575,7 @@ export default {
     getReadableTime(timestamp) {
       return CommonFunctions.getReadableTime(timestamp);
     },
+     
     addNewCommunicationTrailEntry() {
       this.selectedCommunicationTrailEntry = null;
       this.newCommunicationTrailEntry = {
@@ -2771,7 +2773,7 @@ export default {
       );
       this.clearDocumnts();
     },
-    createCommunicationTrailAppointment(id, comment) {
+    createCommunicationTrailAppointment(id, comment, time) {
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
@@ -2779,7 +2781,7 @@ export default {
           ownerId: id,
           ownerName: "Appointment Created",
           action: comment,
-          comment: "",
+          comment: `Appointment Date : ${this.getReadableDateTime(time)}`,
           actionAt: Math.floor(new Date().getTime() / 1000),
           attachments: [],
         },
