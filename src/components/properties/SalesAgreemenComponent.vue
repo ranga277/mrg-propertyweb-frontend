@@ -406,7 +406,7 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
-import { CommonEnums, EMAIL_ATTACHMENT} from "@/commons/enums";
+import { CommonEnums, EMAIL_ATTACHMENT, BIMSARA_EMAIL} from "@/commons/enums";
 import globals from "@/globals";
 export default {
   data() {
@@ -440,7 +440,7 @@ export default {
       primaryTo: [],
       ccTo: [],
       // IccTo: [""],
-      IccTo: ["bimsara@bimsara.com", "compliance@bimsara.com"],
+      IccTo: [BIMSARA_EMAIL, "compliance@bimsara.com"],
 
       emailTypes: [
         { id: 1, name: "Work", description: "This is the description of work" },
