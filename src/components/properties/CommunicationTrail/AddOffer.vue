@@ -4,7 +4,7 @@
       <v-btn
         v-bind="activatorProps"
         :disabled="!userEmail || !buyer"
-        @click="setDocument"
+        @click="setDocument,getStaffList();"
       >
         <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer
         Sheet</v-btn
@@ -23,8 +23,8 @@
             <v-icon
               @click="
                 isActive.value = false;
-                clearDoc();
-              "
+                clearDoc();" 
+              
               >mdi-close</v-icon
             >
           </v-card-title>
@@ -129,6 +129,7 @@
                     hide-selected
                     hide-details
                     density="compact"
+                    
                   >
                   </v-combobox>
                 </div>
@@ -159,7 +160,7 @@ import EventBus from "@/commons/EventBus";
 import globals from "@/globals";
 import { PropertyTypeEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
-import { CommonEnums } from "@/commons/enums";
+import { CommonEnums, BIMSARA_EMAIL } from "@/commons/enums";
 
 export default {
   components: {},
@@ -189,6 +190,7 @@ export default {
     propertyDetailObj: Object,
     buyer: Object,
   },
+  
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
@@ -200,6 +202,7 @@ export default {
       // this.enableCreate = false;
       this.setBuyerEmail();
     }
+  
   },
   watch: {
     buyer: {
@@ -220,6 +223,8 @@ export default {
     selectedTemplate() {
       this.updateenableCreate();
     },
+   
+    
   },
   methods: {
     updateenableCreate() {
@@ -233,7 +238,9 @@ export default {
       // this.currentGoogleFormId=null;
       // this.currentGoogleForms=null;
     },
+   
 
+   
     setDocument() {
       this.searchGoogleForm();
 
@@ -419,6 +426,7 @@ export default {
           
           
       }
+      newTitle=newTitle.toUpperCase();
       return {newTitle, copyFolderId}
 
     },
@@ -520,10 +528,17 @@ export default {
             "%%BODY_CONTENT%%",
             this.emailBody
           );
+   
+      if(globals.DEFAULT_CALENDAR=="cal-prop-web"){
+        this.ccTo= this.ccTo.filter(email => email != BIMSARA_EMAIL);
+      }else if (!this.ccTo.includes(this.BIMSARA_EMAIL)) {
+        this.ccTo.push(this.BIMSARA_EMAIL);
+      }
 
-
+       let cc =this.ccTo;
       let toEmail = this.emailTo;
-      let cc = [...this.ccTo, ...this.currentUserEmails, ...this.ceoEmails];
+    
+      
       let formEmail = this.userEmail;
 
       if (!formEmail) {
@@ -870,19 +885,21 @@ export default {
         options,
 
         (response) => {
-          this.officerList = response.data.map((staff) => ({
-            satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
-            staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
-          }));
+          // this.officerList = response.data.map((staff) => ({
+          //   satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+          //   staffEmails: staff.emails,
+          //   displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+          // }));
 
-          response.data.forEach((staff) => {
-            if (staff.type === "CEO" || staff.id === this.getUser.id) {
-              this.ceoEmails = staff.emails
-                .filter((email) => email.type === "Primary")
-                .map((email) => email.name);
-            }
-          });
+          // response.data.forEach((staff) => {
+          //   if (staff.type === "CEO" || staff.id === this.getUser.id) {
+          //     this.ceoEmails = staff.emails
+          //       .filter((email) => email.type === "Primary")
+          //       .map((email) => email.name);
+          //   }
+          // });
+          
+        
 
           this.currentUserEmails = this.getUserDetails.emails
             .filter((email) => email.type === "Primary")
@@ -890,6 +907,9 @@ export default {
           console.log(response.data);
           console.log(this.getUser);
           console.log(this.getUserDetails);
+          this.ccTo=[...this.currentUserEmails];
+          this.ccTo.push(BIMSARA_EMAIL);
+          
         },
         (error) => {
           console.log(error);
