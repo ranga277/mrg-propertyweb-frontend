@@ -10,22 +10,26 @@
         >
           <div>1. Appointments</div>
 
-            <div class="d-flex align-center">
-              <v-btn
-                :disabled="!selectedBuyer"
-                class="ma-1 mt-n2 mb-n1 ml-3"
-                @click="addBuyerAppointment()"
-                v-if="!addAppointmet"
-              >
-                <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
-                Appointment
-              </v-btn>
-  
-              <v-btn :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.APPOINTMENT_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
+          <div class="d-flex align-center">
+            <v-btn
+              :disabled="!selectedBuyer"
+              class="ma-1 mt-n2 mb-n1 ml-3"
+              @click="addBuyerAppointment()"
+              v-if="!addAppointmet"
+            >
+              <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon>
+              Appointment
+            </v-btn>
 
-            </div>
+            <v-btn
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.APPOINTMENT_POPUP)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -35,19 +39,24 @@
         >
           <div>2. Offer Sheets</div>
 
-            <div class="d-flex align-center">
-              <AddOffer
-                  :propertyDetailObj="propertyDetailObj"
-                  :buyer="selectedBuyer"
-                  @get-offers="getWorkFlows('offerSheet')"
-                >
-                </AddOffer>
-  
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.OFFER_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
+          <div class="d-flex align-center">
+            <AddOffer
+              :propertyDetailObj="propertyDetailObj"
+              :buyer="selectedBuyer"
+              @get-offers="getWorkFlows('offerSheet')"
+            >
+            </AddOffer>
 
-            </div>
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.OFFER_POPUP)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -57,14 +66,17 @@
         >
           <div>3. Tenant Vetting Checklist</div>
 
-            <div class="d-flex align-center">
-              
-              
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.TENANT_VETTING_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.TENANT_VETTING_POPUP)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -74,14 +86,21 @@
         >
           <div>4. Reservation of Property</div>
 
-            <div class="d-flex align-center">
-              
-              
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.RESERVATION_OF_PROPERTY_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(
+                  entryPopupTypesEnums.RESERVATION_OF_PROPERTY_POPUP
+                )
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -127,23 +146,29 @@
         >
           <div>6. Lease Agreement</div>
 
-            <div class="d-flex align-center">
-              
-              <v-btn
-                class="ma-1 mt-n2 mb-n1 ml-3"
-                @click="openLeaseAgreementClausePopup"
-                :disabled="!selectedBuyer"
+          <div class="d-flex align-center">
+            <v-btn
+              class="ma-1 mt-n2 mb-n1 ml-3"
+              @click="openLeaseAgreementClausePopup"
+              :disabled="!selectedBuyer"
+            >
+              <v-icon variant="flat" start class="bg-grey rounded-lg"
+                >mdi-plus</v-icon
               >
-                <v-icon variant="flat" start class="bg-grey rounded-lg"
-                  >mdi-plus</v-icon
-                >
-                Lease Agreement
-              </v-btn>
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.LEASE_AGREEMENT_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+              Lease Agreement
+            </v-btn>
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(entryPopupTypesEnums.LEASE_AGREEMENT_POPUP)
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -153,13 +178,17 @@
         >
           <div>7. Email content for appointment confirmation</div>
 
-            <div class="d-flex align-center">
-              
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.EMAIL_CONTENT_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.EMAIL_CONTENT_POPUP)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -201,14 +230,21 @@
         >
           <div>9. Finalizing the transaction</div>
 
-            <div class="d-flex align-center">
-              
-              
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP);">
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(
+                  entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP
+                )
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
         <div
           height="50"
@@ -218,14 +254,21 @@
         >
           <div>10. Post Transaction Followup</div>
 
-            <div class="d-flex align-center">
-              
-              
-              <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="showEntryPopup(entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP);" >
-                <v-icon>mdi-open-in-new</v-icon>                
-              </v-btn>
-
-            </div>
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(
+                  entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP
+                )
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
         </div>
       </v-container>
     </v-row>
@@ -322,7 +365,12 @@
             <v-row>
               <span> 1. Appointments </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.APPOINTMENT_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(entryPopupTypesEnums.APPOINTMENT_POPUP)
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -1072,6 +1120,7 @@
                           :calendarList="calendarList"
                           :propertyDetailObj="propertyDetailObj"
                           @appointment-create-clicked="handleCreate"
+                          @get-calendarList="getCalendarsList()"
                           ref="childRef"
                           :dialogVisible="openBuyerAppointmant"
                           :appointmentDetails="{
@@ -1080,11 +1129,11 @@
                             officer: selectedOfficer,
                             buyer: selectedBuyer,
                             type: slectedAppinmentType,
-                            isDateSet:isDateSet,
-                            isFieldOfficerAvailable:isFieldOfficerAvailable,
-                            isTenantAvailable:isTenantAvailable,
-                            isLandlordAvaliable:isLandlordAvaliable,
-                                                      }"
+                            isDateSet: isDateSet,
+                            isFieldOfficerAvailable: isFieldOfficerAvailable,
+                            isTenantAvailable: isTenantAvailable,
+                            isLandlordAvaliable: isLandlordAvaliable,
+                          }"
                         >
                         </BuyerAppointmentPopUp>
                       </v-col>
@@ -1243,22 +1292,21 @@
                           ref="childRef"
                           :dialogVisible="openBuyerAppointmant"
                           :appointmentDetails="{
-                                date: eventData.startDate,
-                                time: eventData.startTime,
-                                officer: selectedOfficer,
-                                buyer: selectedBuyer,
-                                type: slectedAppinmentType,
-                                tenantInformed:tenantInformed,
-                                isTenantInformed:isTenantInformed,
-                                isLandlordInformed:isLandlordInformed,
-                                vehicleNumber:vehicleNumber,
-                                isVehicleNumberChecked:isVehicleNumberChecked,
-                                tenantNIC:tenantNIC,
-                                isTenantNICChecked:isTenantNICChecked,
-                                tenantName:tenantName,
-                                isTenantNameChecked:isTenantNameChecked
-
-                              }"
+                            date: eventData.startDate,
+                            time: eventData.startTime,
+                            officer: selectedOfficer,
+                            buyer: selectedBuyer,
+                            type: slectedAppinmentType,
+                            tenantInformed: tenantInformed,
+                            isTenantInformed: isTenantInformed,
+                            isLandlordInformed: isLandlordInformed,
+                            vehicleNumber: vehicleNumber,
+                            isVehicleNumberChecked: isVehicleNumberChecked,
+                            tenantNIC: tenantNIC,
+                            isTenantNICChecked: isTenantNICChecked,
+                            tenantName: tenantName,
+                            isTenantNameChecked: isTenantNameChecked,
+                          }"
                         >
                         </BuyerAppointmentPopUp>
                       </v-col>
@@ -1287,7 +1335,10 @@
             <v-row>
               <span> 2. Offer Sheet </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.OFFER_POPUP)">
+              <v-btn
+                icon
+                @click="showCloseConfirmation(entryPopupTypesEnums.OFFER_POPUP)"
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2059,7 +2110,14 @@
             <v-row>
               <span> 3. Tenant Vetting Checklist </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.TENANT_VETTING_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.TENANT_VETTING_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2318,7 +2376,14 @@
             <v-row>
               <span> 4. Reservation of Property </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.RESERVATION_OF_PROPERTY_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.RESERVATION_OF_PROPERTY_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2326,13 +2391,13 @@
         </v-card-title>
         <v-card-text>
           <PropertyReservation
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                :sellerId="propertyDetailObj.sellerId"
-                @close-panel="closePanal"
-                ref="reservationOfPropertyRef"
-                @data-loaded="setTempEntryObject"
-              />
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="closePanal"
+            ref="reservationOfPropertyRef"
+            @data-loaded="setTempEntryObject"
+          />
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -2539,7 +2604,14 @@
             <v-row>
               <span> 6. Lease Agreement </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.LEASE_AGREEMENT_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.LEASE_AGREEMENT_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2783,7 +2855,14 @@
             <v-row>
               <span> 7. Email content for appointment confirmation </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.EMAIL_CONTENT_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.EMAIL_CONTENT_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2791,20 +2870,20 @@
         </v-card-title>
         <v-card-text>
           <complianceChecklist
-                :pid="propertyDetailObj.pid"
-                :calendarList="calendarList"
-                :propertyDetailObj="propertyDetailObj"
-                :transactionList="transactionList"
-                :buyerId="selectedBuyer.buyerId"
-                :buyer="selectedBuyer"
-                @appointment-create-clicked="handleLAPTab"
-                @close-panel="closePanal"
-                :sellerId="propertyDetailObj.sellerId"
-                :transactionDetailsObj="transactionDetails"
-                ref="childRef"
-              
-                @data-loaded="setTempEntryObject"
-              />
+            :pid="propertyDetailObj.pid"
+            :calendarList="calendarList"
+            :propertyDetailObj="propertyDetailObj"
+            :transactionList="transactionList"
+            :buyerId="selectedBuyer.buyerId"
+            :buyer="selectedBuyer"
+            @appointment-create-clicked="handleLAPTab"
+            @close-panel="closePanal"
+            :sellerId="propertyDetailObj.sellerId"
+            :transactionDetailsObj="transactionDetails"
+            ref="childRef"
+            @get-calendarList="getCalendarsList()"
+            @data-loaded="setTempEntryObject"
+          />
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -2908,7 +2987,10 @@
           >
             Actual Total: Rs. {{ actualTotal.toLocaleString() }}
           </div>
-          <v-row class="rowContainerWrapper" style="display: flex; justify-content: flex-end">
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; justify-content: flex-end"
+          >
             {{
               "Last Updated: " +
               formatDate(
@@ -2936,24 +3018,30 @@
             <v-row>
               <span> 9. Finalizing the transaction </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
           </v-col>
         </v-card-title>
         <v-card-text>
-           <FinalizingTransaction
-                :propertyDetailObj="propertyDetailObj"
-                :pid="propertyDetailObj.pid"
-                :buyerId="selectedBuyer.buyerId"
-                @close-panel="closePanal"
-                :sellerId="propertyDetailObj.sellerId"
-                :transactionDetailsObj="transactionDetails"
-                ref="finalizingTransactionRef"
-                @data-loaded="setTempEntryObject"
-              />
-              
+          <FinalizingTransaction
+            :propertyDetailObj="propertyDetailObj"
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            @close-panel="closePanal"
+            :sellerId="propertyDetailObj.sellerId"
+            :transactionDetailsObj="transactionDetails"
+            ref="finalizingTransactionRef"
+            @data-loaded="setTempEntryObject"
+          />
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -2972,7 +3060,14 @@
             <v-row>
               <span> 10. Post Transaction Followup </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showCloseConfirmation(entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP);">
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP
+                  )
+                "
+              >
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -2987,52 +3082,55 @@
             :sellerSalutation="
               propertyDetailObj.sellerSalutation
                 ? propertyDetailObj.sellerSalutation
-                : ''"
-                :buyerName="
-                  selectedBuyer.displayText
-                    ? selectedBuyer.displayText.split('-')[0].trim()
-                    : null
-                "
-                :buyerSalutation="selectedBuyer.salutation ? selectedBuyer.salutation : ''"
-                @close-panel="closePanal"
-                @data-loaded="setTempEntryObject"
-                ref="postTransactionFollowupRef"
-              />
+                : ''
+            "
+            :buyerName="
+              selectedBuyer.displayText
+                ? selectedBuyer.displayText.split('-')[0].trim()
+                : null
+            "
+            :buyerSalutation="
+              selectedBuyer.salutation ? selectedBuyer.salutation : ''
+            "
+            @close-panel="closePanal"
+            @data-loaded="setTempEntryObject"
+            ref="postTransactionFollowupRef"
+          />
         </v-card-text>
-    </v-card>
-    </v-dialog> 
+      </v-card>
+    </v-dialog>
 
     <v-dialog
       v-model="showCloseConfirmationPopup"
-      persistent :overlay="false"
+      persistent
+      :overlay="false"
       max-width="500px"
       transition="dialog-transition"
     >
-
-    <v-card>
-      <v-card-title class="text-h5">
-        <v-col>
-          <v-row>
-            <span>Close Confirmation</span>
-            <v-spacer></v-spacer>
-            <v-btn icon @click="showCloseConfirmationPopup = false">
-              <v-icon>mdi-close</v-icon>
-            </v-btn>
-          </v-row>
-        </v-col>
-      </v-card-title>
-      <v-card-text>
-        Are you sure you want to close this without saving changes?
-      </v-card-text>
-      <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn color="primary" @click="showCloseConfirmationPopup = false">Cancel</v-btn>
-        <v-btn color="error" @click="closeConfirmation()">Close</v-btn>
-      </v-card-actions>
-    </v-card>
-      
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row>
+              <span>Close Confirmation</span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="showCloseConfirmationPopup = false">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          Are you sure you want to close this without saving changes?
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="primary" @click="showCloseConfirmationPopup = false"
+            >Cancel</v-btn
+          >
+          <v-btn color="error" @click="closeConfirmation()">Close</v-btn>
+        </v-card-actions>
+      </v-card>
     </v-dialog>
-
   </div>
 </template>
 <script>
@@ -3231,7 +3329,7 @@ export default {
       showFinalizingTransactionPopup: false,
       showPostTransactionFollowupPopup: false,
 
-      showCloseConfirmationPopup:false,
+      showCloseConfirmationPopup: false,
 
       entryPopupTypesEnums: Object.freeze({
         APPOINTMENT_POPUP: "APPOINTMENT_POPUP",
@@ -3248,8 +3346,7 @@ export default {
 
       currentPopupType: null,
       tempEntryObject: null,
-      calendarList:[],
-
+      calendarList: [],
     };
   },
   props: {
@@ -3371,39 +3468,35 @@ export default {
       this.inventoryWorkflowId = inventoryWorkflowId;
     },
     addBuyerAppointment() {
-
       this.initializeGapi();
-     
+
       this.openPanel = 1;
-      this.showEntryPopup( this.entryPopupTypesEnums.APPOINTMENT_POPUP);
-    
+      this.showEntryPopup(this.entryPopupTypesEnums.APPOINTMENT_POPUP);
+
       // this.appointmentCount++;
       this.addAppointmet = true;
     },
-    
-    initializeGapi() {
 
+    initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
       if (sessionStorage.getItem("loggedIn") == "true") {
-         this.$emit("logged-in",'true');
+        this.$emit("logged-in", "true");
         console.log("User is already signed in");
         return this.getCalendarsList();
-      }else{
-            EventBus.emit("alert", {
+      } else {
+        EventBus.emit("alert", {
           type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
-        }); 
-
+        });
       }
 
       // If GAPI is already initialized, attempt to sign in
       if (Service.initialized) {
-    
         return Service.signIn(
           () => {
-             this.$emit("logged-in",'true'); // Call your method AFTER successful sign-in
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
             this.getCalendarsList(); // Then call getCalendarsList()
           },
           (error) => console.error("Sign-in error:", error)
@@ -3433,11 +3526,11 @@ export default {
       //   (error) => console.error("Error initializing GAPI:", error)
       // );
     },
-        handleGoogleLogin(loggedIn) {
+    handleGoogleLogin(loggedIn) {
       this.loggedIn = loggedIn;
       this.userEmail = sessionStorage.getItem("userEmail");
     },
-       getCalendarsList() {
+    getCalendarsList() {
       const options = {};
       Service.getCalendarList(
         options,
@@ -3447,7 +3540,6 @@ export default {
           this.calendarList = response.data.items.filter(
             (cal) => cal.summary !== "Holidays in Sri Lanka"
           );
-
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -3665,7 +3757,7 @@ export default {
             message: `Saved Changes`,
             toastId: "00001",
           });
-          this.getWorkFlows("appointment",{setTempEntryObject: true});
+          this.getWorkFlows("appointment", { setTempEntryObject: true });
           this.closePanal();
         },
         (error) => {
@@ -3688,7 +3780,7 @@ export default {
       this.openTransactionCoordination = null;
     },
 
-    getWorkFlows(workFlowType,{ setTempEntryObject = false} = {}) {
+    getWorkFlows(workFlowType, { setTempEntryObject = false } = {}) {
       this.setProcessing(true);
       const options = {
         data: {
@@ -3710,7 +3802,7 @@ export default {
             // console.log("TRANSACTIONList----", response.data);
             // this.transactionList = response.data;
 
-            if(setTempEntryObject) {
+            if (setTempEntryObject) {
               this.tempEntryObject = this.buyerAppoinments;
             }
           } else if (workFlowType === "offerSheet") {
@@ -3727,7 +3819,7 @@ export default {
               ? this.buyerOffers.length
               : 0;
             if (setTempEntryObject) {
-              this.tempEntryObject =  this.buyerOffers;
+              this.tempEntryObject = this.buyerOffers;
             }
           } else if (workFlowType === "tenantVetting") {
             this.tenantVettingList = response.data;
@@ -3899,7 +3991,7 @@ export default {
             toastId: "00001",
           });
           this.openPanelTenant = null;
-          this.getWorkFlows(detailType,{setTempEntryObject : true});
+          this.getWorkFlows(detailType, { setTempEntryObject: true });
         },
         (error) => {
           console.log(error);
@@ -3941,7 +4033,7 @@ export default {
             toastId: "00001",
           });
           this.openPanelTenant = null;
-          this.getWorkFlows(detailType,{setTempEntryObject : true});
+          this.getWorkFlows(detailType, { setTempEntryObject: true });
         },
         (error) => {
           console.log(error);
@@ -4002,9 +4094,10 @@ export default {
         this.Employeeverify.BRC = "Pending";
       }
 
-      this.tempEntryObject != null && this.currentPopupType === this.entryPopupTypesEnums.TENANT_VETTING_POPUP
-          ? (this.tempEntryObject = this.Employeeverify)
-          : null;
+      this.tempEntryObject != null &&
+      this.currentPopupType === this.entryPopupTypesEnums.TENANT_VETTING_POPUP
+        ? (this.tempEntryObject = this.Employeeverify)
+        : null;
     },
 
     saveLeaseAS(detailType) {
@@ -4126,7 +4219,14 @@ export default {
         Service.getBuyerAppointments(
           options,
           (response) => {
-            console.log("Inventory Items :", response.data , " - " , workflowType, " - " , response.data.length);
+            console.log(
+              "Inventory Items :",
+              response.data,
+              " - ",
+              workflowType,
+              " - ",
+              response.data.length
+            );
             if (response.data.length > 0) {
               if (workflowType === WorkFlowEnums.INVENTORY) {
                 this.inventoryItems = [];
@@ -4148,7 +4248,7 @@ export default {
                   this.inventoryItems = response.data[0].data.inventoryItems;
                 }
                 // this.inventoryItems = response.data[0].data.inventoryItems;
-                
+
                 this.getDocumentItems(this.inventoryItems);
               } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
                 this.legalAgreementWorkflow = response.data[0];
@@ -4278,7 +4378,11 @@ export default {
             };
             this.openLeaseAgreement = null;
 
-            if(this.tempEntryObject !== null && this.currentPopupType == this.entryPopupTypesEnums.LEASE_AGREEMENT_POPUP){
+            if (
+              this.tempEntryObject !== null &&
+              this.currentPopupType ==
+                this.entryPopupTypesEnums.LEASE_AGREEMENT_POPUP
+            ) {
               this.tempEntryObject = {
                 preparedBy: response.data.data.preparedBy,
                 panelNotaryName: response.data.data.panelNotaryName ?? null,
@@ -4286,9 +4390,8 @@ export default {
                 landLordAgreed: response.data.data.landLordAgreed,
                 sharedWithTenant: response.data.data.sharedWithTenant,
                 tenantAgreed: response.data.data.tenantAgreed,
-              };            
+              };
             }
- 
           }
           this.setProcessing(false);
         },
@@ -4592,7 +4695,7 @@ Tenant's Remarks:
           // Save the comment
           console.log("COM ENTRY", type, offerName, comment, time);
           this.createCommunicationTrail(type, comment, time);
-          this.getWorkFlows("offerSheet", {setTempEntryObject: true});
+          this.getWorkFlows("offerSheet", { setTempEntryObject: true });
         },
         (error) => {
           console.log(error);
@@ -5008,13 +5111,13 @@ Tenant's Remarks:
       }).format(date);
     },
 
-    setTempEntryObject(value){
-      console.log('setTempEntryObject', value);
+    setTempEntryObject(value) {
+      console.log("setTempEntryObject", value);
       this.tempEntryObject = JSON.parse(JSON.stringify(value));
     },
 
-    showEntryPopup(type){
-       this.currentPopupType = type;
+    showEntryPopup(type) {
+      this.currentPopupType = type;
       switch (type) {
         case this.entryPopupTypesEnums.APPOINTMENT_POPUP:
           this.tempEntryObject = JSON.parse(
@@ -5022,12 +5125,10 @@ Tenant's Remarks:
           );
           console.log("tempEntryObject", this.tempEntryObject);
           this.showAppointmentPopup = true;
-           this.getWorkFlows("appointment");
+          this.getWorkFlows("appointment");
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
-          this.tempEntryObject = JSON.parse(
-            JSON.stringify(this.buyerOffers)
-          );
+          this.tempEntryObject = JSON.parse(JSON.stringify(this.buyerOffers));
           this.showOfferPopup = true;
           break;
         case this.entryPopupTypesEnums.TENANT_VETTING_POPUP:
@@ -5059,9 +5160,7 @@ Tenant's Remarks:
           this.showEmailContentPopup = true;
           break;
         case this.entryPopupTypesEnums.INVOICE_PREPARATION_POPUP:
-          this.tempEntryObject = JSON.parse(
-            JSON.stringify(this.buyerOffers)
-          );
+          this.tempEntryObject = JSON.parse(JSON.stringify(this.buyerOffers));
           this.showInvoicePreparationPopup = true;
           break;
         case this.entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP:
@@ -5083,10 +5182,13 @@ Tenant's Remarks:
 
     showCloseConfirmation(type) {
       this.currentPopupType = type;
-      
+
       switch (type) {
         case this.entryPopupTypesEnums.APPOINTMENT_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.buyerAppoinments)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.buyerAppoinments)
+          ) {
             this.showAppointmentPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5096,7 +5198,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.buyerOffers)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.buyerOffers)
+          ) {
             this.showOfferPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5106,7 +5211,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.TENANT_VETTING_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.Employeeverify)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.Employeeverify)
+          ) {
             this.showTenantVettingPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5116,7 +5224,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.RESERVATION_OF_PROPERTY_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.reservationOfPropertyRef.dataObj)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.reservationOfPropertyRef.dataObj)
+          ) {
             this.showReservationOfPropertyPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5126,7 +5237,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.LEASE_AGREEMENT_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.legalAgreementObject)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.legalAgreementObject)
+          ) {
             this.showLeeseAgreementPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5136,7 +5250,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.EMAIL_CONTENT_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.childRef.dataObj)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.childRef.dataObj)
+          ) {
             this.showEmailContentPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5146,7 +5263,10 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP:
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.finalizingTransactionRef.dataObj)){
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.finalizingTransactionRef.dataObj)
+          ) {
             this.showFinalizingTransactionPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5156,9 +5276,16 @@ Tenant's Remarks:
           }
           break;
         case this.entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP:
-          console.log('this.$refs.postTransactionFollowupRef.dataObj', this.$refs.postTransactionFollowupRef.dataObj, "\n",
-            this.tempEntryObject);
-          if(JSON.stringify(this.tempEntryObject) === JSON.stringify(this.$refs.postTransactionFollowupRef.dataObj)){
+          console.log(
+            "this.$refs.postTransactionFollowupRef.dataObj",
+            this.$refs.postTransactionFollowupRef.dataObj,
+            "\n",
+            this.tempEntryObject
+          );
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.postTransactionFollowupRef.dataObj)
+          ) {
             this.showPostTransactionFollowupPopup = false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
@@ -5171,7 +5298,7 @@ Tenant's Remarks:
           break;
       }
     },
-    closeConfirmation(){
+    closeConfirmation() {
       switch (this.currentPopupType) {
         case this.entryPopupTypesEnums.APPOINTMENT_POPUP:
           this.buyerAppoinments = JSON.parse(
@@ -5181,9 +5308,7 @@ Tenant's Remarks:
           this.showAppointmentPopup = false;
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
-          this.buyerOffers = JSON.parse(
-              JSON.stringify(this.tempEntryObject)
-            );
+          this.buyerOffers = JSON.parse(JSON.stringify(this.tempEntryObject));
           this.showOfferPopup = false;
           break;
         case this.entryPopupTypesEnums.TENANT_VETTING_POPUP:
@@ -5213,19 +5338,17 @@ Tenant's Remarks:
           // );
           this.showPostTransactionFollowupPopup = false;
           break;
-          default:
-            break;
-          }
+        default:
+          break;
+      }
 
       this.currentPopupType = null;
       this.tempEntryObject = null;
       this.showCloseConfirmationPopup = false;
     },
-      resetForm() {
+    resetForm() {
       this.$refs.childRef.resetForm();
-     
     },
-   
   },
 };
 </script>

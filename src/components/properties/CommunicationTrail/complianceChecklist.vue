@@ -6,30 +6,13 @@
           Follow the compliance checklist below to create the email content that
           to be shared with the respective parties.
         </v-row>
-        <v-checkbox
-          label="Time date and venue for agreement execution agreed with the Landlord, Tenant and the lawyer"
-          color="red-darken-3"
-          hide-details
-          density="compact"
-          v-model="dataObj.isTimeDateVenueAgreed"
-          class="ma-0 pa-0"
-        ></v-checkbox>
-        <v-checkbox
-          label="Each signatory to bring 4 copies of their NIC"
-          color="red-darken-3"
-          hide-details
-          density="compact"
-          v-model="dataObj.isNicCopyBrought"
-          class="ma-0 pa-0"
-        ></v-checkbox>
-        <v-checkbox
-          label="Arrange witnesses"
-          color="red-darken-3"
-          hide-details
-          density="compact"
-          v-model="dataObj.isWitnessArranged"
-          class="ma-0 pa-0"
-        ></v-checkbox>
+        <v-checkbox label="Time date and venue for agreement execution agreed with the Landlord, Tenant and the lawyer"
+          color="red-darken-3" hide-details density="compact" v-model="dataObj.isTimeDateVenueAgreed"
+          class="ma-0 pa-0"></v-checkbox>
+        <v-checkbox label="Each signatory to bring 4 copies of their NIC" color="red-darken-3" hide-details
+          density="compact" v-model="dataObj.isNicCopyBrought" class="ma-0 pa-0"></v-checkbox>
+        <v-checkbox label="Arrange witnesses" color="red-darken-3" hide-details density="compact"
+          v-model="dataObj.isWitnessArranged" class="ma-0 pa-0"></v-checkbox>
         <div>
           <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
             <v-row no-gutters>
@@ -37,46 +20,17 @@
             </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
-                <v-checkbox
-                  label="Business Registration Certificate"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkRegistrationCertiface"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
-                <v-checkbox
-                  label="Resolution passed by the Board of Directors (the draft to be pre approved)"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkResolutionPass"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
-                <v-checkbox
-                  label="Latest Form 15"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkLatestForm"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
-                <v-checkbox
-                  label="Currently applicable Form 1 or Form 20"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkCurrentlyApplicableForm"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
-                <v-checkbox
-                  label="Articles of Association"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkArticlesOfAssociation"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
+                <v-checkbox label="Business Registration Certificate" color="red-darken-3" hide-details
+                  density="compact" v-model="dataObj.checkRegistrationCertiface" class="ma-0 pa-0"></v-checkbox>
+                <v-checkbox label="Resolution passed by the Board of Directors (the draft to be pre approved)"
+                  color="red-darken-3" hide-details density="compact" v-model="dataObj.checkResolutionPass"
+                  class="ma-0 pa-0"></v-checkbox>
+                <v-checkbox label="Latest Form 15" color="red-darken-3" hide-details density="compact"
+                  v-model="dataObj.checkLatestForm" class="ma-0 pa-0"></v-checkbox>
+                <v-checkbox label="Currently applicable Form 1 or Form 20" color="red-darken-3" hide-details
+                  density="compact" v-model="dataObj.checkCurrentlyApplicableForm" class="ma-0 pa-0"></v-checkbox>
+                <v-checkbox label="Articles of Association" color="red-darken-3" hide-details density="compact"
+                  v-model="dataObj.checkArticlesOfAssociation" class="ma-0 pa-0"></v-checkbox>
               </v-col>
             </v-row>
           </v-col>
@@ -88,124 +42,49 @@
             </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
-                <v-checkbox
-                  label="Real Time Bank transfer, Bank Payorder, or by cash, (No personal cheques)."
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkPaymentRealTime"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
+                <v-checkbox label="Real Time Bank transfer, Bank Payorder, or by cash, (No personal cheques)."
+                  color="red-darken-3" hide-details density="compact" v-model="dataObj.checkPaymentRealTime"
+                  class="ma-0 pa-0"></v-checkbox>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Lease rent Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkLeaseRent"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="leaseRentFeeFormatted"
-                    density="compact"
-                    placeholder="Lease rent Rs."
-                    hide-details
-                    variant="outlined"
-                    max-width="300"
-                    v-on:keypress="blockFirstZero($event, 'leaseRentFee')"
-                    @input="onInput($event, 'leaseRentFee')"
-                  >
+                  <v-checkbox label="Lease rent Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkLeaseRent" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="leaseRentFeeFormatted" density="compact"
+                    placeholder="Lease rent Rs." hide-details variant="outlined" max-width="300"
+                    v-on:keypress="blockFirstZero($event, 'leaseRentFee')" @input="onInput($event, 'leaseRentFee')">
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Rent in Advance Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkRentInAdvance"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="rentInAdvanceFormatted"
-                    density="compact"
-                    placeholder="Rent in Advance Rs."
-                    hide-details
-                    variant="outlined"
-                    max-width="300"
-                    v-on:keypress="blockFirstZero($event, 'rentInAdvance')"
-                    @input="onInput($event, 'rentInAdvance')"
-                  >
+                  <v-checkbox label="Rent in Advance Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkRentInAdvance" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="rentInAdvanceFormatted" density="compact"
+                    placeholder="Rent in Advance Rs." hide-details variant="outlined" max-width="300"
+                    v-on:keypress="blockFirstZero($event, 'rentInAdvance')" @input="onInput($event, 'rentInAdvance')">
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Security Deposit Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkSecurityDeposit"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="securityDepositAmountFormatted"
-                    density="compact"
-                    placeholder="Security Deposit Rs."
-                    hide-details
-                    max-width="300"
-                    variant="outlined"
-                    v-on:keypress="
+                  <v-checkbox label="Security Deposit Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkSecurityDeposit" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="securityDepositAmountFormatted" density="compact"
+                    placeholder="Security Deposit Rs." hide-details max-width="300" variant="outlined" v-on:keypress="
                       blockFirstZero($event, 'securityDepositAmount')
-                    "
-                    @input="onInput($event, 'securityDepositAmount')"
-                  >
+                      " @input="onInput($event, 'securityDepositAmount')">
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Stamp Duty Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkStampDuty"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="stampDutyAmountFormatted"
-                    density="compact"
-                    placeholder="Stamp Duty Rs."
-                    hide-details
-                    max-width="300"
-                    variant="outlined"
+                  <v-checkbox label="Stamp Duty Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkStampDuty" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="stampDutyAmountFormatted" density="compact"
+                    placeholder="Stamp Duty Rs." hide-details max-width="300" variant="outlined"
                     v-on:keypress="blockFirstZero($event, 'stampDutyAmount')"
-                    @input="onInput($event, 'stampDutyAmount')"
-                  >
+                    @input="onInput($event, 'stampDutyAmount')">
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="50% of the Legal Fees Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkLesseeLegalFee"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="lesseeLegalFeeFormatted"
-                    density="compact"
-                    placeholder="50% of the Legal Fees Rs."
-                    hide-details
-                    max-width="300"
-                    variant="outlined"
-                    v-on:keypress="blockFirstZero($event, 'lesseeLegalFee')"
-                    @input="onInput($event, 'lesseeLegalFee')"
-                  >
+                  <v-checkbox label="50% of the Legal Fees Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkLesseeLegalFee" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="lesseeLegalFeeFormatted" density="compact"
+                    placeholder="50% of the Legal Fees Rs." hide-details max-width="300" variant="outlined"
+                    v-on:keypress="blockFirstZero($event, 'lesseeLegalFee')" @input="onInput($event, 'lesseeLegalFee')">
                   </v-text-field>
                 </v-row>
               </v-col>
@@ -217,84 +96,34 @@
             <v-row no-gutters> Landlord to Bring: </v-row>
             <v-row no-gutters>
               <v-col cols="12" class="d-flex flex-column ma-0 pa-0 pl-2">
-                <v-checkbox
-                  label="House Keys"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkHouseKeys"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
+                <v-checkbox label="House Keys" color="red-darken-3" hide-details density="compact"
+                  v-model="dataObj.checkHouseKeys" class="ma-0 pa-0"></v-checkbox>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Inventory and Property Inspection Report"
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkInspection"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model.number="dataObj.inspectionReport"
-                    density="compact"
-                    placeholder="Inventory and Property Inspection Report"
-                    hide-details
-                    variant="outlined"
-                    max-width="300"
-                  >
+                  <v-checkbox label="Inventory and Property Inspection Report" color="red-darken-3" hide-details
+                    density="compact" v-model="dataObj.checkInspection" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model.number="dataObj.inspectionReport" density="compact"
+                    placeholder="Inventory and Property Inspection Report" hide-details variant="outlined"
+                    max-width="300">
                   </v-text-field>
                 </v-row>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="50% of the Legal Fees Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkLessorLegalFee"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="lessorLegalFeeFormatted"
-                    density="compact"
-                    placeholder="50% of the Legal Fees Rs."
-                    hide-details
-                    variant="outlined"
-                    v-on:keypress="blockFirstZero($event, 'lessorLegalFee')"
-                    @input="onInput($event, 'lessorLegalFee')"
-                    max-width="300"
-                  >
+                  <v-checkbox label="50% of the Legal Fees Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkLessorLegalFee" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="lessorLegalFeeFormatted" density="compact"
+                    placeholder="50% of the Legal Fees Rs." hide-details variant="outlined"
+                    v-on:keypress="blockFirstZero($event, 'lessorLegalFee')" @input="onInput($event, 'lessorLegalFee')"
+                    max-width="300">
                   </v-text-field>
                 </v-row>
-                <v-checkbox
-                  label="50 % of the stamp duty (If agree to share)"
-                  color="red-darken-3"
-                  hide-details
-                  density="compact"
-                  v-model="dataObj.checkStampDuty"
-                  class="ma-0 pa-0"
-                ></v-checkbox>
+                <v-checkbox label="50 % of the stamp duty (If agree to share)" color="red-darken-3" hide-details
+                  density="compact" v-model="dataObj.checkStampDuty" class="ma-0 pa-0"></v-checkbox>
                 <v-row no-gutters>
-                  <v-checkbox
-                    label="Agency Fee Rs."
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    v-model="dataObj.checkAgencyFee"
-                    class="ma-0 pa-0"
-                  ></v-checkbox>
-                  <v-text-field
-                    class="ma-0 pa-0 pl-2"
-                    v-model="agencyFeeFormatted"
-                    density="compact"
-                    placeholder="Agency Fee Rs."
-                    hide-details
-                    variant="outlined"
-                    v-on:keypress="blockFirstZero($event, 'agencyFee')"
-                    @input="onInput($event, 'agencyFee')"
-                    max-width="300"
-                  >
+                  <v-checkbox label="Agency Fee Rs." color="red-darken-3" hide-details density="compact"
+                    v-model="dataObj.checkAgencyFee" class="ma-0 pa-0"></v-checkbox>
+                  <v-text-field class="ma-0 pa-0 pl-2" v-model="agencyFeeFormatted" density="compact"
+                    placeholder="Agency Fee Rs." hide-details variant="outlined"
+                    v-on:keypress="blockFirstZero($event, 'agencyFee')" @input="onInput($event, 'agencyFee')"
+                    max-width="300">
                   </v-text-field>
                 </v-row>
               </v-col>
@@ -303,62 +132,27 @@
         </div>
         <v-row no-gutters> Separate emails prepared and forwarded to </v-row>
         <v-col class="pa-0 pl-2">
-          <v-checkbox
-            label="Landlord / POA"
-            color="red-darken-3"
-            hide-details
-            density="compact"
-            v-model="dataObj.emailForwardedList"
-            :value="'Landlord'"
-            class="ma-0 pa-0"
-          ></v-checkbox>
-          <v-checkbox
-            label="Tenant / POA"
-            color="red-darken-3"
-            hide-details
-            density="compact"
-            v-model="dataObj.emailForwardedList"
-            :value="'Tenant'"
-            class="ma-0 pa-0"
-          ></v-checkbox>
-          <v-checkbox
-            label="Notary"
-            color="red-darken-3"
-            hide-details
-            density="compact"
-            v-model="dataObj.emailForwardedList"
-            :value="'Notary'"
-            class="ma-0 pa-0"
-          ></v-checkbox>
+          <v-checkbox label="Landlord / POA" color="red-darken-3" hide-details density="compact"
+            v-model="dataObj.emailForwardedList" :value="'Landlord'" class="ma-0 pa-0"></v-checkbox>
+          <v-checkbox label="Tenant / POA" color="red-darken-3" hide-details density="compact"
+            v-model="dataObj.emailForwardedList" :value="'Tenant'" class="ma-0 pa-0"></v-checkbox>
+          <v-checkbox label="Notary" color="red-darken-3" hide-details density="compact"
+            v-model="dataObj.emailForwardedList" :value="'Notary'" class="ma-0 pa-0"></v-checkbox>
         </v-col>
-        <LeaseAgreeementAppoinmentPopup
-          v-if="!hasAppointments"
-          :calendarList="calendarList"
-          class="ma-1 mt-n3 mb-n2 ml-2"
-          :buyer="buyer"
-          :propertyDetailObj="propertyDetailObj"
-          ref="childRef"
-          :dialogVisible="openLeaseAgreementAppointmant"
-        >
+        <LeaseAgreeementAppoinmentPopup v-if="!hasAppointments" :calendarList="calendarList"
+          class="ma-1 mt-n3 mb-n2 ml-2" :buyer="buyer" :propertyDetailObj="propertyDetailObj" ref="childRef"
+          :dialogVisible="openLeaseAgreementAppointmant" @get-calendarList="chackCalendarsList">
+
         </LeaseAgreeementAppoinmentPopup>
-        <LeaseAgreeementAppoinment
-          v-if="hasAppointments"
-          :propertyDetailObj="propertyDetailObj"
-          :pid="propertyDetailObj.pid"
-          :buyerId="buyerId"
-          @close-panel="closePanal"
-          :sellerId="propertyDetailObj.sellerId"
-          :transactionDetailsObj="transactionDetails"
-        />
-        <v-row
-          class="rowContainerWrapper"
-          style="
+        <LeaseAgreeementAppoinment v-if="hasAppointments" :propertyDetailObj="propertyDetailObj"
+          :pid="propertyDetailObj.pid" :buyerId="buyerId" @close-panel="closePanal"
+          :sellerId="propertyDetailObj.sellerId" :transactionDetailsObj="transactionDetails" />
+        <v-row class="rowContainerWrapper" style="
             display: flex;
             align-items: center;
             justify-content: flex-end;
             flex: 0;
-          "
-        >
+          ">
           {{
             "Last Updated: " +
             formatDate(
@@ -676,7 +470,7 @@ export default {
       this.$emit("close-panel");
     },
     resetForm() {
-      
+
       this.$refs.childRef.resetForm();
     },
     formatDate(epoch) {
@@ -689,6 +483,13 @@ export default {
         hour: "2-digit",
         minute: "2-digit",
       }).format(date);
+    },
+    chackCalendarsList() {
+
+      if (!this.calendarList.length > 0) {
+        this.$emit("get-calendarList");
+      }
+
     },
   },
   // mounted()  {

@@ -196,3 +196,5 @@ export const RichTextEditorEnums = {
 };
 
 export const EMAIL_ATTACHMENT="emailcaatt";
+
+export const BIMSARA_EMAIL="bimsara@bimsara.com";

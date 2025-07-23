@@ -1,6 +1,7 @@
 import CALLERS from "./callers.js";
 import globals from "@/globals";
 import { gapi } from "gapi-script";
+import Alert from "../commons/Alert.js";
 // import gauth_config from "@/auth/google_auth_config.json";
 import { PropertyTypeEnums } from "@/commons/enums";
 // import axios from 'axios';
@@ -29,6 +30,7 @@ class Service {
         console.error("Error initializing GAPI:", error);
       }
     );
+    this._emailRetryCount = 0;
   }
 
   login(options, callback, errorCallback) {
@@ -645,7 +647,7 @@ class Service {
   }
 
   //Google calendar
-  createEvent(options, callback, errorCallback) {
+  createEvent(options, callback, errorCallback, retryCount = 0) {
     options.url =
       "/calendars/" + options.calendarId + "/events?sendUpdates=all";
     options.method = Methods.POST;
@@ -653,17 +655,73 @@ class Service {
       Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
-    CALLERS.googleAPICaller(options, callback, errorCallback);
+    CALLERS.googleAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && retryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          retryCount++;
+
+          // Retry with correct token
+          this.createEvent(options, callback, errorCallback, retryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
-  getCalendarList(options, callback, errorCallback) {
+  getCalendarList(options, callback, errorCallback, retryCount = 0) {
     options.url = "/users/me/calendarList";
     options.method = Methods.GET;
     options.headers = {
       Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
-    CALLERS.googleAPICaller(options, callback, errorCallback);
+    CALLERS.googleAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && retryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          retryCount++;
+
+          // Retry with correct token
+          this.getCalendarList(options, callback, errorCallback, retryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
   // Initialize GAPI client
@@ -864,18 +922,62 @@ class Service {
   }
 
   //Gmail
-  sendEmail(options, callback, errorCallback) {
+
+  // sendEmail(options, callback, errorCallback) {
+  //   options.url = "/users/me/messages/send";
+  //   options.method = Methods.POST;
+  //   options.headers = {
+  //     Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
+
+  //   };
+
+  //   CALLERS.gmailAPICaller(options, callback, errorCallback);
+  // }
+
+  sendEmail(options, callback, errorCallback, count = 0) {
+    // Initialize counter if not set
+    let emailRetryCount = count;
+
     options.url = "/users/me/messages/send";
+
     options.method = Methods.POST;
     options.headers = {
-      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
+      Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       "Content-Type": "application/json",
     };
 
-    CALLERS.gmailAPICaller(options, callback, errorCallback);
+    CALLERS.gmailAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && emailRetryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          emailRetryCount++;
+
+          // Retry with correct token
+          this.sendEmail(options, callback, errorCallback, emailRetryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
-  fetchSignature(options, callback, errorCallback) {
+  fetchSignature(options, callback, errorCallback, retryCount = 0) {
     options.url = "/users/me/settings/sendAs";
     options.method = Methods.GET;
     options.headers = {
@@ -883,10 +985,38 @@ class Service {
       "Content-Type": "application/json",
     };
 
-    CALLERS.gmailAPICaller(options, callback, errorCallback);
+    CALLERS.gmailAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && retryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          retryCount++;
+
+          // Retry with correct token
+          this.fetchSignature(options, callback, errorCallback, retryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
-  getAppointmentsList(options, callback, errorCallback) {
+  getAppointmentsList(options, callback, errorCallback, retryCount) {
     // options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events?key=${globals.TEMP_KEY}`;
     // options.method = Methods.GET;
     // CALLERS.googleAPICaller(options, callback, errorCallback);
@@ -904,13 +1034,69 @@ class Service {
       Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`, // Attach OAuth 2.0 token
     };
 
-    CALLERS.googleAPICaller(options, callback, errorCallback);
+    CALLERS.googleAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && retryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          retryCount++;
+
+          // Retry with correct token
+          this.getAppointmentsLis(options, callback, errorCallback, retryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
-  getAppointment(options, callback, errorCallback) {
+  getAppointment(options, callback, errorCallback, retryCount = 0) {
     options.url = `/calendars/${globals.GOOGLE_CALENDAR_ID}/events/${options.data.id}?key=${globals.TEMP_KEY}`;
     options.method = Methods.GET;
-    CALLERS.googleAPICaller(options, callback, errorCallback);
+    CALLERS.googleAPICaller(options, callback, async (error) => {
+      const errorCode = error?.response?.status;
+      console.log("errorCode", errorCode);
+
+      if (errorCode === 401 && retryCount < 2) {
+        try {
+          await this.getFreshAccessToken();
+          this.scheduleTokenRefresh();
+          retryCount++;
+
+          // Retry with correct token
+          this.getAppointment(options, callback, errorCallback, retryCount);
+        } catch (refreshError) {
+          console.error("Google Token refresh failed", refreshError);
+          Alert.error(
+            "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+            true
+          );
+          if (typeof errorCallback === "function") errorCallback(error);
+        }
+      } else {
+        // Clean up retry count
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(error);
+      }
+    });
   }
 
   //promotions
@@ -1004,7 +1190,6 @@ class Service {
     CALLERS.caller(options, callback, errorCallback);
   }
 
-
   getEmailTempalte(options, callback, errorCallback) {
     options.url = "/common/list";
     options.method = Methods.POST;
@@ -1020,7 +1205,7 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
-    getCallerCount(options, callback, errorCallback) {
+  getCallerCount(options, callback, errorCallback) {
     options.url = `/communication_trails/recording/${options.id}/count`;
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
@@ -1087,7 +1272,7 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
-    createAppointment(options, callback, errorCallback) {
+  createAppointment(options, callback, errorCallback) {
     options.url = `/appointments/`;
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
@@ -1098,7 +1283,7 @@ class Service {
     options.method = Methods.DELETE;
     CALLERS.caller(options, callback, errorCallback);
   }
-   getAppointmentsdb(options, callback, errorCallback) {
+  getAppointmentsdb(options, callback, errorCallback) {
     options.url = `/appointments/list`;
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
@@ -1136,9 +1321,6 @@ class Service {
   //
 
   createGoogleForm(options, callback) {
-   
-
-  
     const scriptUrl = globals.PROPERTY_WEB_APP_SCRIPT_API;
     const callbackName = "handleResponse";
     const accessToken = sessionStorage.getItem("accessToken");
@@ -1152,18 +1334,16 @@ class Service {
     let fileName = options.fileName;
     let newTitle = options.newTitle;
 
-     
-
     const script = document.createElement("script");
     script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(
       fileName
     )}&newTitle=${encodeURIComponent(newTitle)}`;
     // Catch unexpected loading errors
-script.onerror = function (error) {
-  console.error("Failed to load script:", error);
-  // You can also show a user-friendly message or handle fallback logic here
-  // alert("An unexpected error occurred while loading the script.");
-};
+    script.onerror = function (error) {
+      console.error("Failed to load script:", error);
+      // You can also show a user-friendly message or handle fallback logic here
+      // alert("An unexpected error occurred while loading the script.");
+    };
 
     console.log(script.src);
     document.body.appendChild(script);
@@ -1176,7 +1356,7 @@ script.onerror = function (error) {
       delete window[callbackName];
     };
   }
-  searchGoogleForm(propertyObj, callback, errorCallback) {
+  searchGoogleForm(propertyObj, callback, errorCallback, retryCount = 0) {
     console.log(propertyObj);
 
     // Replace with your access token
@@ -1196,7 +1376,41 @@ script.onerror = function (error) {
         Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
-      .then((response) => response.json())
+      .then(async (response) => {
+        if (!response.ok) {
+          const errorCode = response?.status;
+          if (errorCode === 401 && retryCount < 2) {
+            try {
+              await this.getFreshAccessToken();
+              this.scheduleTokenRefresh();
+              retryCount++;
+
+              // Retry with correct token
+              this.searchGoogleForm(
+                propertyObj,
+                callback,
+                errorCallback,
+                retryCount
+              );
+            } catch (refreshError) {
+              console.error("Google Token refresh failed", refreshError);
+              Alert.error(
+                "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+                true
+              );
+              if (typeof errorCallback === "function") errorCallback(response);
+            }
+          } else {
+            // Clean up retry count
+            Alert.error(
+              "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+              true
+            );
+            if (typeof errorCallback === "function") errorCallback(response);
+          }
+        }
+        return response.json();
+      })
       .then((data) => {
         const files = data.files || [];
         if (files.length > 0) {
@@ -1206,12 +1420,12 @@ script.onerror = function (error) {
           console.log("No matching Google Form found.");
         }
       })
-      .catch((error) => {
-        errorCallback(error);
+      .catch(async (error) => {
         console.error("Error fetching data:", error);
+        if (typeof errorCallback === "function") errorCallback(error);
       });
   }
-  searchGoogleFormTamplates(callback, errorCallback) {
+  searchGoogleFormTamplates(callback, errorCallback, retryCount = 0) {
     // const accessToken = gapi.auth.getToken()?.access_token;
     // const folderId = "1_ItXAPap77q6bfQtUMh-VdS8JUbvLY3h";
     const folderId = globals.OFFER_SHEET_TEMPLATES;
@@ -1225,9 +1439,43 @@ script.onerror = function (error) {
       method: "GET",
       headers: {
         Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
+        //  Authorization:retryCount <1 ? `Bearer 123456789` :`Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
-      .then((response) => response.json())
+      .then(async (response) => {
+        if (!response.ok) {
+          const errorCode = response?.status;
+          if (errorCode === 401 && retryCount < 2) {
+            try {
+              await this.getFreshAccessToken();
+              this.scheduleTokenRefresh();
+              retryCount++;
+
+              // Retry with correct token
+              this.searchGoogleFormTamplates(
+                callback,
+                errorCallback,
+                retryCount
+              );
+            } catch (refreshError) {
+              console.error("Google Token refresh failed", refreshError);
+              Alert.error(
+                "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+                true
+              );
+              if (typeof errorCallback === "function") errorCallback(response);
+            }
+          } else {
+            // Clean up retry count
+            Alert.error(
+              "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+              true
+            );
+            if (typeof errorCallback === "function") errorCallback(response);
+          }
+        }
+        return response.json();
+      })
       .then((data) => {
         const folders = data.files || [];
 
@@ -1257,12 +1505,17 @@ script.onerror = function (error) {
         }
       })
       .catch((error) => {
-        errorCallback(error);
         console.error("Error fetching data:", error);
+        if (typeof errorCallback === "function") errorCallback(error);
       });
   }
 
-  searchGoogleFormTamplatesFiles(folder, callback, errorCallback) {
+  searchGoogleFormTamplatesFiles(
+    folder,
+    callback,
+    errorCallback,
+    retryCount = 0
+  ) {
     // const accessToken = gapi.auth.getToken()?.access_token;
 
     // Construct the query to find Google Forms in the specified folder
@@ -1277,7 +1530,41 @@ script.onerror = function (error) {
         Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
       },
     })
-      .then((response) => response.json())
+      .then(async (response) => {
+        if (!response.ok) {
+          const errorCode = response?.status;
+          if (errorCode === 401 && retryCount < 2) {
+            try {
+              await this.getFreshAccessToken();
+              this.scheduleTokenRefresh();
+              retryCount++;
+
+              // Retry with correct token
+              this.searchGoogleFormTamplatesFiles(
+                folder,
+                callback,
+                errorCallback,
+                retryCount
+              );
+            } catch (refreshError) {
+              console.error("Google Token refresh failed", refreshError);
+              Alert.error(
+                "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+                true
+              );
+              if (typeof errorCallback === "function") errorCallback(response);
+            }
+          } else {
+            // Clean up retry count
+            Alert.error(
+              "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+              true
+            );
+            if (typeof errorCallback === "function") errorCallback(response);
+          }
+        }
+        return response.json();
+      })
       .then((data) => {
         const files = data.files || [];
 
@@ -1287,121 +1574,206 @@ script.onerror = function (error) {
           console.log("No Google Forms found in the folder " + folder.name);
         }
       })
-      .catch((error) => {
-        errorCallback(error);
+      .catch(async (error) => {
         console.error("Error fetching data:", error);
+        if (typeof errorCallback === "function") errorCallback(error);
       });
   }
 
-  async searchFilseInFolder(folderName, callback, errorCallback) {
-  const accessToken = sessionStorage.getItem("accessToken");
-  if (!accessToken) return errorCallback("Missing token");
+  async searchFilseInFolder(
+    folderName,
+    callback,
+    errorCallback,
+    retryCount = 0
+  ) {
+    const accessToken = sessionStorage.getItem("accessToken");
 
-  try {
-    // 1. Get folder ID
-    const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-    const folderUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
+    if (!accessToken) return errorCallback("Missing token");
 
-    const folderRes = await fetch(folderUrl, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
-    const folderData = await folderRes.json();
-    if (!folderData.files.length) return errorCallback("Folder not found");
+    try {
+      // 1. Get folder ID
+      const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+      const folderUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+        folderQuery
+      )}&fields=files(id,name)`;
 
-    const folderId = folderData.files[0].id;
+      const folderRes = await fetch(folderUrl, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!folderRes.ok) {
+        this.recallsearchFilseInFolder(
+          folderRes,
+          folderName,
+          callback,
+          errorCallback,
+          retryCount
+        );
 
-    // 2. List files in folder
-    const fileQuery = `'${folderId}' in parents and trashed = false`;
-    const fileUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(fileQuery)}&fields=files(id,name,mimeType)`;
+        return;
+      }
+      const folderData = await folderRes.json();
 
-    const fileRes = await fetch(fileUrl, {
-      headers: { Authorization: `Bearer ${accessToken}` },
-    });
-    const fileData = await fileRes.json();
+      if (!folderData.files.length) return errorCallback("Folder not found");
 
-    const fileBlobs = [];
+      const folderId = folderData.files[0].id;
 
-    // 3. Fetch content (as Blob) for each file
-    for (const file of fileData.files) {
-      const contentUrl = `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`;
+      // 2. List files in folder
+      const fileQuery = `'${folderId}' in parents and trashed = false`;
+      const fileUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+        fileQuery
+      )}&fields=files(id,name,mimeType)`;
 
-      const res = await fetch(contentUrl, {
+      const fileRes = await fetch(fileUrl, {
         headers: { Authorization: `Bearer ${accessToken}` },
       });
 
-      const blob = await res.blob();
+      if (!fileRes.ok) {
+        this.recallsearchFilseInFolder(
+          fileRes,
+          folderName,
+          callback,
+          errorCallback,
+          retryCount
+        );
 
-      fileBlobs.push({
-        id: file.id,
-        name: file.name,
-        mimeType: file.mimeType,
-        content: blob
-      });
+        return;
+      }
+      const fileData = await fileRes.json();
+
+      const fileBlobs = [];
+
+      // 3. Fetch content (as Blob) for each file
+      for (const file of fileData.files) {
+        const contentUrl = `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`;
+
+        const res = await fetch(contentUrl, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+
+        if (!res.ok) {
+          this.recallsearchFilseInFolder(
+            res,
+            folderName,
+            callback,
+            errorCallback,
+            retryCount
+          );
+
+          return;
+        }
+        const blob = await res.blob();
+
+        fileBlobs.push({
+          id: file.id,
+          name: file.name,
+          mimeType: file.mimeType,
+          content: blob,
+        });
+      }
+
+      callback(fileBlobs);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+
+      if (typeof errorCallback === "function") errorCallback(error);
     }
-
-    callback(fileBlobs);
-  } catch (err) {
-    errorCallback(err);
   }
-}
-// async searchFilseInFolder(folderName, callback, errorCallback) {
-//   const accessToken = sessionStorage.getItem("accessToken");
-//   if (!accessToken) {
-//     console.error("Access token is missing.");
-//     errorCallback("Missing token");
-//     return;
-//   }
 
-//   try {
-//     // 1. Search for the folder
-//     const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-//     const folderSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
+  async recallsearchFilseInFolder(
+    response,
+    folderName,
+    callback,
+    errorCallback,
+    retryCount
+  ) {
+    const errorCode = response?.status;
 
-//     const folderRes = await fetch(folderSearchUrl, {
-//       headers: { Authorization: `Bearer ${accessToken}` },
-//     });
-//     const folderData = await folderRes.json();
+    if (errorCode === 401 && retryCount < 2) {
+      try {
+        await this.getFreshAccessToken();
+        this.scheduleTokenRefresh();
+        retryCount++;
 
-//     if (!folderData.files || folderData.files.length === 0) {
-//       console.log("Folder not found.");
-//       errorCallback("Folder not found");
-//       return;
-//     }
+        // Retry with correct token
+        this.searchFilseInFolder(
+          folderName,
+          callback,
+          errorCallback,
+          retryCount
+        );
+      } catch (refreshError) {
+        console.error("Google Token refresh failed", refreshError);
+        Alert.error(
+          "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+          true
+        );
+        if (typeof errorCallback === "function") errorCallback(response);
+      }
+    } else {
+      // Clean up retry count
+      Alert.error(
+        "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+        true
+      );
+      if (typeof errorCallback === "function") errorCallback(response);
+    }
+  }
+  // async searchFilseInFolder(folderName, callback, errorCallback) {
+  //   const accessToken = sessionStorage.getItem("accessToken");
+  //   if (!accessToken) {
+  //     console.error("Access token is missing.");
+  //     errorCallback("Missing token");
+  //     return;
+  //   }
 
-//     const folderId = folderData.files[0].id;
-//     console.log("📁 Folder found:", folderData.files[0]);
+  //   try {
+  //     // 1. Search for the folder
+  //     const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+  //     const folderSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
 
-//     // 2. List files in the folder
-//     const fileQuery = `'${folderId}' in parents and trashed = false`;
-//     const fileSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(fileQuery)}&fields=files(id,name,mimeType)`;
+  //     const folderRes = await fetch(folderSearchUrl, {
+  //       headers: { Authorization: `Bearer ${accessToken}` },
+  //     });
+  //     const folderData = await folderRes.json();
 
-//     const fileRes = await fetch(fileSearchUrl, {
-//       headers: { Authorization: `Bearer ${accessToken}` },
-//     });
-//     const fileData = await fileRes.json();
+  //     if (!folderData.files || folderData.files.length === 0) {
+  //       console.log("Folder not found.");
+  //       errorCallback("Folder not found");
+  //       return;
+  //     }
 
-//     const files = fileData.files || [];
+  //     const folderId = folderData.files[0].id;
+  //     console.log("📁 Folder found:", folderData.files[0]);
 
-//     if (files.length === 0) {
-//       console.log("No files found in the folder.");
-//       callback([]);
-//       return;
-//     }
+  //     // 2. List files in the folder
+  //     const fileQuery = `'${folderId}' in parents and trashed = false`;
+  //     const fileSearchUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(fileQuery)}&fields=files(id,name,mimeType)`;
 
-//     console.log(`📄 Found ${files.length} files in folder:`);
+  //     const fileRes = await fetch(fileSearchUrl, {
+  //       headers: { Authorization: `Bearer ${accessToken}` },
+  //     });
+  //     const fileData = await fileRes.json();
 
-//     for (const file of files) {
-//       console.log(`⬇️ Downloading ${file.name}`);
-//       await downloadFile(file.id, file.name, accessToken);
-//     }
+  //     const files = fileData.files || [];
 
-//     callback(files);
-//   } catch (err) {
-//     console.error("❌ Error:", err);
-//     errorCallback(err);
-//   }
-// }
+  //     if (files.length === 0) {
+  //       console.log("No files found in the folder.");
+  //       callback([]);
+  //       return;
+  //     }
 
+  //     console.log(`📄 Found ${files.length} files in folder:`);
 
+  //     for (const file of files) {
+  //       console.log(`⬇️ Downloading ${file.name}`);
+  //       await downloadFile(file.id, file.name, accessToken);
+  //     }
+
+  //     callback(files);
+  //   } catch (err) {
+  //     console.error("❌ Error:", err);
+  //     errorCallback(err);
+  //   }
+  // }
 }
 export default new Service();

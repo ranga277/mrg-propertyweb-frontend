@@ -6124,7 +6124,7 @@
       <v-toolbar color="primaryColor" density="compact" :flat="true">
         <v-toolbar-title>Add New Entry</v-toolbar-title>
         <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="viewAddDateTimeDialog"></v-btn>
+        <v-btn icon="mdi-close" @click="closeDateTimeDialog"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
       <v-card-text class="mt-4 pb-0">
@@ -7381,7 +7381,7 @@ export default {
             this.tempChecklistValues.forEach((item) => {
               if (
                 (item.key == "readyToPublish" || item.key == "readyToPost") &&
-                item.value
+                item.value == true
               ) {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
@@ -7942,6 +7942,7 @@ export default {
       this.$emit("updatePromotionsList", this.item.promotionId);
       this.isattachnemt = false;
       this.isFinalImage = false;
+      this.tempChecklistValues = [];
       this.setProcessing(false);
     },
 
