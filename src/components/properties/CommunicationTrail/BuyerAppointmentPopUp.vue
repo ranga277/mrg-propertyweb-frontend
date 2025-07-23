@@ -5,12 +5,13 @@
       <template v-slot:activator="{ props: activatorProps }">
         <v-btn
           class="ma-1"
-           v-bind="activatorProps"
-            :disabled="!canProceed"
+          v-bind="activatorProps"
+          :disabled="!canProceed"
           @click="
             async () => {
               await setData();
-            }
+            },
+              chackCalendarsList()
           "
         >
           <!-- <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> -->
@@ -145,26 +146,42 @@
                   />
                 </v-col>
               </v-row> -->
-     <v-row class="d-flex">
+            <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#32C818" text-color="amber darken-2">Seller/Landlord</v-chip>
+                <v-chip color="#32C818" text-color="amber darken-2"
+                  >Seller/Landlord</v-chip
+                >
               </v-col>
               <v-col cols="4">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
               <v-col cols="4">
-                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd" class="mt-n5"></v-checkbox>
+                <v-checkbox
+                  label="Send Notification"
+                  hide-details
+                  color="red-darken-3"
+                  v-model="isSellereSelectd"
+                  class="mt-n5"
+                ></v-checkbox>
               </v-col>
             </v-row>
-         <v-row class="d-flex">
+            <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
-                <v-chip color="#1C6BF7" text-color="amber darken-2">Buyer/Tenant</v-chip>
+                <v-chip color="#1C6BF7" text-color="amber darken-2"
+                  >Buyer/Tenant</v-chip
+                >
               </v-col>
               <v-col cols="4">
-                  <p>{{ appointmentDetails.buyer.displayText }}</p>
+                <p>{{ appointmentDetails.buyer.displayText }}</p>
               </v-col>
               <v-col cols="4">
-                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isBuyerSelectd" class="mt-n5"/>
+                <v-checkbox
+                  label="Send Notification"
+                  hide-details
+                  color="red-darken-3"
+                  v-model="isBuyerSelectd"
+                  class="mt-n5"
+                />
               </v-col>
             </v-row>
             <v-row
@@ -181,7 +198,7 @@
               </v-col>
             </v-row>
 
-             <v-row class="d-flex">
+            <v-row class="d-flex">
               <v-col cols="8" class="d-flex">
                 <label class="mr-3"><strong>Invitee</strong></label>
                 <!-- 
@@ -212,20 +229,19 @@
             </v-row>
 
             <v-row class="d-flex mt-1" no-gutters>
-                <v-col cols="12" class="d-flex align-center">
-                  <v-chip-group>
-                    
-                    <v-chip
-                      v-for="(invitee, index) in userAddinginviteesList"
-                      :key="invitee.email"
-                      closable
-                      @click:close="removeInvitee(index)"
-                    >
-                      {{ invitee.email }}
-                    </v-chip>
-                  </v-chip-group>
-                </v-col>
-              </v-row>
+              <v-col cols="12" class="d-flex align-center">
+                <v-chip-group>
+                  <v-chip
+                    v-for="(invitee, index) in userAddinginviteesList"
+                    :key="invitee.email"
+                    closable
+                    @click:close="removeInvitee(index)"
+                  >
+                    {{ invitee.email }}
+                  </v-chip>
+                </v-chip-group>
+              </v-col>
+            </v-row>
 
             <!-- Location Selection -->
             <!-- <v-row class="d-flex ma-1">
@@ -310,7 +326,11 @@
               <div class="mr-3 d-flex align-center">
                 <label class="mr-r"
                   ><strong
-                    ><span class="mr-1" v-if="propertyDetailObj.rentOrSell === 'RENT'">Tenant Meeting Location</span>
+                    ><span
+                      class="mr-1"
+                      v-if="propertyDetailObj.rentOrSell === 'RENT'"
+                      >Tenant Meeting Location</span
+                    >
                     <span class="mr-1" v-else>Buyer Meeting Location</span>
                     <!-- <span style="color: red">*</span> -->
                   </strong></label
@@ -340,7 +360,7 @@
                 />
                 <label for="setLocation" class="ma-1">Set The Location</label>
               </div>
-               <div class="d-flex align-center">
+              <div class="d-flex align-center">
                 <input
                   type="radio"
                   id="atThePropertyLocation"
@@ -349,7 +369,9 @@
                   style="accent-color: red; height: 18px; width: 18px"
                   v-model="selectedLocation"
                 />
-                <label for="setLocation" class="ma-1">At The Property Location</label>
+                <label for="setLocation" class="ma-1"
+                  >At The Property Location</label
+                >
               </div>
             </v-row>
             <v-row class="ma-1 mt-2" v-if="selectedLocation === 'setLocation'">
@@ -462,12 +484,11 @@
     />
   </div>
 </template>
-  
-  <script>
+
+<script>
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
-
 
 export default {
   data() {
@@ -486,7 +507,7 @@ export default {
         title: "",
         description: "",
         selectedCalendar: "",
-        seller:null,
+        seller: null,
 
         requestObj: {
           locationLatitude: null,
@@ -520,10 +541,10 @@ export default {
         addressTown: null,
         localAuthorityArea: "",
       },
-       isBuyerSelectd: false,
+      isBuyerSelectd: false,
       isSellereSelectd: false,
 
-userAddinginviteesList:[],
+      userAddinginviteesList: [],
       locationPinValue: "",
       buyerLocationPinValue: "",
       inputEmail: "",
@@ -591,48 +612,35 @@ userAddinginviteesList:[],
 
       return title;
     },
-  
-    
+
     canProceed() {
-
-    if(this.appointmentDetails.type === "Accompanied"){
-      
-    return (  
-     
-      this.appointmentDetails.isFieldOfficerAvailable &&
-      this.appointmentDetails.isTenantAvailable &&
-      this.appointmentDetails.isLandlordAvaliable &&
-      this.appointmentDetails.date &&
-      this.appointmentDetails.time&&
-      this.appointmentDetails.isDateSet &&
-      this.appointmentDetails.officer
-
-
-    );
-    } else{
-      console.log(this.appointmentDetails);
-          return (     
-      this.appointmentDetails.tenantName &&
-      this.appointmentDetails.isTenantNameChecked &&
-      this.appointmentDetails.tenantNIC&&
-      this.appointmentDetails.isTenantNICChecked&&
-      this.appointmentDetails.vehicleNumber &&
-      this.appointmentDetails.isVehicleNumberChecked &&
-       this.appointmentDetails.isLandlordInformed &&
-      this.appointmentDetails.isTenantInformed&&
-      this.appointmentDetails.tenantInformed&&
-     this.appointmentDetails.date &&
-      this.appointmentDetails.time
-     
-
-
-    );
-
-    }
-
-   
-
-  },
+      if (this.appointmentDetails.type === "Accompanied") {
+        return (
+          this.appointmentDetails.isFieldOfficerAvailable &&
+          this.appointmentDetails.isTenantAvailable &&
+          this.appointmentDetails.isLandlordAvaliable &&
+          this.appointmentDetails.date &&
+          this.appointmentDetails.time &&
+          this.appointmentDetails.isDateSet &&
+          this.appointmentDetails.officer
+        );
+      } else {
+        console.log(this.appointmentDetails);
+        return (
+          this.appointmentDetails.tenantName &&
+          this.appointmentDetails.isTenantNameChecked &&
+          this.appointmentDetails.tenantNIC &&
+          this.appointmentDetails.isTenantNICChecked &&
+          this.appointmentDetails.vehicleNumber &&
+          this.appointmentDetails.isVehicleNumberChecked &&
+          this.appointmentDetails.isLandlordInformed &&
+          this.appointmentDetails.isTenantInformed &&
+          this.appointmentDetails.tenantInformed &&
+          this.appointmentDetails.date &&
+          this.appointmentDetails.time
+        );
+      }
+    },
   },
   props: {
     dialogVisible: Boolean,
@@ -698,13 +706,14 @@ userAddinginviteesList:[],
     //   }
     // },
     selectedLocation(newVal) {
-        
-
       if (newVal === "bimsaraHO") {
         this.buyerLocationObj.locationLatitude = 6.918645239515895;
         this.buyerLocationObj.locationLongitude = 79.89480650658733;
 
-        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix =
+          this.propertyDetailObj.rentOrSell === "RENT"
+            ? "<b>- Tenant meeting location :</b> "
+            : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}Bimsara HO`;
 
         const lines = this.eventData.description
@@ -714,10 +723,10 @@ userAddinginviteesList:[],
         const updatedLines = lines
           .filter((line) => !line.startsWith(locationLinePrefix))
           .filter((line) => line.trim() !== "");
-          
+
         updatedLines.push(locationLine);
 
-      this.eventData.description = updatedLines.join("<br>");
+        this.eventData.description = updatedLines.join("<br>");
       } else if (newVal === "setLocation") {
         this.buyerLocationPinValue = "";
         this.buyerLocationObj = {
@@ -734,7 +743,10 @@ userAddinginviteesList:[],
           localAuthorityArea: "",
         };
 
-        const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
+        const locationLinePrefix =
+          this.propertyDetailObj.rentOrSell === "RENT"
+            ? "<b>- Tenant meeting location :</b> "
+            : "<b>- Buyer meeting location :</b> ";
 
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
@@ -745,8 +757,11 @@ userAddinginviteesList:[],
           .filter((line) => line.trim() !== "");
 
         this.eventData.description = updatedLines.join("<br>");
-      } else if(newVal === "atThePropertyLocation"){
-                const locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> ";
+      } else if (newVal === "atThePropertyLocation") {
+        const locationLinePrefix =
+          this.propertyDetailObj.rentOrSell === "RENT"
+            ? "<b>- Tenant meeting location :</b> "
+            : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}At The Property Location`;
 
         const lines = this.eventData.description
@@ -756,33 +771,31 @@ userAddinginviteesList:[],
         const updatedLines = lines
           .filter((line) => !line.startsWith(locationLinePrefix))
           .filter((line) => line.trim() !== "");
-          
+
         updatedLines.push(locationLine);
 
-      this.eventData.description = updatedLines.join("<br>");
-
+        this.eventData.description = updatedLines.join("<br>");
       }
     },
-        isBuyerSelectd(newValue, oldValue) {
+    isBuyerSelectd(newValue, oldValue) {
       if (newValue != oldValue) {
         if (newValue) {
           if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
             if (
-              this.appointmentDetails.buyer.buyerEmails.filter((email) => email.type === "Primary")
-                .length > 0
+              this.appointmentDetails.buyer.buyerEmails.filter(
+                (email) => email.type === "Primary"
+              ).length > 0
             ) {
-
               this.appointmentDetails.buyer.buyerEmails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-                
-
-
-                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                  if (
+                    !this.eventData.inviteesList.some(
+                      (e) => e.email === email.name
+                    )
+                  ) {
                     this.eventData.inviteesList.push({ email: email.name });
-
                   }
-
                 });
             } else {
               this.Alert.error("The seller's primary email is empty.", true);
@@ -794,111 +807,85 @@ userAddinginviteesList:[],
             this.isBuyerSelectd = false;
             return;
           }
-
         } else {
-          
           if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
             if (
-              this.appointmentDetails.buyer.buyerEmails.filter((email) => email.type === "Primary")
-                .length > 0
+              this.appointmentDetails.buyer.buyerEmails.filter(
+                (email) => email.type === "Primary"
+              ).length > 0
             ) {
-
               this.appointmentDetails.buyer.buyerEmails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-                 
-
-
-                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
-                    (e) => e.email !== email.name
-                  );
-
+                  this.eventData.inviteesList =
+                    this.eventData.inviteesList.filter(
+                      (e) => e.email !== email.name
+                    );
                 });
             }
           }
-
-
-
-
         }
       }
-
     },
     isSellereSelectd(newValue, oldValue) {
-      if (newValue != oldValue ) {
- if (newValue) {
+      if (newValue != oldValue) {
+        if (newValue) {
           if (this.seller.emails.length > 0) {
             if (
               this.seller.emails.filter((email) => email.type === "Primary")
                 .length > 0
             ) {
-
               this.seller.emails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-              
-
-
-                  if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
+                  if (
+                    !this.eventData.inviteesList.some(
+                      (e) => e.email === email.name
+                    )
+                  ) {
                     this.eventData.inviteesList.push({ email: email.name });
-
                   }
-
                 });
             } else {
-               this.Alert.error("Seller primary email is empty", true);
-                 this.isSellereSelectd = false;
+              this.Alert.error("Seller primary email is empty", true);
+              this.isSellereSelectd = false;
               return;
             }
           } else {
-          this.Alert.error("Seller has no emails added", true);
+            this.Alert.error("Seller has no emails added", true);
             this.isSellereSelectd = false;
             return;
           }
-
         } else {
-          
           if (this.seller.emails.length > 0) {
             if (
               this.seller.emails.filter((email) => email.type === "Primary")
                 .length > 0
             ) {
-
               this.seller.emails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-                
-
-
-                  this.eventData.inviteesList = this.eventData.inviteesList.filter(
-                    (e) => e.email !== email.name
-                  );
-
+                  this.eventData.inviteesList =
+                    this.eventData.inviteesList.filter(
+                      (e) => e.email !== email.name
+                    );
                 });
             }
           }
-
-
-
-
         }
-
-       
-
       }
-
-    }
+    },
   },
 
   components: {
     SetAcceptableLocation,
   },
-    created() {
+  created() {
     this.getSeller();
   },
 
   methods: {
-       getSeller() {
+    getSeller() {
       const options = {
         id: this.propertyDetailObj.sellerId,
       };
@@ -915,8 +902,6 @@ userAddinginviteesList:[],
     },
     ...mapActions(["setProcessing"]),
     async setData() {
-
- 
       this.eventData.startDate = this.appointmentDetails.date;
       this.eventData.startTime = this.appointmentDetails.time;
 
@@ -969,24 +954,22 @@ userAddinginviteesList:[],
         this.propertyDetailObj.locationLongitude;
       const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
 
-      if( this.propertyDetailObj.rentOrSell === 'SELL'){
-         this.eventData.description =
-        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
-        `<b>- Address:</b> ${dataObj.address}<br>` +
-        `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
-        `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
-        `<b>- Buyer details:</b> ${dataObj.buyer}<br>`;
-
-      }else{
-         this.eventData.description =
-        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
-        `<b>- Address:</b> ${dataObj.address}<br>` +
-        `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
-        `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
-        `<b>- Tenant details:</b> ${dataObj.buyer}<br>`;
+      if (this.propertyDetailObj.rentOrSell === "SELL") {
+        this.eventData.description =
+          `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+          `<b>- Address:</b> ${dataObj.address}<br>` +
+          `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
+          `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
+          `<b>- Buyer details:</b> ${dataObj.buyer}<br>`;
+      } else {
+        this.eventData.description =
+          `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+          `<b>- Address:</b> ${dataObj.address}<br>` +
+          `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
+          `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
+          `<b>- Tenant details:</b> ${dataObj.buyer}<br>`;
       }
 
-     
       // `- Meeting Location: ${dataObj.meetingLocation}`;
 
       // if (this.appointmentDetails.buyer.buyerEmails.length > 0) {
@@ -1012,7 +995,6 @@ userAddinginviteesList:[],
       // }
 
       // this.getSeller();
-    
     },
 
     async getProjectAddress(id) {
@@ -1062,11 +1044,11 @@ userAddinginviteesList:[],
       // this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
         // this.eventData.inviteesList.push({ email: this.inputEmail });
-         this.userAddinginviteesList.push({ email: this.inputEmail });
+        this.userAddinginviteesList.push({ email: this.inputEmail });
         this.inputEmail = ""; // Clear the input field after adding
       }
     },
-  removeInvitee(index) {
+    removeInvitee(index) {
       // this.eventData.inviteesList.splice(index, 1); // Remove item by index
       this.userAddinginviteesList.splice(index, 1);
     },
@@ -1076,9 +1058,8 @@ userAddinginviteesList:[],
       this.selectedLocation = {};
       this.locationPinValue = null;
       this.buyerLocationPinValue = null;
-      this.userAddinginviteesList=[],
-      this.isBuyerSelectd=false;
-      this.isSellereSelectd=false;
+      (this.userAddinginviteesList = []), (this.isBuyerSelectd = false);
+      this.isSellereSelectd = false;
       (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
@@ -1088,7 +1069,7 @@ userAddinginviteesList:[],
           title: "",
           description: "",
           selectedCalendar: "",
-          inviteesList:[],
+          inviteesList: [],
           requestObj: {
             locationLatitude: null,
             locationLongitude: null,
@@ -1119,9 +1100,11 @@ userAddinginviteesList:[],
         console.log("Form cleared!");
     },
     handleClick() {
-   
-      this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
-   console.log(this.eventData);
+      this.eventData.inviteesList = [
+        ...this.eventData.inviteesList,
+        ...this.userAddinginviteesList,
+      ];
+      console.log(this.eventData);
       this.$emit("appointment-create-clicked", this.eventData);
 
       // this.$emit("selected-calandar", this.selectedCalendar);
@@ -1216,7 +1199,10 @@ userAddinginviteesList:[],
       let locationLinePrefix = "";
       if (this.selectedLocationType === "BUYER") {
         // locationLinePrefix = "<b>- Buyer meeting location :</b> ";
-        locationLinePrefix = this.propertyDetailObj.rentOrSell === 'RENT'? "<b>- Tenant meeting location :</b> " : "<b>- Buyer meeting location :</b> "
+        locationLinePrefix =
+          this.propertyDetailObj.rentOrSell === "RENT"
+            ? "<b>- Tenant meeting location :</b> "
+            : "<b>- Buyer meeting location :</b> ";
       } else if (this.selectedLocationType === "DEFAULT") {
         locationLinePrefix = "<b>- Location Pin :</b> ";
       }
@@ -1279,7 +1265,11 @@ userAddinginviteesList:[],
         }
       }
     },
+    chackCalendarsList() {
+      if (!this.calendarList.length > 0) {
+        this.$emit("get-calendarList");
+      }
+    },
   },
 };
 </script>
-  

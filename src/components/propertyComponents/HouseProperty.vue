@@ -1730,7 +1730,7 @@
                         v-if="requestObj.rentOrSell == 'SELL'"
                       >
                         <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Land Available</div>
+                          <div class="pb-2">Land Available for Sale</div>
                         </v-col>
 
                         <v-col class="pa-0" cols="12" md="10">
@@ -1739,6 +1739,7 @@
                             v-model="requestObj.landAvailable"
                             hide-details
                             density="compact"
+                            @update:model-value="(requestObj.landAvailable == true && !onGetHouseAtLandValue) ? showApplicationConfirmDialog = true : null"
                           ></v-checkbox>
                         </v-col>
                       </v-row>
@@ -1886,6 +1887,10 @@
                               {
                                 name: 'Unfurnished',
                                 value: 'Unfurnished',
+                              },
+                              {
+                                name: 'Refurbishment required',
+                                value: 'Refurbishment required',
                               },
                               {
                                 name: 'Furnished',
@@ -4745,18 +4750,17 @@
           class="colContainerWrapper d-flex align-center justify-center pt-2"
           style="flex: 0"
         >
-          <div
+          <!-- <div
             class="mb-5"
             style="font-size: 18px; display: flex; font-weight: bold"
           >
             Selected 'House at Land Value'
-          </div>
+          </div> -->
           <div
             class="mb-5"
             style="font-size: 14px; display: flex; text-align: center"
           >
-            This will also create a land property record using the data you
-            entered. Would you like to continue?
+            By selecting this option, the system will create a land property entry in your listing. Do you want to create?
           </div>
           <v-row
             class="rowContainerWrapper d-flex align-center justify-center"
@@ -4764,25 +4768,26 @@
           >
             <v-btn
               color="white"
+              class="active-button pl-8 pr-8 mx-2"
+              @click="confirmApplicationConfirmDialog"
+            >
+              Yes
+            </v-btn>
+            <v-btn
+              color="white"
               class="warning-button pl-8 pr-8 mx-2"
               @click="closeApplicationConfirmDialog"
             >
               Cancel
             </v-btn>
-            <v-btn
+            <!-- <v-btn
               color="white"
               class="warning-button pl-8 pr-8 mx-2"
               @click="confirmApplicationConfirmDialog({ type: 'IGNORE' })"
             >
               Ignore
-            </v-btn>
-            <v-btn
-              color="white"
-              class="active-button pl-8 pr-8 mx-2"
-              @click="confirmApplicationConfirmDialog"
-            >
-              Confirm
-            </v-btn>
+            </v-btn> -->
+            
           </v-row>
         </v-col>
       </v-card>
@@ -5495,120 +5500,117 @@ export default {
     },
     closeApplicationConfirmDialog() {
       this.showApplicationConfirmDialog = false;
-      this.setProcessing(false);
     },
-    confirmApplicationConfirmDialog({ type = "CONFIRM" } = {}) {
-      if (type === "IGNORE") {
-        this.requestObj.houseAtLandValue = false;
-        this.requestObj.landAvailable = true;
-      }
+    confirmApplicationConfirmDialog() {
+        this.requestObj.houseAtLandValue = true;
+        this.showApplicationConfirmDialog = false;
 
-      if (this.id != "x") {
-        EventBus.emit("property-create-valid-action-clicked");
+      // if (this.id != "x") {
+      //   EventBus.emit("property-create-valid-action-clicked");
 
-        const options = {
-          data: this.requestObj,
-        };
+      //   const options = {
+      //     data: this.requestObj,
+      //   };
 
-        Service.updateHouse(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("House updated!", true);
-            if (
-              this.requestObj.commissionAgreementStatus !==
-              this.prevCommissionAgreementStatus
-            ) {
-              const type = "Commision Agreement Status Updated";
-              const comment =
-                "Commision Agreement Status changed to " +
-                this.requestObj.commissionAgreementStatus;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (
-              this.requestObj.commissionAgreementInformedMethod &&
-              this.requestObj.commissionAgreementInformedMethod !==
-                this.prevCommissionAgreementInformedMethod
-            ) {
-              const type = "Commision Agreement Informed Method Updated";
-              const comment =
-                "Commision Agreement Informed Method changed to " +
-                this.requestObj.commissionAgreementInformedMethod;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
-              const type = "Property Grade Updated";
-              const comment =
-                "Property Grade changed to " + this.requestObj.propertyGrade;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            if (
-              this.requestObj.propertyInspectionStatus !==
-              this.prevPropertyInspectionStatus
-            ) {
-              const type = "Property Inspection Status Updated";
-              const comment =
-                "Property Inspection Status changed to " +
-                this.requestObj.propertyInspectionStatus;
-              const time = Math.floor(new Date().getTime() / 1000);
-              this.createCommunicationTrail(type, comment, time);
-            }
-            // if (
-            //   this.requestObj.promotionalTargetBudget !==
-            //   this.prevPromotionalTargetBudget
-            // ) {
-            //   const type = "Promotional Target Budget Updated";
-            //   const comment =
-            //     "Promotional Target Budget changed to Rs." +
-            //     this.requestObj.promotionalTargetBudgetFormatted;
-            //   const time = Math.floor(new Date().getTime() / 1000);
-            //   this.createCommunicationTrail(type, comment, time);
-            // }
-            // if (
-            //   this.requestObj.promotionDeadline !== this.prevPromotionDeadline
-            // ) {
-            //   const type = "Promotional Deadline Updated";
-            //   const comment =
-            //     "Promotional Deadline changed to " +
-            //     new Date(this.requestObj.promotionDeadline * 1000);
-            //   const time = Math.floor(new Date().getTime() / 1000);
-            //   this.createCommunicationTrail(type, comment, time);
-            // }
-            this.goToBackPage();
-            this.setProcessing(false);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
-          }
-        );
-      } else {
-        EventBus.emit("property-create-valid-action-clicked");
-        const options = {
-          data: this.requestObj,
-        };
+      //   Service.updateHouse(
+      //     options,
+      //     (res) => {
+      //       console.log(res.data);
+      //       this.Alert.success("House updated!", true);
+      //       if (
+      //         this.requestObj.commissionAgreementStatus !==
+      //         this.prevCommissionAgreementStatus
+      //       ) {
+      //         const type = "Commision Agreement Status Updated";
+      //         const comment =
+      //           "Commision Agreement Status changed to " +
+      //           this.requestObj.commissionAgreementStatus;
+      //         const time = Math.floor(new Date().getTime() / 1000);
+      //         this.createCommunicationTrail(type, comment, time);
+      //       }
+      //       if (
+      //         this.requestObj.commissionAgreementInformedMethod &&
+      //         this.requestObj.commissionAgreementInformedMethod !==
+      //           this.prevCommissionAgreementInformedMethod
+      //       ) {
+      //         const type = "Commision Agreement Informed Method Updated";
+      //         const comment =
+      //           "Commision Agreement Informed Method changed to " +
+      //           this.requestObj.commissionAgreementInformedMethod;
+      //         const time = Math.floor(new Date().getTime() / 1000);
+      //         this.createCommunicationTrail(type, comment, time);
+      //       }
+      //       if (this.requestObj.propertyGrade !== this.prevPropertyGrade) {
+      //         const type = "Property Grade Updated";
+      //         const comment =
+      //           "Property Grade changed to " + this.requestObj.propertyGrade;
+      //         const time = Math.floor(new Date().getTime() / 1000);
+      //         this.createCommunicationTrail(type, comment, time);
+      //       }
+      //       if (
+      //         this.requestObj.propertyInspectionStatus !==
+      //         this.prevPropertyInspectionStatus
+      //       ) {
+      //         const type = "Property Inspection Status Updated";
+      //         const comment =
+      //           "Property Inspection Status changed to " +
+      //           this.requestObj.propertyInspectionStatus;
+      //         const time = Math.floor(new Date().getTime() / 1000);
+      //         this.createCommunicationTrail(type, comment, time);
+      //       }
+      //       // if (
+      //       //   this.requestObj.promotionalTargetBudget !==
+      //       //   this.prevPromotionalTargetBudget
+      //       // ) {
+      //       //   const type = "Promotional Target Budget Updated";
+      //       //   const comment =
+      //       //     "Promotional Target Budget changed to Rs." +
+      //       //     this.requestObj.promotionalTargetBudgetFormatted;
+      //       //   const time = Math.floor(new Date().getTime() / 1000);
+      //       //   this.createCommunicationTrail(type, comment, time);
+      //       // }
+      //       // if (
+      //       //   this.requestObj.promotionDeadline !== this.prevPromotionDeadline
+      //       // ) {
+      //       //   const type = "Promotional Deadline Updated";
+      //       //   const comment =
+      //       //     "Promotional Deadline changed to " +
+      //       //     new Date(this.requestObj.promotionDeadline * 1000);
+      //       //   const time = Math.floor(new Date().getTime() / 1000);
+      //       //   this.createCommunicationTrail(type, comment, time);
+      //       // }
+      //       this.goToBackPage();
+      //       this.setProcessing(false);
+      //     },
+      //     (err) => {
+      //       this.Alert.error(err.response.data.fault.description, true);
+      //       this.setProcessing(false);
+      //     }
+      //   );
+      // } else {
+      //   EventBus.emit("property-create-valid-action-clicked");
+      //   const options = {
+      //     data: this.requestObj,
+      //   };
 
-        Service.createHouse(
-          options,
-          (res) => {
-            console.log(res.data);
-            this.Alert.success("House created!", true);
-            this.showApplicationConfirmDialog = false;
-            setTimeout(() => {
-              // this.showConfirmationDialog(res.data);
-              this.goToBackPage();
-              this.setProcessing(false);
-            }, 1000);
-          },
-          (err) => {
-            this.Alert.error(err.response.data.fault.description, true);
-            this.setProcessing(false);
-          }
-        );
-      }
+      //   Service.createHouse(
+      //     options,
+      //     (res) => {
+      //       console.log(res.data);
+      //       this.Alert.success("House created!", true);
+      //       this.showApplicationConfirmDialog = false;
+      //       setTimeout(() => {
+      //         // this.showConfirmationDialog(res.data);
+      //         this.goToBackPage();
+      //         this.setProcessing(false);
+      //       }, 1000);
+      //     },
+      //     (err) => {
+      //       this.Alert.error(err.response.data.fault.description, true);
+      //       this.setProcessing(false);
+      //     }
+      //   );
+      // }
     },
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.HOUSE) {
@@ -5665,9 +5667,9 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
-        if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
-          this.showApplicationConfirmDialog = true;
-        } else {
+        // if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
+        //   this.showApplicationConfirmDialog = true;
+        // } else {
           EventBus.emit("property-create-valid-action-clicked");
           const options = {
             data: this.requestObj,
@@ -5687,7 +5689,7 @@ export default {
               this.circularLoading = false;
             }
           );
-        }
+        // }
       }
     },
     getHouseDetails(id) {
@@ -5879,9 +5881,9 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
-        if (this.requestObj.houseAtLandValue && !this.onGetHouseAtLandValue) {
-          this.showApplicationConfirmDialog = true;
-        } else {
+        // if (this.requestObj.houseAtLandValue && !this.onGetHouseAtLandValue) {
+        //   this.showApplicationConfirmDialog = true;
+        // } else {
           EventBus.emit("property-create-valid-action-clicked");
           const options = {
             data: this.requestObj,
@@ -5966,7 +5968,7 @@ export default {
               this.circularLoading = false;
             }
           );
-        }
+        // }
       }
     },
     goToBackPage() {
