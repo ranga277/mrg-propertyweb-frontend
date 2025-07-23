@@ -169,9 +169,33 @@
                     props.item.received == true)) &&
                 hasEditPropertyAccess(propertyDetailObj)
               "
-              @click.stop="deleteDocument(props.item)"
+              @click.stop="openDeleteConfirmationDialog(props.item)"
               >Delete</v-btn
             >
+            <v-btn
+              v-if="
+                checkUserPermissions([
+                  UserRoleEnums.CEO,
+                  UserRoleEnums.MANAGER,
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.TC,
+                ]) &&
+                ((props.item.status == DocumentStatusEnums.NEW &&
+                  props.item.received == true) ||
+                  (props.item.status == DocumentStatusEnums.REJECTED &&
+                    props.item.received == true) ||
+                  (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                    props.item.received == true)) &&
+                hasEditPropertyAccess(propertyDetailObj)
+              "
+              rounded
+              variant="outlined"
+              :color="btnColor"
+              width="100px"
+              @click.stop="downloadDocument(props.item)"
+              >Download
+            </v-btn>
           </div>
         </template>
       </v-data-table>
@@ -195,6 +219,39 @@
       :showDialog="showImageDialog"
       @close-dialog="closeImageDialog"
     />
+    <v-dialog
+      v-model="showDeleteConfirmationDialog"
+      persistent
+      :overlay="false"
+      max-width="500px"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row>
+              <span>Delete Document</span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="closeDeleteConfirmationDialog">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          Are you sure you want to delete this document?
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="primary" @click="closeDeleteConfirmationDialog"
+            >Cancel</v-btn
+          >
+          <v-btn color="error" @click="deleteDocument(selectedDocument)"
+            >Yes</v-btn
+          >
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
@@ -254,6 +311,8 @@ export default {
       detailObj: {},
       showPdfDialog: false,
       viewItem: {},
+      showDeleteConfirmationDialog: false,
+      selectedDocument: {},
     };
   },
   created() {},
@@ -352,6 +411,30 @@ export default {
         this.showPdfDialog = true;
       }
     },
+    async downloadDocument(item) {
+      console.log("itemDownload", item);
+      try {
+        const response = await fetch(item.documentUrlOriginal, {
+          mode: "cors",
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch ${item.name}`);
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${item.name || "download"}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error(`Error downloading ${item.name}:`, error);
+      }
+    },
     closeImageDialog() {
       this.showImageDialog = false;
       this.viewItem = {};
@@ -374,6 +457,14 @@ export default {
       this.selectedItem = {};
       this.detailObj = {};
     },
+    openDeleteConfirmationDialog(item) {
+      this.selectedDocument = item;
+      this.showDeleteConfirmationDialog = true;
+    },
+    closeDeleteConfirmationDialog() {
+      this.selectedDocument = null;
+      this.showDeleteConfirmationDialog = false;
+    },
     deleteDocument(document) {
       this.setProcessing(true);
       const options = {
@@ -393,11 +484,13 @@ export default {
               this.items
             );
             this.setProcessing(false);
+            this.closeDeleteConfirmationDialog();
           }
         },
         (err) => {
           console.log(err);
           this.setProcessing(false);
+          this.closeDeleteConfirmationDialog();
           this.Alert.error(
             err.response
               ? err.response.data.fault.description
