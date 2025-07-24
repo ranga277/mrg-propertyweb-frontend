@@ -161,6 +161,7 @@ import globals from "@/globals";
 import { PropertyTypeEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { CommonEnums, BIMSARA_EMAIL } from "@/commons/enums";
+import CommonFunctions from "@/commons/CommonFunctions";
 
 export default {
   components: {},
@@ -590,7 +591,7 @@ export default {
                 autoClose: 5000,
               });
              
-
+ this.createCommunicationTrailOfferSheet();
               this.createOfferSheet();
               // this.sendNotification();
             },
@@ -684,7 +685,7 @@ export default {
               updateTo: "success",
               autoClose: 5000,
             });
-
+  
             this.createOfferSheet();
           },
           (error) => {
@@ -819,9 +820,11 @@ export default {
       Service.AddAppointmentEvent(
         options,
         (response) => {
+
           this.dialog = false;
           // this.enableCreate = false;
            this.isShareOfferSheetOn=false;
+        
 
           console.log(response.data);
           this.$emit("get-offers");
@@ -997,7 +1000,54 @@ export default {
   } catch (error) {
    console.error("Error fetching signature:", error);
   }
-}
+},
+   createCommunicationTrailOfferSheet() {
+        const time=Math.floor(new Date().getTime() / 1000);
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Offer Sheet",
+          // ownerId: id,
+          ownerName: "Offer Sheet SENT",
+          action: "Offer Sheet SENT",
+          // comment: `Offer Sheet sent on : ${this.getReadableDateTime(time)}`, 
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.getCommunicationTrailsCount();
+          this.loading = false;
+        },
+        (error) => {
+          console.error(error);
+          this.loading = false;
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+        }
+      );
+    },
+    getCommunicationTrailsCount() {
+    
+     this.$emit("get-Tratil-count");
+    
+    },
+    
+    getReadableDateTime(timestamp) {
+      // const commonFunctions = new CommonFunctions();
+      return CommonFunctions.getReadableDateTime(timestamp);
+    },
+
+ 
 
   },
 };
