@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" persistent max-width="800">
+  <v-dialog v-model="dialog" persistent max-width="1200">
     <template v-slot:activator="{ props: activatorProps }">
       <v-btn
         v-bind="activatorProps"
@@ -13,7 +13,7 @@
 
     <template v-slot:default="{ isActive }">
       <v-container fill-height class="d-flex justify-center align-center">
-        <v-card class="pa-4" width="600">
+        <v-card class="pa-4" width="1000">
           <v-card-title class="headline ma-2 d-flex">
             Offer Sheet
 
@@ -38,34 +38,19 @@
             </v-row> -->
             <v-row no-gutters>
               <v-col cols="12">
-                <v-radio-group
+                  <v-radio-group
                   v-model="selectedTemplate"
                   color="red-darken-3"
-                  label="Created Offer Sheets"
-                  class="bold-label"
+                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px"
+                
+                  
                 >
-                  <div
-                    class="d-flex justify-center align-center"
-                    v-for="(form, index) in currentGoogleForms"
-                    :key="index"
-                  >
-                    <v-radio :label="form.name" :value="form.id"> </v-radio>
-                    <v-btn
-                      color="primary"
-                      variant="flat"
-                      style="height: 25px"
-                      @click="openOfferSheetTamplate(form.id)"
-                      >View</v-btn
-                    >
-                  </div>
-                </v-radio-group>
-                <v-radio-group
-                  v-model="selectedTemplate"
-                  color="red-darken-3"
-                  label="Select From New Template"
-                  class="bold-label"
-                >
-                  <div
+                <strong>Select From New Template</strong>
+                  <!-- <template v-slot:label>
+    <span class="label-bold">Select From New Template</span>
+  </template> -->
+
+                  <div 
                     v-for="(template, index) in offerSheetTemplates"
                     class="d-flex justify-center align-center"
                     :key="index"
@@ -82,9 +67,40 @@
                     >
                   </div>
                 </v-radio-group>
+                
+                
+                <v-radio-group
+                  v-model="selectedTemplate"
+                  color="red-darken-3"
+                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px;"
+                 
+                >
+                <strong>Created Offer Sheets</strong>
+                <!-- {{ currentGoogleForms }} -->
+                  <div
+                    class="d-flex justify-center align-center"
+                    v-for="(form, index) in currentGoogleForms"
+                    :key="index"
+                  >
+                    <v-radio
+  :label="form.name + ' - ' + formatLocalTime(form.createdTime)"
+  :value="form.id"
+/>
+                    <v-btn
+                      color="primary"
+                      variant="flat"
+                      style="height: 25px"
+                      @click="openOfferSheetTamplate(form.id)"
+                      >View</v-btn
+                    >
+                  </div>
+                </v-radio-group>
+              
               </v-col>
             </v-row>
-            <v-row no-gutters>
+            </v-card-text>
+             <v-card-text style="padding-bottom: 0">
+            <v-row no-gutters >
               <v-col md="1">
                 <div class="ma-1">
                   <span class="label-text-style"> Email</span>
@@ -109,7 +125,7 @@
                 </div>
               </v-col>
             </v-row>
-            <v-row no-gutters>
+            <v-row no-gutters >
               <v-col md="1">
                 <div class="ma-1">
                   <span class="label-text-style"> CC</span>
@@ -136,19 +152,20 @@
               </v-col>
             </v-row>
 
-            <v-row justify="center" no-gutters class="ma-2">
+            <v-row justify="center" no-gutters class="ma-2" >
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn"
                   >Share the Offer Sheet</v-btn
                 >
               </v-col>
             </v-row>
+            </v-card-text>
             <!-- <v-row v-else justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-btn @click="createGoogleForm" :disabled="enableCreate">Create & Share the Offer Sheet </v-btn>
               </v-col>
             </v-row> -->
-          </v-card-text>
+          
         </v-card>
       </v-container>
     </template>
@@ -825,7 +842,7 @@ export default {
           // this.enableCreate = false;
            this.isShareOfferSheetOn=false;
         
-
+this.searchGoogleForm();
           console.log(response.data);
           this.$emit("get-offers");
           this.clearDoc();
@@ -882,6 +899,10 @@ export default {
       //   return;
       // }
     },
+      formatLocalTime(utcTime) {
+    const date = new Date(utcTime);
+    return `${date.toLocaleDateString()} at ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+  },
     getStaffList() {
       const options = {
         data: {},
@@ -1055,5 +1076,9 @@ export default {
 <style scoped>
 .bold-label .v-label {
   font-weight: bold;
+}
+.label-bold{
+   font-weight: bold;
+
 }
 </style>
