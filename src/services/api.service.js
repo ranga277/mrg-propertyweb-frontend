@@ -1365,10 +1365,14 @@ class Service {
     // Search for a Google Form by name
     // const formName =propertyObj.propertyId + ": OFFER SHEET";
     // const query = `name = '${formName}' and mimeType = 'application/vnd.google-apps.form'`;
+
+    // const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
+    // const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+    //   query
+    // )}`;
     const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
-    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
-      query
-    )}`;
+    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
+
 
     fetch(url, {
       method: "GET",
