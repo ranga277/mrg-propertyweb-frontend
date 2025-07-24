@@ -6341,6 +6341,7 @@ export default {
     },
     closeApplicationConfirmDialog() {
       this.showApplicationConfirmDialog = false;
+      this.requestObj.houseAtLandValue = false;
     },
     confirmApplicationConfirmDialog() {
         this.requestObj.houseAtLandValue = true;
