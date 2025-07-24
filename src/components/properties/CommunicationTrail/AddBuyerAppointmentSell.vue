@@ -71,6 +71,7 @@
               :propertyDetailObj="propertyDetailObj"
               :buyer="selectedBuyer"
               @get-offers="getWorkFlows('offerSheet')"
+              @get-Tratil-count="getCommunicationTrailsCount"
             >
             </AddOffer>
 
@@ -4193,7 +4194,12 @@ Buyer's Remarks:
     setTempEntryObject(value) {
       console.log("setTempEntryObject", value);
       this.tempEntryObject = JSON.parse(JSON.stringify(value));
+     
     },
+      getCommunicationTrailsCount(){
+   
+       this.$emit("get-Tratil-count");
+      },
   },
 };
 </script>

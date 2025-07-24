@@ -659,6 +659,7 @@
                   :propertyDetailObj="propertyDetailObj"
                   :newEntryUserType="newEntryUserType"
                   @appointment-create-clicked="handleCreate"
+                 
                   ref="childRef"
                   @logged-in="handleGoogleLogin"
                 >
@@ -1208,6 +1209,7 @@
                 :propertyDetailObj="propertyDetailObj"
                 :selectedBuyer="selectedBuyer"
                 @buyer-appointment-create-clicked="handleCreateBuyerAppointment"
+                @get-Tratil-count="getCommunicationTrailsCount"
                 @lease-agreement-appointment-create-clicked="
                   handleCreateLeaseAgreementAppointment
                 "
@@ -1229,6 +1231,7 @@
                 @lease-agreement-appointment-create-clicked="
                   handleCreateLeaseAgreementAppointment
                 "
+                @get-Tratil-count="getCommunicationTrailsCount"
                 ref="childRef"
               >
               </AddBuyerAppointmentSell>
@@ -2948,6 +2951,7 @@ export default {
     //API calls
 
     getCommunicationTrailsCount() {
+      
       const options = {
         data: {
           filterData: [
@@ -2976,6 +2980,7 @@ export default {
     },
 
     getCommunicationTrailsList(totalCount) {
+    
       const options = {
         data: {
           skip: 0,

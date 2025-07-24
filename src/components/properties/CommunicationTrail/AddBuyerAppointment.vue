@@ -44,6 +44,8 @@
               :propertyDetailObj="propertyDetailObj"
               :buyer="selectedBuyer"
               @get-offers="getWorkFlows('offerSheet')"
+              
+               @get-Tratil-count="getCommunicationTrailsCount"
             >
             </AddOffer>
 
@@ -5349,6 +5351,11 @@ Tenant's Remarks:
     resetForm() {
       this.$refs.childRef.resetForm();
     },
+ 
+    getCommunicationTrailsCount(){
+   
+       this.$emit("get-Tratil-count"); 
+    }
   },
 };
 </script>
