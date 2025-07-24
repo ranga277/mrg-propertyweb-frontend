@@ -5500,10 +5500,11 @@ export default {
     },
     closeApplicationConfirmDialog() {
       this.showApplicationConfirmDialog = false;
+      this.requestObj.houseAtLandValue=false;
     },
     confirmApplicationConfirmDialog() {
         this.requestObj.houseAtLandValue = true;
-        this.showApplicationConfirmDialog = false;
+        this.showApplicationConfirmDialog = false; 
 
       // if (this.id != "x") {
       //   EventBus.emit("property-create-valid-action-clicked");
