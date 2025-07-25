@@ -4242,7 +4242,7 @@ Tenant's Remarks:
         data: {
           propertyId: this.propertyDetailObj.pid,
           type: type,
-          ownerId: this.selectedBuyer.buyerId,
+          // ownerId: this.selectedBuyer.buyerId,
           ownerName: "Offer Sheet Process UPDATED",
           action: "Offer Sheet Process UPDATED",
           comment: comment,
@@ -4271,6 +4271,7 @@ Tenant's Remarks:
         }
       );
     },
+   
 
   },
 };

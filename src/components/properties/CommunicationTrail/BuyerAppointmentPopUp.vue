@@ -56,7 +56,6 @@
             <!-- Date and Time Inputs -->
             <v-row class="align-center justify-left">
               <v-col cols="3">
-                {{ eventData.startDate }}
                 <label class="mr-2"><strong>Start Date</strong></label>
                 <input
                   type="date"
