@@ -729,18 +729,19 @@ export default {
       console.log("offerSheetTemplates", this.currentGoogleForms);
 
       const fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
-      const exists = this.offerSheetTemplates.some(
-        (template) => template.id === this.selectedTemplate
-      );
-      const isFormExists = this.currentGoogleForms.some(
+      // const exists = this.offerSheetTemplates.some(
+      //   (template) => template.id === this.selectedTemplate
+      // );
+      const ExsistingForm = this.currentGoogleForms.find(
         (form) => form.name == fileName
       );
-      if (exists && !isFormExists) {
+      if (!ExsistingForm) {
         this.createGoogleForm(fileName);
 
 
       } else {
-        this.currentGoogleFormId = this.selectedTemplate;
+      
+        this.currentGoogleFormId = ExsistingForm;
 
 
         this.shareGoogleForm();

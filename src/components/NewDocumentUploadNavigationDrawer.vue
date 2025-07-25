@@ -169,14 +169,19 @@
           width="200px"
           style="background-color: white; font-weight: bold"
           @click="addDocument"
+          :disabled="loading2"
           >Add Document</v-btn
         >
       </div>
     </div>
   </v-navigation-drawer>
+   <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading2" />
 </template>
 
 <script>
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyTypeEnums } from "@/commons/enums";
@@ -184,12 +189,14 @@ import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 
+
 export default {
   data() {
     return {
       drawerNewDocument: false,
       dragging: false,
       loading: false,
+      loading2: false,
       btnColor: ColorVariables.mainBtnColor,
       documentName: "",
       description: "",
@@ -197,6 +204,9 @@ export default {
       url: "",
       detailObj: {},
     };
+  },
+  components:{
+LoadingComponent
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -207,6 +217,7 @@ export default {
       this.detailObj.attachedVideos = items;
     },
     addDocument() {
+      this.loading2=true;
       if (this.documentName && this.description) this.createDocument(this.file);
       else this.Alert.error("Document name, description required!", true);
     },
@@ -323,6 +334,7 @@ export default {
           }
         },
         (error) => {
+          this.loading2=false;
           this.setProcessing(false);
           this.Alert.error(
             error.response
@@ -342,8 +354,11 @@ export default {
 
       Service.updateApartment(
         options,
-        () => {},
+        () => {
+          this.loading2=false;
+        },
         (err) => {
+          this.loading2=false;
           console.log(err);
           this.Alert.error(
             err.response
@@ -363,9 +378,12 @@ export default {
 
       Service.updateHouse(
         options,
-        () => {},
+        () => {
+          this.loading2=false;
+        },
         (err) => {
           console.log(err);
+          this.loading2=false;
           this.Alert.error(
             err.response
               ? err.response.data.fault.description
@@ -384,9 +402,12 @@ export default {
 
       Service.updateLand(
         options,
-        () => {},
+        () => {
+          this.loading2=false;
+        },
         (err) => {
           console.log(err);
+          this.loading2=false;
           this.Alert.error(
             err.response
               ? err.response.data.fault.description
