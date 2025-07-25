@@ -328,7 +328,7 @@ LoadingComponent
               this.updateLand(this.detailObj, response.data);
             //here need to add update requests for types as well
             console.log("event send");
-            EventBus.emit("new-document-upload-data-emitted", response.data);
+            // EventBus.emit("new-document-upload-data-emitted", response.data);
             this.setProcessing(false);
             this.resetData();
           }
@@ -355,6 +355,7 @@ LoadingComponent
       Service.updateApartment(
         options,
         () => {
+          EventBus.emit("new-document-upload-data-emitted", newDocument);
           this.loading2=false;
         },
         (err) => {
@@ -379,6 +380,7 @@ LoadingComponent
       Service.updateHouse(
         options,
         () => {
+          EventBus.emit("new-document-upload-data-emitted", newDocument);
           this.loading2=false;
         },
         (err) => {
@@ -403,6 +405,7 @@ LoadingComponent
       Service.updateLand(
         options,
         () => {
+          EventBus.emit("new-document-upload-data-emitted", newDocument);
           this.loading2=false;
         },
         (err) => {
