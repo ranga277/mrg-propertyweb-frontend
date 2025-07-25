@@ -1421,6 +1421,7 @@ class Service {
           console.log("Found Google Form:", files);
           callback(files);
         } else {
+          callback(files);
           console.log("No matching Google Form found.");
         }
       })
