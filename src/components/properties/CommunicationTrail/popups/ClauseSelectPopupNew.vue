@@ -145,6 +145,7 @@
   <script>
 import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
+import BuyerLogFunctions from "@/utils/BuyerComunicationTrailLogFunctions.js";
 import {
   CommonEnums,
   RichTextEditorEnums,
@@ -402,8 +403,11 @@ export default {
           options,
           (res) => {
             res;
+            console.log("AddAppointmentEvent");
+            BuyerLogFunctions.leaseAgreementCreateUpdateLogs(this.id,this.selectedProperty, this.selectedBuyer);
             this.setProcessing(false);
             this.closeDialog();
+
           },
           (err) => {
             this.setProcessing(false);
