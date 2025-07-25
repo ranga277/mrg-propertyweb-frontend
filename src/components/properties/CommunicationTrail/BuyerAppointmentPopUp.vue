@@ -7,12 +7,7 @@
           class="ma-1"
           v-bind="activatorProps"
           :disabled="!canProceed"
-          @click="
-            async () => {
-              await setData();
-            },
-              chackCalendarsList()
-          "
+          @click="createAppoinmentHadel()"
         >
           <!-- <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> -->
           Create Appointment
@@ -61,6 +56,7 @@
             <!-- Date and Time Inputs -->
             <v-row class="align-center justify-left">
               <v-col cols="3">
+                {{ eventData.startDate }}
                 <label class="mr-2"><strong>Start Date</strong></label>
                 <input
                   type="date"
@@ -673,6 +669,7 @@ export default {
     computedBuyerLocation(newVal) {
       this.buyerLocationPinValue = newVal; // Update the value reactively
     },
+  
 
     // selectedLocation(newVal) {
     //   if (newVal === "propertyLocation") {
@@ -996,6 +993,14 @@ export default {
 
       // this.getSeller();
     },
+      async createAppoinmentHadel(){
+        this.setData();
+        this.chackCalendarsList();
+      
+                   
+              
+          
+    },
 
     async getProjectAddress(id) {
       this.setProcessing(true);
@@ -1266,6 +1271,7 @@ export default {
       }
     },
     chackCalendarsList() {
+     
       if (!this.calendarList.length > 0) {
         this.$emit("get-calendarList");
       }
