@@ -699,6 +699,7 @@ export default {
       // }
     },
     searchGoogleForm() {
+       console.log("script excecuted>>>>>", this.propertyDetailObj)
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
         : null;
@@ -714,8 +715,8 @@ export default {
         this.propertyDetailObj,
 
         (res) => {
-          // console.log("script excecuted>>>>>", res)
-          this.currentGoogleForms = res;
+          console.log("script excecuted>>>>>", res)
+          this.currentGoogleForms = res? res : [];
 
         },
         (error) => {
@@ -726,15 +727,25 @@ export default {
     manageGoogleForm() {
       this.loading = true;
       this.isShareOfferSheetOn = true;
+      let ExsistingForm=null;
+       let fileName ="";
       console.log("offerSheetTemplates", this.currentGoogleForms);
-
-      const fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
-      // const exists = this.offerSheetTemplates.some(
-      //   (template) => template.id === this.selectedTemplate
-      // );
-      const ExsistingForm = this.currentGoogleForms.find(
-        (form) => form.name == fileName
+         const exists = this.offerSheetTemplates.some(
+        (template) => template.id === this.selectedTemplate
       );
+        if(exists){
+          fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
+          ExsistingForm = (this.currentGoogleForms.find(form => form.name === fileName) || {}).id;
+      //  ExsistingForm=ExsistingForm.id
+    
+
+        }else{
+          ExsistingForm=this.selectedTemplate;
+
+        }
+      
+    
+      
       if (!ExsistingForm) {
         this.createGoogleForm(fileName);
 
@@ -1049,7 +1060,7 @@ export default {
 
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
-      return CommonFunctions.getReadableDateTime(timestamp);
+      return CommonFunctions.getReadableDateTime(timestamp); 
     },
 
 
