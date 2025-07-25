@@ -1,14 +1,9 @@
 <template>
   <v-dialog v-model="dialog" persistent max-width="1200">
     <template v-slot:activator="{ props: activatorProps }">
-      <v-btn
-        v-bind="activatorProps"
-        :disabled="!userEmail || !buyer"
-        @click="setDocument,getStaffList();"
-      >
+      <v-btn v-bind="activatorProps" :disabled="!userEmail || !buyer" @click="setDocument, getStaffList();">
         <v-icon start class="bg-grey rounded-lg">mdi-plus</v-icon> Offer
-        Sheet</v-btn
-      >
+        Sheet</v-btn>
     </template>
 
     <template v-slot:default="{ isActive }">
@@ -20,13 +15,9 @@
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
 
-            <v-icon
-              @click="
-                isActive.value = false;
-                clearDoc();" 
-              
-              >mdi-close</v-icon
-            >
+            <v-icon @click="
+              isActive.value = false;
+            clearDoc();">mdi-close</v-icon>
           </v-card-title>
 
           <v-card-text style="max-height: 60vh; overflow-y: auto">
@@ -38,69 +29,45 @@
             </v-row> -->
             <v-row no-gutters>
               <v-col cols="12">
-                  <v-radio-group
-                  v-model="selectedTemplate"
-                  color="red-darken-3"
-                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px"
-                
-                  
-                >
-                <strong>Select From New Template</strong>
+                <v-radio-group v-model="selectedTemplate" color="red-darken-3"
+                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px">
+                  <strong>Select From New Template</strong>
                   <!-- <template v-slot:label>
     <span class="label-bold">Select From New Template</span>
   </template> -->
 
-                  <div 
-                    v-for="(template, index) in offerSheetTemplates"
-                    class="d-flex justify-center align-center"
-                    :key="index"
-                    just
-                  >
+                  <div v-for="(template, index) in offerSheetTemplates" class="d-flex justify-center align-center"
+                    :key="index" just>
                     <v-radio :label="template.name" :value="template.id">
                     </v-radio>
-                    <v-btn
-                      color="primary"
-                      variant="flat"
-                      style="height: 25px"
-                      @click="openOfferSheetTamplate(template.id)"
-                      >View</v-btn
-                    >
+                    <v-btn color="primary" variant="flat" style="height: 25px"
+                      @click="openOfferSheetTamplate(template.id)">View</v-btn>
                   </div>
                 </v-radio-group>
-                
-                
-                <v-radio-group
-                  v-model="selectedTemplate"
-                  color="red-darken-3"
-                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px;"
-                 
-                >
-                <strong>Created Offer Sheets</strong>
-                <!-- {{ currentGoogleForms }} -->
-                  <div
-                    class="d-flex justify-center align-center"
-                    v-for="(form, index) in currentGoogleForms"
-                    :key="index"
-                  >
-                    <v-radio
+
+
+                <v-radio-group v-model="selectedTemplate" color="red-darken-3"
+                  style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px;">
+                  <strong>Created Offer Sheets</strong>
+                  <!-- {{ currentGoogleForms }} -->
+                  <div class="d-flex justify-center align-center" v-for="(form, index) in currentGoogleForms"
+                    :key="index">
+                    <!-- <v-radio
   :label="form.name + ' - ' + formatLocalTime(form.createdTime)"
   :value="form.id"
-/>
-                    <v-btn
-                      color="primary"
-                      variant="flat"
-                      style="height: 25px"
-                      @click="openOfferSheetTamplate(form.id)"
-                      >View</v-btn
-                    >
+  
+/> -->
+                    <v-radio :label="form.name" :value="form.id" />
+                    <v-btn color="primary" variant="flat" style="height: 25px"
+                      @click="openOfferSheetTamplate(form.id)">View</v-btn>
                   </div>
                 </v-radio-group>
-              
+
               </v-col>
             </v-row>
-            </v-card-text>
-             <v-card-text style="padding-bottom: 0">
-            <v-row no-gutters >
+          </v-card-text>
+          <v-card-text style="padding-bottom: 0">
+            <v-row no-gutters>
               <v-col md="1">
                 <div class="ma-1">
                   <span class="label-text-style"> Email</span>
@@ -111,21 +78,13 @@
                 <span class="text-label-style ma-1">:</span>
 
                 <div style="width: 100%; min-width: 300px">
-                  <v-combobox
-                    v-model="emailTo"
-                    multiple
-                    variant="underlined"
-                    chips
-                    closable-chips
-                    hide-selected
-                    hide-details
-                    density="compact"
-                  >
+                  <v-combobox v-model="emailTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
                   </v-combobox>
                 </div>
               </v-col>
             </v-row>
-            <v-row no-gutters >
+            <v-row no-gutters>
               <v-col md="1">
                 <div class="ma-1">
                   <span class="label-text-style"> CC</span>
@@ -136,40 +95,31 @@
                 <span class="text-label-style ma-1">:</span>
 
                 <div style="width: 100%; min-width: 300px">
-                  <v-combobox
-                    v-model="ccTo"
-                    multiple
-                    variant="underlined"
-                    chips
-                    closable-chips
-                    hide-selected
-                    hide-details
-                    density="compact"
-                    
-                  >
+                  <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
                   </v-combobox>
                 </div>
               </v-col>
             </v-row>
 
-            <v-row justify="center" no-gutters class="ma-2" >
+            <v-row justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn"
-                  >Share the Offer Sheet</v-btn
-                >
+                <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn">Share the Offer
+                  Sheet</v-btn>
               </v-col>
             </v-row>
-            </v-card-text>
-            <!-- <v-row v-else justify="center" no-gutters class="ma-2">
+          </v-card-text>
+          <!-- <v-row v-else justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
                 <v-btn @click="createGoogleForm" :disabled="enableCreate">Create & Share the Offer Sheet </v-btn>
               </v-col>
             </v-row> -->
-          
+
         </v-card>
       </v-container>
     </template>
   </v-dialog>
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
 </template>
 <script>
 import Service from "@/services/api.service";
@@ -179,9 +129,10 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import { mapGetters } from "vuex";
 import { CommonEnums, BIMSARA_EMAIL } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
-  components: {},
+
   data() {
     return {
       dialog: false,
@@ -201,14 +152,18 @@ export default {
       currentUserEmails: [],
       signature: '',
       emailBody: null,
-      isShareOfferSheetOn:false,
+      isShareOfferSheetOn: false,
+      loading: false,
     };
+  },
+  components: {
+    LoadingComponent
   },
   props: {
     propertyDetailObj: Object,
     buyer: Object,
   },
-  
+
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
@@ -220,7 +175,7 @@ export default {
       // this.enableCreate = false;
       this.setBuyerEmail();
     }
-  
+
   },
   watch: {
     buyer: {
@@ -241,8 +196,8 @@ export default {
     selectedTemplate() {
       this.updateenableCreate();
     },
-   
-    
+
+
   },
   methods: {
     updateenableCreate() {
@@ -256,9 +211,9 @@ export default {
       // this.currentGoogleFormId=null;
       // this.currentGoogleForms=null;
     },
-   
 
-   
+
+
     setDocument() {
       this.searchGoogleForm();
 
@@ -299,16 +254,12 @@ export default {
       return selected;
     },
 
-    createGoogleForm() {
+    createGoogleForm(fileName) {
       // this.enableCreate = true;
-  
-      const  {newTitle,copyFolderId} =this.setTitel();
-    
-      let fileName = "";
-      fileName =
-        this.propertyDetailObj.propertyId +
-        " : " +
-        this.getSelectedTemplate()?.name;
+
+      const { newTitle, copyFolderId } = this.setTitel();
+
+
 
       const oprions = {
         templateId: this.selectedTemplate,
@@ -317,18 +268,18 @@ export default {
         newTitle: newTitle,
         propertyObj: this.propertyDetailObj,
       };
-      
+
 
       if (this.buyerPrimaryEmail) {
-        EventBus.emit("showToast", {
-          type: "loading",
-          message: "Offer sheet is being created...",
-          toastId: "00001",
-        });
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Offer sheet is being created...",
+        //   toastId: "00001",
+        // });
 
         Service.createGoogleForm(
           oprions,
-   
+
           (res) => {
             console.log("script excecuted>>>>>", res);
             this.currentGoogleFormId = res.data;
@@ -338,17 +289,19 @@ export default {
           },
           (error) => {
             console.log(error);
+            this.loading = false;
           }
         );
       }
     },
-    setTitel(){
-     
 
-    
-      let newTitle ="";
+    setTitel() {
+
+
+
+      let newTitle = "";
       let copyFolderId = "";
-    if (
+      if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "SELL"
       ) {
@@ -364,7 +317,7 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") ;
+            : "");
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "RENT"
@@ -380,7 +333,7 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") ;
+            : "");
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.APARTMENT &&
         this.propertyDetailObj.rentOrSell === "RENT"
@@ -390,7 +343,7 @@ export default {
           "LEASE OF APARTMENT AT " +
           (this.project?.address ? this.project.address : "") +
           (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
+            this.propertyDetailObj.sellerName
             ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
             : "") +
           (this.propertyDetailObj.propertyId
@@ -404,7 +357,7 @@ export default {
         newTitle =
           "SALE OF APARTMENT AT " +
           (this.propertyDetailObj.sellerSalutation &&
-          this.propertyDetailObj.sellerName
+            this.propertyDetailObj.sellerName
             ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
             : "") +
           (this.propertyDetailObj.propertyId
@@ -425,9 +378,9 @@ export default {
             : "") +
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "") 
-         
-        
+            : "")
+
+
       } else {
         copyFolderId = globals.LAND_RENT_FOLDER;
         newTitle =
@@ -441,11 +394,11 @@ export default {
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
             : "");
-          
-          
+
+
       }
-      newTitle=newTitle.toUpperCase();
-      return {newTitle, copyFolderId}
+      newTitle = newTitle.toUpperCase();
+      return { newTitle, copyFolderId }
 
     },
     setSellerName(item) {
@@ -495,7 +448,7 @@ export default {
 
     sendEmail(title) {
 
-   const htmlTemplate = `
+      const htmlTemplate = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -542,21 +495,21 @@ export default {
 </html>
 `;
 
-        let emailBody = htmlTemplate.replace(
-            "%%BODY_CONTENT%%",
-            this.emailBody
-          );
-   
-      if(globals.DEFAULT_CALENDAR=="cal-prop-web"){
-        this.ccTo= this.ccTo.filter(email => email != BIMSARA_EMAIL);
-      }else if (!this.ccTo.includes(this.BIMSARA_EMAIL)) {
+      let emailBody = htmlTemplate.replace(
+        "%%BODY_CONTENT%%",
+        this.emailBody
+      );
+
+      if (globals.DEFAULT_CALENDAR == "cal-prop-web") {
+        this.ccTo = this.ccTo.filter(email => email != BIMSARA_EMAIL);
+      } else if (!this.ccTo.includes(this.BIMSARA_EMAIL)) {
         this.ccTo.push(this.BIMSARA_EMAIL);
       }
 
-       let cc =this.ccTo;
+      let cc = this.ccTo;
       let toEmail = this.emailTo;
-    
-      
+
+
       let formEmail = this.userEmail;
 
       if (!formEmail) {
@@ -565,6 +518,7 @@ export default {
           message: "You are not logged into your Gmail account.",
           toastId: "00003",
         });
+        this.loading = false;
         return;
       }
 
@@ -574,7 +528,7 @@ export default {
             "To:" + toEmail.join(", "),
             "Cc:" + cc.join(","),
             "From:" + formEmail,
-            "Subject:"+title,
+            "Subject:" + title,
             "MIME-Version: 1.0",
             "Content-Type: text/html; charset=UTF-8",
             "",
@@ -598,25 +552,36 @@ export default {
           Service.sendEmail(
             options,
             (response) => {
+              // EventBus.emit("showToast", {
+              //   type: "",
+              //   message: "Offer sheet " + response.data.labelIds[0] + "!",
+              //   toastId: "00001",
+              //   updateTo: "success",
+              //   autoClose: 5000,
+              // });
               EventBus.emit("showToast", {
-                type: "update",
+                type: "success",
                 message: "Offer sheet " + response.data.labelIds[0] + "!",
                 toastId: "00001",
-                updateTo: "success",
-                autoClose: 5000,
               });
-             
- this.createCommunicationTrailOfferSheet();
+
+              this.createCommunicationTrailOfferSheet();
               this.createOfferSheet();
               // this.sendNotification();
             },
             (error) => {
+              this.loading = false;
+              // EventBus.emit("showToast", {
+              //   type: "update",
+              //   message: error,
+              //   toastId: "00001",
+              //   updateTo: "error",
+              //   autoClose: 5000,
+              // });
               EventBus.emit("showToast", {
-                type: "update",
-                message: error,
-                toastId: "00001",
-                updateTo: "error",
-                autoClose: 5000,
+                type: "error",
+                message: "Something went wrong while sending the email.",
+                toastId: "00004",
               });
               console.log("Error sending email:", error);
             }
@@ -693,24 +658,34 @@ export default {
         Service.sendEmail(
           options,
           (response) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: "Offer sheet  " + response.data.labelIds[0] + "!",
-              toastId: "00001",
-              updateTo: "success",
-              autoClose: 5000,
-            });
-  
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: "Offer sheet  " + response.data.labelIds[0] + "!",
+            //   toastId: "00001",
+            //   updateTo: "success",
+            //   autoClose: 5000,
+            // });
+              EventBus.emit("showToast", {
+            type: "success",
+            message:  "Offer sheet  " + response.data.labelIds[0] + "!",
+            toastId: "00001",
+          });
+
             this.createOfferSheet();
           },
           (error) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: error,
-              toastId: "00001",
-              updateTo: "error",
-              autoClose: 5000,
-            });
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: error,
+            //   toastId: "00001",
+            //   updateTo: "error",
+            //   autoClose: 5000,
+            // });
+             EventBus.emit("showToast", {
+            type: "error",
+            message: error,
+            toastId: "00004",
+          });
             console.log("Error creating event:", error);
           }
         );
@@ -741,7 +716,7 @@ export default {
         (res) => {
           // console.log("script excecuted>>>>>", res)
           this.currentGoogleForms = res;
-         
+
         },
         (error) => {
           console.log(error);
@@ -749,37 +724,43 @@ export default {
       );
     },
     manageGoogleForm() {
-      this.isShareOfferSheetOn=true;
+      this.loading = true;
+      this.isShareOfferSheetOn = true;
       console.log("offerSheetTemplates", this.currentGoogleForms);
+
+      const fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
       const exists = this.offerSheetTemplates.some(
         (template) => template.id === this.selectedTemplate
       );
-      if (exists) {
-          this.createGoogleForm();
-      
-        
+      const isFormExists = this.currentGoogleForms.some(
+        (form) => form.name == fileName
+      );
+      if (exists && !isFormExists) {
+        this.createGoogleForm(fileName);
+
+
       } else {
         this.currentGoogleFormId = this.selectedTemplate;
-       
-        
-        this.shareGoogleForm( ); 
-        
-        
+
+
+        this.shareGoogleForm();
+
+
       }
     },
 
     shareGoogleForm() {
       //  this.setBuyerEmail();
       // this.enableCreate = true;
-        const  {newTitle,copyFolderId} =this.setTitel();
-        console.log(copyFolderId);
+      const { newTitle, copyFolderId } = this.setTitel();
+      console.log(copyFolderId);
 
       if (this.buyerPrimaryEmail) {
-        EventBus.emit("showToast", {
-          type: "loading",
-          message: "Offer sheet is being shared...",
-          toastId: "00001",
-        });
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Offer sheet is being shared...",
+        //   toastId: "00001",
+        // });
         this.getEmailTempalteDetail(newTitle);
 
         // this.enableCreate = false;
@@ -838,15 +819,17 @@ export default {
 
           this.dialog = false;
           // this.enableCreate = false;
-           this.isShareOfferSheetOn=false;
-        
-this.searchGoogleForm();
+          this.isShareOfferSheetOn = false;
+          this.loading = false;
+
+          this.searchGoogleForm();
           console.log(response.data);
           this.$emit("get-offers");
           this.clearDoc();
         },
         (error) => {
           console.log(error);
+          this.loading = false;
           this.Alert.error(
             error.response
               ? error?.response?.data?.fault?.description
@@ -897,10 +880,10 @@ this.searchGoogleForm();
       //   return;
       // }
     },
-      formatLocalTime(utcTime) {
-    const date = new Date(utcTime);
-    return `${date.toLocaleDateString()} at ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-  },
+    formatLocalTime(utcTime) {
+      const date = new Date(utcTime);
+      return `${date.toLocaleDateString()} at ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    },
     getStaffList() {
       const options = {
         data: {},
@@ -922,8 +905,8 @@ this.searchGoogleForm();
           //       .map((email) => email.name);
           //   }
           // });
-          
-        
+
+
 
           this.currentUserEmails = this.getUserDetails.emails
             .filter((email) => email.type === "Primary")
@@ -931,9 +914,9 @@ this.searchGoogleForm();
           console.log(response.data);
           console.log(this.getUser);
           console.log(this.getUserDetails);
-          this.ccTo=[...this.currentUserEmails];
+          this.ccTo = [...this.currentUserEmails];
           this.ccTo.push(BIMSARA_EMAIL);
-          
+
         },
         (error) => {
           console.log(error);
@@ -954,8 +937,8 @@ this.searchGoogleForm();
         (response) => {
           this.emailBody = response.data.value.content;
           const buyerName =
-            this.buyer.salutation +" " + this.buyer.displayText.split("-")[0].trim();
-            console.log("buyerName",buyerName+",");
+            this.buyer.salutation + " " + this.buyer.displayText.split("-")[0].trim();
+          console.log("buyerName", buyerName + ",");
           if (this.emailBody) {
             this.emailBody = this.emailBody
               .replace("BuyerName", buyerName)
@@ -968,10 +951,12 @@ this.searchGoogleForm();
             this.sendEmail(title);
           } else {
             console.error("emailBodydata is undefined or null");
+            this.loading = false;
           }
         },
         (error) => {
           console.log("Error creating event:", error);
+          this.loading = false;
         }
       );
     },
@@ -993,35 +978,35 @@ this.searchGoogleForm();
     // },
 
     async fetchSignature() {
-  try {
-    const signature = await new Promise((resolve, reject) => {
-      Service.fetchSignature(
-        {},
-        (response) => {
-          const signatureText = response.data.sendAs[0].signature;
-          this.signature = signatureText;
-          resolve(signatureText);
-        },
-        (error) => {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: "Error fetching signature: " + error,
-            toastId: "00003",
-          });
-          console.error("Error fetching signature:", error);
-          reject(error);
-        }
-      );
-    });
+      try {
+        const signature = await new Promise((resolve, reject) => {
+          Service.fetchSignature(
+            {},
+            (response) => {
+              const signatureText = response.data.sendAs[0].signature;
+              this.signature = signatureText;
+              resolve(signatureText);
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Error fetching signature: " + error,
+                toastId: "00003",
+              });
+              console.error("Error fetching signature:", error);
+              reject(error);
+            }
+          );
+        });
 
-    // Optional: do something after it's loaded
-    console.log("Signature loaded:", signature);
-  } catch (error) {
-   console.error("Error fetching signature:", error);
-  }
-},
-   createCommunicationTrailOfferSheet() {
-        const time=Math.floor(new Date().getTime() / 1000);
+        // Optional: do something after it's loaded
+        console.log("Signature loaded:", signature);
+      } catch (error) {
+        console.error("Error fetching signature:", error);
+      }
+    },
+    createCommunicationTrailOfferSheet() {
+      const time = Math.floor(new Date().getTime() / 1000);
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
@@ -1035,7 +1020,7 @@ this.searchGoogleForm();
         },
       };
       console.log(options.data);
-      
+
 
       Service.createCommunicationTrail(
         options,
@@ -1056,17 +1041,17 @@ this.searchGoogleForm();
       );
     },
     getCommunicationTrailsCount() {
-    
-     this.$emit("get-Tratil-count");
-    
+
+      this.$emit("get-Tratil-count");
+
     },
-    
+
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
     },
 
- 
+
 
   },
 };
@@ -1075,8 +1060,9 @@ this.searchGoogleForm();
 .bold-label .v-label {
   font-weight: bold;
 }
-.label-bold{
-   font-weight: bold;
+
+.label-bold {
+  font-weight: bold;
 
 }
 </style>
