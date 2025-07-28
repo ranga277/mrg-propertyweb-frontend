@@ -29,7 +29,7 @@
       <v-col style="display: flex; flex-direction: column; gap: 10px">
         <div>Document Name</div>
         <v-text-field
-          placeholder="Document Type"
+          placeholder="Document Name"
           density="compact"
           variant="outlined"
           hide-details
@@ -217,7 +217,7 @@ LoadingComponent
       this.detailObj.attachedVideos = items;
     },
     addDocument() {
-      this.loading2=true;
+      
       if (this.documentName && this.description) this.createDocument(this.file);
       else this.Alert.error("Document name, description required!", true);
     },
@@ -301,6 +301,7 @@ LoadingComponent
       return CommonFunctions.getDocumentType(detailObj);
     },
     createDocument(file) {
+      this.loading2=true;
       this.setProcessing(true);
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
