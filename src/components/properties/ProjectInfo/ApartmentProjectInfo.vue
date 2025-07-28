@@ -923,6 +923,7 @@ export default {
       }
     },
     claculateAge(year) {
+      if (year === 0) return "---";
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;

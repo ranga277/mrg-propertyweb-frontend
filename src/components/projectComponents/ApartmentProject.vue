@@ -2120,7 +2120,7 @@ export default {
         noOfElevators: 0,
         features: [],
         deedStatus: null,
-        yearOfConstruction: null,
+        yearOfConstruction: 0,
       });
     },
     setNoOfTowers() {
