@@ -63,7 +63,7 @@
           <div>Contractor</div>
         </v-col>
         <v-col class="pa-0 text-value-style" cols="12" md="10">
-          : {{ dataObj.contractor ? dataObj.address : "---" }}
+          : {{ dataObj.contractor ? dataObj.contractor : "---" }}
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
