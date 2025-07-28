@@ -81,7 +81,9 @@
         >
           <v-btn
             @click="
-              showAddToCommunicationTrailDrawer =!showAddToCommunicationTrailDrawer , initializeGapi()
+              (showAddToCommunicationTrailDrawer =
+                !showAddToCommunicationTrailDrawer),
+                initializeGapi()
             "
             class="main-txt-color-class"
             variant="outlined"
@@ -1567,7 +1569,7 @@
               >
                 <v-col class="pa-0 pr-2" cols="4"> Ad Link </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
+                  <v-textarea
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.adLink"
@@ -1575,7 +1577,7 @@
                     density="compact"
                     :readonly="!isLatest || isCompletedPlan"
                   >
-                  </v-text-field>
+                  </v-textarea>
                 </v-col>
               </v-row>
               <v-row
@@ -6546,6 +6548,8 @@ export default {
       isCarriersChanged: false,
       onloadDatetimes: [],
       referenceNo: "",
+      adLinkChanged: false,
+      atCreatedPromotionObj: {},
     };
   },
   props: {
@@ -6765,12 +6769,12 @@ export default {
     // },
     promotionObj: function (val) {
       if (val && val == this.item.promotionId) {
-        this.promotionObj = this.item;
+        //this.promotionObj = this.item;
 
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         console.log("promotionObj:", this.promotionObj);
-        this.getPromotion();
+        //this.getPromotion();
         console.log("propertyProjectDetailObj:", this.propertyProjectDetailObj);
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
@@ -6782,6 +6786,11 @@ export default {
     "promotionObj.promotionType"(newVal) {
       this.promotionTypeChanged(newVal);
     },
+    // "promotionObj.adLink"(newVal) {
+    //   this.adLinkChanged = true;
+    //   console.log(newVal);
+
+    // },
     dates: {
       handler(newDates) {
         console.log("New dates", newDates);
@@ -6856,6 +6865,7 @@ export default {
     if (this.item.promotionId != 1) {
       console.log("CREATED:", this.item);
       await this.getPromotion();
+      this.atCreatedPromotionObj = this.promotionObj;
     }
     if (this.promotionObj.promotionType == "Paper Advertisement") {
       await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
@@ -7270,6 +7280,12 @@ export default {
 
           console.log("Converted adSchedule:", this.promotionObj.adSchedule);
         }
+        if (
+          this.promotionObj.adLink &&
+          this.promotionObj.adLink != this.item.adLink
+        ) {
+          this.adLinkChanged = true;
+        }
 
         // this.promotionObj.designCost = this.tempDesignCost.toLocaleString('en-US');
         // this.promotionObj.publisingCost = 0;
@@ -7284,6 +7300,9 @@ export default {
             console.log(response.data);
             this.Alert.success("Promotion updated!", true);
             this.$emit("updatePromotionsList", this.promotionObj.promotionId);
+            if (this.adLinkChanged == true) {
+              this.updateProperty();
+            }
             this.setProcessing(false);
 
             // this.deletedAttachments.forEach((element) => {
@@ -7333,11 +7352,25 @@ export default {
     //   },
     checkboxValueChanged(key, value, index) {
       console.log("checkboxValueChanged", key, value, index);
-      this.tempChecklistValues.push({
-        key: key,
-        value: value,
-        index: index,
-      });
+      console.log("atCreatedPromotionObj", this.atCreatedPromotionObj);
+
+      // Check the original value
+      const originalValue = this.atCreatedPromotionObj.checklist[key];
+      const currentValue = this.promotionObj.checklist[key];
+
+      console.log(`Original: ${originalValue}, Current: ${currentValue}`);
+
+      if (originalValue !== currentValue) {
+        this.tempChecklistValues.push({
+          key: key,
+          value: value,
+          index: index,
+        });
+        console.log("Value changed, added to tempChecklistValues");
+      } else {
+        console.log("No change detected, not adding");
+      }
+
       console.log("tempChecklistValues", this.tempChecklistValues);
     },
 
@@ -8038,6 +8071,7 @@ export default {
           console.log("Get Promotion:", res.data);
           this.promotionObj = res.data;
           this.prePromotionObj = res.data;
+          console.log("prePromotionObj", this.prePromotionObj);
           // this.promotionObj.publishDate =
           //   this.promotionObj.publishDate != 0
           //     ? new Date(this.promotionObj.publishDate * 1000)
@@ -10017,6 +10051,117 @@ export default {
         }
       );
     },
+    async updateProperty() {
+      await this.getProperty();
+      const platform = this.promotionObj.siteName
+        ? this.promotionObj.siteName
+        : this.promotionObj.platformName
+        ? this.promotionObj.platformName
+        : "";
+      const linkReferenceNo =
+        this.propertyDetailObj.propertyId +
+        "-Promo_Plan_" +
+        this.promotionPlanIndex +
+        "-" +
+        platform +
+        "(" +
+        this.promotionObj.promotionId +
+        ")";
+      this.newPropertyDetailObj.data.promotionItems.push({
+        name: linkReferenceNo,
+        description: this.promotionObj.adLink,
+      });
+      if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+      ) {
+        this.updateApartment(this.newPropertyDetailObj);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.updateHouse(this.newPropertyDetailObj);
+      } else if (
+        this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.updateLand(this.newPropertyDetailObj);
+      }
+      //here need to add update requests for types as well
+      this.setProcessing(false);
+    },
+    updateApartment(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateApartment(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.adLinkChanged = false;
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.adLinkChanged = false;
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateLand(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.adLinkChanged = false;
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
     convertToAdSchedule() {
       return this.dateTimes.map(({ date, time }) => {
         const iso = `${date}T${time}:00`;
@@ -10172,6 +10317,7 @@ export default {
     handLoading(value) {
       this.loading = value;
     },
+
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
     //     return this.isPromotionChanged;
