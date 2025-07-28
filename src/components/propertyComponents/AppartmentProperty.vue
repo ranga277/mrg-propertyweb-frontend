@@ -3808,11 +3808,12 @@ export default {
           //     : null;
           // this.requestObj.promotionalTargetBudgetFormatted =
           //   this.formatProperties(this.requestObj.promotionalTargetBudget);
-          // this.getProjectDetails(this.requestObj.projectId);
-          //this.setRentAndSell("Get", this.requestObj.rentOrSell);
-          // if (this.requestObj.sameAsOwner) {
-          //   this.setContactPerson(true);
-          // }
+
+          this.getProjectDetails(this.requestObj.projectId);
+          this.setRentAndSell("Get", this.requestObj.rentOrSell);
+          if (this.requestObj.sameAsOwner) {
+            this.setContactPerson(true);
+          }
           if (this.requestObj.propertyId) {
             this.splitId(this.requestObj.propertyId);
           }
@@ -5172,6 +5173,7 @@ export default {
       this.idValue = input;
     },
     claculateAge(year) {
+      if (year === 0) return "Not Specified";
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;

@@ -911,8 +911,7 @@ class Service {
         }, refreshInMs);
 
         console.log(
-          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${
-            this.tokenRefreshTimer
+          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer
           }`
         );
       }
@@ -1357,7 +1356,8 @@ class Service {
     };
   }
   searchGoogleForm(propertyObj, callback, errorCallback, retryCount = 0) {
-    console.log(propertyObj);
+    console.log("propertyObj", propertyObj);
+
 
     // Replace with your access token
     // const accessToken = gapi.auth.getToken()?.access_token;
@@ -1370,8 +1370,59 @@ class Service {
     // const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
     //   query
     // )}`;
-    const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
-    const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
+
+
+
+
+
+    let FOLDER_ID = "";
+    if (
+      propertyObj.propertyClass === PropertyTypeEnums.HOUSE &&
+      propertyObj.rentOrSell === "SELL"
+    ) {
+      FOLDER_ID = globals.HOUSE_SELL_FOLDER;
+
+
+    } else if (
+      propertyObj.propertyClass === PropertyTypeEnums.HOUSE &&
+      propertyObj.rentOrSell === "RENT"
+    ) {
+      FOLDER_ID = globals.HOUSE_RENT_FOLDER;
+
+    } else if (
+      propertyObj.propertyClass === PropertyTypeEnums.APARTMENT &&
+      propertyObj.rentOrSell === "RENT"
+    ) {
+      FOLDER_ID = globals.APARTMENT_RENT_FOLDER;
+
+    } else if (
+      propertyObj.propertyClass === PropertyTypeEnums.APARTMENT &&
+      propertyObj.rentOrSell === "SELL"
+    ) {
+      FOLDER_ID = globals.APARTMENT_SELL_FOLDER;
+
+    } else if (
+      propertyObj.propertyClass === PropertyTypeEnums.LAND &&
+      propertyObj.rentOrSell === "SELL"
+    ) {
+      FOLDER_ID = globals.LAND_SELL_FOLDER;
+
+
+
+    } else {
+      FOLDER_ID = globals.LAND_RENT_FOLDER;
+
+
+    }
+
+
+
+
+
+    // const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
+    const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form' and '${FOLDER_ID}' in parents and trashed = false`;
+    
+    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
 
 
     fetch(url, {
@@ -1598,7 +1649,7 @@ class Service {
     try {
       // 1. Get folder ID
       const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-      const folderUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+      const folderUrl = globals.GOOGLE_DRIVE_API_URL+ `/files?q=${encodeURIComponent(
         folderQuery
       )}&fields=files(id,name)`;
 
@@ -1624,7 +1675,7 @@ class Service {
 
       // 2. List files in folder
       const fileQuery = `'${folderId}' in parents and trashed = false`;
-      const fileUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(
+      const fileUrl = globals.GOOGLE_DRIVE_API_URL`/v3/files?q=${encodeURIComponent(
         fileQuery
       )}&fields=files(id,name,mimeType)`;
 
@@ -1649,7 +1700,7 @@ class Service {
 
       // 3. Fetch content (as Blob) for each file
       for (const file of fileData.files) {
-        const contentUrl = `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`;
+        const contentUrl = globals.GOOGLE_DRIVE_API_URL+`/files/${file.id}?alt=media`;
 
         const res = await fetch(contentUrl, {
           headers: { Authorization: `Bearer ${accessToken}` },

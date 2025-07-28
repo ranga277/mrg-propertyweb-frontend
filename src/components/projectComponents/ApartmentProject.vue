@@ -1882,7 +1882,7 @@ export default {
       featureExistsData: {},
       ExistingFeature: "",
       includedTowerBasedFacilities: false,
-      townsList: []
+      townsList: [],
     };
   },
   computed: {
@@ -1907,8 +1907,12 @@ export default {
       } else return "";
     },
     yearRule() {
-      return (v) =>
-        (v >= 1800 && v <= new Date().getFullYear()) || "Enter a valid year";
+      const currentYear = new Date().getFullYear();
+      return (v) => {
+        return v === 0 || (v >= 1800 && v <= currentYear)
+          ? true
+          : "Enter a valid year";
+      };
     },
   },
   props: {
@@ -2327,14 +2331,13 @@ export default {
         // console.log("------FEATURE EXISTS------");
         if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
           this.Alert.error("Already Existing in Towns !", true);
-        }
-        else {
+        } else {
           this.Alert.error(
-          "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
-          true
-        );
+            "Alredy Existing in " + this.getReadableFeatureKey(type) + " !",
+            true
+          );
         }
-        
+
         this.setProcessing(false);
       } else {
         // (this.requestObj.towers[this.selectedTowerIdx].features.length != 0) && (this.requestObj.towers[this.selectedTowerIdx].features.some(
@@ -2520,33 +2523,44 @@ export default {
       }
     },
     validateTowers() {
-      var valid = false;
-      if (this.requestObj.towers.length > 0) {
-        var isValid = true;
-        for (let index = 0; index < this.requestObj.towers.length; index++) {
-          const element = this.requestObj.towers[index];
-          if (
-            !element.noOfFloors > 0 ||
-            !element.name ||
-            !element.deedStatus ||
-            !element.yearOfConstruction ||
-            !(
-              element.yearOfConstruction >= 1800 &&
-              element.yearOfConstruction <= new Date().getFullYear()
-            )
-          ) {
-            isValid = false;
-          }
-        }
-        valid = isValid;
-      } else {
-        valid = true;
+      if (this.requestObj.towers.length === 0) {
+        return true; // No towers to validate
       }
-      return valid;
+
+      const currentYear = new Date().getFullYear();
+
+      for (const tower of this.requestObj.towers) {
+        const year = tower.yearOfConstruction;
+
+        const isYearValid = year === 0 || (year >= 1800 && year <= currentYear);
+
+        if (
+          !(tower.noOfFloors > 0) ||
+          !tower.name ||
+          !tower.deedStatus ||
+          !isYearValid
+        ) {
+          return false;
+        }
+      }
+
+      return true;
     },
     isYearValid(e) {
-      let char = String.fromCharCode(e.keyCode);
-      if (!/^[0-9]$/.test(char)) {
+      const char = String.fromCharCode(e.keyCode);
+
+      // Block non-digit keys
+      if (!/^\d$/.test(char)) {
+        e.preventDefault();
+        return;
+      }
+
+      // Prevent entering more than 4 digits
+      const input = e.target;
+      if (
+        input.value.length >= 4 &&
+        input.selectionStart === input.selectionEnd
+      ) {
         e.preventDefault();
       }
     },
