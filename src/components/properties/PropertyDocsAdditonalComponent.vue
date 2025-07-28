@@ -17,6 +17,15 @@
         ]) && hasEditPropertyAccess(propertyDetailObj)
       "
     >
+       <v-btn
+        @click="sendEmail=true"
+        class="main-btn-theme-class mr-2"
+        variant="outlined"
+        style="font-weight: 600; display: flex; background-color: white"
+      >
+        <v-icon class="mr-3">mdi-email</v-icon>
+        Send Email
+      </v-btn>
       <v-btn
         @click="openDrawerNavigation"
         class="main-btn-theme-class"
@@ -252,7 +261,82 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+      <v-dialog
+    :retain-focus="false"
+    v-model="sendEmail"
+    persistent
+    max-width="500"
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Send Email</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="clearDialogBox"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-4 pb-0">
+        <v-form ref="addItemRef">
+          <v-container>
+            <div>Email</div>
+            <v-text-field
+              class="custom-error-field"              
+              variant="outlined"
+              density="compact"
+              v-model="agentEmail"
+              placeholder="Enter name"
+              required
+              :rules="emailRules"
+            >
+            </v-text-field>
+          </v-container>
+          <v-container>
+  <v-checkbox
+   color="#B12721"
+    v-for="doc in this.items"
+    :key="doc.documentId"
+    :label="`${doc.name} - ${doc.description}`"
+    :value="doc"
+    v-model="selectedDocuments"
+    hide-details
+    density="compact"
+   
+  ></v-checkbox>
+</v-container>
+        </v-form>
+
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-5">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="clearDialogBox"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          :disabled="!selectedDocuments.length > 0 || !agentEmail || !emailRules.every(rule => rule(agentEmail) === true)"
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="saveChangesEmail"
+          
+        >
+          Send
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   </div>
+     <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading2" />
 </template>
 
 <script>
@@ -266,7 +350,7 @@ import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import { mapGetters } from "vuex";
 import { UserRoleEnums } from "@/commons/enums";
-
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 export default {
   data() {
     return {
@@ -277,7 +361,16 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
       loading: false,
+      loading2: false,
+      sendEmail:false,
+      agentEmail:'',
       items: [],
+      primaryTo:[],
+      selectedDocuments:[],
+      emailRules: [
+      v => !!v || '*Required',
+      v => /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(v) || 'Please enter a valid email'
+    ],
       propertyDocsTableHeaders: [
         {
           title: "",
@@ -285,7 +378,7 @@ export default {
           width: "5px",
         },
         {
-          title: "Type",
+          title: "Name",
           key: "name",
         },
         {
@@ -330,6 +423,7 @@ export default {
   components: {
     PdfViewerDialog,
     ImageViewerDialog,
+    LoadingComponent,
   },
   props: {
     activeTab: String,
@@ -404,6 +498,7 @@ export default {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
     viewDocument(item) {
+      console.log(item);
       this.viewItem = item;
       if (item.mediaType == "image") {
         this.showImageDialog = true;
@@ -717,7 +812,185 @@ export default {
       this.items = tempArr;
       this.loading = false;
     },
+   
+
+
+     async saveChangesEmail() {
+      this.loading2=true;
+      this.primaryTo.push(this.agentEmail);
+      console.log(
+        "login user Email",
+        sessionStorage.getItem("userEmail")
+      );
+
+      this.userEmail = sessionStorage.getItem("userEmail")
+        ? sessionStorage.getItem("userEmail")
+        : null;
+
+      if (this.userEmail) {
+
+        this.emailSubject = `${this.propertyDetailObj.propertyId} Documents`;
+
+   
+            this.emailTempalteDetailBody = `
+              <p>Dear Agent,</p>
+              <p>Please find the selected attachments below.</p>          
+
+           
+              <p>Regards,<br/>${this.getUser.username}</p>
+              `;
+       
+
+        
+
+        const boundary = "boundary_string";
+        const email = [
+          "To: " + this.primaryTo.join(", "),
+          "From:" + this.userEmail,
+          //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Subject:" + this.emailSubject,
+          "MIME-Version: 1.0",
+          // "Content-Type: text/html; charset=UTF-8",
+          "Content-Type: multipart/mixed; boundary=" + boundary,
+          "",
+          "--" + boundary,
+          "Content-Type: text/html; charset=UTF-8",
+          "",
+          this.emailTempalteDetailBody,
+        ];
+
+        //ad content attachments attach
+        if (this.selectedDocuments.length > 0) {
+          for (let i = 0; i < this.selectedDocuments.length; i++) {
+            const attachment = this.selectedDocuments[i];
+            try {
+              const response = await fetch(attachment.documentUrlOriginal);
+              const blob = await response.blob();
+
+              // Get extension from MIME type, fallback to 'jpg'
+              const ext = blob.type.split("/")[1] || "pdf";
+              const filename = `${attachment.name}.${ext}`;
+  
+
+              const base64Content = await this.blobToBase64(blob);
+
+              email.push(
+                "--" + boundary,
+                `Content-Type: ${blob.type}; name="${filename}"`,
+                "Content-Transfer-Encoding: base64",
+                `Content-Disposition: attachment; filename="${filename}"`,
+                "",
+                base64Content
+              );
+            } catch (error) {
+                this.loading2=false;
+              console.error("Error fetching or converting file:", error);
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Failed to process attachments.",
+                toastId: "00004",
+              });
+              return;
+            }
+          }
+        }
+
+ 
+        // Join the email parts into a single string
+        email.push("--" + boundary + "--");
+        const emailString = email.join("\n");
+        console.log(emailString);
+
+        // Encode email in Base64 URL-safe format
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+
+        const options = {
+          data: JSON.stringify({
+            raw: base64EncodedEmail,
+          }),
+        };
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Sending email...",
+        //   toastId: "00001",
+        // });
+
+        Service.sendEmail(
+          options,
+          (response) => {
+             this.loading2=false;
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: "Email sent! " + response.data.labelIds[0],
+            //   toastId: "00001",
+            //   updateTo: "success",
+            //   autoClose: 5000,
+            // });
+             EventBus.emit("showToast", {
+            type: "success",
+            message: "Email sent!",
+            toastId: response.data.labelIds[0],
+          });
+            this.emailTempalteDetailBody = "";         
+            this.primaryTo = [];     
+      
+            this.sendEmail = false;
+            this.agentEmail = "";
+            this.selectedDocuments=[];
+
+          },
+          (error) => {
+             this.loading2=false;
+                EventBus.emit("showToast", {
+                type: "error",
+                message: error,
+                toastId: "00004",
+              });
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: error,
+            //   toastId: "00001",
+            //   updateTo: "error",
+            //   autoClose: 5000,
+            // });
+            console.log("Error creating event:", error);
+          }
+        );
+      } else {
+         this.loading2=false;
+        EventBus.emit("alertt", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+      }
+    },
+    blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      // remove `data:*/*;base64,` header
+      const base64 = reader.result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+},
+clearDialogBox(){
+   this.sendEmail=false;
+  this.agentEmail='';
+  this.selectedDocuments=[];
+ 
+
+},
   },
+ 
 };
 </script>
 
