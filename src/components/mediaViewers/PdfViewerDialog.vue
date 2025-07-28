@@ -20,6 +20,17 @@
         class="ma-0"
       >
         <v-card-title style="font-weight: bold">{{ title }}</v-card-title>
+        
+        <v-btn @click="printIframe"
+         class="main-btn-theme-class"
+        variant="outlined"
+        style="font-weight: 600; display: flex; background-color: white"
+        >
+          <v-icon class="mr-3"> mdi-printer </v-icon>
+          Print</v-btn>
+
+
+
         <v-spacer></v-spacer>
         <v-icon style="color: #0b2f74" @click="closeDialog">mdi-close</v-icon>
       </v-row>
@@ -36,6 +47,16 @@
       </div>
     </v-card>
   </v-dialog>
+  
+
+<iframe
+  v-if="srcUrl2"
+  :src="srcUrl2"
+  ref="pdfFrame"
+  
+  style="position: absolute; width: 0; height: 0; border: none; "
+/>
+
 </template>
 
 <script>
@@ -47,6 +68,7 @@ export default {
     return {
       dialog: false,
       srcUrl: "",
+      srcUrl2:""
     };
   },
   watch: {
@@ -92,6 +114,7 @@ export default {
             const blob = new Blob([res.data], {
               type: "application/pdf",
             });
+            this.srcUrl2=URL.createObjectURL(blob);
             const base64Data = await this.convertBlobToBase64(blob);
             this.srcUrl = base64Data;
           }
@@ -116,7 +139,44 @@ export default {
       this.dialog = false;
       this.srcUrl = "";
     },
-  },
+
+  printIframe() {
+  const frame = this.$refs.pdfFrame;
+  if (!frame) return;
+
+  const tryPrint = () => {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } catch (e) {
+      console.error('Printing failed:', e);
+    }
+  };
+
+  // Print immediately if iframe already loaded
+  if (frame.contentDocument?.readyState === 'complete') {
+    tryPrint();
+  } else {
+    // Only add the listener once
+    const onLoadHandler = () => {
+      tryPrint();
+      frame.removeEventListener('load', onLoadHandler); // remove after use
+    };
+    frame.addEventListener('load', onLoadHandler);
+  }
+}
+
+  //  printPdf() {
+  //   if (!this.srcUrl) return;
+  //   const printWindow = window.open(this.viewItem.documentUrlOriginal, '_blank');
+  //   printWindow.focus();
+  //   // Wait for the PDF to load, then print
+  //   printWindow.onload = function () {
+  //     printWindow.print();
+  //   };
+  // },
+}
+
 };
 </script>
 
