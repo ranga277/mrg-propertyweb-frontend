@@ -6019,7 +6019,7 @@
           @click="saveChangesEmail"
           :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn"
         >
-          Add
+          Send
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -10344,20 +10344,7 @@ export default {
     handLoading(value) {
       this.loading = value;
     },
-
-    // getIsPromotionChanged() {
-    //   if (this.isUnsavedPromotion) {
-    //     return this.isPromotionChanged;
-    //   } else {
-    //     return false;
-    //   }
-    // },
-
-    // isValidEmail(email) {
-    //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    // },
-  },
-   async fetchSignature() {
+     async fetchSignature() {
       try {
         const signature = await new Promise((resolve, reject) => {
           Service.fetchSignature(
@@ -10385,6 +10372,20 @@ export default {
         console.error("Error fetching signature:", error);
       }
     },
+
+    // getIsPromotionChanged() {
+    //   if (this.isUnsavedPromotion) {
+    //     return this.isPromotionChanged;
+    //   } else {
+    //     return false;
+    //   }
+    // },
+
+    // isValidEmail(email) {
+    //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    // },
+  },
+  
 };
 </script>
 
