@@ -5173,7 +5173,7 @@ export default {
       this.idValue = input;
     },
     claculateAge(year) {
-      if (year === 0) return "Not Specified";
+      if (year === 0) return "---";
       if (!year) return null;
       const currentDate = new Date();
       var diffYears = currentDate.getFullYear() - year;

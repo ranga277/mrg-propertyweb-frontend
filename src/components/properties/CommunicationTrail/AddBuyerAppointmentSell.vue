@@ -173,6 +173,92 @@
             </v-btn>
           </div>
         </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>8. Final Arrangements</div>
+
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.FINAL_ARRANGEMENTS)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>9. Post Transaction Followup</div>
+
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(entryPopupTypesEnums.POST_TRANSACTION_FOLLWUP)
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>10. Removing Advertisements</div>
+
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(entryPopupTypesEnums.REMOVING_ADVERTISEMENTS)
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>11. Broker Fee Settlement</div>
+
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="
+                showEntryPopup(entryPopupTypesEnums.BROKER_FEE_SETTLEMENT)
+              "
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
       </v-container>
     </v-row>
     <v-dialog
@@ -2185,8 +2271,14 @@
       <v-card>
         <v-card-title class="text-h5">
           <v-col>
-            <v-row style="display: flex; justify-content: space-between;">
-              <div style="display: flex;white-space: normal; word-break: break-word;">
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
                 5. Receiving Feedback of Title from the Notary/Lending
                 Institution (list of possible issues)
               </div>
@@ -2208,6 +2300,192 @@
             :sellerId="propertyDetailObj.sellerId"
             @close-panel="closePanal"
             ref="receivingFeedbackRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
+      v-model="showFinalArrangementPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                8. Transaction Finalisation
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(entryPopupTypesEnums.FINAL_ARRANGEMENTS)
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <FinalArrangement
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="showFinalArrangementPopup = false"
+            ref="finalArrangementRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
+      v-model="showPostTransactionFlollowUpPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                9. Post Transaction Followup
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.POST_TRANSACTION_FOLLWUP
+                  )
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <PostTransactionFlollowUp
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="showPostTransactionFlollowUpPopup = false"
+            ref="postTransactionFlollowUpRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
+      v-model="showRemovingAdvertisementPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                10. Removing Advertisements
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.REMOVING_ADVERTISEMENTS
+                  )
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <RemovingAdvertisement
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="showRemovingAdvertisementPopup = false"
+            ref="removingAdvertisementRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
+      v-model="showBrokerFeeSettlementPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                11. Broker Fee Settlement
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.BROKER_FEE_SETTLEMENT
+                  )
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <BrokerFeeSettlement
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="showBrokerFeeSettlementPopup = false"
+            ref="brokerFeeSettlementRef"
             @data-loaded="setTempEntryObject"
           />
         </v-card-text>
@@ -2257,6 +2535,10 @@ import AppointmentOfAttorneys from "./SellWorkflowComponents/AppointmentOfAttorn
 import DocumentsPopup from "./SellWorkflowComponents/DocumentsPopup.vue";
 import TitleSearch from "./SellWorkflowComponents/TitleSearch.vue";
 import ReceivingFeedback from "./SellWorkflowComponents/ReceivingFeedback.vue";
+import FinalArrangement from "./SellWorkflowComponents/FinalArrangement.vue";
+import PostTransactionFlollowUp from "./SellWorkflowComponents/PostTransactionFlollowUp.vue";
+import RemovingAdvertisement from "./SellWorkflowComponents/RemovingAdvertisement.vue";
+import BrokerFeeSettlement from "./SellWorkflowComponents/BrokerFeeSettlement.vue";
 // import InventoryCreatePopup from "./popups/InventoryCreatePopup.vue";
 // import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 // import complianceChecklist from "./complianceChecklist.vue";
@@ -2286,6 +2568,11 @@ export default {
     DocumentsPopup,
     TitleSearch,
     ReceivingFeedback,
+    FinalArrangement,
+    PostTransactionFlollowUp,
+    RemovingAdvertisement,
+    BrokerFeeSettlement,
+
     // InventoryCreatePopup,
     AddOffer,
     // InventoryViewPopup,
@@ -2459,6 +2746,10 @@ export default {
       showDocumentsPopup: false,
       showTitleSearchPopup: false,
       showReceivingFeedbackPopup: false,
+      showFinalArrangementPopup: false,
+      showPostTransactionFlollowUpPopup: false,
+      showRemovingAdvertisementPopup: false,
+      showBrokerFeeSettlementPopup: false,
 
       showCloseConfirmationPopup: false,
 
@@ -2470,6 +2761,10 @@ export default {
         DOCUMENTS_POPUP: "DOCUMENTS_POPUP",
         TITLE_SEARCH: "TITLE_SEARCH",
         RECEIVING_FEEDBACK: "RECEIVING_FEEDBACK",
+        FINAL_ARRANGEMENTS: "FINAL_ARRANGEMENTS",
+        POST_TRANSACTION_FOLLWUP: "POST_TRANSACTION_FOLLWUP",
+        REMOVING_ADVERTISEMENTS: "REMOVING_ADVERTISEMENTS",
+        BROKER_FEE_SETTLEMENT: "BROKER_FEE_SETTLEMENT",
       }),
 
       currentPopupType: null,
@@ -4010,6 +4305,18 @@ Buyer's Remarks:
         case this.entryPopupTypesEnums.RECEIVING_FEEDBACK:
           this.showReceivingFeedbackPopup = true;
           break;
+        case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
+          this.showFinalArrangementPopup = true;
+          break;
+        case this.entryPopupTypesEnums.POST_TRANSACTION_FOLLWUP:
+          this.showPostTransactionFlollowUpPopup = true;
+          break;
+        case this.entryPopupTypesEnums.REMOVING_ADVERTISEMENTS:
+          this.showRemovingAdvertisementPopup = true;
+          break;
+        case this.entryPopupTypesEnums.BROKER_FEE_SETTLEMENT:
+          this.showBrokerFeeSettlementPopup = true;
+          break;
         default:
           break;
       }
@@ -4115,6 +4422,58 @@ Buyer's Remarks:
             this.showCloseConfirmationPopup = true;
           }
           break;
+        case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.finalArrangementRef.dataObj)
+          ) {
+            this.showFinalArrangementPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+        case this.entryPopupTypesEnums.POST_TRANSACTION_FOLLWUP:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.postTransactionFlollowUpRef.dataObj)
+          ) {
+            this.showPostTransactionFlollowUpPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+        case this.entryPopupTypesEnums.REMOVING_ADVERTISEMENTS:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.removingAdvertisementRef.dataObj)
+          ) {
+            this.showRemovingAdvertisementPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+        case this.entryPopupTypesEnums.BROKER_FEE_SETTLEMENT:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.brokerFeeSettlementRef.dataObj)
+          ) {
+            this.showBrokerFeeSettlementPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
         default:
           break;
       }
@@ -4150,6 +4509,18 @@ Buyer's Remarks:
           break;
         case this.entryPopupTypesEnums.RECEIVING_FEEDBACK:
           this.showReceivingFeedbackPopup = false;
+          break;
+        case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
+          this.showFinalArrangementPopup = false;
+          break;
+        case this.entryPopupTypesEnums.POST_TRANSACTION_FOLLWUP:
+          this.showPostTransactionFlollowUpPopup = false;
+          break;
+        case this.entryPopupTypesEnums.REMOVING_ADVERTISEMENTS:
+          this.showRemovingAdvertisementPopup = false;
+          break;
+        case this.entryPopupTypesEnums.BROKER_FEE_SETTLEMENT:
+          this.showRemovingAdvertisementPopup = false;
           break;
         default:
           break;
@@ -4194,12 +4565,10 @@ Buyer's Remarks:
     setTempEntryObject(value) {
       console.log("setTempEntryObject", value);
       this.tempEntryObject = JSON.parse(JSON.stringify(value));
-     
     },
-      getCommunicationTrailsCount(){
-   
-       this.$emit("get-Tratil-count");
-      },
+    getCommunicationTrailsCount() {
+      this.$emit("get-Tratil-count");
+    },
   },
 };
 </script>

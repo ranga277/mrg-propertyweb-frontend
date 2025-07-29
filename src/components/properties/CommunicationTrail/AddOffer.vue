@@ -48,7 +48,7 @@
 
                 <v-radio-group v-model="selectedTemplate" color="red-darken-3"
                   style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px;">
-                  <strong>Created Offer Sheets</strong>
+                  <strong>Offer Sheets</strong>
                   <!-- {{ currentGoogleForms }} -->
                   <div class="d-flex justify-center align-center" v-for="(form, index) in currentGoogleForms"
                     :key="index">
