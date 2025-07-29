@@ -798,6 +798,7 @@
           :activeTab="activeSubTab"
           :tabType="tabType"
           :propertyDetailObj="propertyDetailObj"
+          @logged-in="handleGoogleLogin"
         />
         <PropertyStateChangeComponent
           :activeTab="activeTab"
