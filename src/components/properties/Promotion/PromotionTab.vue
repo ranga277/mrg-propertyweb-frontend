@@ -6019,7 +6019,7 @@
           @click="saveChangesEmail"
           :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn"
         >
-          Add
+          Send
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -6550,6 +6550,7 @@ export default {
       referenceNo: "",
       adLinkChanged: false,
       atCreatedPromotionObj: {},
+      signature:""
     };
   },
   props: {
@@ -9307,6 +9308,9 @@ export default {
       console.log("login user Email2  to promotion", this.userEmail);
 
       if (this.userEmail) {
+        if(!this.signature){
+          await this.fetchSignature();
+        }
         var formattedDateTimes = [];
         this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
@@ -9331,7 +9335,7 @@ export default {
 
               <p>Please proceed with the publication process.</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
+              <p>Regards,<br/>${this.signature}</p>
               `;
             break;
 
@@ -9350,7 +9354,7 @@ export default {
               <p>Please proceed with the publication process.</p>
               <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
+              <p>Regards,<br/>${this.signature}</p>
             `;
             break;
 
@@ -9374,7 +9378,7 @@ export default {
     <p>Please proceed with the publication process.</p>
     <p><strong>Heading:</strong> ${this.promotionObj.adContent.heading}</p>
     <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-    <p>Regards,<br/>${this.getUser.username}</p>
+    <p>Regards,<br/>${this.signature}</p>
   `;
             break;
           }
@@ -9451,7 +9455,7 @@ export default {
 
     <p>Please proceed with the posting process.</p>
     <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-    <p>Regards,<br/>${this.getUser.username}</p>
+    <p>Regards,<br/>${this.signature}</p>
   `;
             break;
           }
@@ -9482,7 +9486,7 @@ export default {
 
               <p>Please proceed with the process.</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
+              <p>Regards,<br/>${this.signature}</p>
               `;
             break;
 
@@ -9499,7 +9503,7 @@ export default {
               </ul>
               <p>Please proceed with the process.</p>
               <p><strong>Ad Content:</strong> ${this.promotionObj.adContent.text}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>
+              <p>Regards,<br/>${this.signature}</p>
               `;
             break;
         }
@@ -10340,6 +10344,34 @@ export default {
     handLoading(value) {
       this.loading = value;
     },
+     async fetchSignature() {
+      try {
+        const signature = await new Promise((resolve, reject) => {
+          Service.fetchSignature(
+            {},
+            (response) => {
+              const signatureText = response.data.sendAs[0].signature;
+              this.signature = signatureText;
+              resolve(signatureText);
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Error fetching signature: " + error,
+                toastId: "00003",
+              });
+              console.error("Error fetching signature:", error);
+              reject(error);
+            }
+          );
+        });
+
+        // Optional: do something after it's loaded
+        console.log("Signature loaded:", signature);
+      } catch (error) {
+        console.error("Error fetching signature:", error);
+      }
+    },
 
     // getIsPromotionChanged() {
     //   if (this.isUnsavedPromotion) {
@@ -10353,6 +10385,7 @@ export default {
     //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     // },
   },
+  
 };
 </script>
 
