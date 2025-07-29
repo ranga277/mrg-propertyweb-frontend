@@ -3226,8 +3226,9 @@ export default {
               sharedWithTenant: response.data.data.sharedWithTenant,
               tenantAgreed: response.data.data.tenantAgreed,
             };
+            
             this.openLeaseAgreement = null;
-
+            this.manageCommunicationTrailLegalAgreementOptions();
             if (
               this.tempEntryObject !== null &&
               this.currentPopupType ==
@@ -4235,6 +4236,110 @@ Tenant's Remarks:
         this.createCommunicationTrailOfferUpdate(type, comment, time);
 
       }
+    },
+
+     manageCommunicationTrailLegalAgreementOptions(){
+         const type = "Lease Agreement"
+      const time = Math.floor(new Date().getTime() / 1000);
+      let comment="";
+  
+      if(this.legalAgreementObject.preparedBy!=this.tempEntryObject.preparedBy){
+        if(this.legalAgreementObject.preparedBy==='Panel Notary'){
+          comment="Prepared by Updated: Panel Notary "
+           if(this.legalAgreementObject.panelNotaryName!=this.tempEntryObject.panelNotaryName){
+            comment += "\nPanel Notary Name: " + this.legalAgreementObject.panelNotaryName;
+
+          }
+        
+
+        }else{
+           comment="Prepared by Updated: Landlord Notary "
+        }
+         
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
+      
+
+      }
+        if(this.legalAgreementObject.sharedWithLandlord!=this.tempEntryObject.sharedWithLandlord){
+
+          let sharedWithLandlord= this.legalAgreementObject.sharedWithLandlord ? "YES" : "NO";
+           let tempSharedWithLandlord= this.tempEntryObject.sharedWithLandlord ? "YES" : "NO"
+
+           comment="Shared With Landlord Updated: " + tempSharedWithLandlord +" -> " + sharedWithLandlord;
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
+
+      }
+        if(this.legalAgreementObject.landLordAgreed!=this.tempEntryObject.landLordAgreed){
+          
+          let landLordAgreed= this.legalAgreementObject.landLordAgreed ? "YES" : "NO";
+           let templandLordAgreed= this.tempEntryObject.landLordAgreed ? "YES" : "NO"
+
+           comment="LandLord Agreed Updated: " + templandLordAgreed +" -> " + landLordAgreed;
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
+      
+
+      }
+        if(this.legalAgreementObject.sharedWithTenant!=this.tempEntryObject.sharedWithTenant){
+         let sharedWithTenant= this.legalAgreementObject.sharedWithTenant ? "YES" : "NO";
+           let tempsharedWithTenant= this.tempEntryObject.sharedWithTenant ? "YES" : "NO"
+
+           comment="Shared With Tenant Updated: " + sharedWithTenant +" -> " + tempsharedWithTenant;
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
+
+      }
+        if(this.legalAgreementObject.tenantAgreed!=this.tempEntryObject.tenantAgreed){
+         let tenantAgreed= this.legalAgreementObject.tenantAgreed ? "YES" : "NO";
+           let temptenantAgreed =this.tempEntryObject.tenantAgreed ? "YES" : "NO"
+
+           comment="Tenant Agreed Updated: " + temptenantAgreed  +" -> " + tenantAgreed;
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
+
+      }
+     
+      
+
+    },
+    createCommunicationTrailLegalAgreementOptions(type, comment, time){
+
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: type,
+          // ownerId: this.selectedBuyer.buyerId,
+          ownerName: "Lease Agreement UPDATED",
+          action: "Lease Agreement UPDATED",
+          comment: comment,
+          actionAt: time,
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.setProcessing(false);
+          EventBus.emit("offer-sheet-negotiate-terms-updated");
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.setProcessing(false);
+        }
+      );
+      
+
     },
     createCommunicationTrailOfferUpdate(type, comment, time) {
 
