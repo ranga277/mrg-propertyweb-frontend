@@ -4,7 +4,7 @@
     max-width="47vw"
     persistent
     min-height="80vh"
-    min-width="47vw"
+    min-width="52vw"
   >
     <v-card height="80vh" class="pa-3">
       <v-card-title primary-title>
@@ -206,7 +206,8 @@ export default {
 
     saveEditor() {
       // this.$emit("save", this.editor, this.$refs.qeditor.getText());
-      this.$emit("save", this.editorHtml, this.editorText);
+      console.log(this.editorHtml);
+      // this.$emit("save", this.editorHtml, this.editorText);
       this.close();
     },
 

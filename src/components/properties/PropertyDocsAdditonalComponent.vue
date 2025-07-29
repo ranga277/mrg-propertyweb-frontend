@@ -18,7 +18,7 @@
       "
     >
        <v-btn
-        @click="sendEmail=true"
+        @click="openSelectDocument"
         class="main-btn-theme-class mr-2"
         variant="outlined"
         style="font-weight: 600; display: flex; background-color: white"
@@ -277,7 +277,8 @@
       <v-card-text class="mt-4 pb-0">
         <v-form ref="addItemRef">
         
-          <v-container>
+<v-container>
+    
   <v-checkbox
    color="#B12721"
     v-for="doc in this.items"
@@ -316,7 +317,7 @@
           @click="loadRichText"
           
         >
-          Send
+          OK
         </v-btn>
       </v-card-actions>
     </v-card>
@@ -326,24 +327,27 @@
     :retain-focus="false"
     v-model="showRichTextEditorPopupEdit"
     persistent
-    max-width="1000"
+     max-width="100vw"
+    min-height="80vh"
+    min-width="52vw"
        
   >
     <v-card>
+      
       <v-toolbar color="primaryColor" density="compact" :flat="true">
         <v-toolbar-title>Send Email</v-toolbar-title>
         <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="showRichTextEditorPopupEdit=false"></v-btn>
+        <v-btn icon="mdi-close" @click="clearTextEditorPopupEdit"></v-btn>
         <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
       </v-toolbar>
-      <v-card-text class="mt-n6 pb-0">
+      <v-card-text >
 
-
+ <v-container style="max-height: 450px; overflow-y: auto;" class="mt-n4 pb-0">
           <v-row class="rowContainerWrapper ma-0 pa-0">
       <v-col>  
 
 
-        <v-row no-gutters class="ma-0 pa-0 mt-1">
+        <v-row no-gutters class="ma-0 pa-0 mt-0">
           <v-col cols="12" md="12">
             <v-row no-gutters>
               <v-col md="1">
@@ -476,7 +480,7 @@
           
            
 
-     
+     </v-container>
 
       </v-card-text>
 
@@ -487,19 +491,20 @@
           class="px-4"
           variant="outlined"
           rounded
-          @click="clearDialogBox"
+          @click="clearTextEditorPopupEdit"
         >
           Cancel
         </v-btn>
         <v-spacer></v-spacer>
+       
         <v-btn
-          :disabled="!selectedDocuments.length > 0  "
+         :disabled="!selectedDocuments.length > 0 || !primaryTo.length > 0  "          
           color="#B12721"
           class="px-4"
           width="200px"
           variant="flat"
           rounded
-          @click="loadRichText"
+          @click="saveChangesEmail"
           
         >
           Send
@@ -597,6 +602,8 @@ export default {
       selectedItems:"",
       showRichTextEditorPopupEdit:false,
       editorHtml:"",
+      editorText :"",
+      emailSubject:"",
     };
   },
   created() {},
@@ -655,12 +662,43 @@ export default {
     );
     EventBus.off("property-status-change-emitted", this.statusChanged);
   },
+
   computed: {
-    ...mapGetters(["getUser", "getUserDetails"]),
+        ...mapGetters(["getUser", "getUserDetails"]),
+    // show: {
+    //   get() {
+    //     return this.$attrs.modelValue;
+    //   },
+    //   set(value) {
+    //     this.$emit("update:modelValue", value);
+    //   },
+    // },
   },
 
   methods: {
     ...mapActions(["setProcessing"]),
+       initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+        console.log("User is already signed in");
+        return this.getCalendarsList();
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => {
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      }
+
+   
+    },
     hasEditPropertyAccess(propertyDetailObj) {
       if (
         Object.keys(propertyDetailObj).length > 0 &&
@@ -971,6 +1009,7 @@ export default {
       element = {};
     },
     openDrawerNavigation() {
+      
       var obj = JSON.parse(JSON.stringify(this.detailObj));
       EventBus.emit("open-drawer-new-document-upload", obj);
     },
@@ -1006,13 +1045,28 @@ export default {
       this.loading = false;
     },
    loadRichText(){
-    this.showRichTextEditorPopupEdit=true;
+    
+    const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+      if (!loggedIn) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+        this.initializeGapi();
+      } else {
+
+        this.showRichTextEditorPopupEdit=true;
+    this.sendEmail=false;
+      }
+
+    
    },
 
 
      async saveChangesEmail() {
       this.loading2=true;
-      this.primaryTo.push(this.agentEmail);
+      // this.primaryTo.push(this.agentEmail);
       console.log(
         "login user Email",
         sessionStorage.getItem("userEmail")
@@ -1022,19 +1076,21 @@ export default {
         ? sessionStorage.getItem("userEmail")
         : null;
 
+       
+
       if (this.userEmail) {
 
-        this.emailSubject = `${this.propertyDetailObj.propertyId} Documents`;
-
+    
    
-            this.emailTempalteDetailBody = `
-              <p>Dear Agent,</p>
-              <p>Please find the selected attachments below.</p>          
+            // this.emailTempalteDetailBody = `
+            //   <p>Dear Agent,</p>
+            //   <p>Please find the selected attachments below.</p>          
 
            
-              <p>Regards,<br/>${this.getUser.username}</p>
-              `;
-       
+            //   <p>Regards,<br/>${this.getUser.username}</p>
+            //   `;
+                 this.emailTempalteDetailBody = this.editorHtml+`<p>Regards,<br/>${this.getUser.username}</p>`;
+       console.log(this.emailTempalteDetailBody )
 
         
 
@@ -1042,7 +1098,7 @@ export default {
         const email = [
           "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
-          //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Cc:" + this.ccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
           // "Content-Type: text/html; charset=UTF-8",
@@ -1053,7 +1109,7 @@ export default {
           "",
           this.emailTempalteDetailBody,
         ];
-
+console.log(email )
         //ad content attachments attach
         if (this.selectedDocuments.length > 0) {
           for (let i = 0; i < this.selectedDocuments.length; i++) {
@@ -1132,11 +1188,12 @@ export default {
             toastId: response.data.labelIds[0],
           });
             this.emailTempalteDetailBody = "";         
-            this.primaryTo = [];     
+          
       
             this.sendEmail = false;
-            this.agentEmail = "";
-            this.selectedDocuments=[];
+          
+            
+            this.clearTextEditorPopupEdit();
 
           },
           (error) => {
@@ -1187,7 +1244,34 @@ clearDialogBox(){
  removeFile(index) {
       this.selectedDocuments.splice(index, 1);
     },
+     sendEmailtest(){
+    console.log(this.editorText );
+     console.log(this.editorHtml);
   },
+    openSelectDocument(){
+    const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+      if (!loggedIn) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+        this.initializeGapi();
+      }
+      this.sendEmail=true;
+  },
+  clearTextEditorPopupEdit(){
+  this.showRichTextEditorPopupEdit=false;
+  this.primaryTo=[],
+  this.ccTo=[],
+  this.editorText='',
+  this.editorHtml=''
+  this.selectedDocuments=[];
+
+  }
+  },
+
+ 
  
 };
 </script>

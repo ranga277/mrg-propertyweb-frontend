@@ -1265,13 +1265,13 @@ export default {
   border: 1px solid #e5e7eb;
   border-top: none;
   padding: 5px;
-  min-height: 500px;
+  min-height: 370px;
   background: white;
   border-radius: 0 0 12px 12px;
   line-height: 1.6;
   position: relative; /* FIXED: Added for proper z-index stacking */
   z-index: 0 !important;
-  max-height: 500px;
+  max-height: 370px;
   overflow-y: auto;
 }
 
