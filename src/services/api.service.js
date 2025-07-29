@@ -1577,8 +1577,7 @@ class Service {
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
 
-    const url =
-      globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
+    const url =globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(query)}`;
 
     fetch(url, {
       method: "GET",
@@ -1649,7 +1648,7 @@ class Service {
     try {
       // 1. Get folder ID
       const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-      const folderUrl = globals.GOOGLE_DRIVE_API_URL+ `/files?q=${encodeURIComponent(
+      const folderUrl =globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
         folderQuery
       )}&fields=files(id,name)`;
 
@@ -1675,7 +1674,7 @@ class Service {
 
       // 2. List files in folder
       const fileQuery = `'${folderId}' in parents and trashed = false`;
-      const fileUrl = globals.GOOGLE_DRIVE_API_URL`/v3/files?q=${encodeURIComponent(
+      const fileUrl = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
         fileQuery
       )}&fields=files(id,name,mimeType)`;
 
