@@ -24,7 +24,7 @@
         style="font-weight: 600; display: flex; background-color: white"
       >
         <v-icon class="mr-3">mdi-email</v-icon>
-        Send Email
+        Email Documents
       </v-btn>
       <v-btn
         @click="openDrawerNavigation"
@@ -33,7 +33,7 @@
         style="font-weight: 600; display: flex; background-color: white"
       >
         <v-icon class="mr-3">mdi-upload</v-icon>
-        Upload New document
+        Upload New Document
       </v-btn>
     </v-row>
     <div
@@ -276,19 +276,7 @@
       </v-toolbar>
       <v-card-text class="mt-4 pb-0">
         <v-form ref="addItemRef">
-          <v-container>
-            <div>Email</div>
-            <v-text-field
-              class="custom-error-field"              
-              variant="outlined"
-              density="compact"
-              v-model="agentEmail"
-              placeholder="Enter name"
-              required
-              :rules="emailRules"
-            >
-            </v-text-field>
-          </v-container>
+        
           <v-container>
   <v-checkbox
    color="#B12721"
@@ -319,13 +307,199 @@
         </v-btn>
         <v-spacer></v-spacer>
         <v-btn
-          :disabled="!selectedDocuments.length > 0 || !agentEmail || !emailRules.every(rule => rule(agentEmail) === true)"
+          :disabled="!selectedDocuments.length > 0  "
           color="#B12721"
           class="px-4"
           width="200px"
           variant="flat"
           rounded
-          @click="saveChangesEmail"
+          @click="loadRichText"
+          
+        >
+          Send
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+        <v-dialog
+    :retain-focus="false"
+    v-model="showRichTextEditorPopupEdit"
+    persistent
+    max-width="1000"
+       
+  >
+    <v-card>
+      <v-toolbar color="primaryColor" density="compact" :flat="true">
+        <v-toolbar-title>Send Email</v-toolbar-title>
+        <v-spacer></v-spacer>
+        <v-btn icon="mdi-close" @click="showRichTextEditorPopupEdit=false"></v-btn>
+        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+      </v-toolbar>
+      <v-card-text class="mt-n6 pb-0">
+
+
+          <v-row class="rowContainerWrapper ma-0 pa-0">
+      <v-col>  
+
+
+        <v-row no-gutters class="ma-0 pa-0 mt-1">
+          <v-col cols="12" md="12">
+            <v-row no-gutters>
+              <v-col md="1">
+                <div class="ma-1">
+                  <span class="label-text-style"> Primary</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex" md="11">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px">
+              <v-combobox v-model="primaryTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+                  
+                </div>
+ 
+              </v-col>
+            </v-row>
+
+  
+
+            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+              <v-col cols="1" md="1">
+                <div>
+                  <span class="label-text-style"> CC</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex" cols="11" md="11">
+                <span class="label-text-style">:</span>
+                <div class="ml-1" style="width: 100%; min-width: 300px">
+             <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+              
+                </div>
+              
+              </v-col>
+            </v-row>
+
+
+            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+              <v-col cols="1" md="1">
+                <div>
+                  <span class="label-text-style"> Subject</span>
+                </div>
+              </v-col>
+              <v-col class="d-flex align-center" cols="11" md="11">
+                <span class="label-text-style">:</span>
+                <div class="ml-1" style="width: 100%">
+                  <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+
+                  <v-text-field
+                    v-model="emailSubject"
+                    hide-details
+                    variant="underlined"
+                    density="compact"
+                    class="pa-0"
+                  ></v-text-field>
+                </div>
+              </v-col>
+            </v-row>
+             <v-row no-gutters class="ma-0 pa-0 mt-1">
+          <v-col cols="12" md="12">
+            <v-row>
+              <v-col cols="1" md="1">
+                <v-icon
+                  left
+                  small
+                  class="ml-3"
+                
+                  >mdi-paperclip</v-icon
+                >
+                
+              </v-col>
+              <v-col class="d-flex align-center" cols="11" md="11">
+                <span class="label-text-style">:</span>
+                <div
+                  style="min-height: 40px; padding: 4px; width: 100%"
+                  class="ml-1"
+                >
+                  
+                  <!-- <v-combobox
+  v-model="selectedDocuments"
+  :items="selectedDocuments"
+  item-title="name"
+  item-value="name"
+  multiple
+  variant="underlined"
+  chips
+  closable-chips
+  hide-selected
+  hide-details
+  density="compact">
+</v-combobox> -->
+                  <v-chip
+                    v-for="(file, index) in selectedDocuments"
+                    :key="index"
+                    class="pa-1"
+                    color="primary"
+                  >
+                    {{ file.name }}
+                    <v-icon @click="removeFile(index)" class="ml-2" color="blue"
+                      >mdi-close</v-icon
+                    >
+                  </v-chip>
+                </div>
+              </v-col>
+            </v-row>
+          </v-col>
+        </v-row>
+          </v-col>
+        </v-row>
+      
+        <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
+          <v-col cols="12" md="12">
+              <TipTap
+                v-model="editorHtml"
+                :readOnlyEditor="false"
+                @update:text="editorText = $event"
+              />
+  
+          </v-col>
+        </v-row>
+        
+
+      </v-col>
+    </v-row>     
+        
+          
+           
+
+     
+
+      </v-card-text>
+
+      <v-card-actions class="px-9 pb-4 mt-0">
+        <v-btn
+          color="#B12721"
+          width="200px"
+          class="px-4"
+          variant="outlined"
+          rounded
+          @click="clearDialogBox"
+        >
+          Cancel
+        </v-btn>
+        <v-spacer></v-spacer>
+        <v-btn
+          :disabled="!selectedDocuments.length > 0  "
+          color="#B12721"
+          class="px-4"
+          width="200px"
+          variant="flat"
+          rounded
+          @click="loadRichText"
           
         >
           Send
@@ -334,6 +508,13 @@
     </v-card>
   </v-dialog>
   </div>
+      <!-- <RichTextEditorPopup
+      v-model="showRichTextEditorPopupEdit"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :items="selectedItems"
+      @save="handleSaveAgreement"
+    /> -->
+
      <LoadingComponent
         :loadingText="'Please Wait...'"
         :loading="loading2" />
@@ -351,9 +532,15 @@ import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import { mapGetters } from "vuex";
 import { UserRoleEnums } from "@/commons/enums";
 import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+// import RichTextEditorPopup from "@/components/properties/CommunicationTrail/popups/RichTextEditorPopup.vue";
+import { RichTextEditorEnums } from '@/commons/enums';
+import TipTap from "@/components/TipTap.vue";
+
+
 export default {
   data() {
     return {
+      RichTextEditorEnums, 
       UserRoleEnums,
       showImageDialog: false,
       DocumentStatusEnums,
@@ -366,6 +553,7 @@ export default {
       agentEmail:'',
       items: [],
       primaryTo:[],
+      ccTo:[],
       selectedDocuments:[],
       emailRules: [
       v => !!v || '*Required',
@@ -406,6 +594,9 @@ export default {
       viewItem: {},
       showDeleteConfirmationDialog: false,
       selectedDocument: {},
+      selectedItems:"",
+      showRichTextEditorPopupEdit:false,
+      editorHtml:"",
     };
   },
   created() {},
@@ -424,6 +615,8 @@ export default {
     PdfViewerDialog,
     ImageViewerDialog,
     LoadingComponent,
+    // RichTextEditorPopup,
+    TipTap,
   },
   props: {
     activeTab: String,
@@ -812,7 +1005,9 @@ export default {
       this.items = tempArr;
       this.loading = false;
     },
-   
+   loadRichText(){
+    this.showRichTextEditorPopupEdit=true;
+   },
 
 
      async saveChangesEmail() {
@@ -989,6 +1184,9 @@ clearDialogBox(){
  
 
 },
+ removeFile(index) {
+      this.selectedDocuments.splice(index, 1);
+    },
   },
  
 };
@@ -1021,5 +1219,9 @@ clearDialogBox(){
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
+}
+.label-text-style {
+  font-size: 14px;
+  font-weight: bold;
 }
 </style>
