@@ -17,7 +17,7 @@
         ]) && hasEditPropertyAccess(propertyDetailObj)
       "
     >
-       <v-btn
+      <v-btn
         @click="openSelectDocument"
         class="main-btn-theme-class mr-2"
         variant="outlined"
@@ -261,176 +261,176 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-      <v-dialog
-    :retain-focus="false"
-    v-model="sendEmail"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Send Email</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="clearDialogBox"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-        
-<v-container>
-    
-  <v-checkbox
-   color="#B12721"
-    v-for="doc in this.items"
-    :key="doc.documentId"
-    :label="`${doc.name} - ${doc.description}`"
-    :value="doc"
-    v-model="selectedDocuments"
-    hide-details
-    density="compact"
-   
-  ></v-checkbox>
-</v-container>
-        </v-form>
+    <v-dialog
+      :retain-focus="false"
+      v-model="sendEmail"
+      persistent
+      max-width="500"
+    >
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Send Email</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="clearDialogBox"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <v-checkbox
+                color="#B12721"
+                v-for="doc in this.items"
+                :key="doc.documentId"
+                :label="`${doc.name} - ${doc.description}`"
+                :value="doc"
+                v-model="selectedDocuments"
+                hide-details
+                density="compact"
+              ></v-checkbox>
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn
+            color="#B12721"
+            width="200px"
+            class="px-4"
+            variant="outlined"
+            rounded
+            @click="clearDialogBox"
+          >
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn
+            :disabled="!selectedDocuments.length > 0"
+            color="#B12721"
+            class="px-4"
+            width="200px"
+            variant="flat"
+            rounded
+            @click="loadRichText"
+          >
+            OK
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="clearDialogBox"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          :disabled="!selectedDocuments.length > 0  "
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="loadRichText"
-          
-        >
-          OK
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+    <v-dialog
+      :retain-focus="false"
+      v-model="showRichTextEditorPopupEdit"
+      persistent
+      max-width="100vw"
+      min-height="80vh"
+      min-width="52vw"
+    >
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Send Email</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="clearTextEditorPopupEdit"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text>
+          <v-container
+            style="max-height: 450px; overflow-y: auto"
+            class="mt-n4 pb-0"
+          >
+            <v-row class="rowContainerWrapper ma-0 pa-0">
+              <v-col>
+                <v-row no-gutters class="ma-0 pa-0 mt-0">
+                  <v-col cols="12" md="12">
+                    <v-row no-gutters>
+                      <v-col md="1">
+                        <div class="ma-1">
+                          <span class="label-text-style"> Primary</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex" md="11">
+                        <span class="text-label-style ma-1">:</span>
 
-        <v-dialog
-    :retain-focus="false"
-    v-model="showRichTextEditorPopupEdit"
-    persistent
-     max-width="100vw"
-    min-height="80vh"
-    min-width="52vw"
-       
-  >
-    <v-card>
-      
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Send Email</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="clearTextEditorPopupEdit"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text >
+                        <div style="width: 100%; min-width: 300px">
+                          <v-combobox
+                            v-model="primaryTo"
+                            multiple
+                            variant="underlined"
+                            chips
+                            closable-chips
+                            hide-selected
+                            hide-details
+                            density="compact"
+                          >
+                          </v-combobox>
+                        </div>
+                      </v-col>
+                    </v-row>
 
- <v-container style="max-height: 450px; overflow-y: auto;" class="mt-n4 pb-0">
-          <v-row class="rowContainerWrapper ma-0 pa-0">
-      <v-col>  
+                    <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+                      <v-col cols="1" md="1">
+                        <div>
+                          <span class="label-text-style"> CC</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex" cols="11" md="11">
+                        <span class="label-text-style">:</span>
+                        <div class="ml-1" style="width: 100%; min-width: 300px">
+                          <v-combobox
+                            v-model="ccTo"
+                            multiple
+                            variant="underlined"
+                            chips
+                            closable-chips
+                            hide-selected
+                            hide-details
+                            density="compact"
+                          >
+                          </v-combobox>
+                        </div>
+                      </v-col>
+                    </v-row>
 
+                    <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+                      <v-col cols="1" md="1">
+                        <div>
+                          <span class="label-text-style"> Subject</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex align-center" cols="11" md="11">
+                        <span class="label-text-style">:</span>
+                        <div class="ml-1" style="width: 100%">
+                          <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
 
-        <v-row no-gutters class="ma-0 pa-0 mt-0">
-          <v-col cols="12" md="12">
-            <v-row no-gutters>
-              <v-col md="1">
-                <div class="ma-1">
-                  <span class="label-text-style"> Primary</span>
-                </div>
-              </v-col>
-              <v-col class="d-flex" md="11">
-                <span class="text-label-style ma-1">:</span>
-
-                <div style="width: 100%; min-width: 300px">
-              <v-combobox v-model="primaryTo" multiple variant="underlined" chips closable-chips hide-selected
-                    hide-details density="compact">
-                  </v-combobox>
-                  
-                </div>
- 
-              </v-col>
-            </v-row>
-
-  
-
-            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
-              <v-col cols="1" md="1">
-                <div>
-                  <span class="label-text-style"> CC</span>
-                </div>
-              </v-col>
-              <v-col class="d-flex" cols="11" md="11">
-                <span class="label-text-style">:</span>
-                <div class="ml-1" style="width: 100%; min-width: 300px">
-             <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips hide-selected
-                    hide-details density="compact">
-                  </v-combobox>
-              
-                </div>
-              
-              </v-col>
-            </v-row>
-
-
-            <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
-              <v-col cols="1" md="1">
-                <div>
-                  <span class="label-text-style"> Subject</span>
-                </div>
-              </v-col>
-              <v-col class="d-flex align-center" cols="11" md="11">
-                <span class="label-text-style">:</span>
-                <div class="ml-1" style="width: 100%">
-                  <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
-
-                  <v-text-field
-                    v-model="emailSubject"
-                    hide-details
-                    variant="underlined"
-                    density="compact"
-                    class="pa-0"
-                  ></v-text-field>
-                </div>
-              </v-col>
-            </v-row>
-             <v-row no-gutters class="ma-0 pa-0 mt-1">
-          <v-col cols="12" md="12">
-            <v-row>
-              <v-col cols="1" md="1">
-                <v-icon
-                  left
-                  small
-                  class="ml-3"
-                
-                  >mdi-paperclip</v-icon
-                >
-                
-              </v-col>
-              <v-col class="d-flex align-center" cols="11" md="11">
-                <span class="label-text-style">:</span>
-                <div
-                  style="min-height: 40px; padding: 4px; width: 100%"
-                  class="ml-1"
-                >
-                  
-                  <!-- <v-combobox
+                          <v-text-field
+                            v-model="emailSubject"
+                            hide-details
+                            variant="underlined"
+                            density="compact"
+                            class="pa-0"
+                          ></v-text-field>
+                        </div>
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters class="ma-0 pa-0 mt-1">
+                      <v-col cols="12" md="12">
+                        <v-row>
+                          <v-col cols="1" md="1">
+                            <v-icon left small class="ml-3"
+                              >mdi-paperclip</v-icon
+                            >
+                          </v-col>
+                          <v-col class="d-flex align-center" cols="11" md="11">
+                            <span class="label-text-style">:</span>
+                            <div
+                              style="
+                                min-height: 40px;
+                                padding: 4px;
+                                width: 100%;
+                              "
+                              class="ml-1"
+                            >
+                              <!-- <v-combobox
   v-model="selectedDocuments"
   :items="selectedDocuments"
   item-title="name"
@@ -443,86 +443,78 @@
   hide-details
   density="compact">
 </v-combobox> -->
-                  <v-chip
-                    v-for="(file, index) in selectedDocuments"
-                    :key="index"
-                    class="pa-1"
-                    color="primary"
-                  >
-                    {{ file.name }}
-                    <v-icon @click="removeFile(index)" class="ml-2" color="blue"
-                      >mdi-close</v-icon
-                    >
-                  </v-chip>
-                </div>
+                              <v-chip
+                                v-for="(file, index) in selectedDocuments"
+                                :key="index"
+                                class="pa-1"
+                                color="primary"
+                              >
+                                {{ file.name }}
+                                <v-icon
+                                  @click="removeFile(index)"
+                                  class="ml-2"
+                                  color="blue"
+                                  >mdi-close</v-icon
+                                >
+                              </v-chip>
+                            </div>
+                          </v-col>
+                        </v-row>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                </v-row>
+
+                <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
+                  <v-col cols="12" md="12">
+                    <TipTap
+                      v-model="editorHtml"
+                      :readOnlyEditor="false"
+                      @update:text="editorText = $event"
+                    />
+                  </v-col>
+                </v-row>
               </v-col>
             </v-row>
-          </v-col>
-        </v-row>
-          </v-col>
-        </v-row>
-      
-        <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
-          <v-col cols="12" md="12">
-              <TipTap
-                v-model="editorHtml"
-                :readOnlyEditor="false"
-                @update:text="editorText = $event"
-              />
-  
-          </v-col>
-        </v-row>
-        
+          </v-container>
+        </v-card-text>
 
-      </v-col>
-    </v-row>     
-        
-          
-           
+        <v-card-actions class="px-9 pb-4 mt-0">
+          <v-btn
+            color="#B12721"
+            width="200px"
+            class="px-4"
+            variant="outlined"
+            rounded
+            @click="clearTextEditorPopupEdit"
+          >
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
 
-     </v-container>
-
-      </v-card-text>
-
-      <v-card-actions class="px-9 pb-4 mt-0">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="clearTextEditorPopupEdit"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-       
-        <v-btn
-         :disabled="!selectedDocuments.length > 0 || !primaryTo.length > 0  "          
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="saveChangesEmail"
-          
-        >
-          Send
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+          <v-btn
+            :disabled="!selectedDocuments.length > 0 || !primaryTo.length > 0"
+            color="#B12721"
+            class="px-4"
+            width="200px"
+            variant="flat"
+            rounded
+            @click="saveChangesEmail"
+          >
+            Send
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
-      <!-- <RichTextEditorPopup
+  <!-- <RichTextEditorPopup
       v-model="showRichTextEditorPopupEdit"
       :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
       :items="selectedItems"
       @save="handleSaveAgreement"
     /> -->
 
-     <LoadingComponent
-        :loadingText="'Please Wait...'"
-        :loading="loading2" />
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading2" />
 </template>
 
 <script>
@@ -538,14 +530,13 @@ import { mapGetters } from "vuex";
 import { UserRoleEnums } from "@/commons/enums";
 import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 // import RichTextEditorPopup from "@/components/properties/CommunicationTrail/popups/RichTextEditorPopup.vue";
-import { RichTextEditorEnums } from '@/commons/enums';
+import { RichTextEditorEnums } from "@/commons/enums";
 import TipTap from "@/components/TipTap.vue";
-
 
 export default {
   data() {
     return {
-      RichTextEditorEnums, 
+      RichTextEditorEnums,
       UserRoleEnums,
       showImageDialog: false,
       DocumentStatusEnums,
@@ -554,16 +545,18 @@ export default {
       btnColor: ColorVariables.mainBtnColor,
       loading: false,
       loading2: false,
-      sendEmail:false,
-      agentEmail:'',
+      sendEmail: false,
+      agentEmail: "",
       items: [],
-      primaryTo:[],
-      ccTo:[],
-      selectedDocuments:[],
+      primaryTo: [],
+      ccTo: [],
+      selectedDocuments: [],
       emailRules: [
-      v => !!v || '*Required',
-      v => /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(v) || 'Please enter a valid email'
-    ],
+        (v) => !!v || "*Required",
+        (v) =>
+          /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(v) ||
+          "Please enter a valid email",
+      ],
       propertyDocsTableHeaders: [
         {
           title: "",
@@ -599,11 +592,12 @@ export default {
       viewItem: {},
       showDeleteConfirmationDialog: false,
       selectedDocument: {},
-      selectedItems:"",
-      showRichTextEditorPopupEdit:false,
-      editorHtml:"",
-      editorText :"",
-      emailSubject:"",
+      selectedItems: "",
+      showRichTextEditorPopupEdit: false,
+      editorHtml: "",
+      editorText: "",
+      emailSubject: "",
+      signature: "",
     };
   },
   created() {},
@@ -664,7 +658,7 @@ export default {
   },
 
   computed: {
-        ...mapGetters(["getUser", "getUserDetails"]),
+    ...mapGetters(["getUser", "getUserDetails"]),
     // show: {
     //   get() {
     //     return this.$attrs.modelValue;
@@ -677,7 +671,7 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
-       initializeGapi() {
+    initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
       if (sessionStorage.getItem("loggedIn") == "true") {
@@ -696,8 +690,6 @@ export default {
           (error) => console.error("Sign-in error:", error)
         );
       }
-
-   
     },
     hasEditPropertyAccess(propertyDetailObj) {
       if (
@@ -1009,7 +1001,6 @@ export default {
       element = {};
     },
     openDrawerNavigation() {
-      
       var obj = JSON.parse(JSON.stringify(this.detailObj));
       EventBus.emit("open-drawer-new-document-upload", obj);
     },
@@ -1044,9 +1035,8 @@ export default {
       this.items = tempArr;
       this.loading = false;
     },
-   loadRichText(){
-    
-    const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+    loadRichText() {
+      const loggedIn = sessionStorage.getItem("loggedIn") === "true";
       if (!loggedIn) {
         EventBus.emit("alert", {
           type: "warning",
@@ -1055,44 +1045,28 @@ export default {
         });
         this.initializeGapi();
       } else {
-
-        this.showRichTextEditorPopupEdit=true;
-    this.sendEmail=false;
+        this.showRichTextEditorPopupEdit = true;
+        this.sendEmail = false;
       }
+    },
 
-    
-   },
-
-
-     async saveChangesEmail() {
-      this.loading2=true;
+    async saveChangesEmail() {
+      this.loading2 = true;
       // this.primaryTo.push(this.agentEmail);
-      console.log(
-        "login user Email",
-        sessionStorage.getItem("userEmail")
-      );
+      console.log("login user Email", sessionStorage.getItem("userEmail"));
 
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
         : null;
 
-       
-
       if (this.userEmail) {
+        if (!this.signature) {
+          await this.fetchSignature();
+        }
 
-    
-   
-            // this.emailTempalteDetailBody = `
-            //   <p>Dear Agent,</p>
-            //   <p>Please find the selected attachments below.</p>          
-
-           
-            //   <p>Regards,<br/>${this.getUser.username}</p>
-            //   `;
-                 this.emailTempalteDetailBody = this.editorHtml+`<p>Regards,<br/>${this.getUser.username}</p>`;
-       console.log(this.emailTempalteDetailBody )
-
-        
+        this.emailTempalteDetailBody =
+          this.editorHtml + `<p>Regards,<br/>${this.signature}</p>`;
+        console.log(this.emailTempalteDetailBody);
 
         const boundary = "boundary_string";
         const email = [
@@ -1109,7 +1083,7 @@ export default {
           "",
           this.emailTempalteDetailBody,
         ];
-console.log(email )
+        console.log(email);
         //ad content attachments attach
         if (this.selectedDocuments.length > 0) {
           for (let i = 0; i < this.selectedDocuments.length; i++) {
@@ -1121,7 +1095,6 @@ console.log(email )
               // Get extension from MIME type, fallback to 'jpg'
               const ext = blob.type.split("/")[1] || "pdf";
               const filename = `${attachment.name}.${ext}`;
-  
 
               const base64Content = await this.blobToBase64(blob);
 
@@ -1134,7 +1107,7 @@ console.log(email )
                 base64Content
               );
             } catch (error) {
-                this.loading2=false;
+              this.loading2 = false;
               console.error("Error fetching or converting file:", error);
               EventBus.emit("showToast", {
                 type: "error",
@@ -1146,7 +1119,6 @@ console.log(email )
           }
         }
 
- 
         // Join the email parts into a single string
         email.push("--" + boundary + "--");
         const emailString = email.join("\n");
@@ -1174,7 +1146,7 @@ console.log(email )
         Service.sendEmail(
           options,
           (response) => {
-             this.loading2=false;
+            this.loading2 = false;
             // EventBus.emit("showToast", {
             //   type: "update",
             //   message: "Email sent! " + response.data.labelIds[0],
@@ -1182,27 +1154,24 @@ console.log(email )
             //   updateTo: "success",
             //   autoClose: 5000,
             // });
-             EventBus.emit("showToast", {
-            type: "success",
-            message: "Email sent!",
-            toastId: response.data.labelIds[0],
-          });
-            this.emailTempalteDetailBody = "";         
-          
-      
-            this.sendEmail = false;
-          
-            
-            this.clearTextEditorPopupEdit();
+            EventBus.emit("showToast", {
+              type: "success",
+              message: "Email sent!",
+              toastId: response.data.labelIds[0],
+            });
+            this.emailTempalteDetailBody = "";
 
+            this.sendEmail = false;
+
+            this.clearTextEditorPopupEdit();
           },
           (error) => {
-             this.loading2=false;
-                EventBus.emit("showToast", {
-                type: "error",
-                message: error,
-                toastId: "00004",
-              });
+            this.loading2 = false;
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00004",
+            });
             // EventBus.emit("showToast", {
             //   type: "update",
             //   message: error,
@@ -1214,7 +1183,7 @@ console.log(email )
           }
         );
       } else {
-         this.loading2=false;
+        this.loading2 = false;
         EventBus.emit("alertt", {
           type: "warning",
           message: "You are not logged into your Gmail account.",
@@ -1223,33 +1192,31 @@ console.log(email )
       }
     },
     blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      // remove `data:*/*;base64,` header
-      const base64 = reader.result.split(',')[1];
-      resolve(base64);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-},
-clearDialogBox(){
-   this.sendEmail=false;
-  this.agentEmail='';
-  this.selectedDocuments=[];
- 
-
-},
- removeFile(index) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          // remove `data:*/*;base64,` header
+          const base64 = reader.result.split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    },
+    clearDialogBox() {
+      this.sendEmail = false;
+      this.agentEmail = "";
+      this.selectedDocuments = [];
+    },
+    removeFile(index) {
       this.selectedDocuments.splice(index, 1);
     },
-     sendEmailtest(){
-    console.log(this.editorText );
-     console.log(this.editorHtml);
-  },
-    openSelectDocument(){
-    const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+    sendEmailtest() {
+      console.log(this.editorText);
+      console.log(this.editorHtml);
+    },
+    openSelectDocument() {
+      const loggedIn = sessionStorage.getItem("loggedIn") === "true";
       if (!loggedIn) {
         EventBus.emit("alert", {
           type: "warning",
@@ -1258,21 +1225,45 @@ clearDialogBox(){
         });
         this.initializeGapi();
       }
-      this.sendEmail=true;
-  },
-  clearTextEditorPopupEdit(){
-  this.showRichTextEditorPopupEdit=false;
-  this.primaryTo=[],
-  this.ccTo=[],
-  this.editorText='',
-  this.editorHtml=''
-  this.selectedDocuments=[];
+      this.sendEmail = true;
+    },
+    clearTextEditorPopupEdit() {
+      this.showRichTextEditorPopupEdit = false;
+      (this.primaryTo = []),
+        (this.ccTo = []),
+        (this.editorText = ""),
+        (this.editorHtml = "");
+      this.selectedDocuments = [];
+    },
+    async fetchSignature() {
+      try {
+        const signature = await new Promise((resolve, reject) => {
+          Service.fetchSignature(
+            {},
+            (response) => {
+              const signatureText = response.data.sendAs[0].signature;
+              this.signature = signatureText;
+              resolve(signatureText);
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Error fetching signature: " + error,
+                toastId: "00003",
+              });
+              console.error("Error fetching signature:", error);
+              reject(error);
+            }
+          );
+        });
 
-  }
+        // Optional: do something after it's loaded
+        console.log("Signature loaded:", signature);
+      } catch (error) {
+        console.error("Error fetching signature:", error);
+      }
+    },
   },
-
- 
- 
 };
 </script>
 

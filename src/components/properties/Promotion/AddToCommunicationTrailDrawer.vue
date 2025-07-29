@@ -322,6 +322,7 @@ export default {
       option: "",
       referenceNo: "",
       emailTempalteDetailBody: "",
+      signature:"",
     };
   },
   props: {
@@ -382,6 +383,9 @@ export default {
       console.log("login user Email2  to promotion", this.userEmail);
 
       if (this.userEmail) {
+        if(!this.signature){
+          await this.fetchSignature();
+        }
         this.selectedPromotions.forEach((element) => {
           switch (element.promotionType) {
             case "Paper Advertisement":
@@ -429,7 +433,7 @@ export default {
               <p><strong>Property ID: </strong>${this.propertyId}</p>
               <p><strong>Reference No: </strong>${this.referenceNo}</p>
               <p>${this.comment}</p>
-              <p>Regards,<br/>${this.getUser.username}</p>`;
+              <p>Regards,<br/>${this.signature}</p>`;
 
         const boundary = "boundary_string";
         const email = [
@@ -767,7 +771,36 @@ export default {
         }
       });
     },
+     async fetchSignature() {
+      try {
+        const signature = await new Promise((resolve, reject) => {
+          Service.fetchSignature(
+            {},
+            (response) => {
+              const signatureText = response.data.sendAs[0].signature;
+              this.signature = signatureText;
+              resolve(signatureText);
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Error fetching signature: " + error,
+                toastId: "00003",
+              });
+              console.error("Error fetching signature:", error);
+              reject(error);
+            }
+          );
+        });
+
+        // Optional: do something after it's loaded
+        console.log("Signature loaded:", signature);
+      } catch (error) {
+        console.error("Error fetching signature:", error);
+      }
+    },
   },
+
 };
 </script>
 <style scoped>
