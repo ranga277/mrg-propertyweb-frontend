@@ -54,7 +54,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.PENDING; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.PENDING; currentPage = 1; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.PENDING ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -68,7 +68,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.CA_SENT; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.CA_SENT; currentPage = 1; setFilters() "
               :color="currentSelectedFilter === propertySummeryType.CA_SENT ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -82,7 +82,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.CA_INFORM; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.CA_INFORM; currentPage = 1 ; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.CA_INFORM ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -96,7 +96,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED; currentPage = 1; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -110,7 +110,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.PROMOTION_PENDING; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_PENDING; currentPage = 1; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.PROMOTION_PENDING ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -124,7 +124,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.PROMOTION_INPROGRESS; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_INPROGRESS; currentPage = 1; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.PROMOTION_INPROGRESS ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center" no-gutter>
@@ -138,7 +138,7 @@
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
-              @click="currentSelectedFilter = propertySummeryType.PROMOTION_DONE; setFilters()"
+              @click="currentSelectedFilter = propertySummeryType.PROMOTION_DONE; currentPage = 1; setFilters()"
               :color="currentSelectedFilter === propertySummeryType.PROMOTION_DONE ? '#B12721' : '#fcbd8e'">
               <v-card-text>
                 <div align-self="center" class="text-center">
@@ -300,7 +300,7 @@ export default {
       ],
       loading: false,
       items: [],
-      itemsPerPage: 25,
+      itemsPerPage: 100,
       currentPage: 1,
       totalCount: 0,
       drawer: false,
@@ -365,32 +365,38 @@ export default {
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     },
     reloadList() {
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.currentPage = 1;
+      // this.getPropertiesCount();
+      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.setFilters()
     },
     firstPage() {
       this.currentPage = 1;
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      // this.getPropertiesCount();
+      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.setFilters()
     },
     prevPage() {
       if (this.currentPage > 1) {
         this.currentPage--;
-        this.getPropertiesList(this.currentPage, this.itemsPerPage);
-        this.getPropertiesCount();
+        // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+        // this.getPropertiesCount();
+        this.setFilters()
       }
     },
     nextPage() {
       if (this.currentPage < this.totalPages) {
         this.currentPage++;
-        this.getPropertiesCount();
-        this.getPropertiesList(this.currentPage, this.itemsPerPage);
+        // this.getPropertiesCount();
+        // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+        this.setFilters()
       }
     },
     lastPage() {
       this.currentPage = this.totalPages;
-      this.getPropertiesCount();
-      this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      // this.getPropertiesCount();
+      // this.getPropertiesList(this.currentPage, this.itemsPerPage);
+      this.setFilters()
     },
     filterStatusValueChanged() {
       // this.getPropertiesCount();
