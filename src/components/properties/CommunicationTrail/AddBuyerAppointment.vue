@@ -267,7 +267,7 @@
                         <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
                           <v-checkbox label="Landlord available" color="red-darken-3" hide-details density="compact"
                             v-model="appointment.data.accompaniedInfo
-                                .isLandlordAvaliable
+                              .isLandlordAvaliable
                               " readonly class="ma-0 pa-0"></v-checkbox>
                           <v-checkbox label="Tenant available" color="red-darken-3" density="compact" hide-details
                             v-model="appointment.data.accompaniedInfo.isTenantAvailable
@@ -293,7 +293,7 @@
                         <v-col cols="12" md="6" class="mt-n2">
                           <v-checkbox label="Field Officer available" color="red-darken-3" hide-details
                             density="compact" v-model="appointment.data.accompaniedInfo
-                                .isFieldOfficerAvailable
+                              .isFieldOfficerAvailable
                               " readonly class="ma-0 pa-0"></v-checkbox>
                         </v-col>
                         <v-col cols="12" md="2">
@@ -322,7 +322,7 @@
                         <v-col cols="12" md="4" class="mt-n2">
                           <v-checkbox label="Tenant Name" color="red-darken-3" density="compact"
                             placeholder="Tenant Name" hide-details v-model="appointment.data.unaccompaniedInfo
-                                .isTenantNameChecked
+                              .isTenantNameChecked
                               " readonly class="ma-0 pa-0"></v-checkbox>
                         </v-col>
                         <v-col cols="12" md="8">
@@ -334,7 +334,7 @@
                       <v-row no-gutters>
                         <v-col cols="12" md="4" class="mt-n2">
                           <v-checkbox label="Tenant NIC" color="red-darken-3" density="compact" hide-details v-model="appointment.data.unaccompaniedInfo
-                              .isTenantNICChecked
+                            .isTenantNICChecked
                             " readonly class="ma-0 pa-0"></v-checkbox>
                         </v-col>
                         <v-col cols="12" md="8">
@@ -347,7 +347,7 @@
                         <v-col cols="12" md="4" class="mt-n2">
                           <v-checkbox label="Vehicle Number" color="red-darken-3" density="compact" hide-details
                             v-model="appointment.data.unaccompaniedInfo
-                                .isVehicleNumberChecked
+                              .isVehicleNumberChecked
                               " readonly class="ma-0 pa-0"></v-checkbox>
                         </v-col>
                         <v-col cols="12" md="8">
@@ -360,7 +360,7 @@
                         <v-col cols="12" md="4" class="mt-n2">
                           <v-checkbox label="Landlord Informed" color="red-darken-3" density="compact" hide-details
                             v-model="appointment.data.unaccompaniedInfo
-                                .isLandlordInformed
+                              .isLandlordInformed
                               " readonly class="ma-0 pa-0"></v-checkbox>
                         </v-col>
 
@@ -393,7 +393,7 @@
                         <v-col cols="12" md="4" class="mt-n2">
                           <v-checkbox label="Tenant Informed" color="red-darken-3" density="compact" hide-details
                             readonly v-model="appointment.data.unaccompaniedInfo
-                                .isTenantInformed
+                              .isTenantInformed
                               " class="ma-0 pa-0"></v-checkbox>
                         </v-col>
                         <v-col cols="12" md="6">
@@ -949,11 +949,11 @@
                                   padding: 0px;
                                 " hide-details max-width="100" v-model="offer.data.periodicRentIncrementPrecentageLR
                                   " type="number" @input="
-                                  offer.data.periodicRentIncrementPrecentageLR =
-                                  offer.data.periodicRentIncrementPrecentageLR
-                                    .replace(/\D/g, '')
-                                    .slice(0, 2)
-                                  ">
+                                    offer.data.periodicRentIncrementPrecentageLR =
+                                    offer.data.periodicRentIncrementPrecentageLR
+                                      .replace(/\D/g, '')
+                                      .slice(0, 2)
+                                    ">
                               </v-text-field>
                               <p style="color: gray">Yearly</p>
 
@@ -1049,18 +1049,18 @@
                                   <v-text-field :readonly="buyerOffers.length > index + 1" style="width: 180px"
                                     class="ma-0 pa-0 pl-2" v-model="offer.data.securityDepositLRFormatted
                                       " density="compact" hide-details variant="solo" v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        'securityDepositLR',
-                                        offer
-                                      )
-                                      " @input="
-                                      onInput(
-                                        $event,
-                                        'securityDepositLR',
-                                        offer
-                                      )
-                                      ">
+                                        blockFirstZero(
+                                          $event,
+                                          'securityDepositLR',
+                                          offer
+                                        )
+                                        " @input="
+                                        onInput(
+                                          $event,
+                                          'securityDepositLR',
+                                          offer
+                                        )
+                                        ">
                                   </v-text-field>
                                 </div>
                               </v-col>
@@ -1146,11 +1146,11 @@
                                   max-height: 10px !important;
                                 " hide-details v-model="offer.data.periodicRentIncrementPrecentageTR
                                   " type="number" @input="
-                                  offer.data.periodicRentIncrementPrecentageTR =
-                                  offer.data.periodicRentIncrementPrecentageTR
-                                    .replace(/\D/g, '')
-                                    .slice(0, 2)
-                                  ">
+                                    offer.data.periodicRentIncrementPrecentageTR =
+                                    offer.data.periodicRentIncrementPrecentageTR
+                                      .replace(/\D/g, '')
+                                      .slice(0, 2)
+                                    ">
                               </v-text-field>
                               <span> Yearly </span>
                             </v-row>
@@ -1221,18 +1221,18 @@
                                   <v-text-field :readonly="buyerOffers.length > index + 1" style="width: 180px"
                                     class="ma-0 pa-0 pl-2" v-model="offer.data.securityDepositTRFormatted
                                       " density="compact" hide-details variant="solo" v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        'securityDepositTR',
-                                        offer
-                                      )
-                                      " @input="
-                                      onInput(
-                                        $event,
-                                        'securityDepositTR',
-                                        offer
-                                      )
-                                      ">
+                                        blockFirstZero(
+                                          $event,
+                                          'securityDepositTR',
+                                          offer
+                                        )
+                                        " @input="
+                                        onInput(
+                                          $event,
+                                          'securityDepositTR',
+                                          offer
+                                        )
+                                        ">
                                   </v-text-field>
                                 </div>
                               </v-col>
@@ -1943,13 +1943,13 @@
         <v-card-text>
           <PostTransactionFollowup :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId" :sellerName="propertyDetailObj.sellerName" :sellerSalutation="propertyDetailObj.sellerSalutation
-                ? propertyDetailObj.sellerSalutation
-                : ''
+              ? propertyDetailObj.sellerSalutation
+              : ''
               " :buyerName="selectedBuyer.displayText
                 ? selectedBuyer.displayText.split('-')[0].trim()
                 : null
-              " :buyerSalutation="selectedBuyer.salutation ? selectedBuyer.salutation : ''
-              " @close-panel="closePanal" @data-loaded="setTempEntryObject" ref="postTransactionFollowupRef" />
+                " :buyerSalutation="selectedBuyer.salutation ? selectedBuyer.salutation : ''
+                " @close-panel="closePanal" @data-loaded="setTempEntryObject" ref="postTransactionFollowupRef" />
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -1997,6 +1997,7 @@ import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
 import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import PropertyReservation from "./PropertyReservation.vue";
 import FinalizingTransaction from "./FinalizingTransaction.vue";
+import BuyerLogFunctions from "@/utils/BuyerComunicationTrailLogFunctions.js";
 import {
   WorkFlowEnums,
   RichTextEditorEnums,
@@ -2038,6 +2039,7 @@ export default {
       WorkFlowEnums,
       RichTextEditorEnums,
       UserRoleEnums,
+      BuyerLogFunctions,
       primaryColor: ColorVariables.mainTxtColor,
 
       showInventryPopup: false,
@@ -2511,7 +2513,7 @@ export default {
       eventData.buyerId = this.selectedBuyer.buyerId;
       this.$emit("lease-agreement-appointment-create-clicked", eventData);
     },
-    updateAppoinment(appointment) {
+     updateAppoinment(appointment) {
       const getOptions = (appointment) => {
         const baseData = {
           pid: this.propertyDetailObj.pid,
@@ -2596,7 +2598,7 @@ export default {
 
       Service.AddAppointmentEvent(
         options,
-        (response) => {
+        async (response) => {
           console.log("createDBEntrey");
           console.log(response);
 
@@ -2605,7 +2607,8 @@ export default {
             message: `Saved Changes`,
             toastId: "00001",
           });
-          this.getWorkFlows("appointment", { setTempEntryObject: true });
+          await BuyerLogFunctions.appointmentUpdateLog(this.tempEntryObject, response.data, this.propertyDetailObj, this.selectedBuyer);
+          this.getWorkFlows("appointment", { setTempEntryObject: true }); 
           this.closePanal();
         },
         (error) => {
@@ -3226,7 +3229,7 @@ export default {
               sharedWithTenant: response.data.data.sharedWithTenant,
               tenantAgreed: response.data.data.tenantAgreed,
             };
-            
+
             this.openLeaseAgreement = null;
             this.manageCommunicationTrailLegalAgreementOptions();
             if (
@@ -4227,90 +4230,90 @@ Tenant's Remarks:
         this.createCommunicationTrailOfferUpdate(type, comment, time);
 
       }
-        if (tempOffer.data.receivedFeedback !== offer.data.receivedFeedback) {
+      if (tempOffer.data.receivedFeedback !== offer.data.receivedFeedback) {
         const temReceivedFeedback = tempOffer.data.receivedFeedback ? tempOffer.data.receivedFeedback : "---";
-        const receivedFeedback = offer.data.receivedFeedback? offer.data.receivedFeedback : "---"
+        const receivedFeedback = offer.data.receivedFeedback ? offer.data.receivedFeedback : "---"
 
 
-        const comment = "Received Feedback from Landlord : " + receivedFeedback + " -> " + temReceivedFeedback ;
+        const comment = "Received Feedback from Landlord : " + receivedFeedback + " -> " + temReceivedFeedback;
         this.createCommunicationTrailOfferUpdate(type, comment, time);
 
       }
     },
 
-     manageCommunicationTrailLegalAgreementOptions(){
-         const type = "Lease Agreement"
+    manageCommunicationTrailLegalAgreementOptions() {
+      const type = "Lease Agreement"
       const time = Math.floor(new Date().getTime() / 1000);
-      let comment="";
-  
-      if(this.legalAgreementObject.preparedBy!=this.tempEntryObject.preparedBy){
-        if(this.legalAgreementObject.preparedBy==='Panel Notary'){
-          comment="Prepared by Updated: Panel Notary "
-           if(this.legalAgreementObject.panelNotaryName!=this.tempEntryObject.panelNotaryName){
+      let comment = "";
+
+      if (this.legalAgreementObject.preparedBy != this.tempEntryObject.preparedBy) {
+        if (this.legalAgreementObject.preparedBy === 'Panel Notary') {
+          comment = "Prepared by Updated: Panel Notary "
+          if (this.legalAgreementObject.panelNotaryName != this.tempEntryObject.panelNotaryName) {
             comment += "\nPanel Notary Name: " + this.legalAgreementObject.panelNotaryName;
 
           }
-        
 
-        
 
-        }else{
-           comment="Prepared by Updated: Landlord Notary "
-        } 
-         
+
+
+        } else {
+          comment = "Prepared by Updated: Landlord Notary "
+        }
+
 
         this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
-      
+
 
       }
-      else if(this.legalAgreementObject.panelNotaryName!=this.tempEntryObject.panelNotaryName){
-            comment = "Panel Notary Name: " + this.legalAgreementObject.panelNotaryName;
-            this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
+      else if (this.legalAgreementObject.panelNotaryName != this.tempEntryObject.panelNotaryName) {
+        comment = "Panel Notary Name: " + this.legalAgreementObject.panelNotaryName;
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
       }
-        if(this.legalAgreementObject.sharedWithLandlord!=this.tempEntryObject.sharedWithLandlord){
+      if (this.legalAgreementObject.sharedWithLandlord != this.tempEntryObject.sharedWithLandlord) {
 
-          let sharedWithLandlord= this.legalAgreementObject.sharedWithLandlord ? "YES" : "NO";
-           let tempSharedWithLandlord= this.tempEntryObject.sharedWithLandlord ? "YES" : "NO"
+        let sharedWithLandlord = this.legalAgreementObject.sharedWithLandlord ? "YES" : "NO";
+        let tempSharedWithLandlord = this.tempEntryObject.sharedWithLandlord ? "YES" : "NO"
 
-           comment="Shared With Landlord Updated: " + tempSharedWithLandlord +" -> " + sharedWithLandlord;
+        comment = "Shared With Landlord Updated: " + tempSharedWithLandlord + " -> " + sharedWithLandlord;
 
         this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
 
       }
-        if(this.legalAgreementObject.landLordAgreed!=this.tempEntryObject.landLordAgreed){
-          
-          let landLordAgreed= this.legalAgreementObject.landLordAgreed ? "YES" : "NO";
-           let templandLordAgreed= this.tempEntryObject.landLordAgreed ? "YES" : "NO"
+      if (this.legalAgreementObject.landLordAgreed != this.tempEntryObject.landLordAgreed) {
 
-           comment="LandLord Agreed Updated: " + templandLordAgreed +" -> " + landLordAgreed;
+        let landLordAgreed = this.legalAgreementObject.landLordAgreed ? "YES" : "NO";
+        let templandLordAgreed = this.tempEntryObject.landLordAgreed ? "YES" : "NO"
 
-        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
-      
-
-      }
-        if(this.legalAgreementObject.sharedWithTenant!=this.tempEntryObject.sharedWithTenant){
-         let sharedWithTenant= this.legalAgreementObject.sharedWithTenant ? "YES" : "NO";
-           let tempsharedWithTenant= this.tempEntryObject.sharedWithTenant ? "YES" : "NO"
-
-           comment="Shared With Tenant Updated: " + sharedWithTenant +" -> " + tempsharedWithTenant;
+        comment = "LandLord Agreed Updated: " + templandLordAgreed + " -> " + landLordAgreed;
 
         this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
 
-      }
-        if(this.legalAgreementObject.tenantAgreed!=this.tempEntryObject.tenantAgreed){
-         let tenantAgreed= this.legalAgreementObject.tenantAgreed ? "YES" : "NO";
-           let temptenantAgreed =this.tempEntryObject.tenantAgreed ? "YES" : "NO"
 
-           comment="Tenant Agreed Updated: " + temptenantAgreed  +" -> " + tenantAgreed;
+      }
+      if (this.legalAgreementObject.sharedWithTenant != this.tempEntryObject.sharedWithTenant) {
+        let sharedWithTenant = this.legalAgreementObject.sharedWithTenant ? "YES" : "NO";
+        let tempsharedWithTenant = this.tempEntryObject.sharedWithTenant ? "YES" : "NO"
+
+        comment = "Shared With Tenant Updated: " + sharedWithTenant + " -> " + tempsharedWithTenant;
 
         this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
 
       }
-     
-      
+      if (this.legalAgreementObject.tenantAgreed != this.tempEntryObject.tenantAgreed) {
+        let tenantAgreed = this.legalAgreementObject.tenantAgreed ? "YES" : "NO";
+        let temptenantAgreed = this.tempEntryObject.tenantAgreed ? "YES" : "NO"
+
+        comment = "Tenant Agreed Updated: " + temptenantAgreed + " -> " + tenantAgreed;
+
+        this.createCommunicationTrailLegalAgreementOptions(type, comment, time);
+
+      }
+
+
 
     },
-    createCommunicationTrailLegalAgreementOptions(type, comment, time){
+    createCommunicationTrailLegalAgreementOptions(type, comment, time) {
 
       const options = {
         data: {
@@ -4344,7 +4347,7 @@ Tenant's Remarks:
           this.setProcessing(false);
         }
       );
-      
+
 
     },
     createCommunicationTrailOfferUpdate(type, comment, time) {
@@ -4382,7 +4385,7 @@ Tenant's Remarks:
         }
       );
     },
-   
+
 
   },
 };

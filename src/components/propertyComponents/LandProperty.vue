@@ -1239,7 +1239,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
-                          :value="requestObj.dsDivision"
+                          :value="requestObj.localAuthorityArea"
                           placeholder="Local Authority Area"
                           density="compact"
                           variant="outlined"
@@ -5819,7 +5819,7 @@ export default {
         this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
-        this.requestObj.localAuthorityArea = item.locations[0].dsDivision;
+        this.requestObj.localAuthorityArea = item.locations[0].localAuthority;
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.dsDivision &&
