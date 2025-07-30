@@ -206,8 +206,8 @@ export default {
 
     saveEditor() {
       // this.$emit("save", this.editor, this.$refs.qeditor.getText());
-      console.log(this.editorHtml);
-      // this.$emit("save", this.editorHtml, this.editorText);
+      // console.log(this.editorHtml);
+      this.$emit("save", this.editorHtml, this.editorText);
       this.close();
     },
 

@@ -2911,13 +2911,13 @@ export default {
               ? this.propertyDetailObj.sellerId
               : this.newEntryUserType === "Buyer"
               ? this.selectedCommunicationTrailEntry.ownerId
-              : "1234",
+              : this.getUser.id,
           ownerName:
             this.newEntryUserType === "Seller"
               ? this.propertyDetailObj.sellerName
               : this.newEntryUserType === "Buyer"
               ? this.selectedCommunicationTrailEntry.ownerName
-              : "1234",
+              : this.user.fullName,
           action: this.action.type,
           comment: this.comment,
           actionAt: new Date(this.actionTime).getTime(),
