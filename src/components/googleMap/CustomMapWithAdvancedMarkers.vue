@@ -296,6 +296,7 @@ export default {
       const province = locationDetails.province;
       const district = locationDetails.district;
       const dsDivision = locationDetails.dsDivision;
+      const localAuthority = locationDetails.localAuthority;
       cities.push(locationDetails.city);
       if (this.locationPinsLimit) {
         if (this.locations.length < this.locationPinsLimit) {
@@ -308,6 +309,7 @@ export default {
               province,
               district,
               dsDivision,
+              localAuthority
             });
           else
             this.locations.push({
@@ -317,6 +319,7 @@ export default {
               province,
               district,
               dsDivision,
+              localAuthority
             });
           this.setCircles({ lat, lng }, this.radius);
         }
@@ -330,6 +333,7 @@ export default {
             province,
             district,
             dsDivision,
+            localAuthority
           });
         else
           this.locations.push({
@@ -339,6 +343,7 @@ export default {
             province,
             district,
             dsDivision,
+            localAuthority
           });
         this.setCircles({ lat, lng }, this.radius);
       }
@@ -415,6 +420,16 @@ export default {
       for (const result of results) {
         for (const component of result.address_components) {
           if (component.types.includes("locality")) {
+            return component;
+          }
+        }
+      }
+      return null; // Handle fallback here if necessary
+    },
+    extractLocalAuthorityArea(results) {
+      for (const result of results) {
+        for (const component of result.address_components) {
+          if (component.types.includes("sublocality")) {
             return component;
           }
         }
@@ -507,10 +522,26 @@ export default {
           const cityComponent = this.extractLocality(response.data.results);
           city = cityComponent ? cityComponent.long_name : "City not found";
 
+          // Extract Local Authority Area
+          var localAuthority = "";
+          if (exactResult) {
+            const localAuthorityComponent = this.extractLocalAuthorityArea(response.data.results);
+            console.log("LCA",localAuthorityComponent,city);
+            if (localAuthorityComponent) {
+              localAuthority = city;
+            } else {
+              localAuthority = dsDivision !== "GN Division not found"
+              ? dsDivision
+              : "Local authority area not found";
+            }
+            
+          }
+
           // Output the results
           console.log("Province:", province);
           console.log("District:", district);
           console.log("GN Division:", dsDivision);
+          console.log("Local Authority:", localAuthority);
           console.log("City:", city);
           console.log("Country:", country);
 
@@ -519,6 +550,7 @@ export default {
             province: province,
             district: district,
             dsDivision: dsDivision,
+            localAuthority: localAuthority,
             city: city,
             country: country,
           };
@@ -539,6 +571,7 @@ export default {
         const province = locationDetails.province;
         const district = locationDetails.district;
         const dsDivision = locationDetails.dsDivision;
+        const localAuthority = locationDetails.localAuthority;
         const cities = [];
         cities.push(locationDetails.city);
 
@@ -550,6 +583,7 @@ export default {
           province,
           district,
           dsDivision,
+          localAuthority
         };
 
         // Add radius if applicable

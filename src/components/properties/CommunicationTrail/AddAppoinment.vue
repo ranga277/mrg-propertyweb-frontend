@@ -814,7 +814,7 @@ userAddinginviteesList:[],
         this.eventData.requestObj.locationLatitude = item.locations[0].lat;
         this.eventData.requestObj.locationLongitude = item.locations[0].lng;
         this.eventData.requestObj.localAuthorityArea =
-          item.locations[0].dsDivision;
+          item.locations[0].localAuthority;
       }
     },
     getFiledOfficersList() {

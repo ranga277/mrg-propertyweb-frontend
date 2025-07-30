@@ -769,6 +769,7 @@ export default {
         obj.province = this.eventData.requestObj.province;
         obj.district = this.eventData.requestObj.district;
         obj.dsDivision = this.eventData.requestObj.dsDivision;
+        obj.localAuthorityArea = this.eventData.requestObj.localAuthorityArea;
         obj.sortIndex = 0;
         this.openAddLocationsDialog("VIEW", obj);
       } else {
@@ -785,7 +786,7 @@ export default {
         this.eventData.requestObj.locationLatitude = item.locations[0].lat;
         this.eventData.requestObj.locationLongitude = item.locations[0].lng;
         this.eventData.requestObj.localAuthorityArea =
-          item.locations[0].dsDivision;
+          item.locations[0].localAuthority;
       }
     },
     chackCalendarsList() {
