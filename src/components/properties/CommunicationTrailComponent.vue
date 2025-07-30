@@ -480,15 +480,23 @@
               newCommunicationTrailEntry == null
             "
           >
-            <v-row
+           <!-- <v-row no-gutters  style="background-color: #eae0d5; "> -->
+                <v-row
               no-gutter
-              style="
+               style="background-color: #eae0d5" 
+                class="pa-0"
+              
+            >
+            <v-col>
+              <span class="font-weight-black"> Preview </span>
+            </v-col>
+            <v-col style="
                 display: flex;
                 align-items: center;
                 justify-content: flex-end;
-              "
-            >
-              <v-icon
+              ">
+              <v-btn  size="25">
+               <v-icon
                 :color="primaryColor"
                 @click="
                   selectedCommunicationTrailEntry = null;
@@ -497,10 +505,13 @@
               >
                 mdi-close
               </v-icon>
+            </v-btn>
+            </v-col>
+             
             </v-row>
 
             <div v-if="!updatedOn">
-              <span class="font-weight-black"> Preview </span>
+              <!-- <span class="font-weight-black"> Preview </span> -->
 
               <div>
                 <v-row class="d-flex align-start pa-0">
@@ -1079,8 +1090,12 @@
             "
           >
             <!-- change New Entry -->
-            <div class="font-weight-black">New Entry</div>
-            <div class="d-flex align-center justify-left pt-2">
+             <v-row style="background-color: #eae0d5;" class="pa-3" >
+<!-- <div class="font-weight-black ma-0"  >New Entry</div> -->
+<span class="font-weight-black"> New Entry </span>
+             </v-row>
+            
+            <div class="d-flex align-center justify-left pt-2 mt-3">
               <v-btn
                 class="mx-1"
                 :class="
@@ -2329,7 +2344,7 @@ export default {
               "Calendar appointment has not been created. Please try again in a few seconds.",
             toastId: "00003",
           });
-
+this.loading = false;
           console.log("Error creating event:", error);
         }
       );
@@ -2507,6 +2522,7 @@ export default {
             }
           },
           (error) => {
+            this.loading = false;
             console.log("createDBEntreyError");
             EventBus.emit("showToast", {
               type: "error",
@@ -2517,6 +2533,7 @@ export default {
         );
       } catch (error) {
         console.log("ERROR", error);
+        this.loading = false;
       }
     },
 
@@ -2870,7 +2887,7 @@ export default {
           ownerId: id,
           ownerName: "Appointment Created",
           action: comment,
-          comment: `Appointment Date : ${this.getReadableDateTime(time)}`,
+          comment: `Appointment Date : ${this.getReadableDateTime(time)} \n Buyer : ${this.selectedBuyer.displayText}`,
           actionAt: Math.floor(new Date().getTime() / 1000),
           attachments: [],
         },
@@ -2897,6 +2914,7 @@ export default {
       );
     },
     updateCommunicationTrail() {
+        
       console.log(this.action.type);
       this.setProcessing(true);
       const options = {
