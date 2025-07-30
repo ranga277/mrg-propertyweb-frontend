@@ -172,96 +172,96 @@
       </div>
     </v-row>
     <div
-          style="display: flex; align-items: start; flex-direction: row"
-          class="mt-0 ml-5"
-        >
-          <div
-            class="ma-0 pa-0 mb-2"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              flex-direction: row;
-            "
-          >
-            <div style="font-size: 14px; font-weight: bold">CA Status</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#FFEB3B',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Sent</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#8B4000',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Informed</div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#4CAF50',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px" class="mr-4">Signed</div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Recommended
-            </div>
-            <div
-              :style="{
-                width: '16px',
-                height: '16px',
-                borderRadius: '4px',
-                backgroundColor: '#2196F3',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              INCOMPLETED
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#8B0000',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Attention Required
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#FFCCCC',
-              }"
-              class="mx-2"
-            ></div>
-            <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-              Available At
-            </div>
-            <div
-              :style="{
-                width: '32px',
-                height: '16px',
-                backgroundColor: '#FFE0B2',
-              }"
-              class="mx-2"
-            ></div>
-          </div>
+      style="display: flex; align-items: start; flex-direction: row"
+      class="mt-0 ml-5"
+    >
+      <div
+        class="ma-0 pa-0 mb-2"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-direction: row;
+        "
+      >
+        <div style="font-size: 14px; font-weight: bold">CA Status</div>
+        <div
+          :style="{
+            width: '16px',
+            height: '16px',
+            borderRadius: '4px',
+            backgroundColor: '#FFEB3B',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px" class="mr-4">Sent</div>
+        <div
+          :style="{
+            width: '16px',
+            height: '16px',
+            borderRadius: '4px',
+            backgroundColor: '#8B4000',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px" class="mr-4">Informed</div>
+        <div
+          :style="{
+            width: '16px',
+            height: '16px',
+            borderRadius: '4px',
+            backgroundColor: '#4CAF50',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px" class="mr-4">Signed</div>
+        <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+          Recommended
         </div>
+        <div
+          :style="{
+            width: '16px',
+            height: '16px',
+            borderRadius: '4px',
+            backgroundColor: '#2196F3',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+          INCOMPLETED
+        </div>
+        <div
+          :style="{
+            width: '32px',
+            height: '16px',
+            backgroundColor: '#8B0000',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+          Attention Required
+        </div>
+        <div
+          :style="{
+            width: '32px',
+            height: '16px',
+            backgroundColor: '#FFCCCC',
+          }"
+          class="mx-2"
+        ></div>
+        <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+          Available At
+        </div>
+        <div
+          :style="{
+            width: '32px',
+            height: '16px',
+            backgroundColor: '#FFE0B2',
+          }"
+          class="mx-2"
+        ></div>
+      </div>
+    </div>
     <v-row class="rowContainerWrapper pb-3 px-3">
       <div
         style="
@@ -529,8 +529,10 @@
               density="compact"
               :row-props="colorItem"
             >
-              
               <template v-slot:[`item.propertyId`]="{ item }">
+                <v-tooltip class="custom-tooltip">
+                  <template v-slot:activator="{ props }">
+                    <span v-bind="props">
                 <div
                   :style="{
                     cursor: 'pointer',
@@ -542,33 +544,59 @@
                           !item.propertyGrade ||
                           !item.locationVerified)
                       ? '#FFCCCC'
-                      
-                      :item.status === 'INCOMPLETED'
-        ? '#8B0000'
-        
+                      : item.status === 'INCOMPLETED'
+                      ? '#8B0000'
                       : 'white',
-                      color: item.status === 'INCOMPLETED' ? 'white' : 'black'
+                    color: item.status === 'INCOMPLETED' ? 'white' : 'black',
                   }"
                 >
                   {{ item.propertyId }}
                 </div>
+                    </span>
+                  </template>
+                  <v-card
+                        class="pa-2"
+                        elevation="3"
+                        style="
+                          background-color: #faefce;
+                          color: #e74b02;
+                          width: 100%;
+                          max-width: none;
+                          min-width: 200px;
+                          min-height: 100%;
+                        "
+                      >
+                        <v-card-text>
+                  <div>
+                    <div v-if="item.noOfRooms">
+                  No of Rooms: {{ item.noOfRooms }}
+                </div>
+                <div v-if="item.landAreaPerch">
+                  Land Extent: {{ item.landAreaPerch }}
+                </div>
+                  </div>
+                        </v-card-text>
+                  </v-card>
+                </v-tooltip>
               </template>
               <template v-slot:[`item.imageUrl`]="{ item }">
-                <v-tooltip
-                  no-click-animation
-                >
-                <template v-slot:activator="{ props }">
-                  <TableThumbnailImageComponent :item="item" v-bind="props" max-height="30" max-width="30" />
-                </template>
-                <v-img
-                  :width="400"
-                  aspect-ratio="16/9"
-                  cover
-                  lazy-src="../assets/placeholder.png"
-                  :src="item.imageUrl"
-                ></v-img>
-              </v-tooltip>
-                
+                <v-tooltip no-click-animation>
+                  <template v-slot:activator="{ props }">
+                    <TableThumbnailImageComponent
+                      :item="item"
+                      v-bind="props"
+                      max-height="30"
+                      max-width="30"
+                    />
+                  </template>
+                  <v-img
+                    :width="400"
+                    aspect-ratio="16/9"
+                    cover
+                    lazy-src="../assets/placeholder.png"
+                    :src="item.imageUrl"
+                  ></v-img>
+                </v-tooltip>
               </template>
               <template v-slot:[`item.projectName`]="{ item }">
                 {{
@@ -626,34 +654,34 @@
                         : '',
                   }"
                 >
-                {{  }}
+                  {{}}
                   {{
-                    item.sellerName ?
-                    checkUserPermissions([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ])
-                      ? item.rentAgentId === this.getUser.id ||
-                        item.sellAgentId === this.getUser.id
-                        ? item.sellerName.length > 22
-                          ? item.sellerType == "PERSONAL"
-                            ? item.sellerSalutation +
-                              item.sellerName.substring(0, 21) +
-                              "..."
-                            : item.sellerName.substring(0, 21) + "..."
-                          : item.sellerType == "PERSONAL"
-                          ? item.sellerSalutation + item.sellerName
-                          : item.sellerName
-                        : "Private Seller"
-                      : item.sellerName.length > 22
-                      ? item.sellerType == "PERSONAL"
-                        ? item.sellerSalutation +
-                          item.sellerName.substring(0, 21) +
-                          "..."
-                        : item.sellerName.substring(0, 21) + "..."
-                      : item.sellerType == "PERSONAL"
-                      ? item.sellerSalutation + item.sellerName
-                      : item.sellerName
+                    item.sellerName
+                      ? checkUserPermissions([
+                          UserRoleEnums.BDE,
+                          UserRoleEnums.FRANCHISEE,
+                        ])
+                        ? item.rentAgentId === this.getUser.id ||
+                          item.sellAgentId === this.getUser.id
+                          ? item.sellerName.length > 22
+                            ? item.sellerType == "PERSONAL"
+                              ? item.sellerSalutation +
+                                item.sellerName.substring(0, 21) +
+                                "..."
+                              : item.sellerName.substring(0, 21) + "..."
+                            : item.sellerType == "PERSONAL"
+                            ? item.sellerSalutation + item.sellerName
+                            : item.sellerName
+                          : "Private Seller"
+                        : item.sellerName.length > 22
+                        ? item.sellerType == "PERSONAL"
+                          ? item.sellerSalutation +
+                            item.sellerName.substring(0, 21) +
+                            "..."
+                          : item.sellerName.substring(0, 21) + "..."
+                        : item.sellerType == "PERSONAL"
+                        ? item.sellerSalutation + item.sellerName
+                        : item.sellerName
                       : "--- No Seller ---"
                   }}
                 </div>
@@ -735,13 +763,137 @@
                 </div>
               </template>
               <template v-slot:[`item.addressTown`]="{ item }">
-                <div>
-                  {{ item.addressTown ? item.addressTown : "---" }}
+                <v-tooltip class="custom-tooltip">
+                  <template v-slot:activator="{ props }">
+                    <span v-bind="props">
+                      <div>
+                        {{ item.addressTown ? item.addressTown : "---" }}
+                      </div>
+                    </span>
+                  </template>
+                  <v-card
+                        v-if="item.addressTown"
+                        class="pa-2"
+                        elevation="3"
+                        style="
+                          background-color: #faefce;
+                          color: #e74b02;
+                          width: 100%;
+                          max-width: none;
+                          min-width: 200px;
+                          min-height: 100%;
+                        "
+                      >
+                        <v-card-text>
+                  <div>
+                    <div v-if="item.addressAssessmentNo">
+                  No. {{ item.addressAssessmentNo }}
+                  {{ item.addressStreetName || item.addressTown ? "," : "" }}
                 </div>
+                <div v-if="item.addressStreetName">
+                  {{ item.addressStreetName }}
+                  {{ item.addressTown ? "," : "" }}
+                </div>
+                <div v-if="item.addressTown">
+                  {{ item.addressTown }}
+                </div>
+                  </div>
+                        </v-card-text>
+                  </v-card>
+                </v-tooltip>
+              </template>
+               <template v-slot:[`item.locationCity`]="{ item }">
+                <v-tooltip class="custom-tooltip">
+                  <template v-slot:activator="{ props }">
+                    <span v-bind="props">
+                      <div>
+                        {{ item.locationCity ? item.locationCity : "---" }}
+                      </div>
+                    </span>
+                  </template>
+                  <v-card
+                        v-if="item.locationCity"
+                        class="pa-2"
+                        elevation="3"
+                        style="
+                          background-color: #faefce;
+                          color: #e74b02;
+                          width: 100%;
+                          max-width: none;
+                          min-width: 200px;
+                          min-height: 100%;
+                        "
+                      >
+                        <v-card-text>
+                  <div>
+                    <div v-if="item.province">
+                  {{ item.province }}
+                  {{ item.district || item.district ? "," : "" }}
+                </div>
+                <div v-if="item.district">
+                  {{ item.district }}
+                  {{ item.locationCity ? "," : "" }}
+                </div>
+                <div v-if="item.locationCity">
+                  {{ item.locationCity }}
+                  {{ item.dsDivision ? "," : "" }}
+                </div>
+                <div v-if="item.dsDivision">
+                  {{ item.dsDivision }}
+                </div>
+                  </div>
+                        </v-card-text>
+                  </v-card>
+                </v-tooltip>
+              </template>
+              <template v-slot:[`item.sellerMobile`]="{ item }">
+                <v-tooltip class="custom-tooltip">
+                  <template v-slot:activator="{ props }">
+                    <span v-bind="props">
+                      <div>
+                        {{ item.sellerMobile ? item.sellerMobile : "---" }}
+                      </div>
+                    </span>
+                  </template>
+                  <v-card
+                        v-if="sellerObj.otherContactNumbers &&
+              sellerObj.otherContactNumbers.length >= 1 "
+                        class="pa-2"
+                        elevation="3"
+                        style="
+                          background-color: #faefce;
+                          color: #e74b02;
+                          width: 100%;
+                          max-width: none;
+                          min-width: 200px;
+                          min-height: 100%;
+                        "
+                      >
+                        <v-card-text>
+                  <div>
+                    <!-- <div v-if="sellerObj.otherContactNumbers[0].contactNumber">
+                  {{ sellerObj.otherContactNumbers[0].contactNumber }}
+                  {{ sellerObj.otherContactNumbers[1].contactNumber ? "," : "" }}
+                </div>
+                <div v-if="sellerObj.otherContactNumbers[1].contactNumber">
+                  {{ sellerObj.otherContactNumbers[1].contactNumber }}
+                </div> -->
+                  </div>
+                        </v-card-text>
+                  </v-card>
+                </v-tooltip>
               </template>
               <template v-slot:[`item.sourceType`]="{ item }">
                 <div>
                   {{ item.sourceType ? item.sourceType : "---" }}
+                </div>
+              </template>
+              <template v-slot:[`item.priceRentFee`]="{ item }">
+                <div v-if="item.sellInformation">
+                  {{ item.sellInformation.price ? getWithCommas(item.sellInformation.price) : "---" }}
+                </div>
+                <div v-if="item.rentInformation">
+                  {{ item.rentInformation.rentFee ? getWithCommas(item.rentInformation.rentFee) : "---" }}
                 </div>
               </template>
             </v-data-table>
@@ -910,8 +1062,7 @@ import EventBus from "@/commons/EventBus";
 import { mapGetters, mapActions } from "vuex";
 // import ModifyBuyerPage from "@/components/buyers/ModifyBuyerPage.vue";
 import FilterAccordion from "@/components/properties/FilterAccordion.vue";
-import BuyerDialogWrapper from '@/views/BuyerDialogWrapper.vue'
-
+import BuyerDialogWrapper from "@/views/BuyerDialogWrapper.vue";
 
 export default {
   data() {
@@ -989,7 +1140,7 @@ export default {
       totalCount: 0,
       date1: null,
       date2: null,
-      filteredStatus: null,
+      filteredStatus: "READY_TO_SELL",
       tabValue: PropertyTypeEnums.APARTMENT,
       tabs: [
         {
@@ -1089,7 +1240,6 @@ export default {
   },
   created() {
     this.setupCreated();
-    
   },
   watch: {
     filters: {
@@ -1102,7 +1252,7 @@ export default {
     },
     filteredStatus(val) {
       if (val) {
-        console.log('filteredStatus changed:', val);
+        console.log("filteredStatus changed:", val);
       }
     },
     isAccordionOpen(val) {
@@ -1114,119 +1264,124 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
 
-    setupCreated(){
-
-    this.tabValue = this.checkUserPermissions([
-      UserRoleEnums.BDE,
-      UserRoleEnums.FRANCHISEE,
-    ])
-      ? this.getUserDetails.propertyClass
-      : this.$route.query.type
-      ? this.$route.query.type
-      : PropertyTypeEnums.APARTMENT;
-    if (
-      this.$route.query.type &&
-      (this.$route.query.searchStr ||
-        this.$route.query.page ||
-        this.$route.query.filteredStatus ||
-        this.$route.query.cAStatus ||
-        this.$route.query.inspectionStatus ||
-        this.$route.query.itemsPerPage)
-    ) {
-      this.searchStr = this.$route.query.searchStr;
-      this.filteredStatus = this.$route.query.filteredStatus;
-      console.log('====>>>> ',this.$route.query.filteredStatus,this.filteredStatus);
-      this.filters.cAStatus = this.$route.query.cAStatus;
-      // this.cAStatus = this.$route.query.cAStatus;
-      // this.inspectionStatus = this.$route.query.inspectionStatus;
-      this.filters.inspectionStatus = this.$route.query.inspectionStatus;
-      this.itemsPerPage = this.$route.query.itemsPerPage;
-      if (this.$route.query.type != PropertyTypeEnums.APARTMENT) {
-        // console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
-        if(this.$route.query.isAccordionOpen == "true" || this.$route.query.isAccordionOpen == true){
-          this.isAccordionOpen = true;
+    setupCreated() {
+      this.tabValue = this.checkUserPermissions([
+        UserRoleEnums.BDE,
+        UserRoleEnums.FRANCHISEE,
+      ])
+        ? this.getUserDetails.propertyClass
+        : this.$route.query.type
+        ? this.$route.query.type
+        : PropertyTypeEnums.APARTMENT;
+      if (
+        this.$route.query.type &&
+        (this.$route.query.searchStr ||
+          this.$route.query.page ||
+          this.$route.query.filteredStatus ||
+          this.$route.query.cAStatus ||
+          this.$route.query.inspectionStatus ||
+          this.$route.query.itemsPerPage)
+      ) {
+        this.searchStr = this.$route.query.searchStr;
+        this.filteredStatus = this.$route.query.filteredStatus;
+        console.log(
+          "====>>>> ",
+          this.$route.query.filteredStatus,
+          this.filteredStatus
+        );
+        this.filters.cAStatus = this.$route.query.cAStatus;
+        // this.cAStatus = this.$route.query.cAStatus;
+        // this.inspectionStatus = this.$route.query.inspectionStatus;
+        this.filters.inspectionStatus = this.$route.query.inspectionStatus;
+        this.itemsPerPage = this.$route.query.itemsPerPage;
+        if (this.$route.query.type != PropertyTypeEnums.APARTMENT) {
+          // console.log("this.$route.query.isAccordionOpen",this.$route.query.isAccordionOpen);
+          if (
+            this.$route.query.isAccordionOpen == "true" ||
+            this.$route.query.isAccordionOpen == true
+          ) {
+            this.isAccordionOpen = true;
+          }
+          // console.log("this.isAccordionOpen",this.isAccordionOpen);
+          this.filters = this.$route.query.filters
+            ? JSON.parse(this.$route.query.filters)
+            : null;
+          this.rentOrSell = this.$route.query.rentOrSell;
         }
-        // console.log("this.isAccordionOpen",this.isAccordionOpen);
-        this.filters = this.$route.query.filters
-          ? JSON.parse(this.$route.query.filters)
-          : null;
-        this.rentOrSell = this.$route.query.rentOrSell;
+
+        // console.log("filters>>>", JSON.stringify(this.filters));
+        // const hasValidFilter = Object.values(this.filters).some((value) => {
+        //   return value !== "" && value !== null && value !== "0" && value !== 0;
+        // });
+
+        // console.log(hasValidFilter);
+        // if (hasValidFilter || this.rentOrSell) {
+        //   this.isAccordionOpen = true;
+        // }
+        this.searchEnterClicked(this.$route.query.page);
       }
 
-      // console.log("filters>>>", JSON.stringify(this.filters));
-      // const hasValidFilter = Object.values(this.filters).some((value) => {
-      //   return value !== "" && value !== null && value !== "0" && value !== 0;
-      // });
-
-      // console.log(hasValidFilter);
-      // if (hasValidFilter || this.rentOrSell) {
-      //   this.isAccordionOpen = true;
-      // }
-      this.searchEnterClicked(this.$route.query.page);
-    }
-
-    this.$router.replace({
-      query: {
-        // ...this.$route.query, // keep existing searchStr, page, etc.
-        type: this.tabValue,
-      },
-    });
-    this.setListDataHeaders(this.tabValue);
-    this.tabs = [
-      {
-        name: "Land",
-        value: PropertyTypeEnums.LAND,
-        disabled: this.checkUserPermissions([
-          UserRoleEnums.BDE,
-          UserRoleEnums.FRANCHISEE,
-        ])
-          ? this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
-            ? false
-            : true
-          : false,
-      },
-      {
-        name: "Commercial Property",
-        value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
-        disabled: this.checkUserPermissions([
-          UserRoleEnums.BDE,
-          UserRoleEnums.FRANCHISEE,
-        ])
-          ? this.getUserDetails.propertyClass ==
-            PropertyTypeEnums.COMMERCIAL_PROPERTY
-            ? false
-            : true
-          : false,
-      },
-      {
-        name: "House",
-        value: PropertyTypeEnums.HOUSE,
-        disabled: this.checkUserPermissions([
-          UserRoleEnums.BDE,
-          UserRoleEnums.FRANCHISEE,
-        ])
-          ? this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
-            ? false
-            : true
-          : false,
-      },
-      {
-        name: "Apartment",
-        value: PropertyTypeEnums.APARTMENT,
-        disabled: this.checkUserPermissions([
-          UserRoleEnums.BDE,
-          UserRoleEnums.FRANCHISEE,
-        ])
-          ? this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT
-            ? false
-            : true
-          : false,
-      },
-    ];
-    this.getListData(this.tabValue);
-    this.getnextMonthAvailableCountData(this.tabValue);
-    this.getCommon(CommonEnums.HOUSE_ADDRESS_TOWNS);
-  
+      this.$router.replace({
+        query: {
+          // ...this.$route.query, // keep existing searchStr, page, etc.
+          type: this.tabValue,
+        },
+      });
+      this.setListDataHeaders(this.tabValue);
+      this.tabs = [
+        {
+          name: "Land",
+          value: PropertyTypeEnums.LAND,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.LAND
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "Commercial Property",
+          value: PropertyTypeEnums.COMMERCIAL_PROPERTY,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass ==
+              PropertyTypeEnums.COMMERCIAL_PROPERTY
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "House",
+          value: PropertyTypeEnums.HOUSE,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.HOUSE
+              ? false
+              : true
+            : false,
+        },
+        {
+          name: "Apartment",
+          value: PropertyTypeEnums.APARTMENT,
+          disabled: this.checkUserPermissions([
+            UserRoleEnums.BDE,
+            UserRoleEnums.FRANCHISEE,
+          ])
+            ? this.getUserDetails.propertyClass == PropertyTypeEnums.APARTMENT
+              ? false
+              : true
+            : false,
+        },
+      ];
+      this.getListData(this.tabValue);
+      this.getnextMonthAvailableCountData(this.tabValue);
+      this.getCommon(CommonEnums.HOUSE_ADDRESS_TOWNS);
     },
 
     clearSearchStr() {
@@ -1280,7 +1435,7 @@ export default {
     },
 
     setSellerName(item) {
-      console.log('item -> ', item);
+      console.log("item -> ", item);
       if (
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
@@ -1303,7 +1458,7 @@ export default {
     },
 
     formatSellerName(item) {
-      console.log('item.sellerSalutation -> ', item.sellerName);
+      console.log("item.sellerSalutation -> ", item.sellerName);
       if ((item.sellerSalutation + " " + item.sellerName).length > 22) {
         if (this.sellerObj.type === "COOPERATE") {
           return item.sellerName.substring(0, 21) + "...";
@@ -1342,7 +1497,7 @@ export default {
       });
       this.searchStr = "";
       this.currentPage = 1;
-      this.filteredStatus = null;
+      this.filteredStatus = "READY_TO_SELL";
       this.filters.cAStatus = "";
       this.filters.inspectionStatus = "";
       this.filters = {
@@ -1366,7 +1521,7 @@ export default {
       this.getnextMonthAvailableCountData(this.tabValue);
     },
     filterStatusValueChanged() {
-      console.log('<-------------->');
+      console.log("<-------------->");
       this.getListData(this.tabValue);
     },
     // filterCitiesValueChanged() {
@@ -1446,11 +1601,11 @@ export default {
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Source",
-              key: "sourceType",
-              minWidth: "75px",
-            },
+            // {
+            //   title: "Source",
+            //   key: "sourceType",
+            //   minWidth: "75px",
+            // },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -1488,6 +1643,11 @@ export default {
             //   key: "noOfBalconies",
             //   minWidth: "200px",
             // },
+            {
+              title: "Price/ Rent Fee",
+              key: "priceRentFee",
+              minWidth: "200px",
+            },
             { title: "Furniture", key: "furniture" },
             // { title: "No of Parkings", key: "noOfParkings", minWidth: "200px" },
             // {
@@ -1505,7 +1665,7 @@ export default {
             //   key: "managementFee",
             //   minWidth: "200px",
             // },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
+            // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             // {
             //   title: "Created At",
@@ -1534,19 +1694,24 @@ export default {
             // { title: "Area/City", key: "locationCity" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Source",
-              key: "sourceType",
-              minWidth: "75px",
-            },
+            // {
+            //   title: "Source",
+            //   key: "sourceType",
+            //   minWidth: "75px",
+            // },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "75x",
             },
+            {
+              title: "Price/ Rent Fee",
+              key: "priceRentFee",
+              minWidth: "200px",
+            },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
+            // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             {
               title: "Land Perch",
@@ -1597,26 +1762,31 @@ export default {
             { title: "Town", key: "addressTown" },
             // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            {
-              title: "Source",
-              key: "sourceType",
-              minWidth: "75px",
-            },
+            // {
+            //   title: "Source",
+            //   key: "sourceType",
+            //   minWidth: "75px",
+            // },
             {
               title: "Property Grade",
               key: "propertyGrade",
               minWidth: "75px",
             },
+            {
+              title: "Price/ Rent Fee",
+              key: "priceRentFee",
+              minWidth: "200px",
+            },
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
-            { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
+            // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
             { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
-            // {
-            //   title: "Land Perch",
-            //   key: "landAreaPerch",
-            // },
+            {
+              title: "Land Perch",
+              key: "landAreaPerch",
+            },
             // { title: "Furniture", key: "furniture" },
 
             // {
@@ -1664,57 +1834,53 @@ export default {
     openSelectedRowDialog(event, row) {
       console.log("PASSING FILTERS>>>", this.filters);
       event;
-      console.log('----> ', event.ctrlKey || event.metaKey);
+      console.log("----> ", event.ctrlKey || event.metaKey);
       localStorage.setItem("selectedId", row.item.pid);
       this.selectedProperty = row.item.pid;
 
       if (event.ctrlKey || event.metaKey) {
-         const routeData = this.$router.resolve({
-        name: "PropertiesDetailsPage",
-        query: {
-          last: "p_d",
-          searchStr: this.searchStr,
-          filteredStatus: this.filteredStatus,
-          cAStatus: this.filters.cAStatus,
-          inspectionStatus: this.filters.inspectionStatus,
-          page: this.currentPage,
-          itemsPerPage: this.itemsPerPage,
-          isAccordionOpen: this.isAccordionOpen,
-          filters: this.filters ? JSON.stringify(this.filters) : "",
-          rentOrSell: this.rentOrSell ? this.rentOrSell : "",
-        },
-        params: {
-          id: row.item.pid,
-          class: row.item.propertyClass,
-        },
-      });
-      window.open(routeData.href, '_blank');
+        const routeData = this.$router.resolve({
+          name: "PropertiesDetailsPage",
+          query: {
+            last: "p_d",
+            searchStr: this.searchStr,
+            filteredStatus: this.filteredStatus,
+            cAStatus: this.filters.cAStatus,
+            inspectionStatus: this.filters.inspectionStatus,
+            page: this.currentPage,
+            itemsPerPage: this.itemsPerPage,
+            isAccordionOpen: this.isAccordionOpen,
+            filters: this.filters ? JSON.stringify(this.filters) : "",
+            rentOrSell: this.rentOrSell ? this.rentOrSell : "",
+          },
+          params: {
+            id: row.item.pid,
+            class: row.item.propertyClass,
+          },
+        });
+        window.open(routeData.href, "_blank");
       } else {
-
-      this.$router.push({
-        // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
-        name: "PropertiesDetailsPage",
-        query: {
-          last: "p_d",
-          searchStr: this.searchStr,
-          filteredStatus: this.filteredStatus,
-          cAStatus: this.filters.cAStatus,
-          inspectionStatus: this.filters.inspectionStatus,
-          page: this.currentPage,
-          itemsPerPage: this.itemsPerPage,
-          isAccordionOpen: this.isAccordionOpen,
-          filters: this.filters ? JSON.stringify(this.filters) : "",
-          rentOrSell: this.rentOrSell ? this.rentOrSell : "",
-        },
-        params: {
-          id: row.item.pid,
-          class: row.item.propertyClass,
-        },
-      });
+        this.$router.push({
+          // path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
+          name: "PropertiesDetailsPage",
+          query: {
+            last: "p_d",
+            searchStr: this.searchStr,
+            filteredStatus: this.filteredStatus,
+            cAStatus: this.filters.cAStatus,
+            inspectionStatus: this.filters.inspectionStatus,
+            page: this.currentPage,
+            itemsPerPage: this.itemsPerPage,
+            isAccordionOpen: this.isAccordionOpen,
+            filters: this.filters ? JSON.stringify(this.filters) : "",
+            rentOrSell: this.rentOrSell ? this.rentOrSell : "",
+          },
+          params: {
+            id: row.item.pid,
+            class: row.item.propertyClass,
+          },
+        });
       }
-
-     
-      
     },
     searchEnterClicked(page = 1) {
       if (typeof page === "object") {
@@ -1788,17 +1954,17 @@ export default {
       }
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        } :
-        {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -1826,7 +1992,8 @@ export default {
         ? [
             {
               property: "p.rentOrSell",
-              value: this.getUserDetails.transactionType === "SELL"
+              value:
+                this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -1854,18 +2021,18 @@ export default {
             // },
           ]
         : [];
-      
+
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
         "au.projectName",
-        "au.description"
+        "au.description",
       ];
       const searchFilters = this.isAccordionOpen
         ? []
         : [
-           {
+            {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
@@ -1959,17 +2126,17 @@ export default {
       };
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        } :
-        {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -1998,7 +2165,8 @@ export default {
         ? [
             {
               property: "p.rentOrSell",
-              value: this.getUserDetails.transactionType === "SELL"
+              value:
+                this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -2031,8 +2199,8 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",         
-        "au.description"
+        "au.projectName",
+        "au.description",
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2121,7 +2289,7 @@ export default {
         };
       }
 
-      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+      if (this.isAccordionOpen && this.filters.orderBy.length > 0) {
         const currentOrderBy = options.data.orderFields;
         options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
       }
@@ -2133,17 +2301,17 @@ export default {
       const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        }
-        : {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2208,7 +2376,7 @@ export default {
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
-        "h.description"
+        "h.description",
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2277,17 +2445,17 @@ export default {
       const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        }
-        : {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2312,7 +2480,8 @@ export default {
         ? [
             {
               property: "p.rentOrSell",
-              value: this.getUserDetails.transactionType === "SELL"
+              value:
+                this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -2351,7 +2520,7 @@ export default {
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
-        "h.description"
+        "h.description",
       ];
       const searchFilters = this.isAccordionOpen
         ? []
@@ -2403,9 +2572,9 @@ export default {
         },
       };
 
-      if(this.isAccordionOpen && this.filters.orderBy.length > 0) {
+      if (this.isAccordionOpen && this.filters.orderBy.length > 0) {
         const currentOrderBy = options.data.orderFields;
-         options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
+        options.data.orderFields = this.filters.orderBy.concat(currentOrderBy);
       }
 
       if (itemsPerPage == -1) {
@@ -2427,17 +2596,17 @@ export default {
       const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        } :
-        {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2502,7 +2671,7 @@ export default {
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
-        "l.description"
+        "l.description",
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2571,17 +2740,17 @@ export default {
       const isDataEntry = this.checkUserPermissions([UserRoleEnums.DATA_ENTRY]);
 
       const baseFilters = [
-        this.filteredStatus ?
-        {
-          property: "p.status",
-          value: this.filteredStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-        } :
-        {
-          property: "p.status",
-          value: PropertyStatusEnums.INACTIVE,
-          operator: this.FilteringOperators.STRING_NOT_EQUAL,
-        },
+        this.filteredStatus
+          ? {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            }
+          : {
+              property: "p.status",
+              value: PropertyStatusEnums.INACTIVE,
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2646,7 +2815,7 @@ export default {
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
-        "l.description"
+        "l.description",
       ];
 
       const searchFilters = this.isAccordionOpen
@@ -2776,9 +2945,10 @@ export default {
         UserRoleEnums.FRANCHISEE,
       ])
         ? [
-          {
+            {
               property: "p.rentOrSell",
-              value: this.getUserDetails.transactionType === "SELL"
+              value:
+                this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -2962,9 +3132,10 @@ export default {
         UserRoleEnums.FRANCHISEE,
       ])
         ? [
-          {
+            {
               property: "p.rentOrSell",
-              value: this.getUserDetails.transactionType === "SELL"
+              value:
+                this.getUserDetails.transactionType === "SELL"
                   ? "RENT"
                   : "SELL",
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
@@ -3770,7 +3941,7 @@ export default {
     },
     openBuyerDialog(item) {
       // console.log(item);
-       this.$refs.buyerDialog.openBuyerDialog(item);
+      this.$refs.buyerDialog.openBuyerDialog(item);
       // this.pid = item.pid;
       // this.pClass = item.propertyClass;
       // this.pTransactionType = item.rentOrSell;
@@ -3827,7 +3998,7 @@ export default {
         priceMax: null,
         startDate: null,
         endDate: null,
-        orderBy: []
+        orderBy: [],
       };
     },
     getAdvancedFilters() {
@@ -3891,7 +4062,7 @@ export default {
             this.tabValue == PropertyTypeEnums.HOUSE
               ? "h.landAreaPerch"
               : this.tabValue == PropertyTypeEnums.LAND
-                ? "l.landAreaPerch"
+              ? "l.landAreaPerch"
               : "au.unitAreaSqft",
           value:
             this.tabValue == PropertyTypeEnums.APARTMENT
@@ -4151,17 +4322,18 @@ export default {
       console.log("HHHHHHH", value);
       this.rentOrSell = value;
     },
-    colorItem(item){
+    colorItem(item) {
       // console.log('colorItem', item);
-      if(item && this.selectedProperty){
-        return item.internalItem.raw.pid === this.selectedProperty ? {
-          class: {
-            'selected-row': true,
-          },
-        } : {};
+      if (item && this.selectedProperty) {
+        return item.internalItem.raw.pid === this.selectedProperty
+          ? {
+              class: {
+                "selected-row": true,
+              },
+            }
+          : {};
       }
-      
-    }
+    },
   },
 };
 </script>
@@ -4178,12 +4350,13 @@ export default {
 .small-radio-labels ::v-deep(.v-label) {
   font-size: 14px;
 }
-
+.custom-tooltip {
+  --v-theme-surface-variant: #f5e6b8 !important;
+}
 </style>
 
 <style>
-.selected-row{
-  background-color: #6d9ced !important;  
+.selected-row {
+  background-color: #6d9ced !important;
 }
-
 </style>
