@@ -4252,14 +4252,20 @@ Tenant's Remarks:
           }
         
 
+        
+
         }else{
            comment="Prepared by Updated: Landlord Notary "
-        }
+        } 
          
 
         this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
       
 
+      }
+      else if(this.legalAgreementObject.panelNotaryName!=this.tempEntryObject.panelNotaryName){
+            comment = "Panel Notary Name: " + this.legalAgreementObject.panelNotaryName;
+            this.createCommunicationTrailLegalAgreementOptions(type, comment, time)
       }
         if(this.legalAgreementObject.sharedWithLandlord!=this.tempEntryObject.sharedWithLandlord){
 
