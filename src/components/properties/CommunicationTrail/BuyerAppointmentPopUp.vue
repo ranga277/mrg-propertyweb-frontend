@@ -1244,7 +1244,7 @@ export default {
           this.eventData.requestObj.locationLatitude = item.locations[0].lat;
           this.eventData.requestObj.locationLongitude = item.locations[0].lng;
           this.eventData.requestObj.localAuthorityArea =
-            item.locations[0].dsDivision;
+            item.locations[0].localAuthority;
         }
         this.setLocation(
           this.eventData.requestObj.locationLatitude,
@@ -1260,7 +1260,7 @@ export default {
           this.buyerLocationObj.locationLatitude = item.locations[0].lat;
           this.buyerLocationObj.locationLongitude = item.locations[0].lng;
           this.buyerLocationObj.localAuthorityArea =
-            item.locations[0].dsDivision;
+            item.locations[0].localAuthority;
 
           this.setLocation(
             this.buyerLocationObj.locationLatitude,
