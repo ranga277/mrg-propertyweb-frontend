@@ -88,6 +88,7 @@
                       <div
                         style="display: block; padding-left: 20px; width: 100%"
                       >
+                    
                         <v-tabs
                           v-if="
                             item.tabName == 'Paper Advertisement' &&
