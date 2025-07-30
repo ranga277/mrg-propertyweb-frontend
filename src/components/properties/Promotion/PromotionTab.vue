@@ -10072,12 +10072,14 @@ export default {
         this.promotionObj.promotionId +
         ")";
 
-          if(this.item.adLink == "") {  //Ad Link first time adding
+          if(this.item.adLink == "") {  //Ad Link first time adding         
+    this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
+this.newPropertyDetailObj.data.promotionItems = this.newPropertyDetailObj.data.promotionItems || [];
             this.newPropertyDetailObj.data.promotionItems.push({
               name: linkReferenceNo,
               description: this.promotionObj.adLink,
             });
-          } else {  //Ad link updating
+          } else  {  //Ad link updating
     const existingItem = this.newPropertyDetailObj.data.promotionItems.find(
       (item) => item.name === linkReferenceNo
     );

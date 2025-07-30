@@ -1405,8 +1405,8 @@ class PropertyValidation {
             .map((promotionItem) => `${promotionItem.name} : ${promotionItem.description}`)
             .join(", ")
           : this.emptyText;
-      const tempPromotionItem =
-        tempRequestObj.data.promotionItems.length > 0
+      const tempPromotionItem = (tempRequestObj.data.promotionItems && 
+        tempRequestObj.data.promotionItems.length > 0)
           ? tempRequestObj.data.promotionItems
             .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
             .join(", ")
@@ -3200,8 +3200,9 @@ class PropertyValidation {
             .map((promotionItem) => `${promotionItem.name} : ${promotionItem.description}`)
             .join(", ")
           : this.emptyText;
-      const tempPromotionItem =
-        tempRequestObj.data.promotionItems.length > 0
+      const tempPromotionItem = (tempRequestObj.data.promotionItems && 
+        tempRequestObj.data.promotionItems.length > 0)
+        
           ? tempRequestObj.data.promotionItems
             .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
             .join(", ")
