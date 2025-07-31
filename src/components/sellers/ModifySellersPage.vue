@@ -309,7 +309,7 @@
                             Primary Contact Number
                             <div style="color: red">*</div>
                           </div>
-                          <div style="width: 140px">
+                          <div style="width: 200px">
                             <v-text-field
                               class="custom-error-field"
                               placeholder="Primary Contact"
@@ -352,7 +352,7 @@
                           <div
                             style="
                               margin-left: 8%;
-                              width: 320px;
+                              width: 400px;
                               display: flex;
                               align-items: center;
                               justify-content: start;
@@ -442,7 +442,7 @@
                         v-model="item.contactNumber"
                         bg-color="white"
                         hide-details
-                        style="max-width: 140px"
+                        style="max-width: 200px"
                         v-on:keypress="isNumberPhoneNumber($event)"
                         @paste="
                           (e) =>
