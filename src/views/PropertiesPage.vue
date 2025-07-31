@@ -327,11 +327,10 @@
                   Filter by
                 </div> -->
                 <v-btn
-                  :disabled="$route.query.type == PropertyTypeEnums.APARTMENT"
                   @click="isAccordionOpen = !isAccordionOpen"
                   class="d-flex align-center font-weight-bold"
-                  variant="flat"
-                  text
+                  variant="outlined"
+                  
                 >
                   <v-icon left style="color: #0b2f74"
                     >mdi-filter-outline</v-icon
@@ -351,6 +350,7 @@
                   label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
+                  :disabled="!isAccordionOpen"
                 ></v-select>
               </div>
               <!-- Status dropdown -->
@@ -545,49 +545,55 @@
                 <v-tooltip class="custom-tooltip">
                   <template v-slot:activator="{ props }">
                     <span v-bind="props">
-                <div
-                  :style="{
-                    cursor: 'pointer',
-                    backgroundColor: item.propertyId?.includes('-')
-                      ? '#FFE0B2'
-                      : item.status === 'READY_TO_SELL' &&
-                        (item.commissionAgreementStatus !== 'Signed' ||
-                          !item.propertyInspectionStatus ||
-                          !item.propertyGrade ||
-                          !item.locationVerified)
-                      ? '#FFCCCC'
-                      : item.status === 'INCOMPLETED'
-                      ? '#8B0000'
-                      : 'white',
-                    color: item.status === 'INCOMPLETED' ? 'white' : 'black',
-                  }"
-                >
-                  {{ item.propertyId }}
-                </div>
+                      <div
+                        :style="{
+                          cursor: 'pointer',
+                          backgroundColor: item.propertyId?.includes('-')
+                            ? '#FFE0B2'
+                            : item.status === 'READY_TO_SELL' &&
+                              (item.commissionAgreementStatus !== 'Signed' ||
+                                !item.propertyInspectionStatus ||
+                                !item.propertyGrade ||
+                                !item.locationVerified)
+                            ? '#FFCCCC'
+                            : item.status === 'INCOMPLETED'
+                            ? '#8B0000'
+                            : 'white',
+                          color:
+                            item.status === 'INCOMPLETED' ? 'white' : 'black',
+                        }"
+                      >
+                        {{ item.propertyId }}
+                      </div>
                     </span>
                   </template>
                   <v-card
-                        class="pa-2"
-                        elevation="3"
-                        style="
-                          background-color: #faefce;
-                          color: #e74b02;
-                          width: 100%;
-                          max-width: none;
-                          min-width: 200px;
-                          min-height: 100%;
-                        "
-                      >
-                        <v-card-text>
-                  <div>
-                    <div v-if="item.noOfRooms">
-                  No of Rooms: {{ item.noOfRooms }}
-                </div>
-                <div v-if="item.landAreaPerch">
-                  Land Extent: {{ item.landAreaPerch }}
-                </div>
-                  </div>
-                        </v-card-text>
+                    class="pa-2"
+                    elevation="3"
+                    style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 100%;
+                    "
+                  >
+                    <v-card-text>
+                      <div>
+                        <div v-if="tabValue == PropertyTypeEnums.HOUSE 
+                        || tabValue == PropertyTypeEnums.APARTMENT">
+                          No of Rooms:
+                          {{ item.noOfRooms == 0 ? null : item.noOfRooms }}
+                        </div>
+                        <div v-if="tabValue == PropertyTypeEnums.LAND">
+                          Land Extent: {{ item.landAreaPerch }}
+                        </div>
+                        <div v-if="tabValue == PropertyTypeEnums.HOUSE">
+                          House Sqft: {{ item.Sqft }}
+                        </div>
+                      </div>
+                    </v-card-text>
                   </v-card>
                 </v-tooltip>
               </template>
@@ -784,37 +790,43 @@
                     </span>
                   </template>
                   <v-card
-                        v-if="item.addressTown"
-                        class="pa-2"
-                        elevation="3"
-                        style="
-                          background-color: #faefce;
-                          color: #e74b02;
-                          width: 100%;
-                          max-width: none;
-                          min-width: 200px;
-                          min-height: 100%;
-                        "
-                      >
-                        <v-card-text>
-                  <div>
-                    <div v-if="item.addressAssessmentNo">
-                  No. {{ item.addressAssessmentNo }}
-                  {{ item.addressStreetName || item.addressTown ? "," : "" }}
-                </div>
-                <div v-if="item.addressStreetName">
-                  {{ item.addressStreetName }}
-                  {{ item.addressTown ? "," : "" }}
-                </div>
-                <div v-if="item.addressTown">
-                  {{ item.addressTown }}
-                </div>
-                  </div>
-                        </v-card-text>
+                    class="pa-2"
+                    elevation="3"
+                    style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 100%;
+                    "
+                  >
+                    <v-card-text>
+                      <div v-if="item.addressTown">
+                        <div v-if="item.addressAssessmentNo">
+                          No. {{ item.addressAssessmentNo }}
+                          {{
+                            item.addressStreetName || item.addressTown
+                              ? ","
+                              : ""
+                          }}
+                        </div>
+                        <div v-if="item.addressStreetName">
+                          {{ item.addressStreetName }}
+                          {{ item.addressTown ? "," : "" }}
+                        </div>
+                        <div v-if="item.addressTown">
+                          {{ item.addressTown }}
+                        </div>
+                      </div>
+                      <div v-if="!item.addressTown">
+                        <div>No address</div>
+                      </div>
+                    </v-card-text>
                   </v-card>
                 </v-tooltip>
               </template>
-               <template v-slot:[`item.locationCity`]="{ item }">
+              <template v-slot:[`item.locationCity`]="{ item }">
                 <v-tooltip class="custom-tooltip">
                   <template v-slot:activator="{ props }">
                     <span v-bind="props">
@@ -824,37 +836,39 @@
                     </span>
                   </template>
                   <v-card
-                        v-if="item.locationCity"
-                        class="pa-2"
-                        elevation="3"
-                        style="
-                          background-color: #faefce;
-                          color: #e74b02;
-                          width: 100%;
-                          max-width: none;
-                          min-width: 200px;
-                          min-height: 100%;
-                        "
-                      >
-                        <v-card-text>
-                  <div>
-                    <div v-if="item.province">
-                  {{ item.province }}
-                  {{ item.district || item.district ? "," : "" }}
-                </div>
-                <div v-if="item.district">
-                  {{ item.district }}
-                  {{ item.locationCity ? "," : "" }}
-                </div>
-                <div v-if="item.locationCity">
-                  {{ item.locationCity }}
-                  {{ item.dsDivision ? "," : "" }}
-                </div>
-                <div v-if="item.dsDivision">
-                  {{ item.dsDivision }}
-                </div>
-                  </div>
-                        </v-card-text>
+                    class="pa-2"
+                    elevation="3"
+                    style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 100%;
+                    "
+                  >
+                    <v-card-text>
+                      <div v-if="item.locationCity">
+                        <div v-if="item.province">
+                          {{ item.province }}
+                          {{ item.district || item.district ? "," : "" }}
+                        </div>
+                        <div v-if="item.district">
+                          {{ item.district }}
+                          {{ item.locationCity ? "," : "" }}
+                        </div>
+                        <div v-if="item.locationCity">
+                          {{ item.locationCity }}
+                          {{ item.dsDivision ? "," : "" }}
+                        </div>
+                        <div v-if="item.dsDivision">
+                          {{ item.dsDivision }}
+                        </div>
+                      </div>
+                      <div v-if="!item.locationCity">
+                        <div>No address</div>
+                      </div>
+                    </v-card-text>
                   </v-card>
                 </v-tooltip>
               </template>
@@ -868,30 +882,32 @@
                     </span>
                   </template>
                   <v-card
-                        v-if="sellerObj.otherContactNumbers &&
-              sellerObj.otherContactNumbers.length >= 1 "
-                        class="pa-2"
-                        elevation="3"
-                        style="
-                          background-color: #faefce;
-                          color: #e74b02;
-                          width: 100%;
-                          max-width: none;
-                          min-width: 200px;
-                          min-height: 100%;
-                        "
-                      >
-                        <v-card-text>
-                  <div>
-                    <!-- <div v-if="sellerObj.otherContactNumbers[0].contactNumber">
+                    v-if="
+                      sellerObj.otherContactNumbers &&
+                      sellerObj.otherContactNumbers.length >= 1
+                    "
+                    class="pa-2"
+                    elevation="3"
+                    style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 100%;
+                    "
+                  >
+                    <v-card-text>
+                      <div>
+                        <!-- <div v-if="sellerObj.otherContactNumbers[0].contactNumber">
                   {{ sellerObj.otherContactNumbers[0].contactNumber }}
                   {{ sellerObj.otherContactNumbers[1].contactNumber ? "," : "" }}
                 </div>
                 <div v-if="sellerObj.otherContactNumbers[1].contactNumber">
                   {{ sellerObj.otherContactNumbers[1].contactNumber }}
                 </div> -->
-                  </div>
-                        </v-card-text>
+                      </div>
+                    </v-card-text>
                   </v-card>
                 </v-tooltip>
               </template>
@@ -902,10 +918,18 @@
               </template>
               <template v-slot:[`item.priceRentFee`]="{ item }">
                 <div v-if="item.sellInformation">
-                  {{ item.sellInformation.price ? getWithCommas(item.sellInformation.price) : "---" }}
+                  {{
+                    item.sellInformation.price
+                      ? getWithCommas(item.sellInformation.price)
+                      : "---"
+                  }}
                 </div>
                 <div v-if="item.rentInformation">
-                  {{ item.rentInformation.rentFee ? getWithCommas(item.rentInformation.rentFee) : "---" }}
+                  {{
+                    item.rentInformation.rentFee
+                      ? getWithCommas(item.rentInformation.rentFee)
+                      : "---"
+                  }}
                 </div>
               </template>
             </v-data-table>
@@ -1135,7 +1159,7 @@ export default {
         // },
         // { title: "Management Fee", key: "managementFee", minWidth: "200px" },
         // { title: "Sales Division", key: "rentOrSell", minWidth: "200px" },
-        { title: "Status", key: "status" },
+        // { title: "Status", key: "status" },
         // { title: "Created At", key: "createdAtReadable", minWidth: "200px" },
         {
           title: "",
@@ -1192,6 +1216,7 @@ export default {
         "SALE_CONFIRMED",
         "BUYER_DECLINED",
         "SOLD",
+        "INCOMPLETED",
       ],
       cities: ["Galle", "Colombo"],
       cAStatus: "",
@@ -1678,7 +1703,7 @@ export default {
             //   minWidth: "200px",
             // },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            { title: "Status", key: "status" },
+            // { title: "Status", key: "status" },
             // {
             //   title: "Created At",
             //   key: "createdAtReadable",
@@ -1724,7 +1749,7 @@ export default {
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            { title: "Status", key: "status" },
+            // { title: "Status", key: "status" },
             {
               title: "Land Perch",
               key: "landAreaPerch",
@@ -1793,7 +1818,7 @@ export default {
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            { title: "Status", key: "status" },
+            // { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             {
               title: "Land Perch",
@@ -1905,7 +1930,7 @@ export default {
     resetFilter() {
       this.currentPage = 1;
       this.searchStr = "";
-      this.filteredStatus = null;
+      this.filteredStatus = "READY_TO_SELL";
       this.filters.cAStatus = "";
       this.filters.inspectionStatus = "";
       this.getListData(this.tabValue);

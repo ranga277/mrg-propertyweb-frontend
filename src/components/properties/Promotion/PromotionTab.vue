@@ -329,6 +329,9 @@
                     v-model.number="promotionObj.durationWeeks"
                     type="number"
                     density="compact"
+                    @keypress="onKeyPress"
+                    @input="onInput"
+                    :rules="[numbersAndCommasRule]"
                   >
                   </v-text-field>
                 </v-col>
@@ -612,6 +615,9 @@
                     :readonly="!canUpdate"
                     type="number"
                     density="compact"
+                    @keypress="onKeyPress"
+                    @input="onInput"
+                    :rules="[numbersAndCommasRule]"
                   >
                   </v-text-field>
                 </v-col>
@@ -650,6 +656,9 @@
                         type="number"
                         density="compact"
                         class="pl-2"
+                        @keypress="onKeyPress"
+                        @input="onInput"
+                        :rules="[numbersAndCommasRule]"
                       >
                       </v-text-field>
                     </v-col>
@@ -693,6 +702,9 @@
                         type="number"
                         density="compact"
                         class="pl-2"
+                        @keypress="onKeyPress"
+                        @input="onInput"
+                        :rules="[numbersAndCommasRule]"
                       >
                       </v-text-field>
                     </v-col>
@@ -1255,6 +1267,9 @@
                     v-model.number="promotionObj.quantity"
                     type="number"
                     density="compact"
+                    @keypress="onKeyPress"
+                    @input="onInput"
+                    :rules="[numbersAndCommasRule]"
                   >
                   </v-text-field>
                 </v-col>
@@ -1575,7 +1590,10 @@
                     v-model="promotionObj.adLink"
                     type="text"
                     density="compact"
-                    :readonly="!isLatest || isCompletedPlan"
+                    :readonly="
+                      !isLatest || item.promotionId == 1 || isCompletedPlan
+                    "
+                    :aria-disabled="item.promotionId == 1"
                   >
                   </v-textarea>
                 </v-col>
@@ -1634,8 +1652,10 @@
                       promotionObj.checklist.artworkPrepared ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
@@ -1671,8 +1691,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Prepared and Approved
@@ -1708,8 +1730,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Plan Emailed to Owners
@@ -1745,8 +1769,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ready to Publish
@@ -1793,8 +1819,10 @@
                         promotionObj.checklist.completed ||
                         isSTAFF ||
                         !isLatest ||
+                        item.promotionId == 1 ||
                         isCompletedPlan
                       "
+                      :disabled="item.promotionId == 1"
                     ></v-checkbox>
                     <div
                       class="label-text-style"
@@ -1834,8 +1862,10 @@
                       !promotionObj.checklist.advertisedWeeks.every(Boolean) ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -1875,8 +1905,10 @@
                       promotionObj.checklist.contentApproved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Headings Approved
@@ -1914,8 +1946,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -1953,8 +1987,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -1992,8 +2028,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ready to Publish
@@ -2031,8 +2069,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
@@ -2070,8 +2110,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Links Emailed to Owners
@@ -2109,8 +2151,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Remove Advertisement
@@ -2148,8 +2192,10 @@
                       !promotionObj.checklist.removeRequired ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Removed
@@ -2199,8 +2245,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Heading Approved
@@ -2240,8 +2288,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -2281,8 +2331,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2322,8 +2374,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Duration and Frequency Set
@@ -2363,8 +2417,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
@@ -2404,8 +2460,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
@@ -2445,8 +2503,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -2486,8 +2546,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Boosted
@@ -2527,8 +2589,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Emailed Final Updates to the Owner
@@ -2568,8 +2632,10 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -2616,8 +2682,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Budget Checked
@@ -2659,8 +2727,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Duration Defined
@@ -2702,8 +2772,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Frequency Set
@@ -2745,8 +2817,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Demographics Decided
@@ -2788,8 +2862,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -2831,8 +2907,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -2874,8 +2952,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -2917,8 +2997,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Ready to Post
@@ -2960,8 +3042,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Posted
@@ -3003,8 +3087,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Paid Campaign Started
@@ -3046,8 +3132,10 @@
                       promotionObj.checklist.adRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners
@@ -3089,8 +3177,10 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -3142,8 +3232,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Site Inspected and Placement Decided
@@ -3185,8 +3277,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Measurements Taken
@@ -3228,8 +3322,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Number of Boards and Size Decided
@@ -3271,8 +3367,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
@@ -3314,8 +3412,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -3358,8 +3458,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Approved
@@ -3401,8 +3503,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
@@ -3444,8 +3548,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
@@ -3487,8 +3593,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Installed
@@ -3530,8 +3638,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Informed Owners by Email
@@ -3573,8 +3683,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Removed
@@ -3616,8 +3728,10 @@
                       !promotionObj.checklist.boardsRemoved ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -3651,7 +3765,13 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
+                    :readonly="
+                      isSTAFF ||
+                      !isLatest ||
+                      item.promotionId == 1 ||
+                      isCompletedPlan
+                    "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Weather Resistant Material Considered
@@ -3679,7 +3799,13 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
+                    :readonly="
+                      isSTAFF ||
+                      !isLatest ||
+                      item.promotionId == 1 ||
+                      isCompletedPlan
+                    "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Signage Complies with Local Regulatory Standards
@@ -3707,7 +3833,13 @@
                         0
                       )
                     "
-                    :readonly="isSTAFF || !isLatest || isCompletedPlan"
+                    :readonly="
+                      isSTAFF ||
+                      !isLatest ||
+                      item.promotionId == 1 ||
+                      isCompletedPlan
+                    "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Sight Lines Evaluated for Maximum Efficiency
@@ -3756,8 +3888,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Method of Distribution and Targeted Audience Decided
@@ -3799,8 +3933,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quantity Decided
@@ -3842,8 +3978,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -3885,8 +4023,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
@@ -3928,8 +4068,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -3971,8 +4113,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -4014,8 +4158,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
@@ -4057,8 +4203,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
@@ -4100,8 +4248,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Plan Finalised
@@ -4143,8 +4293,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Started
@@ -4186,8 +4338,10 @@
                       promotionObj.checklist.completed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Owners Informed
@@ -4229,8 +4383,10 @@
                       !promotionObj.checklist.ownersInformed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
@@ -4269,8 +4425,10 @@
                       promotionObj.checklist.quotationCalled ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Scheduled
@@ -4310,8 +4468,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
@@ -4371,9 +4531,9 @@
                         promotionObj.checklist.paidAndConfirmed ||
                         promotionObj.checklist.emailed ||
                         promotionObj.checklist.campaignEnded ||
-                        isSTAFF || !isLatest || isCompletedPlan
+                        isSTAFF || !isLatest || item.promotionId == 1 || isCompletedPlan
                       "
-                    ></v-checkbox>
+                    :disabled="item.promotionId == 1"></v-checkbox>
                     <div
                       class="label-text-style"
                       style="display: flex; gap: 5px"
@@ -4418,8 +4578,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
@@ -4459,8 +4621,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -4500,8 +4664,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
@@ -4541,8 +4707,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
@@ -4582,8 +4750,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
@@ -4623,8 +4793,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Fees Paid and Schedule Confirmed
@@ -4664,8 +4836,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link/Flyer Emailed to Owners
@@ -4705,8 +4879,10 @@
                       !promotionObj.checklist.emailed ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -4754,8 +4930,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
@@ -4796,8 +4974,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
@@ -4838,8 +5018,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Ads Conversion Tracking Set
@@ -4880,8 +5062,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Relevant Keyword and Location Targeting Set
@@ -4922,8 +5106,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
@@ -4964,8 +5150,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
@@ -5006,8 +5194,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
@@ -5048,8 +5238,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners
@@ -5090,8 +5282,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Product Updated as ‘Sold’
@@ -5132,8 +5326,10 @@
                       promotionObj.checklist.campaignEnded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Review Included in Product Description
@@ -5174,8 +5370,10 @@
                       !promotionObj.checklist.googleReviewIncluded ||
                       isSTAFF ||
                       !isLatest ||
+                      item.promotionId == 1 ||
                       isCompletedPlan
                     "
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
@@ -5423,6 +5621,7 @@
                     "
                     hide-details
                     multiple
+                    :disabled="item.promotionId == 1"
                   ></v-checkbox>
 
                   <!-- Media rendering -->
@@ -6550,7 +6749,7 @@ export default {
       referenceNo: "",
       adLinkChanged: false,
       atCreatedPromotionObj: {},
-      signature:""
+      signature: "",
     };
   },
   props: {
@@ -6735,7 +6934,9 @@ export default {
       },
     },
     numbersAndCommasRule() {
-      return (v) => /^[0-9,]*$/.test(v) || "Only numbers and commas allowed";
+      return (v) =>
+        /^([0-9]{1,3}(,[0-9]{3})*|[0-9]+)?$/.test(v) ||
+        "Only positive numbers and commas allowed";
     },
     formattedTempRepublishingCost: {
       get() {
@@ -7142,10 +7343,12 @@ export default {
               "Promotion created",
               time
             );
+            this.getProperty();
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
             //this.getPromotion();
+            this.atCreatedPromotionObj = res.data;
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
             (this.isFrequencyChanged = false),
@@ -7313,7 +7516,9 @@ export default {
             this.DemographicsEntryListt = [];
             this.frequencyList = [];
             //this.getPromotion();
+            this.getProperty();
             this.getPromotion();
+            this.atCreatedPromotionObj = response.data;
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
@@ -7355,24 +7560,35 @@ export default {
       console.log("checkboxValueChanged", key, value, index);
       console.log("atCreatedPromotionObj", this.atCreatedPromotionObj);
 
-      // Check the original value
-      const originalValue = this.atCreatedPromotionObj.checklist[key];
-      const currentValue = this.promotionObj.checklist[key];
-
-      console.log(`Original: ${originalValue}, Current: ${currentValue}`);
-
-      if (originalValue !== currentValue) {
-        this.tempChecklistValues.push({
-          key: key,
-          value: value,
-          index: index,
-        });
-        console.log("Value changed, added to tempChecklistValues");
+      if (
+        (key == "readyToPublish" || key == "readyToPost") &&
+        this.newPropertyDetailObj.status != "READY_TO_SELL"
+      ) {
+        this.Alert.error(
+          "This property is not ready to sell. Please check!",
+          true
+        );
+        this.promotionObj.checklist[key] = false;
       } else {
-        console.log("No change detected, not adding");
-      }
+        // Check the original value
+        const originalValue = this.atCreatedPromotionObj.checklist[key];
+        const currentValue = this.promotionObj.checklist[key];
 
-      console.log("tempChecklistValues", this.tempChecklistValues);
+        console.log(`Original: ${originalValue}, Current: ${currentValue}`);
+
+        if (originalValue !== currentValue) {
+          this.tempChecklistValues.push({
+            key: key,
+            value: value,
+            index: index,
+          });
+          console.log("Value changed, added to tempChecklistValues");
+        } else {
+          console.log("No change detected, not adding");
+        }
+
+        console.log("tempChecklistValues", this.tempChecklistValues);
+      }
     },
 
     // async updateChecklistItems() {
@@ -9308,7 +9524,7 @@ export default {
       console.log("login user Email2  to promotion", this.userEmail);
 
       if (this.userEmail) {
-        if(!this.signature){
+        if (!this.signature) {
           await this.fetchSignature();
         }
         var formattedDateTimes = [];
@@ -10072,34 +10288,32 @@ export default {
         this.promotionObj.promotionId +
         ")";
 
-          if(this.item.adLink == "") {  //Ad Link first time adding         
-    this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
-this.newPropertyDetailObj.data.promotionItems = this.newPropertyDetailObj.data.promotionItems || [];
-            this.newPropertyDetailObj.data.promotionItems.push({
-              name: linkReferenceNo,
-              description: this.promotionObj.adLink,
-            });
-          } else  {  //Ad link updating
-    const existingItem = this.newPropertyDetailObj.data.promotionItems.find(
-      (item) => item.name === linkReferenceNo
-    );
+      if (this.item.adLink == "") {
+        //Ad Link first time adding
+        this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
+        this.newPropertyDetailObj.data.promotionItems =
+          this.newPropertyDetailObj.data.promotionItems || [];
+        this.newPropertyDetailObj.data.promotionItems.push({
+          name: linkReferenceNo,
+          description: this.promotionObj.adLink,
+        });
+      } else {
+        //Ad link updating
+        const existingItem = this.newPropertyDetailObj.data.promotionItems.find(
+          (item) => item.name === linkReferenceNo
+        );
 
-    if (existingItem) {
-      existingItem.description = this.promotionObj.adLink;
-    } else {
-      // If somehow item not found, add as new (optional fallback)
-      this.newPropertyDetailObj.data.promotionItems.push({
-        name: linkReferenceNo,
-        description: this.promotionObj.adLink,
-      });
-    }
+        if (existingItem) {
+          existingItem.description = this.promotionObj.adLink;
+        } else {
+          // If somehow item not found, add as new (optional fallback)
+          this.newPropertyDetailObj.data.promotionItems.push({
+            name: linkReferenceNo,
+            description: this.promotionObj.adLink,
+          });
+        }
+      }
 
-
-            
-          }
-
-
-      
       if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
       ) {
@@ -10346,7 +10560,7 @@ this.newPropertyDetailObj.data.promotionItems = this.newPropertyDetailObj.data.p
     handLoading(value) {
       this.loading = value;
     },
-     async fetchSignature() {
+    async fetchSignature() {
       try {
         const signature = await new Promise((resolve, reject) => {
           Service.fetchSignature(
@@ -10387,7 +10601,6 @@ this.newPropertyDetailObj.data.promotionItems = this.newPropertyDetailObj.data.p
     //   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     // },
   },
-  
 };
 </script>
 

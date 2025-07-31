@@ -438,9 +438,7 @@
 
                   <v-row
                     class="rowContainerWrapper"
-                    v-if="
-                      !this.$route.query.id
-                    "
+                    v-if="!this.$route.query.id"
                     style="display: flex; align-items: center"
                   >
                     <v-col
@@ -2785,6 +2783,24 @@
                       </v-col>
                     </v-row>
                   </v-col>
+                  <v-col class="px-0" cols="12">
+                    <v-row class="rowContainerWrapper pt-2">
+                      <v-col class="pa-0" cols="12" md="2">
+                        <div class="pb-2">Comments</div>
+                      </v-col>
+                      <v-col class="pa-0" cols="12" md="10">
+                        <v-textarea
+                          v-model.trim="requestObj.description"
+                          placeholder="Comments"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                          rows="2"
+                        ></v-textarea>
+                      </v-col>
+                    </v-row>
+                  </v-col>
                 </div>
               </v-form>
             </v-col>
@@ -3237,7 +3253,8 @@ export default {
           name: "",
           contactNumber: "",
         },
-
+        description: null,
+        localAuthorityArea: null,
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
@@ -4794,16 +4811,10 @@ export default {
         this.requestObj.sellInformation.deedStatus = "";
       }
       if (this.requestObj.projectId && this.projectsList.length > 0) {
-        var findObj = this.projectsList.find(
-          (obj) => obj.projectId == this.requestObj.projectId
-        );
+        // var findObj = this.projectsList.find(
+        //   (obj) => obj.projectId == this.requestObj.projectId
+        // );
         this.getProjectDetails(this.requestObj.projectId);
-        this.requestObj.locationCity = findObj.locationCity;
-        this.requestObj.province = findObj.province;
-        this.requestObj.district = findObj.district;
-        this.requestObj.dsDivision = findObj.dsDivision;
-        this.requestObj.locationLatitude = findObj.locationLatitude;
-        this.requestObj.locationLongitude = findObj.locationLongitude;
 
         if (
           this.requestObj.rentOrSell &&
@@ -4838,6 +4849,16 @@ export default {
           console.log(res.data);
           this.selectedProject = res.data;
           this.towerList = [];
+          this.requestObj.locationCity = this.selectedProject.locationCity;
+          this.requestObj.province = this.selectedProject.province;
+          this.requestObj.district = this.selectedProject.district;
+          this.requestObj.dsDivision = this.selectedProject.dsDivision;
+          this.requestObj.locationLatitude =
+            this.selectedProject.locationLatitude;
+          this.requestObj.locationLongitude =
+            this.selectedProject.locationLongitude;
+          this.requestObj.localAuthorityArea =
+            this.selectedProject.localAuthorityArea;
           for (
             let index = 0;
             index < this.selectedProject.towers.length;
