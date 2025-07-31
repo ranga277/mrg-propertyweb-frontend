@@ -162,7 +162,21 @@
           </div>
         </v-col>
       </v-row>
-
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <v-row class="rowContainerWrapper text-label-style">
+            Local Authority Area
+          </v-row>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <v-row class="rowContainerWrapper text-value-style">
+            :
+            {{
+              dataObj.localAuthorityArea ? dataObj.localAuthorityArea : "---"
+            }}
+          </v-row>
+        </v-col>
+      </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0 text-label-style" cols="12" md="2">
           <div>Town</div>
