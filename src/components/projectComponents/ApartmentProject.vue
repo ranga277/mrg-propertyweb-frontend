@@ -146,6 +146,23 @@
                   </v-row>
                   <v-row class="rowContainerWrapper pt-2">
                     <v-col class="pa-0" cols="12" md="2">
+                      <div class="pb-2">Local Authority Area</div>
+                    </v-col>
+                    <v-col class="pa-0" cols="12" md="3">
+                      <v-text-field
+                        :value="requestObj.localAuthorityArea"
+                        placeholder="Local Authority Area"
+                        density="compact"
+                        variant="outlined"
+                        bg-color="white"
+                        hide-details
+                        readonly
+                      >
+                      </v-text-field>
+                    </v-col>
+                  </v-row>
+                  <v-row class="rowContainerWrapper pt-2">
+                    <v-col class="pa-0" cols="12" md="2">
                       <div class="pb-2">Town</div>
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
@@ -1655,6 +1672,7 @@ export default {
         waterSump: false,
         pressurePump: false,
         standByGenerator: null,
+        localAuthorityArea: null,
         parking: [
           {
             name: "Common",
@@ -2512,6 +2530,7 @@ export default {
         this.requestObj.dsDivision = item.locations[0].dsDivision;
         this.requestObj.locationLatitude = item.locations[0].lat;
         this.requestObj.locationLongitude = item.locations[0].lng;
+        this.requestObj.localAuthorityArea = item.locations[0].localAuthority;
         if (
           this.requestObj.rentOrSell &&
           this.requestObj.locationCity &&

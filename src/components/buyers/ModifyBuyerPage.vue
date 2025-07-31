@@ -103,7 +103,7 @@
                         hide-details
                         :rules="requiredRule"
                         required
-                        max-width="140"
+                        max-width="200"
                         @update:modelValue="mobileNumberChanged"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -136,7 +136,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        max-width="140"
+                        max-width="200"
                         :readonly="sameAsMobile"
                         v-on:keypress="isNumberPhoneNumber($event)"
                       ></v-text-field>
@@ -208,7 +208,7 @@
                     v-model="item.contactNumber"
                     bg-color="white"
                     hide-details
-                    max-width="140"
+                    max-width="200"
                     v-on:keypress="isNumberPhoneNumber($event)"
                   ></v-text-field>
                   <v-icon
