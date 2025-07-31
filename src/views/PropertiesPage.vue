@@ -327,7 +327,6 @@
                   Filter by
                 </div> -->
                 <v-btn
-                  :disabled="$route.query.type == PropertyTypeEnums.APARTMENT"
                   @click="isAccordionOpen = !isAccordionOpen"
                   class="d-flex align-center font-weight-bold"
                   variant="outlined"
