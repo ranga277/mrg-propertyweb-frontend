@@ -340,7 +340,7 @@ export default {
       ) {
         copyFolderId = globals.APARTMENT_RENT_FOLDER;
         newTitle =
-          "LEASE OF APARTMENT AT " +
+          "Help the Landlord Make an Informed Decision - " +
           (this.project?.address ? this.project.address : "") +
           (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
@@ -355,7 +355,7 @@ export default {
       ) {
         copyFolderId = globals.APARTMENT_SELL_FOLDER;
         newTitle =
-          "SALE OF APARTMENT AT " +
+          "Formal Submission of Offer to Purchase the Property at " +
           (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
             ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
