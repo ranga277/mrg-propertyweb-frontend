@@ -269,7 +269,7 @@
                      hide-details></v-checkbox>
                      <v-checkbox label="Source" v-model="filtersData.orderBy" multiple value="p.sourceType" density="compact" hide-details></v-checkbox>
                      <!-- <v-checkbox label="Source" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'p.status' : 'status'" density="compact" hide-details></v-checkbox> -->
-                     <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.projectName'" density="compact" hide-details></v-checkbox>
+                     <v-checkbox label="Address Town" v-model="filtersData.orderBy" multiple :value="$route.query.type === 'HOUSE' ? 'h.addressTown' : 'LAND' ? 'l.addressTown' : 'au.addressTown'" density="compact" hide-details></v-checkbox>
                      <v-checkbox label="Last Update At" v-model="filtersData.orderBy" multiple value="p.updatedAt desc" density="compact" hide-details></v-checkbox>
                   </v-row>
                 </v-col>
@@ -408,7 +408,7 @@ export default {
       } else if(this.$route.query.type === 'LAND'){
         sortingOrder = ['p.status','p.sourceType','l.addressTown','p.updatedAt desc'];
       } else {
-        sortingOrder = ['p.status','p.sourceType','au.projectName','p.updatedAt desc'];
+        sortingOrder = ['p.status','p.sourceType','au.addressTown','p.updatedAt desc'];
       }
       this.filtersData.orderBy.sort((a, b) => {
         return sortingOrder.indexOf(a) - sortingOrder.indexOf(b);

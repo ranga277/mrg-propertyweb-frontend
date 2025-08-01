@@ -163,7 +163,11 @@
                   </v-row>
                   <v-row class="rowContainerWrapper pt-2">
                     <v-col class="pa-0" cols="12" md="2">
-                      <div class="pb-2">Town</div>
+                      <div class="pb-2 " style="display: flex; gap: 5px">Town
+                        <div style="color: red">*</div>
+
+                      </div>
+                      
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-autocomplete
@@ -173,6 +177,8 @@
                         variant="outlined"
                         :items="townsList"
                         placeholder="Select Town"
+                        class="custom-error-field"
+                        :rules="requiredRule"
                       >
                       </v-autocomplete>
                     </v-col>
@@ -2155,7 +2161,8 @@ export default {
         this.requestObj.name &&
         this.requestObj.locationCity &&
         this.requestObj.towers.length > 0 &&
-        this.validateTowers()
+        this.validateTowers() && 
+        this.requestObj.addressTown
       ) {
         this.setProcessing(true);
         var towers = [];
@@ -2444,7 +2451,8 @@ export default {
         this.requestObj.name &&
         this.requestObj.locationCity &&
         this.requestObj.towers.length > 0 &&
-        this.validateTowers()
+        this.validateTowers() && 
+        this.requestObj.addressTown
       ) {
         this.setProcessing(true);
         var towers = [];

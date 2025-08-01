@@ -2694,7 +2694,17 @@
       </v-col>
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper text-value-style">
-          : {{ dataObj.description ? dataObj.description : "---" }}
+          <!-- : {{ dataObj.description ? dataObj.description : "---" }} -->
+           <v-textarea
+  v-model.trim="dataObj.description"
+  placeholder="Comments"
+  density="compact"
+  bg-color="white"
+  hide-details
+  rows="6"
+  readonly
+  variant="outlined"
+/>
         </v-row>
       </v-col>
     </v-row>

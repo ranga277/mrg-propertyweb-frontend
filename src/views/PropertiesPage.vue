@@ -349,7 +349,7 @@
                   label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
-                  :disabled="!isAccordionOpen"
+                  
                 ></v-select>
               </div>
               <!-- Status dropdown -->
@@ -381,8 +381,8 @@
                   @click:append-inner="searchEnterClicked"
                   :placeholder="
                     tabValue == PropertyTypeEnums.APARTMENT
-                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Area/City '
-                      : 'ID | Seller Name | Seller Mobile | Description | Area/City | Town '
+                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Town '
+                      : 'ID | Seller Name | Seller Mobile | Description | Town '
                   "
                   append-inner-icon="mdi-magnify"
                 ></v-text-field>
@@ -1125,7 +1125,7 @@ export default {
         { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
 
         { title: "Project Name", key: "projectName", minWidth: "200px" },
-        { title: "Area/City", key: "locationCity" },
+        { title: "Town", key: "addressTown" },
         // { title: "Seller Status", key: "ownership", minWidth: "200px" },
         { title: "Property Grade", key: "propertyGrade", minWidth: "75px" },
 
@@ -1227,7 +1227,7 @@ export default {
         "INCOMPLETED",
         "ALL",
       ],
-      cities: ["Galle", "Colombo"],
+      cities: ["Loarding.."],
       cAStatus: "",
       inspectionStatus: "",
       menu: false,
@@ -1235,7 +1235,7 @@ export default {
       filterOptions: ["Category A", "Category B", "Category C", "Category D"],
       startDateMenu: false,
       endDateMenu: false,
-      locationOptions: ["Colombo", "Kandy", "Galle", "Matara"],
+      locationOptions: ["Loarding.."],
       filters: {
         refNo: "",
         sellerNo: "",
@@ -1647,7 +1647,7 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
-            { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             // {
             //   title: "Source",
@@ -2082,7 +2082,7 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",
+        "au.addressTown",
         "au.description",
       ];
       const searchFilters = this.isAccordionOpen
@@ -2263,7 +2263,7 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",
+        "au.addressTown",
         "au.description",
       ];
       const searchFilters = this.isAccordionOpen
@@ -3112,7 +3112,7 @@ export default {
               group: "search",
             },
             {
-              property: "au.projectName",
+              property: "au.addressTown",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -3299,7 +3299,7 @@ export default {
               group: "search",
             },
             {
-              property: "au.projectName",
+              property: "au.addressTown",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -4148,7 +4148,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "au.projectName",
+              : "au.addressTown",
           value: this.filters.location,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -4309,7 +4309,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "au.projectName",
+              : "au.addressTown",
           value: this.filters.location,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
