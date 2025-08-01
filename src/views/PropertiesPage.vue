@@ -905,7 +905,11 @@
                                 sellerObj.otherContactNumbers[0].contactNumber
                               "
                             >
-                              Other Phone No 1: {{
+                              {{
+                                sellerObj.otherContactNumbers[0].salutation
+                              }} {{
+                                sellerObj.otherContactNumbers[0].name
+                              }}- {{
                                 sellerObj.otherContactNumbers[0].contactNumber
                               }}
                             </div>
@@ -913,7 +917,11 @@
                               v-if="sellerObj.otherContactNumbers.length > 1 && sellerObj.otherContactNumbers[1].contactNumber
                               "
                             >
-                              Other Phone No 2: {{
+                              {{
+                                sellerObj.otherContactNumbers[1].salutation
+                              }} {{
+                                sellerObj.otherContactNumbers[1].name
+                              }}- {{
                                 sellerObj.otherContactNumbers[1].contactNumber
                               }}
                             </div>
