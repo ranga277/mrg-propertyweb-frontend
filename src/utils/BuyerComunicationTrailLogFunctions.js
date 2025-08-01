@@ -55,6 +55,7 @@ class BuyerLogFunctions {
 
     }
     async appointmentUpdateLog(tempEntryObject, entryObject, propertyDetailObj, buyer) {
+        const type="Appointment";
        
 
         const tempAppointment = tempEntryObject.find(appointment => appointment.id === entryObject.id);
@@ -69,7 +70,7 @@ class BuyerLogFunctions {
             const ownerName = "Confirmed Appointment via text/whatsapp"
             const comment = "Landlord : " + tempLordConfirmedViaMobile + " -> " + landlordConfirmedViaMobile
                 + "\n"+ "Buyer : " + buyer.salutation + buyer.displayText;
-            await this.createComTrailAppointmentUpdateLog(action, ownerName, comment, propertyDetailObj);
+            await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj);
 
         }
         if (tempAppointment.data.fieldOfficerConfirmedViaMobile != entryObject.data.fieldOfficerConfirmedViaMobile) {
@@ -79,7 +80,7 @@ class BuyerLogFunctions {
             const ownerName = "Confirmed Appointment via text/whatsapp"
             const comment = "Field Office : " + tempFieldOfficerConfirmedViaMobile + " -> " + fieldOfficerConfirmedViaMobile
                 + "\n" + "Buyer : "+ buyer.salutation + buyer.displayText;
-            await this.createComTrailAppointmentUpdateLog(action, ownerName, comment, propertyDetailObj);
+            await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj);
 
         }
         if (tempAppointment.data.tenantConfirmedViaMobile != entryObject.data.tenantConfirmedViaMobile) {
@@ -89,7 +90,7 @@ class BuyerLogFunctions {
             const ownerName = "Confirmed Appointment via text/whatsapp"
             const comment = "Tenant : " + tempTenantConfirmedViaMobile + " -> " + tenantConfirmedViaMobile
                 + "\n" + "Buyer : "+ buyer.salutation + buyer.displayText;
-            await this.createComTrailAppointmentUpdateLog(action, ownerName, comment, propertyDetailObj); 
+            await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj); 
 
         }
          if (tempAppointment.data.appointmetStatus != entryObject.data.appointmetStatus) {
@@ -97,19 +98,19 @@ class BuyerLogFunctions {
             const action = entryObject.data.appointmetStatus
             const ownerName = entryObject.data.appointmetStatus
             const comment = "Buyer : "+ buyer.salutation + buyer.displayText;
-           await this.createComTrailAppointmentUpdateLog(action, ownerName, comment, propertyDetailObj); 
+           await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj); 
 
         }
 
 
 
     }
-  createComTrailAppointmentUpdateLog(action, ownerName, comment, propertyDetailObj) {
+  createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj) {
   return new Promise((resolve, reject) => {
     const options = {
       data: {
         propertyId: propertyDetailObj.pid,
-        type: "Appointment",
+        type: type,
         ownerName: ownerName,
         action: action,
         comment: comment,
@@ -138,6 +139,49 @@ class BuyerLogFunctions {
       }
     );
   });
+}
+async createInvoiceUpdateLog(tempEntryObject, inventoryWorkflow, propertyDetailObj, buyer){
+    console.log("Inventory")
+     console.log(inventoryWorkflow)
+      console.log(tempEntryObject)
+    const type="Inventory"
+    if(tempEntryObject.deliveredToLandlord != inventoryWorkflow.deliveredToLandlord){
+        console.log("Inventory")
+        const deliveredToLandlord=inventoryWorkflow.deliveredToLandlord ? "YES" :"NO"
+         const TempdeliveredToLandlord=tempEntryObject.deliveredToLandlord ? "YES" :"NO"
+           const action = "Inventory UPDATED"
+            const ownerName = "Inventory UPDATED"
+            const comment = "Darft Inventory Shared with Landlord : " + TempdeliveredToLandlord+ " -> "+deliveredToLandlord
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type,action, ownerName, comment, propertyDetailObj)
+
+    }
+     if(tempEntryObject.landLordApproved != inventoryWorkflow.landLordApproved){
+       console.log("Inventory")
+        const landLordApproved=inventoryWorkflow.landLordApproved ? "YES" :"NO"
+         const TemplandLordApproved=tempEntryObject.landLordApproved ? "YES" :"NO"
+           const action = "Inventory UPDATED"
+            const ownerName = "Inventory UPDATED"
+            const comment = "Landload Approved Inventory: " + TemplandLordApproved+ " -> "+landLordApproved
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj)
+
+    }
+     if(tempEntryObject.sharedWithlandLord != inventoryWorkflow.sharedWithlandLord){
+   console.log("Inventory")
+        const sharedWithlandLord=inventoryWorkflow.sharedWithlandLord ? "YES" :"NO"
+         const TempsharedWithlandLord=tempEntryObject.sharedWithlandLord ? "YES" :"NO"
+           const action = "Inventory UPDATED"
+            const ownerName = "Inventory UPDATED"
+            const comment = "Inventory Printed and Delivered to Landload : " + TempsharedWithlandLord+ " -> "+sharedWithlandLord
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj)
+
+    }
+
+
+     
+
 }
 
 

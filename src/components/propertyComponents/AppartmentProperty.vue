@@ -2796,7 +2796,7 @@
                           variant="outlined"
                           bg-color="white"
                           hide-details
-                          rows="2"
+                          rows="6"
                         ></v-textarea>
                       </v-col>
                     </v-row>
@@ -3258,6 +3258,7 @@ export default {
         // promotionalTargetBudget: 0,
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
+        addressTown:null, 
         data: {},
       },
       sourceList: [],
@@ -4859,6 +4860,8 @@ export default {
             this.selectedProject.locationLongitude;
           this.requestObj.localAuthorityArea =
             this.selectedProject.localAuthorityArea;
+          this.requestObj.addressTown =
+            this.selectedProject.addressTown;
           for (
             let index = 0;
             index < this.selectedProject.towers.length;

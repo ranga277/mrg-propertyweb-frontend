@@ -73,8 +73,12 @@
               Inventory
             </v-btn>
 
-            <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon
-              @click="selectedBuyer ? (showInventryDetailsPopup = true) : null">
+            <!-- <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon
+              @click="selectedBuyer ? (showInventryDetailsPopup = true) : null"> -->
+               <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon
+              @click="  showEntryPopup(
+                entryPopupTypesEnums.INVENTORY_VIEW_POPUP
+              )">
               <v-icon>mdi-open-in-new</v-icon>
             </v-btn>
           </div>
@@ -116,8 +120,9 @@
               Invoice
             </v-btn>
             <v-btn class="ml-2" :disabled="!selectedBuyer" variant="elevated" icon @click="
-              selectedBuyer ? (showInvoicePreparationPopup = true) : null
-              ">
+              showEntryPopup(entryPopupTypesEnums.INVOICE_PREPARATION_POPUP)"
+              >
+              
               <v-icon>mdi-open-in-new</v-icon>
             </v-btn>
           </div>
@@ -162,7 +167,7 @@
               ></BuyerAppointmentPopUp> -->
 
     <InventoryCreatePopup v-model="showInventryPopup" :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId"
+      :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" :key="inventoryWorkflowId"
       @update-inventoryWorkflowId="updateInventoryWorkflowId" @closed="
         () => {
           loadWorkflow(WorkFlowEnums.INVENTORY);
@@ -172,15 +177,15 @@
     <InventoryViewPopup v-model="showInventryViewPopup" :selectedBuyer="selectedBuyer"
       :selectedProperty="propertyDetailObj" :inventoryWorkflowId="inventoryWorkflowId" />
 
-    <ClauseSelectPopupNew v-model="showAgreementClauseSelectPopupNew" :selectedBuyer="selectedBuyer"
-      :selectedProperty="propertyDetailObj" :id="legalAgreementId" @closed="
+    <ClauseSelectPopupNew v-model="showAgreementClauseSelectPopupNew" :selectedBuyer="selectedBuyer" 
+      :selectedProperty="propertyDetailObj" :id="legalAgreementId" :key=legalAgreementId @closed="
         () => {
           loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
         }
       " />
 
-    <InvoicePopup v-model="showInvoicePopup" :selectedBuyer="selectedBuyer" :selectedProperty="propertyDetailObj"
-      :id="invoiceId" @closed="
+    <InvoicePopup v-model="showInvoicePopup" :selectedBuyer="selectedBuyer" :selectedProperty="propertyDetailObj" 
+      :id="invoiceId" :key="InvoicePopupKey" @closed="
         () => {
           loadWorkflow(WorkFlowEnums.INVOICE_DOCUMENT);
         }
@@ -1498,13 +1503,16 @@
             <v-row>
               <span> 5. Inventory </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showInventryDetailsPopup = false">
+              <v-btn icon @click="showCloseConfirmation(
+                  entryPopupTypesEnums.INVENTORY_VIEW_POPUP
+                )
+                ">
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
           </v-col>
         </v-card-title>
-        <v-card-text>
+        <v-card-text v-if="inventoryItems &&  inventoryItems.length >0">
           <v-col>
             <v-row>
               <v-col>
@@ -1817,7 +1825,9 @@
             <v-row>
               <span> 8 .Invoice Preparation </span>
               <v-spacer></v-spacer>
-              <v-btn icon @click="showInvoicePreparationPopup = false">
+              <v-btn icon @click="showCloseConfirmation(
+                  entryPopupTypesEnums.INVOICE_PREPARATION_POPUP
+                )">
                 <v-icon>mdi-close</v-icon>
               </v-btn>
             </v-row>
@@ -1876,14 +1886,14 @@
               </v-col>
             </v-row>
           </v-col>
-          <div style="
+          <div v-if="invoiceWorkflow" style="
               display: flex;
               align-items: center;
               justify-content: flex-end;
             ">
             Actual Total: Rs. {{ actualTotal.toLocaleString() }}
           </div>
-          <v-row class="rowContainerWrapper" style="display: flex; justify-content: flex-end">
+          <v-row class="rowContainerWrapper" style="display: flex; justify-content: flex-end" v-if="invoiceWorkflow">
             {{
               "Last Updated: " +
               formatDate(
@@ -2197,6 +2207,7 @@ export default {
       currentPopupType: null,
       tempEntryObject: null,
       calendarList: [],
+      InvoicePopupKey:0, 
     };
   },
   props: {
@@ -2273,8 +2284,7 @@ export default {
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
     actualTotal() {
-      const yearRangeTotal =
-        this.invoiceWorkflow.data.invoiceObject.total.totalVal;
+      const yearRangeTotal = this.invoiceWorkflow.data.invoiceObject.total.totalVal|| 0;
 
       const additionalExpensesTotal =
         this.invoiceWorkflow.data.invoiceObject.additionalExpenses.reduce(
@@ -3144,6 +3154,7 @@ export default {
                   response.data[0].data.agreementWithTags,
                 ];
               }
+                this.InvoicePopupKey++;
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
                 this.inventoryItems = [];
@@ -3171,9 +3182,11 @@ export default {
               } else if (workflowType === "transactionCoordination") {
                 this.transactionList = [];
               } else if (workflowType === WorkFlowEnums.INVOICE_DOCUMENT) {
+             
+                this.InvoicePopupKey++;
                 this.invoiceWorkflow = null;
                 this.invoiceId = null;
-                this.invoiceDocument = null;
+                this.invoiceDocument = [];
               }
             }
 
@@ -3203,21 +3216,32 @@ export default {
 
       Service.AddAppointmentEvent(
         options,
-        (response) => {
+        async (response) => {
           EventBus.emit("showToast", {
             type: "success",
             message: `Saved Changes`,
             toastId: "00001",
           });
           if (workflowType === WorkFlowEnums.INVENTORY) {
+         
             this.inventoryWorkflow = response.data;
-            if (response.data.inventoryItems.length > 8) {
-              this.inventoryItems = response.data.inventoryItems.slice(0, 8);
+             await BuyerLogFunctions.createInvoiceUpdateLog(this.tempEntryObject.data, this.inventoryWorkflow.data, this.propertyDetailObj, this.selectedBuyer);
+            if (response.data.data.inventoryItems.length > 8) {
+              this.inventoryItems = response.data.data.inventoryItems.slice(0, 8);
             } else {
-              this.inventoryItems = response.data.inventoryItems;
+              this.inventoryItems = response.data.data.inventoryItems;
             }
             this.inventoryWorkflowId = response.data.id;
             this.inventoryPanal = null;
+            if (
+              this.tempEntryObject !== null &&
+              this.currentPopupType ==
+              this.entryPopupTypesEnums.INVENTORY_VIEW_POPUP
+            ) {
+              this.tempEntryObject = response.data;
+            }
+           
+            
           } else if (workflowType === WorkFlowEnums.LEGAL_AGREEMENT) {
             this.legalAgreementWorkflow = response.data;
             this.legalAgreement = [response.data.data.agreementWithTags];
@@ -3989,7 +4013,7 @@ Tenant's Remarks:
           break;
         case this.entryPopupTypesEnums.INVENTORY_VIEW_POPUP:
           this.tempEntryObject = JSON.parse(
-            JSON.stringify(this.leaseAgreeementStatus)
+            JSON.stringify(this.inventoryWorkflow)
           );
           this.showInventryDetailsPopup = true;
           break;
@@ -4007,7 +4031,8 @@ Tenant's Remarks:
           this.showEmailContentPopup = true;
           break;
         case this.entryPopupTypesEnums.INVOICE_PREPARATION_POPUP:
-          this.tempEntryObject = JSON.parse(JSON.stringify(this.buyerOffers));
+          // this.tempEntryObject = JSON.parse(JSON.stringify(this.buyerOffers));
+           this.tempEntryObject = JSON.parse(JSON.stringify(this.invoiceWorkflow));
           this.showInvoicePreparationPopup = true;
           break;
         case this.entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP:
@@ -4063,6 +4088,37 @@ Tenant's Remarks:
             JSON.stringify(this.Employeeverify)
           ) {
             this.showTenantVettingPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+            case this.entryPopupTypesEnums.INVENTORY_VIEW_POPUP:
+            
+          if (
+            
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.inventoryWorkflow)
+          ) {
+            this.showInventryDetailsPopup= false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+          
+                case this.entryPopupTypesEnums.INVOICE_PREPARATION_POPUP:
+            
+          if (
+            
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.invoiceWorkflow)
+          ) {
+            this.showInvoicePreparationPopup= false;
             this.currentPopupType = null;
             this.tempEntryObject = null;
             return;
@@ -4178,6 +4234,20 @@ Tenant's Remarks:
           break;
         case this.entryPopupTypesEnums.FINALIZING_TRANSACTION_POPUP:
           this.showFinalizingTransactionPopup = false;
+          break;
+            case this.entryPopupTypesEnums.INVENTORY_VIEW_POPUP:
+                 this.inventoryWorkflow = JSON.parse(
+            JSON.stringify(this.tempEntryObject)
+          );
+
+          this.showInventryDetailsPopup = false;
+          break;
+            case this.entryPopupTypesEnums.INVOICE_PREPARATION_POPUP:
+          //        this.invoiceWorkflow = JSON.parse(
+          //   JSON.stringify(this.tempEntryObject) 
+          // );
+
+          this.showInvoicePreparationPopup = false;
           break;
         case this.entryPopupTypesEnums.POST_TRANSACTION_FOLLOWUP_POPUP:
           // this.$refs.postTransactionFollowupRef.dataObj = JSON.parse(

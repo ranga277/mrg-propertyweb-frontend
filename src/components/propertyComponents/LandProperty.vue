@@ -3571,7 +3571,7 @@
                                 variant="outlined"
                                 bg-color="white"
                                 hide-details
-                                rows="2"
+                                rows="6"
                               ></v-textarea>
                             </v-col>
                           </v-row>

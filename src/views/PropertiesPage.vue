@@ -330,7 +330,6 @@
                   @click="isAccordionOpen = !isAccordionOpen"
                   class="d-flex align-center font-weight-bold"
                   variant="outlined"
-                  
                 >
                   <v-icon left style="color: #0b2f74"
                     >mdi-filter-outline</v-icon
@@ -350,7 +349,7 @@
                   label="Status"
                   v-model="filteredStatus"
                   @update:modelValue="filterStatusValueChanged"
-                  :disabled="!isAccordionOpen"
+                  
                 ></v-select>
               </div>
               <!-- Status dropdown -->
@@ -382,8 +381,8 @@
                   @click:append-inner="searchEnterClicked"
                   :placeholder="
                     tabValue == PropertyTypeEnums.APARTMENT
-                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Area/City '
-                      : 'ID | Seller Name | Seller Mobile | Description | Area/City | Town '
+                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Town '
+                      : 'ID | Seller Name | Seller Mobile | Description | Town '
                   "
                   append-inner-icon="mdi-magnify"
                 ></v-text-field>
@@ -581,8 +580,12 @@
                   >
                     <v-card-text>
                       <div>
-                        <div v-if="tabValue == PropertyTypeEnums.HOUSE 
-                        || tabValue == PropertyTypeEnums.APARTMENT">
+                        <div
+                          v-if="
+                            tabValue == PropertyTypeEnums.HOUSE ||
+                            tabValue == PropertyTypeEnums.APARTMENT
+                          "
+                        >
                           No of Rooms:
                           {{ item.noOfRooms == 0 ? null : item.noOfRooms }}
                         </div>
@@ -875,17 +878,16 @@
               <template v-slot:[`item.sellerMobile`]="{ item }">
                 <v-tooltip class="custom-tooltip">
                   <template v-slot:activator="{ props }">
-                    <span v-bind="props">
+                    <span
+                      v-bind="props"
+                      
+                    >
                       <div>
                         {{ item.sellerMobile ? item.sellerMobile : "---" }}
                       </div>
                     </span>
                   </template>
-                  <v-card
-                    v-if="
-                      sellerObj.otherContactNumbers &&
-                      sellerObj.otherContactNumbers.length >= 1
-                    "
+                  <!-- <v-card
                     class="pa-2"
                     elevation="3"
                     style="
@@ -899,16 +901,34 @@
                   >
                     <v-card-text>
                       <div>
-                        <!-- <div v-if="sellerObj.otherContactNumbers[0].contactNumber">
-                  {{ sellerObj.otherContactNumbers[0].contactNumber }}
-                  {{ sellerObj.otherContactNumbers[1].contactNumber ? "," : "" }}
-                </div>
-                <div v-if="sellerObj.otherContactNumbers[1].contactNumber">
-                  {{ sellerObj.otherContactNumbers[1].contactNumber }}
-                </div> -->
+                        <div v-if="isLoadingSellerDetails == true">
+                          Loading..
+                        </div>
+                        <div v-if="isLoadingSellerDetails == false">Loaded</div>
+                        <div
+                          v-if="
+                            sellerObj.otherContactNumbers &&
+                            sellerObj.otherContactNumbers[0].contactNumber
+                          "
+                        >
+                          {{ sellerObj.otherContactNumbers[0].contactNumber }}
+                          {{
+                            sellerObj.otherContactNumbers[1].contactNumber
+                              ? ","
+                              : ""
+                          }}
+                        </div>
+                        <div
+                          v-if="
+                            sellerObj.otherContactNumbers &&
+                            sellerObj.otherContactNumbers[1].contactNumber
+                          "
+                        >
+                          {{ sellerObj.otherContactNumbers[1].contactNumber }}
+                        </div>
                       </div>
                     </v-card-text>
-                  </v-card>
+                  </v-card> -->
                 </v-tooltip>
               </template>
               <template v-slot:[`item.sourceType`]="{ item }">
@@ -1117,7 +1137,7 @@ export default {
         { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
 
         { title: "Project Name", key: "projectName", minWidth: "200px" },
-        { title: "Area/City", key: "locationCity" },
+        { title: "Town", key: "addressTown" },
         // { title: "Seller Status", key: "ownership", minWidth: "200px" },
         { title: "Property Grade", key: "propertyGrade", minWidth: "75px" },
 
@@ -1217,8 +1237,9 @@ export default {
         "BUYER_DECLINED",
         "SOLD",
         "INCOMPLETED",
+        "ALL",
       ],
-      cities: ["Galle", "Colombo"],
+      cities: ["Loarding.."],
       cAStatus: "",
       inspectionStatus: "",
       menu: false,
@@ -1226,7 +1247,7 @@ export default {
       filterOptions: ["Category A", "Category B", "Category C", "Category D"],
       startDateMenu: false,
       endDateMenu: false,
-      locationOptions: ["Colombo", "Kandy", "Galle", "Matara"],
+      locationOptions: ["Loarding.."],
       filters: {
         refNo: "",
         sellerNo: "",
@@ -1246,6 +1267,7 @@ export default {
       nextMonthAvailableCount: 0,
 
       selectedProperty: null,
+      isLoadingSellerDetails: false,
     };
   },
   components: {
@@ -1456,6 +1478,7 @@ export default {
             this.sellerObj = response.data;
             this.sellerVal = await this.setSellerName(item);
             resolve(this.sellerVal);
+            this.isLoadingSellerDetails = false;
           },
           (error) => {
             this.loading = false;
@@ -1636,7 +1659,7 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
-            { title: "Area/City", key: "locationCity" },
+            { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             // {
             //   title: "Source",
@@ -1992,16 +2015,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2063,7 +2096,7 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",
+        "au.addressTown",
         "au.description",
       ];
       const searchFilters = this.isAccordionOpen
@@ -2073,7 +2106,8 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group: "search",
             },
 
             ...searchFields.map((field) => ({
@@ -2123,10 +2157,10 @@ export default {
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...dataEntryFilters,
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2164,16 +2198,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2236,7 +2280,7 @@ export default {
         "s.fullName",
         "s.primaryContactNumber",
         "p.locationCity",
-        "au.projectName",
+        "au.addressTown",
         "au.description",
       ];
       const searchFilters = this.isAccordionOpen
@@ -2246,7 +2290,8 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
 
             ...searchFields.map((field) => ({
@@ -2285,10 +2330,10 @@ export default {
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters, 
         ...dataEntryFilters,
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2339,16 +2384,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND"
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND"
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2419,27 +2474,31 @@ export default {
       const searchFilters = this.isAccordionOpen
         ? []
         : [
-            {
+           {
               property: "p.propertyId",
               value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              operator: this.FilteringOperators.CONTAINS,              
+              groupingOperator: "OR",
+              group:"search",
             },
-            ...searchFields.map((field) => ({
+           ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
+              operator: this.FilteringOperators.CONTAINS,              
               groupingOperator: "OR",
+              group:"search",
             })),
+           
+           
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters, 
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2483,16 +2542,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                 groupingOperator: "AND",
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+               groupingOperator: "AND",
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2566,23 +2635,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2634,16 +2705,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2718,23 +2799,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+               groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
+               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2778,16 +2861,26 @@ export default {
 
       const baseFilters = [
         this.filteredStatus
-          ? {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            }
+          ? this.filteredStatus == PropertyStatusEnums.ALL
+            ? {
+                property: "p.status",
+                value: PropertyStatusEnums.ALL,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "p.status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
+
         {
           property: "p.commissionAgreementStatus",
           value: this.filters.cAStatus,
@@ -2862,23 +2955,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -3053,7 +3148,7 @@ export default {
               group: "search",
             },
             {
-              property: "au.projectName",
+              property: "au.addressTown",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -3240,7 +3335,7 @@ export default {
               group: "search",
             },
             {
-              property: "au.projectName",
+              property: "au.addressTown",
               value: "",
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
@@ -4089,7 +4184,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "au.projectName",
+              : "au.addressTown",
           value: this.filters.location,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -4250,7 +4345,7 @@ export default {
               ? "h.addressTown"
               : this.tabValue == PropertyTypeEnums.LAND
               ? "l.addressTown"
-              : "au.projectName",
+              : "au.addressTown",
           value: this.filters.location,
           operator: this.FilteringOperators.STRING_EQUAL,
           groupingOperator: "AND",
@@ -4370,6 +4465,14 @@ export default {
             }
           : {};
       }
+    },
+    onSellerMobileMouseOver(item) {
+      this.sellerObj = {};
+      this.isLoadingSellerDetails = true;
+      this.getSeller(item);
+
+      console.log("Mouse over sellerMobile:", item.sellerMobile);
+      // Add your logic here
     },
   },
 };
