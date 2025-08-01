@@ -2026,11 +2026,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
 
         {
@@ -2104,7 +2106,8 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group: "search",
             },
 
             ...searchFields.map((field) => ({
@@ -2154,10 +2157,10 @@ export default {
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...dataEntryFilters,
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2206,11 +2209,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
 
         {
@@ -2285,7 +2290,8 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
 
             ...searchFields.map((field) => ({
@@ -2324,10 +2330,10 @@ export default {
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters, 
         ...dataEntryFilters,
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2389,11 +2395,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND"
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND"
             },
 
         {
@@ -2466,27 +2474,31 @@ export default {
       const searchFilters = this.isAccordionOpen
         ? []
         : [
-            {
+           {
               property: "p.propertyId",
               value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              operator: this.FilteringOperators.CONTAINS,              
+              groupingOperator: "OR",
+              group:"search",
             },
-            ...searchFields.map((field) => ({
+           ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
-              operator: this.FilteringOperators.CONTAINS,
+              operator: this.FilteringOperators.CONTAINS,              
               groupingOperator: "OR",
+              group:"search",
             })),
+           
+           
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters, 
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2541,11 +2553,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                 groupingOperator: "AND",
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+               groupingOperator: "AND",
             },
 
         {
@@ -2621,23 +2635,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2700,11 +2716,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
 
         {
@@ -2781,23 +2799,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+               groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "OR",
+               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
@@ -2852,11 +2872,13 @@ export default {
                 property: "p.status",
                 value: this.filteredStatus,
                 operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
               }
           : {
               property: "p.status",
               value: PropertyStatusEnums.INACTIVE,
               operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
             },
 
         {
@@ -2933,23 +2955,25 @@ export default {
               property: "p.propertyId",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
-              groupingOperator: "AND",
+              groupingOperator: "OR",
+              group:"search",
             },
             ...searchFields.map((field) => ({
               property: field,
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
+              group:"search",
             })),
           ];
 
       const advancedFilters = this.getAdvancedFilters();
 
       options.data.filterData = [
+        ...searchFilters,
         ...(isBDEOrFranchisee ? [] : dataEntryFilters),
         ...baseFilters,
-        ...rentOrSellFilters,
-        ...searchFilters,
+        ...rentOrSellFilters,        
         ...advancedFilters,
       ];
 
