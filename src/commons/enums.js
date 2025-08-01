@@ -175,6 +175,7 @@ export const PropertyStatusEnums = {
   BUYER_DECLINED: "BUYER_DECLINED",
   DELETED: "DELETED",
   INCOMPLETED: "INCOMPLETED",
+  ALL: "ALL",
 };
 
 export const ShareInterestStatusEnums = {
