@@ -880,14 +880,14 @@
                   <template v-slot:activator="{ props }">
                     <span
                       v-bind="props"
-                      
+                      @mouseover="onSellerMobileMouseOver(item)"
                     >
                       <div>
                         {{ item.sellerMobile ? item.sellerMobile : "---" }}
                       </div>
                     </span>
                   </template>
-                  <!-- <v-card
+                  <v-card
                     class="pa-2"
                     elevation="3"
                     style="
@@ -904,31 +904,37 @@
                         <div v-if="isLoadingSellerDetails == true">
                           Loading..
                         </div>
-                        <div v-if="isLoadingSellerDetails == false">Loaded</div>
-                        <div
-                          v-if="
-                            sellerObj.otherContactNumbers &&
-                            sellerObj.otherContactNumbers[0].contactNumber
-                          "
-                        >
-                          {{ sellerObj.otherContactNumbers[0].contactNumber }}
-                          {{
-                            sellerObj.otherContactNumbers[1].contactNumber
-                              ? ","
-                              : ""
-                          }}
-                        </div>
-                        <div
-                          v-if="
-                            sellerObj.otherContactNumbers &&
-                            sellerObj.otherContactNumbers[1].contactNumber
-                          "
-                        >
-                          {{ sellerObj.otherContactNumbers[1].contactNumber }}
+
+                        <div v-if="isLoadingSellerDetails == false">
+                          <div
+                            v-if="
+                              sellerObj.otherContactNumbers &&
+                              sellerObj.otherContactNumbers.length != 0
+                            "
+                          >
+                            <div
+                              v-if="
+                                sellerObj.otherContactNumbers[0].contactNumber
+                              "
+                            >
+                              Other Phone No 1: {{
+                                sellerObj.otherContactNumbers[0].contactNumber
+                              }}
+                            </div>
+                            <div
+                              v-if="sellerObj.otherContactNumbers.length > 1 && sellerObj.otherContactNumbers[1].contactNumber
+                              "
+                            >
+                              Other Phone No 2: {{
+                                sellerObj.otherContactNumbers[1].contactNumber
+                              }}
+                            </div>
+                          </div>
+                          <div v-else>No other contact numbers</div>
                         </div>
                       </div>
                     </v-card-text>
-                  </v-card> -->
+                  </v-card>
                 </v-tooltip>
               </template>
               <template v-slot:[`item.sourceType`]="{ item }">
