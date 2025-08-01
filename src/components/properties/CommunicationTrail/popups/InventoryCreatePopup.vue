@@ -16,7 +16,7 @@
             <v-card-text>
 
                 <v-container>
-                    <v-row>
+                    <!-- <v-row>
                         <v-col>
                             <v-row>
                                 <h3>Information </h3>
@@ -30,7 +30,7 @@
                             </span>
                         </v-btn>
 
-                    </v-row>
+                    </v-row> -->
                     <v-row>
                         <v-col>
                             <v-row align="center">
@@ -141,7 +141,7 @@
                                                     </v-row>
                                                     <v-row no-gutters>
                                                         <v-col md="3" no-gutters>
-                                                            Name
+                                                            Item
                                                         </v-col>
                                                         <v-col no-gutters>
                                                             
