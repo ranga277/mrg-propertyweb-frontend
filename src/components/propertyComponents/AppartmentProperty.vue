@@ -4859,6 +4859,8 @@ export default {
             this.selectedProject.locationLongitude;
           this.requestObj.localAuthorityArea =
             this.selectedProject.localAuthorityArea;
+          this.requestObj.addressTown =
+            this.selectedProject.addressTown;
           for (
             let index = 0;
             index < this.selectedProject.towers.length;
