@@ -1,6 +1,7 @@
 <template>
   <div
     v-if="activeTab === tabType.COMMUNICATION_TRAIL"
+    
     style="display: flex; flex-direction: column; flex: 1 0 auto"
   >
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
@@ -2880,15 +2881,23 @@ this.loading = false;
       );
       this.clearDocumnts();
     },
-    createCommunicationTrailAppointment(id, comment, time) {
+    createCommunicationTrailAppointment(id, action, time) {
+      console.log(this.newEntryUserType);
+      let comment ="";
+      if(this.newEntryUserType === 'Buyer'){
+        comment =`Appointment Date : ${this.getReadableDateTime(time)} \n Buyer : ${this.selectedBuyer.displayText}`;
+
+      }else{
+        comment = `Appointment Date : ${this.getReadableDateTime(time)}`;
+      }    
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
           type: "Appointment",
           ownerId: id,
           ownerName: "Appointment Created",
-          action: comment,
-          comment: `Appointment Date : ${this.getReadableDateTime(time)} \n Buyer : ${this.selectedBuyer.displayText}`,
+          action: action,
+          comment:comment,
           actionAt: Math.floor(new Date().getTime() / 1000),
           attachments: [],
         },
