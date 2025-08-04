@@ -1677,11 +1677,11 @@ export default {
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -1770,11 +1770,11 @@ export default {
             // { title: "Area/City", key: "locationCity" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -1838,11 +1838,11 @@ export default {
             { title: "Town", key: "addressTown" },
             // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
