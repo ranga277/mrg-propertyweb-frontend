@@ -1,7 +1,12 @@
 <template>
-  <v-dialog v-model="showMiniDialog" max-width="400">
+  <v-dialog v-model="showMiniDialog" persistent max-width="400">
     <v-card :loading="loading">
-      <v-card-title>Enter Buyer Info</v-card-title>
+     <v-card-title class="d-flex justify-space-between align-center">
+  <span>Enter Buyer Info</span>
+  <v-btn icon @click="showMiniDialog=false ; buyerName=null;  buyerMobile=null" size="small" class="ml-2">
+    <v-icon>mdi-close</v-icon>
+  </v-btn>
+</v-card-title>
       <v-card-text
         style="display: flex; flex-direction: column; gap: 5px; padding: 10px"
       >
@@ -21,6 +26,7 @@
           :rules="requiredRule"
           required
           v-on:keypress="isNumberPhoneNumber($event)"
+          @paste="preventNonNumericPaste"
         />
       </v-card-text>
       <v-card-actions
@@ -155,6 +161,12 @@ export default {
       if (/^[0-9+]$/.test(char)) return true;
       e.preventDefault();
     },
+     preventNonNumericPaste(event) {
+    const pastedText = (event.clipboardData || window.clipboardData).getData('text');
+    if (!/^\d+$/.test(pastedText)) {
+      event.preventDefault(); // Block the paste
+    }
+  },
     getBuyerRequirementList(buyerId) {
       this.setProcessing(true);
 
