@@ -179,6 +179,54 @@
           class="d-flex justify-space-between align-center mt-2"
           style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
         >
+          <div>
+            6. Additional Follow Ups -Mortgage related
+          </div>
+
+          <div class="d-flex align-center">
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.ADDITIONAL_FOLLOWUP)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
+          <div>
+            7. Sale and Purchase Agreement (SPA)
+          </div>
+
+          <div class="d-flex align-center">
+            <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openLeaseAgreementClausePopup" :disabled="!selectedBuyer">
+              <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
+              Sale and Purchase Agreement
+            </v-btn>
+            <v-btn
+              class="ml-2"
+              :disabled="!selectedBuyer"
+              variant="elevated"
+              icon
+              @click="showEntryPopup(entryPopupTypesEnums.SALES_AND_PURCHASES)"
+            >
+              <v-icon>mdi-open-in-new</v-icon>
+            </v-btn>
+          </div>
+        </div>
+        <div
+          height="50"
+          width="100"
+          class="d-flex justify-space-between align-center mt-2"
+          style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
+        >
           <div>8. Final Arrangements</div>
 
           <div class="d-flex align-center">
@@ -2306,6 +2354,96 @@
       </v-card>
     </v-dialog>
     <v-dialog
+      v-model="showAdditionalFollowupPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                6. Additional Follow Ups -Mortgage related
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(entryPopupTypesEnums.ADDITIONAL_FOLLOWUP)
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <AdditionalFollowup
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="closePanal"
+            ref="additonalFollowupRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
+      v-model="showSalesAndPurchasesPopup"
+      scrollable
+      persistent
+      :overlay="false"
+      height="90vh"
+      width="60vw"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row style="display: flex; justify-content: space-between">
+              <div
+                style="
+                  display: flex;
+                  white-space: normal;
+                  word-break: break-word;
+                "
+              >
+                7. Sale and Purchase Agreement (SPA)
+              </div>
+              <v-btn
+                icon
+                @click="
+                  showCloseConfirmation(entryPopupTypesEnums.SALES_AND_PURCHASES)
+                "
+              >
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          <SalesAndPurchaseAgreement
+            :pid="propertyDetailObj.pid"
+            :buyerId="selectedBuyer.buyerId"
+            :sellerId="propertyDetailObj.sellerId"
+            @close-panel="closePanal"
+            ref="salesAndPurchasesRef"
+            @data-loaded="setTempEntryObject"
+          />
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <v-dialog
       v-model="showFinalArrangementPopup"
       scrollable
       persistent
@@ -2522,6 +2660,12 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <ClauseSelectPopupNew v-model="showAgreementClauseSelectPopupNew" :selectedBuyer="selectedBuyer" 
+      :selectedProperty="propertyDetailObj" :id="salesAndPurchasesAgreementId" :key=salesAndPurchasesAgreementId docType="SELL" @closed="
+        () => {
+          loadWorkflow('salesAndPurchasesWorkflow');
+        }
+      " />
   </div>
 </template>
 <script>
@@ -2535,6 +2679,8 @@ import AppointmentOfAttorneys from "./SellWorkflowComponents/AppointmentOfAttorn
 import DocumentsPopup from "./SellWorkflowComponents/DocumentsPopup.vue";
 import TitleSearch from "./SellWorkflowComponents/TitleSearch.vue";
 import ReceivingFeedback from "./SellWorkflowComponents/ReceivingFeedback.vue";
+import AdditionalFollowup from "./SellWorkflowComponents/AdditionalFollowup.vue";
+import SalesAndPurchaseAgreement from "./SellWorkflowComponents/SalesAndPurchaseAgreement.vue";
 import FinalArrangement from "./SellWorkflowComponents/FinalArrangement.vue";
 import PostTransactionFlollowUp from "./SellWorkflowComponents/PostTransactionFlollowUp.vue";
 import RemovingAdvertisement from "./SellWorkflowComponents/RemovingAdvertisement.vue";
@@ -2543,7 +2689,7 @@ import BrokerFeeSettlement from "./SellWorkflowComponents/BrokerFeeSettlement.vu
 // import InventoryViewPopup from "./popups/InventoryViewPopup.vue";
 // import complianceChecklist from "./complianceChecklist.vue";
 
-// import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
+import ClauseSelectPopupNew from "./popups/ClauseSelectPopupNew.vue";
 
 // import PostTransactionFollowup from "./postTransactionFollowup.vue";
 // import PropertyReservation from "./PropertyReservation.vue";
@@ -2568,6 +2714,8 @@ export default {
     DocumentsPopup,
     TitleSearch,
     ReceivingFeedback,
+    AdditionalFollowup,
+    SalesAndPurchaseAgreement,
     FinalArrangement,
     PostTransactionFlollowUp,
     RemovingAdvertisement,
@@ -2580,7 +2728,7 @@ export default {
     // complianceChecklist,
 
     // PostTransactionFollowup,
-    // ClauseSelectPopupNew,
+    ClauseSelectPopupNew,
     // InvoicePopup,
     // PropertyReservation,
     // FinalizingTransaction,
@@ -2602,6 +2750,11 @@ export default {
       legalAgreementId: null,
       legalAgreementWorkflow: null,
       legalAgreement: null,
+
+      salesAndPurchasesAgreementId: null,
+      salesAndPurchasesWorkflow: null,
+      salesAndPurchasesAgreement: null,
+
       showAgreementClauseSelectPopupNew: false,
       showInvoicePopup: false,
       legalAgreementObject: {
@@ -2746,6 +2899,8 @@ export default {
       showDocumentsPopup: false,
       showTitleSearchPopup: false,
       showReceivingFeedbackPopup: false,
+      showAdditionalFollowupPopup: false,
+      showSalesAndPurchasesPopup: false,
       showFinalArrangementPopup: false,
       showPostTransactionFlollowUpPopup: false,
       showRemovingAdvertisementPopup: false,
@@ -2761,6 +2916,8 @@ export default {
         DOCUMENTS_POPUP: "DOCUMENTS_POPUP",
         TITLE_SEARCH: "TITLE_SEARCH",
         RECEIVING_FEEDBACK: "RECEIVING_FEEDBACK",
+        ADDITIONAL_FOLLOWUP:"ADDITIONAL_FOLLOWUP",
+        SALES_AND_PURCHASES:"SALES_AND_PURCHASES",
         FINAL_ARRANGEMENTS: "FINAL_ARRANGEMENTS",
         POST_TRANSACTION_FOLLWUP: "POST_TRANSACTION_FOLLWUP",
         REMOVING_ADVERTISEMENTS: "REMOVING_ADVERTISEMENTS",
@@ -2785,6 +2942,7 @@ export default {
       this.getWorkFlows("appointment");
       this.getWorkFlows("preMarketingChecklist");
       this.getWorkFlows("offerSheet");
+      this.loadWorkflow("salesAndPurchasesWorkflow");
       this.getWorkFlows("tenantVetting");
       this.loadWorkflow(WorkFlowEnums.INVENTORY);
       this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
@@ -2825,6 +2983,7 @@ export default {
           this.getWorkFlows("appointment");
           this.getWorkFlows("preMarketingChecklist");
           this.getWorkFlows("offerSheet");
+          this.loadWorkflow("salesAndPurchasesWorkflow");
           this.getWorkFlows("tenantVetting");
           this.loadWorkflow(WorkFlowEnums.INVENTORY);
           this.loadWorkflow(WorkFlowEnums.LEGAL_AGREEMENT);
@@ -3641,6 +3800,11 @@ export default {
                 this.invoiceDocument = [
                   response.data[0].data.agreementWithTags,
                 ];
+              } else if (workflowType === "salesAndPurchasesWorkflow") {
+                this.salesAndPurchasesWorkflow = response.data[0];
+                this.salesAndPurchasesAgreementId = this.salesAndPurchasesWorkflow.id;
+                console.log("Sales And Purchases agreement", response.data[0]);
+                this.salesAndPurchasesAgreement = [response.data[0].data.agreementWithTags];
               }
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
@@ -4305,6 +4469,12 @@ Buyer's Remarks:
         case this.entryPopupTypesEnums.RECEIVING_FEEDBACK:
           this.showReceivingFeedbackPopup = true;
           break;
+        case this.entryPopupTypesEnums.ADDITIONAL_FOLLOWUP:
+          this.showAdditionalFollowupPopup = true;
+          break;
+        case this.entryPopupTypesEnums.SALES_AND_PURCHASES:
+          this.showSalesAndPurchasesPopup = true;
+          break;
         case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
           this.showFinalArrangementPopup = true;
           break;
@@ -4422,6 +4592,35 @@ Buyer's Remarks:
             this.showCloseConfirmationPopup = true;
           }
           break;
+
+          case this.entryPopupTypesEnums.ADDITIONAL_FOLLOWUP:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.additonalFollowupRef.dataObj)
+          ) {
+            this.showAdditionalFollowupPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+
+          case this.entryPopupTypesEnums.SALES_AND_PURCHASES:
+          if (
+            JSON.stringify(this.tempEntryObject) ===
+            JSON.stringify(this.$refs.salesAndPurchasesRef.dataObj)
+          ) {
+            this.showSalesAndPurchasesPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
+            return;
+          } else {
+            this.showCloseConfirmationPopup = true;
+          }
+          break;
+
         case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
           if (
             JSON.stringify(this.tempEntryObject) ===
@@ -4509,6 +4708,12 @@ Buyer's Remarks:
           break;
         case this.entryPopupTypesEnums.RECEIVING_FEEDBACK:
           this.showReceivingFeedbackPopup = false;
+          break;
+        case this.entryPopupTypesEnums.ADDITIONAL_FOLLOWUP:
+          this.showAdditionalFollowupPopup = false;
+          break;
+        case this.entryPopupTypesEnums.SALES_AND_PURCHASES:
+          this.showSalesAndPurchasesPopup = false;
           break;
         case this.entryPopupTypesEnums.FINAL_ARRANGEMENTS:
           this.showFinalArrangementPopup = false;
