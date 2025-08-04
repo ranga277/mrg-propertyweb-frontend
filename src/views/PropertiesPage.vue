@@ -1,4 +1,4 @@
-<template>
+rentOrSell<template>
   <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
@@ -1279,7 +1279,7 @@ export default {
         endDate: "",
         orderBy: [],
       },
-      rentOrSell: "SELL",
+      rentOrSell: "",
       nextMonthAvailableCount: 0,
 
       selectedProperty: null,
@@ -1304,6 +1304,7 @@ export default {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setupCreated();
+    this.setrentOrSell();
   },
 
   beforeUnmount() {
@@ -4467,7 +4468,7 @@ export default {
       return aFilters;
     },
     handleRentOrSell(value) {
-      console.log("HHHHHHH", value);
+      
       this.rentOrSell = value;
     },
     colorItem(item) {
@@ -4499,6 +4500,14 @@ export default {
 
     return grade; // return original value (like "high", "medium", etc.)
   },
+  setrentOrSell(){
+    if(this.getUserDetails.transactionType === "RENT"){
+  
+    this.rentOrSell="RENT"
+    }else{
+    this.rentOrSell="SELL"
+    }
+  }
   },
 };
 </script>

@@ -337,6 +337,7 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
     getPropertyPrefix() {
       if (!this.rentOrSell || !this.tabValue) return "";
+
       return this.tabValue === PropertyTypeEnums.LAND &&
         this.rentOrSell == "RENT"
         ? "R" + this.tabValue.charAt(0).toUpperCase()
@@ -360,17 +361,19 @@ export default {
   },
 
   mounted() {
-    this.rentOrSell = this.hasPermission
-      ? "SELL"
-      : this.rentOrSellSelected
-      ? "SELL"
-      : "SELL";
-    if (this.filters.refNo) {
-      this.rentOrSell =
-        this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
-      this.refPrefix = this.getPropertyPrefix;
-      this.refNo = this.filters.refNo.slice(-5);
-    }
+    this.rentOrSell =this.rentOrSellSelected;
+
+    // this.rentOrSell = this.hasPermission
+    //   ? "SELL"
+    //   : this.rentOrSellSelected
+    //   ? "RENT"
+    //   : "SELL";
+    // if (this.filters.refNo) {
+    //   this.rentOrSell =
+    //     this.filters.refNo.slice(0, 1) === "S" ? "SELL" : "RENT";
+    //   this.refPrefix = this.getPropertyPrefix;
+    //   this.refNo = this.filters.refNo.slice(-5);
+    // }
   },
 
   watch: {
