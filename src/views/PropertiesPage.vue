@@ -725,7 +725,20 @@
                 </div>
               </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">
-                {{ item.propertyGrade ? item.propertyGrade : "---" }}
+                <div v-if="item.propertyClass != 'HOUSE' || !item.propertyGrade || ! Number.isInteger(normalizePropertyGrade(item.propertyGrade)) || normalizePropertyGrade(item.propertyGrade)==0">
+ {{ item.propertyGrade && item.propertyGrade!=0 ? item.propertyGrade : "---" }}
+                </div>
+               
+                   <div v-else class="d-flex align-center"> 
+      <v-icon
+        v-for="n in Number(normalizePropertyGrade(item.propertyGrade))"
+        :key="n"
+        color="#f39c12"
+        size="18"
+      >
+        mdi-star
+      </v-icon>
+    </div>
               </template>
 
               <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
@@ -954,6 +967,7 @@
                   }}
                 </div>
               </template>
+              
             </v-data-table>
 
             <!-- <v-row> -->
@@ -4476,6 +4490,15 @@ export default {
       console.log("Mouse over sellerMobile:", item.sellerMobile);
       // Add your logic here
     },
+    normalizePropertyGrade(grade) {
+    const parsed = parseInt(grade);
+
+    if (!isNaN(parsed)) {
+      return parsed; // valid number string or number
+    }
+
+    return grade; // return original value (like "high", "medium", etc.)
+  },
   },
 };
 </script>
