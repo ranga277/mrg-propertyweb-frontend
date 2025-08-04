@@ -162,6 +162,7 @@ export default {
     selectedBuyer: Object,
     selectedProperty: Object,
     id: String,
+    docType: String,
   },
   data() {
     return {
@@ -277,32 +278,65 @@ export default {
       this.selectedItem = "";
       this.showRichTextEditorPopupEdit = false;
       this.editedClauses = {};
-      if (type == "Commercial") {
-        this.fetchClauses(
-          "First",
-          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
-        );
-        this.fetchClauses(
-          "Second",
-          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
-        );
-        this.fetchClauses(
-          "Third",
-          CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
-        );
-      } else if (type == "Residential") {
-        this.fetchClauses(
-          "First",
-          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
-        );
-        this.fetchClauses(
-          "Second",
-          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
-        );
-        this.fetchClauses(
-          "Third",
-          CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
-        );
+      console.log("DOCTYPE", this.docType);
+      if (this.docType && this.docType == "SELL") {
+        console.log("DOCTYPE = SELL");
+        if (type == "Commercial") {
+          this.fetchClauses(
+            "First",
+            CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+          );
+          this.fetchClauses(
+            "Second",
+            CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+          );
+          this.fetchClauses(
+            "Third",
+            CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+          );
+        } else if (type == "Residential") {
+          this.fetchClauses(
+            "First",
+            CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+          );
+          this.fetchClauses(
+            "Second",
+            CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+          );
+          this.fetchClauses(
+            "Third",
+            CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+          );
+        }
+      } else {
+         console.log("DOCTYPE = RENT");
+        if (type == "Commercial") {
+          this.fetchClauses(
+            "First",
+            CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+          );
+          this.fetchClauses(
+            "Second",
+            CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+          );
+          this.fetchClauses(
+            "Third",
+            CommonEnums.COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+          );
+        } else if (type == "Residential") {
+          this.fetchClauses(
+            "First",
+            CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+          );
+          this.fetchClauses(
+            "Second",
+            CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
+          );
+          this.fetchClauses(
+            "Third",
+            CommonEnums.RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+          );
+        }
       }
     },
 
@@ -337,20 +371,28 @@ export default {
         });
       };
 
-      this.selectedItem = [
-        this.buildSection(
-          "AND THE TENANT TO THE INTENT THAT THE OBLIGATIONS MAY CONTINUE THROUGHOUT THE SAID TERM HEREBY CREATED COVENANTS WITH THE LANDLORDS AS FOLLOWS:",
-          getSelectedClauses("First")
-        ) +
+      if (this.docType && this.docType == "SELL") {
+        this.selectedItem = [
+          this.buildSection("Firt Section", getSelectedClauses("First")) +
+            this.buildSection("Second Section", getSelectedClauses("Second")) +
+            this.buildSection("Third Section", getSelectedClauses("Third")),
+        ];
+      } else {
+        this.selectedItem = [
           this.buildSection(
-            "AND THE LANDLORDS DOTH HEREBY COVENANT AND AGREE WITH THE TENANT AS FOLLOWS:",
-            getSelectedClauses("Second")
+            "AND THE TENANT TO THE INTENT THAT THE OBLIGATIONS MAY CONTINUE THROUGHOUT THE SAID TERM HEREBY CREATED COVENANTS WITH THE LANDLORDS AS FOLLOWS:",
+            getSelectedClauses("First")
           ) +
-          this.buildSection(
-            "PROVIDED ALWAYS and it is hereby agreed by and between the LANDLORDS and the Tenant as follows:",
-            getSelectedClauses("Third")
-          ),
-      ];
+            this.buildSection(
+              "AND THE LANDLORDS DOTH HEREBY COVENANT AND AGREE WITH THE TENANT AS FOLLOWS:",
+              getSelectedClauses("Second")
+            ) +
+            this.buildSection(
+              "PROVIDED ALWAYS and it is hereby agreed by and between the LANDLORDS and the Tenant as follows:",
+              getSelectedClauses("Third")
+            ),
+        ];
+      }
       this.showRichTextEditorPopupEdit = true;
     },
 
@@ -368,6 +410,12 @@ export default {
     handleSaveAgreement(agreementWithTags, agreementText) {
       console.log("saveAgreementBody", agreementWithTags, agreementText);
       this.setProcessing(true);
+      var docName = null;
+      if (this.docType && this.docType == "SELL") {
+        docName = "salesAndPurchasesWorkflow";
+      } else {
+        docName = WorkFlowEnums.LEGAL_AGREEMENT;
+      }
       if (this.selectedProperty && this.selectedBuyer) {
         var options = {};
         if (this.id) {
@@ -377,7 +425,7 @@ export default {
               pid: this.selectedProperty.pid,
               buyerId: this.selectedBuyer.buyerId,
               sellerId: this.selectedProperty.sellerId,
-              name: WorkFlowEnums.LEGAL_AGREEMENT,
+              name: docName,
               data: {
                 agreementWithTags: agreementWithTags,
                 agreementText: agreementText,
@@ -390,7 +438,7 @@ export default {
               pid: this.selectedProperty.pid,
               buyerId: this.selectedBuyer.buyerId,
               sellerId: this.selectedProperty.sellerId,
-              name: WorkFlowEnums.LEGAL_AGREEMENT,
+              name: docName,
               data: {
                 agreementWithTags: agreementWithTags,
                 agreementText: agreementText,
@@ -404,10 +452,22 @@ export default {
           (res) => {
             res;
             console.log("AddAppointmentEvent");
-            BuyerLogFunctions.leaseAgreementCreateUpdateLogs(this.id,this.selectedProperty, this.selectedBuyer);
+            if (this.docType && this.docType == "SELL") {
+              BuyerLogFunctions.salesAndPurchaseAgreementCreateUpdateLogs(
+              this.id,
+              this.selectedProperty,
+              this.selectedBuyer
+            );
+            } else {
+              BuyerLogFunctions.leaseAgreementCreateUpdateLogs(
+                this.id,
+                this.selectedProperty,
+                this.selectedBuyer
+              );
+            }
+
             this.setProcessing(false);
             this.closeDialog();
-
           },
           (err) => {
             this.setProcessing(false);

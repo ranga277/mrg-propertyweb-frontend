@@ -2,7 +2,7 @@
   <div>
     <v-row no-gutters>
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <v-row no-gutters> Seller’s Interests </v-row>
+        <v-row no-gutters style="font-weight: bold"> Seller's Interests </v-row>
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
@@ -34,7 +34,7 @@
           during the transaction process.)
         </v-row>
 
-        <v-row no-gutters> Buyer’s Interests </v-row>
+        <v-row no-gutters style="font-weight: bold"> Buyer's Interests </v-row>
         <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"

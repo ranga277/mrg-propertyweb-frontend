@@ -54,6 +54,57 @@ class BuyerLogFunctions {
 
 
     }
+    salesAndPurchaseAgreementCreateUpdateLogs(legalAgreementId, propertyDetailObj, buyer) {
+        console.log("salesAndPurchaseAgreementCreateUpdateLogs", legalAgreementId);
+        console.log("propertyDetailObj", legalAgreementId);
+
+
+        let action = ''
+        const comment = "Buyer Details : " + buyer.salutation + " " + buyer.displayText
+
+        if (legalAgreementId) {
+            action = "Document MODIFIED"
+
+
+        } else {
+            action = "Document INITIATED"
+
+        }
+        const options = {
+            data: {
+                propertyId: propertyDetailObj.pid,
+                type: "Sales And Purchases Agreement",
+                //   ownerId: this.selectedBuyer.buyerId,
+                ownerName: action,
+                action: action,
+                comment: comment,
+                actionAt: this.time,
+                attachments: [],
+            },
+        };
+
+
+
+        Service.createCommunicationTrail(
+            options,
+            (response) => {
+                console.log(response);
+
+                EventBus.emit("offer-sheet-negotiate-terms-updated");
+            },
+            (error) => {
+                console.log(error);
+                EventBus.emit("showToast", {
+                    type: "error",
+                    message: error.response.data.fault.description,
+                    toastId: "00002",
+                });
+
+            }
+        );
+
+
+    }
     async appointmentUpdateLog(tempEntryObject, entryObject, propertyDetailObj, buyer) {
         const type="Appointment";
        

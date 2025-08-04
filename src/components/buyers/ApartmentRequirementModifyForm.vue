@@ -186,6 +186,64 @@
       </v-btn>
     </div>
   </v-col>
+  <v-col cols="12" class="pb-0">
+    <div
+      style="
+        font-size: 16px;
+        font-weight: bold;
+        padding-bottom: 5px;
+        display: flex;
+        gap: 5px;
+      "
+    >
+      Towns
+    </div>
+    <v-card
+      class="pa-3 mb-3"
+      variant="outlined"
+      color="#cbcbcb"
+      rounded="lg"
+      v-if="inputObj.addressTowns.length > 0"
+    >
+      <v-data-table
+        density="compact"
+        :headers="townHeaders"
+        :items="townItems"
+        :fixed-header="true"
+        class="custom-table"
+        hide-default-footer
+      >
+        <template v-slot:[`item.action`]="props">
+          <div
+            v-if="props"
+            style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
+          >
+            <v-btn
+              @click.stop="removeSelectedTown(props.item.name)"
+              icon
+              density="compact"
+              variant="outlined"
+              :color="primaryBtnColor"
+            >
+              <v-icon>mdi-delete</v-icon>
+            </v-btn>
+          </div>
+        </template>
+      </v-data-table>
+    </v-card>
+
+    <div style="display: flex; gap: 3%; align-items: center">
+      <div v-if="inputObj.addressTowns.length > 0">Add More</div>
+      <v-btn
+        variant="outlined"
+        style="font-weight: bold"
+        class="main-btn-color-class px-5"
+        @click="openAddTownDialog"
+        ><v-icon class="mr-3">mdi-plus-box</v-icon>
+        Town
+      </v-btn>
+    </div>
+  </v-col>
   <!-- <v-col cols="12" class="pb-0" >
     <div style="display: flex; gap: 5px; flex-wrap: wrap; align-items: center">
       <v-checkbox
@@ -753,6 +811,54 @@
     @close-dialog-set-location="closeAddLocationsDialog"
     @set-locations-emitted="setLocationsTriggered"
   />
+  <v-dialog v-model="showTownDialog" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div class="pb-2" style="font-weight: bold">Add Town</div>
+        <v-row
+          class="rowContainerWrapper pa-2 pb-4 d-flex align-center justify-center"
+          style="width: 100%"
+        >
+          <v-col class="pa-0" cols="4">
+            <div>Select Town</div>
+          </v-col>
+          <v-col class="pa-0" cols="8">
+            <v-autocomplete
+              v-model="selectedTown"
+              hide-details
+              density="compact"
+              variant="outlined"
+              :items="availableTowns"
+              placeholder="Select Town"
+            >
+            </v-autocomplete>
+          </v-col>
+        </v-row>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeDialog"
+          >
+            Cancel
+          </v-btn>
+          <v-btn
+            color="white"
+            class="active-button pl-8 pr-8 mx-2"
+            @click="confirmDialog(selectedTown)"
+          >
+            Confirm
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -760,7 +866,7 @@ import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&
 import Service from "@/services/api.service";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 import EventBus from "@/commons/EventBus";
-import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import { CommonEnums, PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
@@ -815,6 +921,13 @@ export default {
       maxSqftError: false,
       minSqftErrorMsg: "",
       maxSqftErrorMsg: "",
+      townHeaders: [
+        { title: "Town", key: "name" },
+        { title: "Actions", key: "action", sortable: false },
+      ],
+      showTownDialog: false,
+      selectedTown: null,
+      townsList: [],
     };
   },
   components: {
@@ -835,9 +948,43 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+    townItems() {
+      return this.inputObj.addressTowns.map((town) => ({ name: town }));
+    },
+    availableTowns() {
+      return this.townsList.filter(
+        (town) => !this.inputObj.addressTowns.includes(town)
+      );
+    },
   },
   methods: {
     ...mapActions(["setProcessing"]),
+    getCommon(mode, type) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          var data = res.data;
+          if (type == CommonEnums.HOUSE_ADDRESS_TOWNS) {
+            if (mode == "BOTH") {
+              this.townsList = data;
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
     setexpectedBudgetUnfocused() {
       if (this.inputObj.expectedBudget) {
         this.inputObj.budgetMin = this.inputObj.expectedBudget * 0.8; // 20% less
@@ -1295,6 +1442,23 @@ export default {
         this.maxSqftErrorMsg = "";
       }
     },
+    removeSelectedTown(townName) {
+      this.inputObj.addressTowns = this.inputObj.addressTowns.filter((t) => t !== townName);
+    },
+    confirmDialog(town) {
+      this.inputObj.addressTowns.push(town);
+      console.log(this.inputObj.addressTowns);
+      console.log(this.townItems);
+      this.showTownDialog = false;
+      this.selectedTown = null;
+    },
+    closeDialog() {
+      this.showTownDialog = false;
+      this.selectedTown = null;
+    },
+    openAddTownDialog() {
+      this.showTownDialog = true;
+    },
   },
   created() {
     this.getApartmentProjectCount();
@@ -1302,6 +1466,7 @@ export default {
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       this.inputObj.propertyClass
     ];
+    this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
   },
   mounted() {
     EventBus.on("search-clicked-emitted", this.searchClicked);

@@ -6,8 +6,23 @@
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
         >
-          
           <div style="font-weight: bold">Review request description</div>
+        </v-row>
+        <v-row align="center" justify="start" no-gutters>
+          <div>
+            <v-img
+              class="my-3 mx-0"
+              style=""
+              width="100"
+              height="100"
+              lazy-src="@/assets/img/documentthumbnail.png"
+              src="@/assets/img/documentthumbnail.png"
+            />
+          </div>
+
+          <v-btn class="ml-2" @click="showRichTextEditorPopup = true">
+            View
+          </v-btn>
         </v-row>
         <v-row
           class="rowContainerWrapper"
@@ -27,9 +42,7 @@
             v-model="dataObj.googleReviews"
             class="ma-0 pa-0"
           ></v-checkbox>
-          <div>
-            1. Google Reviews
-          </div>
+          <div>1. Google Reviews</div>
         </v-row>
         <v-row
           class="rowContainerWrapper"
@@ -43,9 +56,7 @@
             v-model="dataObj.facebookReviews"
             class="ma-0 pa-0"
           ></v-checkbox>
-          <div>
-            2. Facebook Reviews
-          </div>
+          <div>2. Facebook Reviews</div>
         </v-row>
         <v-row
           class="rowContainerWrapper"
@@ -86,18 +97,30 @@
         </v-row>
       </v-col>
     </v-row>
+    <RichTextEditorPopup
+      v-model="showRichTextEditorPopup"
+      :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
+      :readOnlyEditor="true"
+      :items="postTransactionEmail"
+    />
   </div>
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import {RichTextEditorEnums, CommonEnums} from "@/commons/enums";
+import { mapActions } from "vuex";
+import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
 export default {
   data() {
     return {
+      RichTextEditorEnums,
       documentWorkflow: {},
       dataObj: {},
       listId: null,
+      postTransactionEmail: null,
+      showRichTextEditorPopup: false,
     };
   },
   props: {
@@ -107,7 +130,11 @@ export default {
     pClass: String,
   },
   created() {
+    this.getCommon(CommonEnums.SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE);
     this.getDetailLists();
+  },
+  components: {
+    RichTextEditorPopup,
   },
   watch: {
     buyerId: {
@@ -120,6 +147,7 @@ export default {
     },
   },
   methods: {
+    ...mapActions(["setProcessing"]),
     actionClicked() {
       if (this.listId) {
         this.updateDetails(this.listId);
@@ -151,6 +179,47 @@ export default {
         },
         (error) => {
           console.log(error);
+        }
+      );
+    },
+    getCommon(type, next) {
+      this.setProcessing(true);
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommonWithGated(
+        options,
+        (res) => {
+          if (res.data && res.data.length > 0) {
+            // console.log(res.data);
+            const postTransactionEmailPicked = res.data.find(
+              (item) => item.name === CommonEnums.EMAIL_TEMPLATE
+            );
+            // this.landlordEmail = [
+            //   landlordEmailPicked.value.content,
+            // ];
+            // this.tenantEmail = [tenantEmailPicked.value.content];
+            // const seller = this.sellerSalutation + this.sellerName;
+            const buyer = this.buyerSalutation + this.buyerName;
+            this.postTransactionEmail = [
+              postTransactionEmailPicked.value.content.replace(
+                "buyerName",
+                buyer
+              ),
+            ];
+
+            if (next) {
+              next();
+            }
+          }
+
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
         }
       );
     },
