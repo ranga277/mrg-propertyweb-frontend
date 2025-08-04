@@ -1,4 +1,4 @@
-<template>
+rentOrSell<template>
   <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
@@ -737,7 +737,20 @@
                 </div>
               </template>
               <template v-slot:[`item.propertyGrade`]="{ item }">
-                {{ item.propertyGrade ? item.propertyGrade : "---" }}
+                <div v-if="item.propertyClass != 'HOUSE' || !item.propertyGrade || ! Number.isInteger(normalizePropertyGrade(item.propertyGrade)) || normalizePropertyGrade(item.propertyGrade)==0">
+ {{ item.propertyGrade && item.propertyGrade!=0 ? item.propertyGrade : "---" }}
+                </div>
+               
+                   <div v-else class="d-flex align-center"> 
+      <v-icon
+        v-for="n in Number(normalizePropertyGrade(item.propertyGrade))"
+        :key="n"
+        color="#f39c12"
+        size="18"
+      >
+        mdi-star
+      </v-icon>
+    </div>
               </template>
 
               <template v-slot:[`item.commissionAgreementStatus`]="{ item }">
@@ -966,6 +979,7 @@
                   }}
                 </div>
               </template>
+              
             </v-data-table>
 
             <!-- <v-row> -->
@@ -1277,7 +1291,7 @@ export default {
         endDate: "",
         orderBy: [],
       },
-      rentOrSell: "SELL",
+      rentOrSell: "",
       nextMonthAvailableCount: 0,
 
       selectedProperty: null,
@@ -1302,6 +1316,7 @@ export default {
     EventBus.on("refresh-data-after-defaultImageUploaderOpen", this.reloadList);
     EventBus.on("new-buyer-create-emitted", this.closeBuyerDialog);
     this.setupCreated();
+    this.setrentOrSell();
   },
 
   beforeUnmount() {
@@ -1675,11 +1690,11 @@ export default {
             { title: "Project Name", key: "projectName", minWidth: "200px" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -1768,11 +1783,11 @@ export default {
             // { title: "Area/City", key: "locationCity" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -1836,11 +1851,11 @@ export default {
             { title: "Town", key: "addressTown" },
             // { title: "Area/City", key: "locationCity" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
-            // {
-            //   title: "Source",
-            //   key: "sourceType",
-            //   minWidth: "75px",
-            // },
+            {
+              title: "Source",
+              key: "sourceType",
+              minWidth: "75px",
+            },
             {
               title: "Property Grade",
               key: "propertyGrade",
@@ -4465,7 +4480,7 @@ export default {
       return aFilters;
     },
     handleRentOrSell(value) {
-      console.log("HHHHHHH", value);
+      
       this.rentOrSell = value;
     },
     colorItem(item) {
@@ -4488,6 +4503,23 @@ export default {
       console.log("Mouse over sellerMobile:", item.sellerMobile);
       // Add your logic here
     },
+    normalizePropertyGrade(grade) {
+    const parsed = parseInt(grade);
+
+    if (!isNaN(parsed)) {
+      return parsed; // valid number string or number
+    }
+
+    return grade; // return original value (like "high", "medium", etc.)
+  },
+  setrentOrSell(){
+    if(this.getUserDetails.transactionType === "RENT"){
+  
+    this.rentOrSell="RENT"
+    }else{
+    this.rentOrSell="SELL"
+    }
+  }
   },
 };
 </script>

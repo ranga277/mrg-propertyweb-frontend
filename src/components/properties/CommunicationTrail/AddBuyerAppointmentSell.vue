@@ -4520,7 +4520,7 @@ Buyer's Remarks:
           this.showRemovingAdvertisementPopup = false;
           break;
         case this.entryPopupTypesEnums.BROKER_FEE_SETTLEMENT:
-          this.showRemovingAdvertisementPopup = false;
+          this.showBrokerFeeSettlementPopup = false;
           break;
         default:
           break;
