@@ -1417,7 +1417,7 @@
                                   gap: 10px;
                                 "
                               >
-                                <div style="display: flex">No. of Bedrooms</div>
+                                <div style="display: flex">No. of Bedrooms </div>
                                 <div class="mb-0">
                                   <v-text-field
                                     v-model.number="item.noOfBedRooms"
@@ -1432,6 +1432,7 @@
                                     hide-details
                                     v-on:keypress="isNumberPositive($event)"
                                     @update:focused="setNumberOfBedRooms"
+                                
                                     style="width: 150px"
                                   ></v-text-field>
                                 </div>
@@ -1463,6 +1464,7 @@
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
                                       @update:focused="setNoOfAC"
+                                      
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1499,6 +1501,7 @@
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
                                       @update:focused="setAttachedBathrooms"
+                                 
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1533,6 +1536,7 @@
                                       hide-details
                                       v-on:keypress="isNumberPositive($event)"
                                       @update:focused="setCommonBathrooms"
+                                   
                                       style="width: 150px"
                                     ></v-text-field>
                                   </div>
@@ -1576,8 +1580,9 @@
                             persistent-counter
                             placeholder=""
                             bg-color="white"
-                            hide-details
+                            hide-details                            
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('noOfBedrooms')"                
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
@@ -1596,6 +1601,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('noOfACs')" 
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
@@ -1614,6 +1620,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('noOfAttachedBathrooms')"
                           ></v-text-field>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="2">
@@ -1632,6 +1639,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                             @blur="setDefaultZero('noOfCommonBathrooms')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1655,6 +1663,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('noOfOtherRooms')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1671,6 +1680,7 @@
                             density="compact"
                             variant="outlined"
                             readonly
+                           @blur="setDefaultZero('noOfFloors')" 
                           >
                           </v-text-field>
                         </v-col>
@@ -1814,6 +1824,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isFloatNumber($event)"
+                             @blur="setDefaultZero('landAreaPerch')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1834,6 +1845,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('houseAreaSqft')"  
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1929,6 +1941,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                             @blur="setDefaultZero('noOfCoveredParkings')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1949,6 +1962,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('noOfUnCoveredParkings')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -1985,6 +1999,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                             @blur="setDefaultZero('roadWidth')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -2204,6 +2219,7 @@
                             bg-color="white"
                             hide-details
                             v-on:keypress="isNumberPositive($event)"
+                            @blur="setDefaultZero('solarPowerValue')" 
                           ></v-text-field>
                         </v-col>
                       </v-row>
@@ -2954,6 +2970,7 @@
                                           value >= 12 ||
                                           'Value must be at least 12',
                                       ]"
+                                       @blur="setDefaultZero('minimumTermMonths')"  
                                       @update:focused="enforceMinValue"
                                     >
                                     </v-text-field>
@@ -3010,7 +3027,10 @@
                                       placeholder="Enter Rent in Advance"
                                       hide-details
                                       variant="outlined"
+                                      Minimum Term
+                                      
                                       v-on:keypress="isNumberPositive($event)"
+                                       @blur="setDefaultZero('rowContainerWrapper')" 
                                     >
                                     </v-text-field>
                                     <!-- <v-select
@@ -3096,8 +3116,9 @@
                                       density="compact"
                                       placeholder="Enter Security Deposit Months"
                                       hide-details
-                                      variant="outlined"
+                                      variant="outlined"                                      
                                       v-on:keypress="isNumberPositive($event)"
+                                      @blur="setDefaultZero('securityDepositMonths')" 
                                     >
                                     </v-text-field>
                                   </v-row>
@@ -5886,6 +5907,8 @@ export default {
         //   this.showApplicationConfirmDialog = true;
         // } else {
           EventBus.emit("property-create-valid-action-clicked");
+
+           console.log("requestObj",this.requestObj);
           const options = {
             data: this.requestObj,
           };
@@ -8015,6 +8038,12 @@ export default {
       const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
       window.open(googleMapsLink, "_blank");
     },
+     setDefaultZero(propertyName) {
+  
+  if (this.requestObj[propertyName] === null || this.requestObj[propertyName] === '') {
+    this.requestObj[propertyName] = 0;
+  }
+},
   },
 };
 </script>

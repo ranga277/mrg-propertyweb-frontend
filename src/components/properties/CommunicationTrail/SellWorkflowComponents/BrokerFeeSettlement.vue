@@ -62,6 +62,7 @@
             Payment Collected
           </div>
           <v-select
+            :disabled="!dataObj.payementCollected || dataObj.payementCollected == false"
             hide-details
             variant="outlined"
             density="compact"
