@@ -156,16 +156,35 @@ export default {
         );
       });
     },
+    // isNumberPhoneNumber(e) {
+    //   const char = String.fromCharCode(e.keyCode);
+    //   if (/^[0-9+]$/.test(char)) return true;
+    //   e.preventDefault();
+    // },
     isNumberPhoneNumber(e) {
-      const char = String.fromCharCode(e.keyCode);
-      if (/^[0-9+]$/.test(char)) return true;
-      e.preventDefault();
-    },
+  const char = String.fromCharCode(e.keyCode || e.which);
+  const currentValue = e.target.value;
+
+  if (char >= '0' && char <= '9') {
+    return true; // allow digits
+  }
+
+  if (
+    char === '+' &&
+    currentValue.length === 0 &&
+    !currentValue.includes('+')
+  ) {
+    return true; // allow only one '+' at the beginning
+  }
+
+  e.preventDefault(); // block everything else
+},
+
      preventNonNumericPaste(event) {
     const pastedText = (event.clipboardData || window.clipboardData).getData('text');
-    if (!/^\d+$/.test(pastedText)) {
-      event.preventDefault(); // Block the paste
-    }
+   if (!/^\+?\d+$/.test(pastedText)) {
+    event.preventDefault(); // Block the paste
+  }
   },
     getBuyerRequirementList(buyerId) {
       this.setProcessing(true);
