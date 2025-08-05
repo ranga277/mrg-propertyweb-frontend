@@ -229,11 +229,97 @@ async createInvoiceUpdateLog(tempEntryObject, inventoryWorkflow, propertyDetailO
         await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj)
 
     }
+    
 
 
      
 
 }
+async createReservationUpdateLog(tempEntryObject, dataObj, propertyDetailObj,buyer){
+    
+    const type="Reservation of Property"
+    if(tempEntryObject.landlordSharedBankDetail != dataObj.landlordSharedBankDetail){
+        
+        const landlordSharedBankDetail=dataObj.landlordSharedBankDetail ? "YES" :"NO"
+         const TemplandlordSharedBankDetail=tempEntryObject.landlordSharedBankDetail ? "YES" :"NO"
+           const action = "Reservation of Property UPDATED"
+            const ownerName = "Reservation of Property UPDATED"
+            const comment = "Bank Account Details Shared : " + TemplandlordSharedBankDetail+ " -> "+landlordSharedBankDetail
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type,action, ownerName, comment, propertyDetailObj)
+
+    }
+ 
+    if(tempEntryObject.comittedAdvancePayment != dataObj.comittedAdvancePayment){
+        
+        const comittedAdvancePayment=dataObj.comittedAdvancePayment ? "YES" :"NO"
+         const TempcomittedAdvancePayment=tempEntryObject.comittedAdvancePayment ? "YES" :"NO"
+           const action = "Reservation of Property UPDATED"
+            const ownerName = "Reservation of Property UPDATED"
+            const comment = "Reservation advanced agreed : " + TempcomittedAdvancePayment+ " -> "+comittedAdvancePayment
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type,action, ownerName, comment, propertyDetailObj)
+
+    }
+        if(tempEntryObject.paymentPropertyStatus != dataObj.paymentPropertyStatus){
+        
+    
+           const action = "Reservation of Property UPDATED"
+            const ownerName = "Reservation of Property UPDATED"
+            const comment =  dataObj.paymentPropertyStatus
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type,action, ownerName, comment, propertyDetailObj)
+
+    }
+
+    }
+
+    async createtTenantVettingListUpdateLog(tempEntryObject, tenantVettingObject, propertyDetailObj, buyer){
+        const type="Tenant Vetting Checklist"
+         if(tempEntryObject.IsTenantvettingapproved!= tenantVettingObject.IsTenantvettingapproved){
+        
+        const IsTenantvettingapproved=tenantVettingObject.IsTenantvettingapproved ? "YES" :"NO"
+         const TempIsTenantvettingapproved=tempEntryObject.tenantVettingObject ? "YES" :"NO"
+           const action = "Tenant Vetting Checklist UPDATED"
+            const ownerName = "Tenant Vetting Checklist UPDATED"
+            const comment = "Tenant vetting approved by Landlord : " + TempIsTenantvettingapproved+ " -> "+IsTenantvettingapproved
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+        await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj)
+
+    }
+
+
+    }
+        async createFinalizingTransactionLog(tempEntryObject, dataObj, propertyDetailObj, buyer){
+             const type="Finalizing the transaction"
+              let comment ="";
+              const action = "Finalizing the transaction UPDATED"
+            const ownerName = "Finalizing the transaction UPDATED"
+        if(tempEntryObject.paymentCollected != dataObj.paymentCollected){        
+    
+           
+            if(tempEntryObject.paymentCollectedMethod != dataObj.paymentCollectedMethod && dataObj.paymentCollected ){
+                 comment =  "Payment Collected : "+ dataObj.paymentCollectedMethod
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+
+            } else {
+                const paymentCollected=dataObj.paymentCollected ? "YES" :"NO"
+         const TemppaymentCollected=tempEntryObject.paymentCollected? "YES" :"NO"
+           comment =  "Payment Collected : " + TemppaymentCollected+ " -> "+paymentCollected
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+
+            }
+     
+
+    }else if(tempEntryObject.paymentCollectedMethod != dataObj.paymentCollectedMethod && dataObj.paymentCollected ){
+         comment =  "Payment Collected : "+ dataObj.paymentCollectedMethod
+            +"\nBuyer : "+ buyer.salutation + buyer.displayText;
+
+    }
+     await this.createComTrailUpdateLog(type, action, ownerName, comment, propertyDetailObj) 
+
+
+    }
 
 
 

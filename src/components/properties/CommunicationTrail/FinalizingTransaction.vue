@@ -484,6 +484,7 @@ export default {
             message: `Saved Changes`,
             toastId: "00001",
           });
+           this.$emit("create-finalizing-transaction-log",this.dataObj)
           this.getDetailLists();
           this.$emit("close-panel");
         },
@@ -517,6 +518,7 @@ export default {
             message: `Updated Changes`,
             toastId: "00001",
           });
+           this.$emit("create-finalizing-transaction-log",this.dataObj)
           this.getDetailLists();
           this.$emit("close-panel");
         },
