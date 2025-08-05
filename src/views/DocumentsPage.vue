@@ -269,6 +269,8 @@ export default {
       commonKeys.push(CommonEnums.AGREEMENT_CLAUSE);
       commonKeys.push(CommonEnums.RENTAL_CA_OUTSTATION);
       commonKeys.push(CommonEnums.RENTAL_CA_WITHIN_THE_AREA);
+      commonKeys.push(CommonEnums.SELL_CA_WITHIN_THE_AREA);
+      commonKeys.push(CommonEnums.SELL_CA_OUTSTATION);
       commonKeys.push(CommonEnums.INVENTORY_INFORMATION_DOC);
       commonKeys.push(CommonEnums.USER_GUIDE_DOC);
       commonKeys.push(CommonEnums.LEASE_AGREEMENT_APPOINTMENT_TEMPLATE);
