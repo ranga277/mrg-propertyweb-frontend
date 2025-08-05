@@ -334,8 +334,16 @@ export default {
       }
       return filteredData;
     },
+    
+ 
     saveChanges() {
-      this.setPropertyStatus();
+      if(this.propertyDetailObj.propertyInspectionStatus && this.propertyDetailObj.propertyInspectionStatus=='Required' ){
+        this.showDialogPropertyStatus = true;
+      }else{
+        this.setPropertyStatus();
+
+      }
+      
     },
     setPropertyStatus() {
       const options = {
