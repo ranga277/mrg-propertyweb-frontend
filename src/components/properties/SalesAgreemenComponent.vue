@@ -52,16 +52,7 @@
             <div class="mt-1">
               <v-select
                 v-model="selectedTemplateType"
-                :items="[
-                  {
-                    name: 'Outstation',
-                    type: CommonEnums.RENTAL_CA_OUTSTATION,
-                  },
-                  {
-                    name: 'Within The Area',
-                    type: CommonEnums.RENTAL_CA_WITHIN_THE_AREA,
-                  },
-                ]"
+                :items="templateTypes"
                 item-title="name"
                 item-value="type"
                 variant="outlined"
@@ -375,7 +366,10 @@
             <div class="d-flex justify-center align-center ma-1">
               <v-btn
                 :disabled="
-                  !primaryTo.length || !emailSubject || !emailTempalteDetailBody || isEmailSending
+                  !primaryTo.length ||
+                  !emailSubject ||
+                  !emailTempalteDetailBody ||
+                  isEmailSending
                 "
                 @click="sendEmail"
               >
@@ -388,25 +382,25 @@
     </v-row>
     <!-- </div> -->
 
-    <v-dialog v-model="loading" persistent   class="top-right-dialog" >
-    <v-card color="white" dark width="200">
-      <v-card-text>
-        Please Wait...
-        <v-progress-circular
-          indeterminate
-          color="blue"
-          class="ml-3"
-        ></v-progress-circular>
-      </v-card-text>
-    </v-card>
-  </v-dialog>
+    <v-dialog v-model="loading" persistent class="top-right-dialog">
+      <v-card color="white" dark width="200">
+        <v-card-text>
+          Please Wait...
+          <v-progress-circular
+            indeterminate
+            color="blue"
+            class="ml-3"
+          ></v-progress-circular>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import { mapActions, mapGetters } from "vuex";
-import { CommonEnums, EMAIL_ATTACHMENT, BIMSARA_EMAIL} from "@/commons/enums";
+import { CommonEnums, EMAIL_ATTACHMENT, BIMSARA_EMAIL } from "@/commons/enums";
 import globals from "@/globals";
 export default {
   data() {
@@ -456,7 +450,7 @@ export default {
         // {name: "blue", color: '#1e88e5'},
         // {name: "None"},
       ],
-      isEmailSending:false,
+      isEmailSending: false,
       seller: null,
       emailContent: {
         form: null,
@@ -471,6 +465,7 @@ export default {
       isEmailValid: false,
       isEmailValid2: false,
       loading: false,
+      templateTypes: [],
 
       emailRules: [
         // v => !!v || "Email is required",
@@ -500,7 +495,6 @@ export default {
     // isBuyerRequirementMode: Boolean
   },
   mounted() {
-
     console.log("active Tab", this.activeTab);
   },
   computed: {
@@ -540,6 +534,30 @@ export default {
 
           if (newVal.projectId) {
             this.getProject();
+          }
+
+          if (this.propertyDetailObj.rentOrSell == "SELL") {
+            this.templateTypes = [
+              {
+                name: "Outstation",
+                type: CommonEnums.SELL_CA_OUTSTATION,
+              },
+              {
+                name: "Within The Area",
+                type: CommonEnums.SELL_CA_WITHIN_THE_AREA,
+              },
+            ];
+          } else {
+            this.templateTypes = [
+              {
+                name: "Outstation",
+                type: CommonEnums.RENTAL_CA_OUTSTATION,
+              },
+              {
+                name: "Within The Area",
+                type: CommonEnums.RENTAL_CA_WITHIN_THE_AREA,
+              },
+            ];
           }
         }
       },
@@ -598,7 +616,6 @@ export default {
       }
     },
 
-      
     selectSignature() {
       this.$refs.fileInput.click();
     },
@@ -705,8 +722,8 @@ export default {
     },
 
     async sendEmail() {
-      this.loading=true
-      this.isEmailSending=true;
+      this.loading = true;
+      this.isEmailSending = true;
       console.log("login user Email1", sessionStorage.getItem("userEmail"));
 
       this.userEmail = sessionStorage.getItem("userEmail")
@@ -717,32 +734,23 @@ export default {
       //   new TextEncoder().encode(this.emailTempalteDetailBody).reduce((data, byte) => data + String.fromCharCode(byte), "")
       // );
       if (this.userEmail) {
+        try {
+          this.files = await this.searchFilseInFolder();
 
+          console.log("Files loaded:", this.files);
+        } catch (error) {
+          this.isEmailSending = false;
+          this.loading = false;
 
-         try {
+          console.error("Failed to load files", error);
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "Attachment are messing!",
+            toastId: "00001",
+            updateTo: "error",
+          });
+        }
 
-         
-    this.files = await this.searchFilseInFolder();
-    
-    
-    console.log("Files loaded:", this.files);  
-  } catch (error) {
-     this.isEmailSending=false;
-     this.loading=false
-
-    console.error("Failed to load files", error);
-        EventBus.emit("alert", {
-          type: "warning",
-          message: "Attachment are messing!",
-          toastId: "00001",
-          updateTo:"error"
-         
-        
-        });
-  }
-    
-  
-        
         // console.log("hiii")
         //         const email = [
         //           "To: mrana@ou.ac.lk",
@@ -756,11 +764,11 @@ export default {
         //       const Icc = this.selectedEmailType && this.commissionAgreemetICC[this.selectedEmailType]
         // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
         // : "";
-        let ccTemp="";
-        if(globals.DEFAULT_CALENDAR=="cal-prop-web"){
-         ccTemp= this.ccTo.join(",");
-        }else{
-          ccTemp=this.ccTo.join(",") + "," + this.IccTo.join(",");
+        let ccTemp = "";
+        if (globals.DEFAULT_CALENDAR == "cal-prop-web") {
+          ccTemp = this.ccTo.join(",");
+        } else {
+          ccTemp = this.ccTo.join(",") + "," + this.IccTo.join(",");
         }
 
         const boundary = "boundary_string";
@@ -785,7 +793,7 @@ export default {
           for (const attachment of this.files) {
             try {
               // const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
-              const base64Content = await this.blobToBase64(attachment.content);//Convert Blob to Base64
+              const base64Content = await this.blobToBase64(attachment.content); //Convert Blob to Base64
               email.push(
                 "--" + boundary,
                 `Content-Type: ${attachment.type}; name="${attachment.name}"`,
@@ -795,8 +803,8 @@ export default {
                 base64Content
               );
             } catch (error) {
-               this.isEmailSending=false;
-               this.loading=false
+              this.isEmailSending = false;
+              this.loading = false;
               console.error("Error converting file to Base64:", error);
               EventBus.emit("showToast", {
                 type: "error",
@@ -808,133 +816,132 @@ export default {
             // Close the email boundary
             // email.push("--boundary_string--");
           }
-        
-        // email.push("--" + boundary + "--");
-        // const boundary = "boundary_string";
-        // const email = [
-        //   "To: madu92rana@gmail.com",
-        //   "From: mrana@ou.ac.lk",
-        //   "Subject: Property Agreement and Attachments",
-        //   "MIME-Version: 1.0",
-        //   "Content-Type: multipart/mixed; boundary=" + boundary,
-        //   "",
-        //   "--" + boundary,
-        //   "Content-Type: text/plain; charset=UTF-8",
-        //   "",
-        //   "If the property remains unsold 12 months from the commencement of this agreement, you may simply notify us via email to cancel the agreed arrangements at no risk to you.",
-        //   "",
-        //   "We have also attached our company profile and testimonials along with the ISO 9001:2015 accreditation for your reference. Please feel free to contact us if you require further clarifications on the matter and we are glad to explain.",
-        //   "",
-        //   "Upon receiving your consent and full property information, we will be in touch with you on further action.",
-        //   "",
-        //   "Google Reviews by our valued clients: https://cutt.ly/ZH5iMgS",
-        //   "Client Testimonials: https://cutt.ly/qH5F2zi",
-        //   "",
-        //   "Kind regards,",
-        //   "",
-        //   "--" + boundary,
-        //   "Content-Type: image/png; name=image6.png",
-        //   "Content-Transfer-Encoding: base64",
-        //   "Content-Disposition: attachment; filename=image6.png",
-        //   "",
-        //   "iVBORw0KGgoAAAANSUhEUgAAA3IAAAJOCAYAAADyGDWDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAP+lSURBVHhe7P0LtyTJku4H3eq6P1MPLmpRoogXQWAwAMGnCILUokRioL87XaX97W3mbu4Zeep03x5M38HsTA97m5t7eHhknDx16sv/6R/+8+9/eMQXH7+LhBv4UjYfY0/jFdw01gEFk+bQXfjmHt6UJ3xRgu/fvy/6Gaz+hvt3Xop/zFBjBfYYcqC+Lx31mPq1sfXh2/7lp5+WLvj2hy9djFQzz0/LRzpsS5bNzpE5dtxP5NL4vn75yfGdA/+fRL9Ij+pr+X8tHzd0riUFOR+HUZ/Hr/c3iZyGb5K/ifmm18/ScR6/lV0jc+h3JYU6xk0x1pM8QL/mwZCgBTlcrLIo5VQzLz6vJOhzO87xOhdF6b9t1MC6D49NGH7NN+iiNVDPmfmmk9cLZsRUDy+IVse8X+B4JXPerknEo7TYGSoaojkozyU3OqSvqba1/zlnjKPGUh7T3jZXN3zSaadm9W0LATMO3nMZhdadJC0+dKxNrhtTmsOhe3ym6sfxyOm6DIWKhXqva1+9WAdcGysAm96ksWbEooF0F8DzzluD7f3F67Fslr+pXiaDBi8dshZEu9ZY2UxF+gqyXYeqBMOa3R5B6yHNu3QkxlIteju1l4+ALvvaAAdf1El5Vy4E5jHXdrUyEYOf82DX+e06vC+y2ZhPjuZdh5KseojF1rmRzUeOPvwflNe+5DOrfizLhmcY09RnafWL4vQPzduCeeDzXDzo3MAceSydtgPDx+NlrRQmb8ixvZ1vyAcvUNtaV/A6Zk2Vrlw7Jiv2AajLd2J6+",
-        //   "--" + boundary + "--"
-        // ];
 
-        // Join the email parts into a single string
-        email.push("--" + boundary + "--");
-        const emailString = email.join("\n");
-        console.log(emailString);
+          // email.push("--" + boundary + "--");
+          // const boundary = "boundary_string";
+          // const email = [
+          //   "To: madu92rana@gmail.com",
+          //   "From: mrana@ou.ac.lk",
+          //   "Subject: Property Agreement and Attachments",
+          //   "MIME-Version: 1.0",
+          //   "Content-Type: multipart/mixed; boundary=" + boundary,
+          //   "",
+          //   "--" + boundary,
+          //   "Content-Type: text/plain; charset=UTF-8",
+          //   "",
+          //   "If the property remains unsold 12 months from the commencement of this agreement, you may simply notify us via email to cancel the agreed arrangements at no risk to you.",
+          //   "",
+          //   "We have also attached our company profile and testimonials along with the ISO 9001:2015 accreditation for your reference. Please feel free to contact us if you require further clarifications on the matter and we are glad to explain.",
+          //   "",
+          //   "Upon receiving your consent and full property information, we will be in touch with you on further action.",
+          //   "",
+          //   "Google Reviews by our valued clients: https://cutt.ly/ZH5iMgS",
+          //   "Client Testimonials: https://cutt.ly/qH5F2zi",
+          //   "",
+          //   "Kind regards,",
+          //   "",
+          //   "--" + boundary,
+          //   "Content-Type: image/png; name=image6.png",
+          //   "Content-Transfer-Encoding: base64",
+          //   "Content-Disposition: attachment; filename=image6.png",
+          //   "",
+          //   "iVBORw0KGgoAAAANSUhEUgAAA3IAAAJOCAYAAADyGDWDAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAP+lSURBVHhe7P0LtyTJku4H3eq6P1MPLmpRoogXQWAwAMGnCILUokRioL87XaX97W3mbu4Zeep03x5M38HsTA97m5t7eHhknDx16sv/6R/+8+9/eMQXH7+LhBv4UjYfY0/jFdw01gEFk+bQXfjmHt6UJ3xRgu/fvy/6Gaz+hvt3Xop/zFBjBfYYcqC+Lx31mPq1sfXh2/7lp5+WLvj2hy9djFQzz0/LRzpsS5bNzpE5dtxP5NL4vn75yfGdA/+fRL9Ij+pr+X8tHzd0riUFOR+HUZ/Hr/c3iZyGb5K/ifmm18/ScR6/lV0jc+h3JYU6xk0x1pM8QL/mwZCgBTlcrLIo5VQzLz6vJOhzO87xOhdF6b9t1MC6D49NGH7NN+iiNVDPmfmmk9cLZsRUDy+IVse8X+B4JXPerknEo7TYGSoaojkozyU3OqSvqba1/zlnjKPGUh7T3jZXN3zSaadm9W0LATMO3nMZhdadJC0+dKxNrhtTmsOhe3ym6sfxyOm6DIWKhXqva1+9WAdcGysAm96ksWbEooF0F8DzzluD7f3F67Fslr+pXiaDBi8dshZEu9ZY2UxF+gqyXYeqBMOa3R5B6yHNu3QkxlIteju1l4+ALvvaAAdf1El5Vy4E5jHXdrUyEYOf82DX+e06vC+y2ZhPjuZdh5KseojF1rmRzUeOPvwflNe+5DOrfizLhmcY09RnafWL4vQPzduCeeDzXDzo3MAceSydtgPDx+NlrRQmb8ixvZ1vyAcvUNtaV/A6Zk2Vrlw7Jiv2AajLd2J6+",
+          //   "--" + boundary + "--"
+          // ];
 
-        // Encode email in Base64 URL-safe format
-        const base64EncodedEmail = btoa(
-          unescape(encodeURIComponent(emailString))
-        )
-          .replace(/\+/g, "-")
-          .replace(/\//g, "_")
-          .replace(/=+$/, "");
+          // Join the email parts into a single string
+          email.push("--" + boundary + "--");
+          const emailString = email.join("\n");
+          console.log(emailString);
 
-        const options = {
-          data: JSON.stringify({
-            raw: base64EncodedEmail,
-          }),
-        };
-        // EventBus.emit("showToast", {
-        //   type: "loading",
-        //   message: "Sending email...",
-        //   toastId: "00001",
-        // });
-this.loading=true
-        Service.sendEmail(
-          options,
-          (response) => {
-            // EventBus.emit("showToast", {
-            //   type: "update",
-            //   message: "Email sent! " + response.data.labelIds[0],
-            //   toastId: "00001",
-            //   updateTo: "success",
-            //   autoClose: 5000,
-            // });
-                EventBus.emit("showToast", {
-            type: "success",
-            message: "Email sent!",
-            toastId: response.data.labelIds[0],
+          // Encode email in Base64 URL-safe format
+          const base64EncodedEmail = btoa(
+            unescape(encodeURIComponent(emailString))
+          )
+            .replace(/\+/g, "-")
+            .replace(/\//g, "_")
+            .replace(/=+$/, "");
+
+          const options = {
+            data: JSON.stringify({
+              raw: base64EncodedEmail,
+            }),
+          };
+          // EventBus.emit("showToast", {
+          //   type: "loading",
+          //   message: "Sending email...",
+          //   toastId: "00001",
+          // });
+          this.loading = true;
+          Service.sendEmail(
+            options,
+            (response) => {
+              // EventBus.emit("showToast", {
+              //   type: "update",
+              //   message: "Email sent! " + response.data.labelIds[0],
+              //   toastId: "00001",
+              //   updateTo: "success",
+              //   autoClose: 5000,
+              // });
+              EventBus.emit("showToast", {
+                type: "success",
+                message: "Email sent!",
+                toastId: response.data.labelIds[0],
+              });
+              this.loading = false;
+              this.emailTempalteDetailBody = "";
+              this.selectedEmailType = null;
+              this.files = [];
+              this.primaryTo = this.primaryToEmails;
+              this.ccTo = this.ccToEmails;
+              // this.IccTo = null;
+              this.isEmailSending = false;
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "update",
+                message: error,
+                toastId: "00001",
+                updateTo: "error",
+                autoClose: 5000,
+              });
+              this.isEmailSending = false;
+              this.loading = false;
+              console.log("Error creating event:", error);
+            }
+          );
+        } else {
+          this.loading = false;
+          this.isEmailSending = false;
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "Attachment are messing !",
+            toastId: "00003",
           });
-            this.loading=false;
-            this.emailTempalteDetailBody = "";
-            this.selectedEmailType = null;
-            this.files = [];
-            this.primaryTo = this.primaryToEmails;
-            this.ccTo = this.ccToEmails;
-            // this.IccTo = null;
-             this.isEmailSending=false;
-          },
-          (error) => {
-            EventBus.emit("showToast", {
-              type: "update",
-              message: error,
-              toastId: "00001",
-              updateTo: "error",
-              autoClose: 5000,
-            });
-             this.isEmailSending=false;
-             this.loading=false
-            console.log("Error creating event:", error);
-          }
-        );
+        }
       } else {
-        this.loading=false
-         this.isEmailSending=false;
+        this.loading = false;
+        this.isEmailSending = false;
         EventBus.emit("alert", {
-          type: "warning",
-          message: "Attachment are messing !",
-          toastId: "00003",
-        });
-      }
-    }else{
-      this.loading=false
-       this.isEmailSending=false;
-         EventBus.emit("alert", {
           type: "warning",
           message: "You are not logged into your Gmail account.",
           toastId: "00001",
         });
-      
-    }
+      }
     },
-    
+
     blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      // remove `data:*/*;base64,` header
-      const base64 = reader.result.split(',')[1];
-      resolve(base64);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-},
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          // remove `data:*/*;base64,` header
+          const base64 = reader.result.split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    },
 
     handlePrimaryToEmailInput(value) {
       this.isEmailValid = /.+@.+\..+/.test(value);
@@ -1224,11 +1231,9 @@ this.loading=true
               .replace("SellerName", sellerName)
               .replace("SenderName", this.signature);
             // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
-           
           } else {
             console.error("emailTempalteDetailBodydata is undefined or null");
           }
-
         },
         (error) => {
           console.log("Error creating event:", error);
@@ -1236,33 +1241,31 @@ this.loading=true
       );
     },
     async searchFilseInFolder() {
-    
-  const folderName = EMAIL_ATTACHMENT;
-  try {
-    const files = await new Promise((resolve, reject) => {
-      Service.searchFilseInFolder(
-        folderName,
-        (res) =>{
-          console.log("files", res);
-          resolve(res);
+      const folderName = EMAIL_ATTACHMENT;
+      try {
+        const files = await new Promise((resolve, reject) => {
+          Service.searchFilseInFolder(
+            folderName,
+            (res) => {
+              console.log("files", res);
+              resolve(res);
+            },
+            (error) => {
+              console.error(error);
+              reject(error);
+            }
+          );
+        });
+        console.log("files", files);
 
-        }, 
-        (error) =>{
-          console.error(error);
-reject(error);
-        } 
-      );
-    });
-    console.log("files", files);
-  
-    return files;
-  } catch (error) {
-    console.error(error);
-    throw error; // Re-throw if you want calling code to handle the error
-  }
-},
+        return files;
+      } catch (error) {
+        console.error(error);
+        throw error; // Re-throw if you want calling code to handle the error
+      }
+    },
 
-// Usage
+    // Usage
 
     restructureQuillLists(htmlString) {
       const parser = new DOMParser();
@@ -1563,12 +1566,11 @@ wrapped-combobox .v-input__control {
 }
 .top-right-dialog {
   position: fixed;
- 
+
   top: 10px;
   width: auto;
   width: 280px;
 }
 
 /* Or if you want global styles (in your main CSS file) */
-
 </style>
