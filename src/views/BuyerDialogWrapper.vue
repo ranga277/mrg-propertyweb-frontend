@@ -101,30 +101,37 @@ export default {
     ...mapActions(["setProcessing"]),
     async checkBuyer() {
       try {
+       
         const buyers = await this.getBuyersByMobile(this.buyerMobile);
+
 
         const exactMatch = buyers.find(
           (buyer) => buyer.mobileNumber === this.buyerMobile
         );
 
         if (!exactMatch) {
+         
           this.showMiniDialog = false;
           this.showDialog = true;
+       
         } else {
           var reqObj = this.propertyClassChanged(exactMatch.buyerId);
           const reqList = await this.getBuyerRequirementList(
             exactMatch.buyerId
           );
           this.createBuyerRequirement(reqObj, reqList.length);
+    
 
           // alert("Buyer already exists!");
           // Or emit/handle however you need
         }
       } catch (err) {
         console.error("Error checking buyer:", err);
+ 
       }
     },
     getBuyersByMobile(mobileNumber) {
+  
       this.loading = true;
 
       const options = {
@@ -303,6 +310,9 @@ export default {
       this.pid = null;
       this.pClass = null;
       this.pTransactionType = null;
+  
+       this.buyerName=null; 
+           this.buyerMobile=null;
     },
   },
 };
