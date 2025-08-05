@@ -1336,6 +1336,7 @@
                         placeholder="Enter Floor Number"
                         :disabled="Object.keys(selectedProject).length == 0"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('floorNo')" 
                       >
                       </v-text-field>
                     </v-col>
@@ -1356,6 +1357,7 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfUnitsOnFloor')"   
                       >
                       </v-text-field>
                     </v-col>
@@ -1376,6 +1378,7 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfRooms')"   
                       >
                       </v-text-field>
                     </v-col>
@@ -1394,6 +1397,7 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfACs')" 
                       >
                       </v-text-field>
                     </v-col>
@@ -1414,6 +1418,8 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfAttachedBathrooms')" 
+
                       >
                       </v-text-field>
                     </v-col>
@@ -1434,6 +1440,7 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfCommonBathrooms')"   
                       >
                       </v-text-field>
                     </v-col>
@@ -1454,6 +1461,7 @@
                         min="0"
                         density="compact"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('unitAreaSqft')"   
                       >
                       </v-text-field>
                     </v-col>
@@ -1474,6 +1482,7 @@
                         hide-details
                         variant="outlined"
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfBalconies')"   
                       >
                       </v-text-field>
                     </v-col>
@@ -1656,6 +1665,7 @@
                         min="0"
                         hide-details
                         v-on:keypress="isNumberPositive($event)"
+                        @blur="setDefaultZero('noOfParkings')" 
                       >
                       </v-text-field>
                     </v-col>
@@ -5459,6 +5469,12 @@ export default {
         this.Alert.error("Validation failed: " + error.message, true);
       }
     },
+      setDefaultZero(propertyName) {
+  
+  if (this.requestObj[propertyName] === null || this.requestObj[propertyName] === '') {
+    this.requestObj[propertyName] = 0;
+  }
+},
   },
 };
 </script>

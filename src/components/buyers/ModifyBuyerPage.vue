@@ -93,8 +93,7 @@
                       </div>
                       <v-text-field
                         class="custom-error-field"
-                        v-model="mobileNumber"
-                        type="number"
+                        v-model="mobileNumber"                        
                         variant="outlined"
                         density="compact"
                         persistent-counter
@@ -105,7 +104,9 @@
                         required
                         max-width="200"
                         @update:modelValue="mobileNumberChanged"
-                        v-on:keypress="isNumberPhoneNumber($event)"
+                          v-on:keypress="isNumberPhoneNumber($event)"
+          @paste="preventNonNumericPaste"
+                        
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -951,11 +952,36 @@ export default {
       if (/^[0-9]+$/.test(char)) return true;
       else e.preventDefault();
     },
-    isNumberPhoneNumber(e) {
-      const char = String.fromCharCode(e.keyCode);
-      if (/^[0-9+]$/.test(char)) return true;
-      e.preventDefault();
-    },
+    // isNumberPhoneNumber(e) {
+    //   const char = String.fromCharCode(e.keyCode);
+    //   if (/^[0-9+]$/.test(char)) return true;
+    //   e.preventDefault();
+    // },
+      isNumberPhoneNumber(e) {
+  const char = String.fromCharCode(e.keyCode || e.which);
+  const currentValue = e.target.value;
+
+  if (char >= '0' && char <= '9') {
+    return true; // allow digits
+  }
+
+  if (
+    char === '+' &&
+    currentValue.length === 0 &&
+    !currentValue.includes('+')
+  ) {
+    return true; // allow only one '+' at the beginning
+  }
+
+  e.preventDefault(); // block everything else
+},
+
+     preventNonNumericPaste(event) {
+    const pastedText = (event.clipboardData || window.clipboardData).getData('text');
+   if (!/^\+?\d+$/.test(pastedText)) {
+    event.preventDefault(); // Block the paste
+  }
+  },
     overseasContactNumberChaged() {
       if (!this.overseasNumber.contactNumber) {
         this.overseasNumber.timeZone = "";
