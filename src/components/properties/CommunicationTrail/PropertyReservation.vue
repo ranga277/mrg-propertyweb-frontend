@@ -74,10 +74,12 @@
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+
 export default {
   data() {
     return {
       reservationWorkflow: {},
+      tempEntryObject:null,
       dataObj: {
         landlordSharedBankDetail: false,
         comittedAdvancePayment: false,
@@ -130,6 +132,7 @@ export default {
             this.reservationWorkflow = response.data[0];
             this.listId = response.data[0].id;
             this.dataObj = response.data[0].data;
+            this.tempEntryObject=response.data[0].data;
           } else {
             this.resetData();
           }
@@ -172,6 +175,7 @@ export default {
             toastId: "00001",
           });
           this.getDetailLists();
+           this.$emit("create-reservation-update-log",this.dataObj)
           this.$emit("appointment-create-clicked");
           this.$emit("close-panel");
         },
@@ -194,14 +198,17 @@ export default {
 
       Service.AddAppointmentEvent(
         options,
-        (response) => {
+        async (response) => {
           console.log(response.data);
           EventBus.emit("showToast", {
             type: "success",
             message: `Updated Changes`,
             toastId: "00001",
           });
+
+          
           this.getDetailLists();
+          this.$emit("create-reservation-update-log",this.dataObj)
           this.$emit("appointment-create-clicked");
           this.$emit("close-panel");
         },

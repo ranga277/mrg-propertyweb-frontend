@@ -3267,6 +3267,7 @@ export default {
           const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
           reqObj.approvedDate = dateEpoch;
         }
+        CommonFunctions.changeStringApostrophe(this.reqObj);
         const options = {
           data: reqObj,
         };
@@ -3462,6 +3463,7 @@ export default {
         // if (this.requestObj.houseAtLandValue && !this.onGetHouseAtLandValue) {
         //   this.showApplicationConfirmDialog = true;
         // } else {
+        CommonFunctions.changeStringApostrophe(this.reqObj);
         EventBus.emit("property-create-valid-action-clicked");
         const options = {
           data: reqObj,

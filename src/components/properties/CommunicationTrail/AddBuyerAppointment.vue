@@ -1490,7 +1490,7 @@
         </v-card-title>
         <v-card-text>
           <PropertyReservation :pid="propertyDetailObj.pid" :buyerId="selectedBuyer.buyerId"
-            :sellerId="propertyDetailObj.sellerId" @close-panel="closePanal" ref="reservationOfPropertyRef"
+            :sellerId="propertyDetailObj.sellerId" @close-panel="closePanal" ref="reservationOfPropertyRef" @create-reservation-update-log="createReservationUpdateLog"
             @data-loaded="setTempEntryObject" />
         </v-card-text>
       </v-card>
@@ -1928,7 +1928,7 @@
           <FinalizingTransaction :propertyDetailObj="propertyDetailObj" :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId" @close-panel="closePanal" :sellerId="propertyDetailObj.sellerId"
             :transactionDetailsObj="transactionDetails" ref="finalizingTransactionRef"
-            @data-loaded="setTempEntryObject" />
+            @data-loaded="setTempEntryObject" @create-finalizing-transaction-log="createFinalizingTransactionLog"/>
         </v-card-text>
       </v-card>
     </v-dialog>
@@ -2846,13 +2846,14 @@ export default {
 
       Service.AddAppointmentEvent(
         options,
-        (response) => {
+        async (response) => {
           console.log(response.data);
           EventBus.emit("showToast", {
             type: "success",
             message: `Saved Changes`,
             toastId: "00001",
           });
+          await BuyerLogFunctions.createtTenantVettingListUpdateLog(this.tempEntryObject, this.Employeeverify, this.propertyDetailObj, this.selectedBuyer);
           this.openPanelTenant = null;
           this.getWorkFlows(detailType, { setTempEntryObject: true });
         },
@@ -2888,13 +2889,14 @@ export default {
 
       Service.AddAppointmentEvent(
         options,
-        (response) => {
+        async (response) => {
           console.log(response.data);
           EventBus.emit("showToast", {
             type: "success",
             message: `Updated Changes`,
             toastId: "00001",
           });
+          await BuyerLogFunctions.createtTenantVettingListUpdateLog(this.tempEntryObject, this.Employeeverify, this.propertyDetailObj, this.selectedBuyer);
           this.openPanelTenant = null;
           this.getWorkFlows(detailType, { setTempEntryObject: true });
         },
@@ -4454,6 +4456,14 @@ Tenant's Remarks:
           this.setProcessing(false);
         }
       );
+    },
+    async createReservationUpdateLog(dataObj){
+      await BuyerLogFunctions.createReservationUpdateLog(this.tempEntryObject, dataObj, this.propertyDetailObj, this.selectedBuyer);
+
+    },
+        async createFinalizingTransactionLog(dataObj){
+      await BuyerLogFunctions.createFinalizingTransactionLog(this.tempEntryObject, dataObj, this.propertyDetailObj, this.selectedBuyer);
+
     },
 
 
