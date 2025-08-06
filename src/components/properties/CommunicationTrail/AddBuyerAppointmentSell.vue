@@ -179,9 +179,7 @@
           class="d-flex justify-space-between align-center mt-2"
           style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
         >
-          <div>
-            6. Additional Follow Ups -Mortgage related
-          </div>
+          <div>6. Additional Follow Ups -Mortgage related</div>
 
           <div class="d-flex align-center">
             <v-btn
@@ -201,13 +199,17 @@
           class="d-flex justify-space-between align-center mt-2"
           style="border: 1px solid #e0e0e0; border-radius: 10px; padding: 5px"
         >
-          <div>
-            7. Sale and Purchase Agreement (SPA)
-          </div>
+          <div>7. Sale and Purchase Agreement (SPA)</div>
 
           <div class="d-flex align-center">
-            <v-btn class="ma-1 mt-n2 mb-n1 ml-3" @click="openLeaseAgreementClausePopup" :disabled="!selectedBuyer">
-              <v-icon variant="flat" start class="bg-grey rounded-lg">mdi-plus</v-icon>
+            <v-btn
+              class="ma-1 mt-n2 mb-n1 ml-3"
+              @click="openLeaseAgreementClausePopup"
+              :disabled="!selectedBuyer"
+            >
+              <v-icon variant="flat" start class="bg-grey rounded-lg"
+                >mdi-plus</v-icon
+              >
               Sale and Purchase Agreement
             </v-btn>
             <v-btn
@@ -2378,7 +2380,9 @@
               <v-btn
                 icon
                 @click="
-                  showCloseConfirmation(entryPopupTypesEnums.ADDITIONAL_FOLLOWUP)
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.ADDITIONAL_FOLLOWUP
+                  )
                 "
               >
                 <v-icon>mdi-close</v-icon>
@@ -2423,7 +2427,9 @@
               <v-btn
                 icon
                 @click="
-                  showCloseConfirmation(entryPopupTypesEnums.SALES_AND_PURCHASES)
+                  showCloseConfirmation(
+                    entryPopupTypesEnums.SALES_AND_PURCHASES
+                  )
                 "
               >
                 <v-icon>mdi-close</v-icon>
@@ -2660,12 +2666,19 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-    <ClauseSelectPopupNew v-model="showAgreementClauseSelectPopupNew" :selectedBuyer="selectedBuyer" 
-      :selectedProperty="propertyDetailObj" :id="salesAndPurchasesAgreementId" :key=salesAndPurchasesAgreementId docType="SELL" @closed="
+    <ClauseSelectPopupNew
+      v-model="showAgreementClauseSelectPopupNew"
+      :selectedBuyer="selectedBuyer"
+      :selectedProperty="propertyDetailObj"
+      :id="salesAndPurchasesAgreementId"
+      :key="salesAndPurchasesAgreementId"
+      docType="SELL"
+      @closed="
         () => {
           loadWorkflow('salesAndPurchasesWorkflow');
         }
-      " />
+      "
+    />
   </div>
 </template>
 <script>
@@ -2916,8 +2929,8 @@ export default {
         DOCUMENTS_POPUP: "DOCUMENTS_POPUP",
         TITLE_SEARCH: "TITLE_SEARCH",
         RECEIVING_FEEDBACK: "RECEIVING_FEEDBACK",
-        ADDITIONAL_FOLLOWUP:"ADDITIONAL_FOLLOWUP",
-        SALES_AND_PURCHASES:"SALES_AND_PURCHASES",
+        ADDITIONAL_FOLLOWUP: "ADDITIONAL_FOLLOWUP",
+        SALES_AND_PURCHASES: "SALES_AND_PURCHASES",
         FINAL_ARRANGEMENTS: "FINAL_ARRANGEMENTS",
         POST_TRANSACTION_FOLLWUP: "POST_TRANSACTION_FOLLWUP",
         REMOVING_ADVERTISEMENTS: "REMOVING_ADVERTISEMENTS",
@@ -3326,6 +3339,7 @@ export default {
               }
             } else {
               this.preMarketingChecklist = {};
+              this.tempEntryObject = null;
               this.preMarketingChecklistData = {
                 copyOfTitleDeed: false,
                 titleReport: false,
@@ -3802,9 +3816,12 @@ export default {
                 ];
               } else if (workflowType === "salesAndPurchasesWorkflow") {
                 this.salesAndPurchasesWorkflow = response.data[0];
-                this.salesAndPurchasesAgreementId = this.salesAndPurchasesWorkflow.id;
+                this.salesAndPurchasesAgreementId =
+                  this.salesAndPurchasesWorkflow.id;
                 console.log("Sales And Purchases agreement", response.data[0]);
-                this.salesAndPurchasesAgreement = [response.data[0].data.agreementWithTags];
+                this.salesAndPurchasesAgreement = [
+                  response.data[0].data.agreementWithTags,
+                ];
               }
             } else {
               if (workflowType === WorkFlowEnums.INVENTORY) {
@@ -4510,18 +4527,78 @@ Buyer's Remarks:
           break;
 
         case this.entryPopupTypesEnums.PRE_MARKETING_CHECKLIST:
-          if (
-            JSON.stringify(this.tempEntryObject) ===
-            JSON.stringify(this.preMarketingChecklist)
-          ) {
-            this.showPreMarketingPopup = false;
-            this.currentPopupType = null;
-            this.tempEntryObject = null;
-            return;
-          } else {
+          
+            if (
+              JSON.stringify(this.tempEntryObject) ===
+              JSON.stringify(this.preMarketingChecklist)
+            ) {
+              if (
+                JSON.stringify(this.tempEntryObject) === '{}' && Object.values(this.preMarketingChecklistData).some(
+                  (value) => value === true
+                ) 
+              ) {
+                console.log("tempEntryObject", this.tempEntryObject);
+                console.log(
+                  "preMarketingChecklistData",
+                  Object.values(this.preMarketingChecklistData).some(
+                    (value) => value === true
+                  )
+                );
+                this.showCloseConfirmationPopup = true;
+              } else {
+                this.showPreMarketingPopup = false;
+                this.currentPopupType = null;
+                this.tempEntryObject = null;
+                return;
+              }
+            }
+          else {
+            console.log("tempEntryObject", JSON.stringify(this.tempEntryObject));
+            console.log("preMarketingChecklist", this.preMarketingChecklist);
             this.showCloseConfirmationPopup = true;
           }
+
           break;
+        // case this.entryPopupTypesEnums.PRE_MARKETING_CHECKLIST:
+        //   if (JSON.stringify(this.tempEntryObject) === '{}') {
+        //     if (
+        //       JSON.stringify(this.tempEntryObject) ===
+        //       JSON.stringify(this.preMarketingChecklist)
+        //     ) {
+        //       if (
+        //         Object.values(this.preMarketingChecklistData).some(
+        //           (value) => value === true
+        //         )
+        //       ) {
+        //         console.log("tempEntryObject", this.tempEntryObject);
+        //         console.log(
+        //           "preMarketingChecklistData",
+        //           Object.values(this.preMarketingChecklistData).some(
+        //             (value) => value === true
+        //           )
+        //         );
+        //         this.showCloseConfirmationPopup = true;
+        //       } else {
+        //         console.log("tempEntryObject", this.tempEntryObject);
+        //         console.log(
+        //           "preMarketingChecklist",
+        //           Object.values(this.preMarketingChecklistData).some(
+        //             (value) => value === true
+        //           )
+        //         );
+        //         this.showPreMarketingPopup = false;
+        //         this.currentPopupType = null;
+        //         this.tempEntryObject = null;
+        //         return;
+        //       }
+        //     }
+        //   } else {
+        //     console.log("tempEntryObject", JSON.stringify(this.tempEntryObject));
+        //     console.log("preMarketingChecklist", this.preMarketingChecklist);
+        //     this.showCloseConfirmationPopup = true;
+        //   }
+
+        //   break;
 
         case this.entryPopupTypesEnums.OFFER_POPUP:
           if (
@@ -4593,7 +4670,7 @@ Buyer's Remarks:
           }
           break;
 
-          case this.entryPopupTypesEnums.ADDITIONAL_FOLLOWUP:
+        case this.entryPopupTypesEnums.ADDITIONAL_FOLLOWUP:
           if (
             JSON.stringify(this.tempEntryObject) ===
             JSON.stringify(this.$refs.additonalFollowupRef.dataObj)
@@ -4607,7 +4684,7 @@ Buyer's Remarks:
           }
           break;
 
-          case this.entryPopupTypesEnums.SALES_AND_PURCHASES:
+        case this.entryPopupTypesEnums.SALES_AND_PURCHASES:
           if (
             JSON.stringify(this.tempEntryObject) ===
             JSON.stringify(this.$refs.salesAndPurchasesRef.dataObj)
@@ -4687,10 +4764,36 @@ Buyer's Remarks:
           this.showAppointmentPopup = false;
           break;
         case this.entryPopupTypesEnums.PRE_MARKETING_CHECKLIST:
-          this.preMarketingChecklist = JSON.parse(
-            JSON.stringify(this.tempEntryObject)
-          );
-          this.preMarketingChecklistData = this.preMarketingChecklist.data;
+          if (JSON.stringify(this.tempEntryObject) === '{}') {
+            this.preMarketingChecklist = {};
+            this.preMarketingChecklistData = {
+              copyOfTitleDeed: false,
+        titleReport: false,
+        copyOfSurveyPlan: false,
+        streetLineCertififcate: false,
+        nonVestingCertificate: false,
+        ownershipCertificate: false,
+        copyOfLastAssessmentNotice: false,
+        copyOfLastAssessmentRatesPaidReceipt: false,
+        copiesOfAnyPreviousDeedsPertainingToProperty: false,
+        copyOfApprovedCondominiumPlan: false,
+        copyOfCondominiumDeedOfDeclaration: false,
+        condominiumManagementAuthorityCertificate: false,
+        copyOfCertificateOfConformity: false,
+        zoningApprovals: false,
+        udaClearances: false,
+        nbroImplications: false,
+        rdaClearances: false,
+        drainageLineClearances: false,
+        ppc: false,
+            }
+          } else {
+            this.preMarketingChecklist = JSON.parse(
+              JSON.stringify(this.tempEntryObject)
+            );
+             this.preMarketingChecklistData = this.preMarketingChecklist.data;
+          }
+          
           this.showPreMarketingPopup = false;
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
@@ -4761,6 +4864,7 @@ Buyer's Remarks:
           });
           this.openPanelTenant = null;
           this.getWorkFlows(detailType, { setTempEntryObject: true });
+          this.showPreMarketingPopup = false;
         },
         (error) => {
           console.log(error);
