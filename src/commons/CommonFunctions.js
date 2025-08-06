@@ -379,10 +379,51 @@ class CommonFunctions {
   }
 
   getOtherDataLinks(item) {
-      const regex = /(https?:\/\/[^\s]+)/g;
-      return item.replace(regex, (url) => {
-        return `<a href="${url}" target="_blank">${url}</a>`;
-      });
+    const regex = /(https?:\/\/[^\s]+)/g;
+    return item.replace(regex, (url) => {
+      return `<a href="${url}" target="_blank">${url}</a>`;
+    });
+  }
+  changeStringApostrophe(requestObj) {
+    if (requestObj.floors && requestObj.floors.length > 0) {
+
+      requestObj.floors = requestObj.floors.map(floor => ({
+        ...floor,
+        others: typeof floor.others === 'string'
+          ? floor.others.replace(/'/g, "\\'")
+          : ''
+      }));
+
+
     }
+    //     if (requestObj.data && requestObj.data.promotionItems && requestObj.data.promotionItems.length > 0) {
+
+    //  requestObj.data.promotionItems = requestObj.data.promotionItems.map(promotionItem => ({
+    //     ...promotionItem,
+    //     name: typeof promotionItem.name === 'string'
+    //       ? promotionItem.name.replace(/'/g, "\\'")
+    //       : '',
+    //       description: typeof promotionItem.description === 'string'
+    //       ? promotionItem.description.replace(/'/g, "\\'")
+    //       : '',
+
+    //   }));
+
+
+    // }
+    const landmarksAndOtherDetails = ['landmarks', 'towns', 'busStops', 'railwayStations', 'metroStations']
+
+    landmarksAndOtherDetails.forEach(key => {
+      if (requestObj[key] && Array.isArray(requestObj[key]) && requestObj[key].length > 0) {
+        requestObj[key] = requestObj[key].map(item => ({
+          ...item,
+          name: typeof item.name === 'string'
+            ? item.name.replace(/'/g, "\\'")
+            : ''
+        }));
+      }
+    });
+  }
+
 }
 export default new CommonFunctions();

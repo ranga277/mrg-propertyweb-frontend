@@ -3255,6 +3255,7 @@ export default {
       ) {
         this.circularLoading = true;
         this.updateActualValue("Save");
+        CommonFunctions.changeStringApostrophe(this.requestObj);
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
@@ -3267,6 +3268,7 @@ export default {
           const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
           reqObj.approvedDate = dateEpoch;
         }
+        
         const options = {
           data: reqObj,
         };
@@ -3454,6 +3456,7 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
+         CommonFunctions.changeStringApostrophe(this.requestObj);
         var reqObj = JSON.parse(JSON.stringify(this.requestObj));
         if (this.requestObj.approvedDate) {
           const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
@@ -3462,6 +3465,7 @@ export default {
         // if (this.requestObj.houseAtLandValue && !this.onGetHouseAtLandValue) {
         //   this.showApplicationConfirmDialog = true;
         // } else {
+       
         EventBus.emit("property-create-valid-action-clicked");
         const options = {
           data: reqObj,

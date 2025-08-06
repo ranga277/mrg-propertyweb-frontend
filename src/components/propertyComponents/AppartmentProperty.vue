@@ -3774,6 +3774,7 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
+        CommonFunctions.changeStringApostrophe(this.requestObj);
         const options = {
           data: this.requestObj,
         };
@@ -3953,6 +3954,7 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
+        CommonFunctions.changeStringApostrophe(this.requestObj);
         const options = {
           data: this.requestObj,
         };
