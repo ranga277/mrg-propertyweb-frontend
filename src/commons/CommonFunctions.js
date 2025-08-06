@@ -385,7 +385,7 @@ class CommonFunctions {
     });
   }
   changeStringApostrophe(requestObj) {
-    if ( requestObj.floors && requestObj.floors.length > 0) {
+    if (requestObj.floors && requestObj.floors.length > 0) {
 
       requestObj.floors = requestObj.floors.map(floor => ({
         ...floor,

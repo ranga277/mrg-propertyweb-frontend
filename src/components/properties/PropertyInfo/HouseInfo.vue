@@ -354,19 +354,15 @@
         >
           <div class="text-value-style">
             :
-            {{
-              dataObj.addressAssessmentNo &&
-              dataObj.addressStreetName &&
-              dataObj.addressTown
-                ? "No." +
-                  dataObj.addressAssessmentNo +
-                  ", " +
-                  dataObj.addressStreetName +
-                  " , " +
-                  dataObj.addressTown +
-                  ". "
-                : "---"
-            }}
+    
+                 {{
+      dataObj.addressAssessmentNo || dataObj.addressStreetName || dataObj.addressTown
+        ? 
+          (dataObj.addressAssessmentNo ? "No." + dataObj.addressAssessmentNo + ", " : "") +
+          (dataObj.addressStreetName ? dataObj.addressStreetName + ", " : "") +
+          (dataObj.addressTown ? dataObj.addressTown + ". " : "")
+        : "---"
+    }}
           </div>
         </v-col>
       </v-row>
