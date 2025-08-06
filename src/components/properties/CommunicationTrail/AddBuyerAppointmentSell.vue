@@ -754,10 +754,10 @@
               /> -->
                   </v-col>
                   <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
-                  <v-col cols="12" class="mt-3 ml-2 mb-n7">
+                  <v-col cols="12" class="mt-3 ml-2 mb-n5">
                     <p>Confirmed Appointment via text/whatsapp</p>
 
-                    <v-row no-gutters class="mt-n3">
+                    <v-row no-gutters class="mt-n4">
                       <v-col cols="12">
                         <v-checkbox
                           label="Seller"
@@ -769,7 +769,7 @@
                         ></v-checkbox>
                       </v-col>
                     </v-row>
-                    <v-row no-gutters class="mt-n5">
+                    <v-row no-gutters class="mt-n4">
                       <v-col cols="12">
                         <v-checkbox
                           label="Buyer"
@@ -783,7 +783,7 @@
                     </v-row>
                     <v-row
                       no-gutters
-                      class="mt-n5"
+                      class="mt-n4"
                       v-if="appointment.data.type == 'Accompanied'"
                     >
                       <v-col cols="12">
@@ -806,17 +806,17 @@
                       <v-radio
                         label="Inspection Completed"
                         value="Inspection Completed"
-                        class="ma-0 pa-0 mt-n1"
+                        class="ma-0 pa-0 mt-0"
                       ></v-radio>
                       <v-radio
                         label="Inspection Rescheduled"
                         value="Inspection Rescheduled"
-                        class="ma-0 pa-0 mt-n3"
+                        class="ma-0 pa-0 mt-0"
                       ></v-radio>
                       <v-radio
                         label="Inspection Cancel"
                         value="Inspection Cancel"
-                        class="ma-0 pa-0 mt-n3"
+                        class="ma-0 pa-0 mt-0"
                       ></v-radio>
                     </v-radio-group>
                     <!-- <v-row no-gutters class="mt-n5">
@@ -3171,6 +3171,9 @@ export default {
       this.$emit("lease-agreement-appointment-create-clicked", eventData);
     },
     resetForm() {
+      this.showAppointmentPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
       this.$refs.childRef.resetForm();
     },
     updateAppoinment(appointment) {

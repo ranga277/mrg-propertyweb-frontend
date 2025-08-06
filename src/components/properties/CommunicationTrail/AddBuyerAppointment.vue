@@ -442,24 +442,24 @@
                 /> -->
                   </v-col>
                   <!-- <v-row v-if="appointment.data.type == 'Accompanied'" no-gutters  style="background-color: white; padding:0px; margin: 0px;" > -->
-                  <v-col cols="12" class="mt-3 ml-2 mb-n7">
+                  <v-col cols="12" class="mt-3 ml-2 mb-n5">
                     <p>Confirmed Appointment via text/whatsapp</p>
 
-                    <v-row no-gutters class="mt-n3">
+                    <v-row no-gutters class="mt-n2">
                       <v-col cols="12">
                         <v-checkbox label="Landlord" color="red-darken-3" density="compact"
                           v-model="appointment.data.landlordConfirmedViaMobile" class="ma-0 pa-0"
                           hide-details></v-checkbox>
                       </v-col>
                     </v-row>
-                    <v-row no-gutters class="mt-n5">
+                    <v-row no-gutters class="mt-n2">
                       <v-col cols="12">
                         <v-checkbox label="Tenant" color="red-darken-3" density="compact"
                           v-model="appointment.data.tenantConfirmedViaMobile" class="ma-0 pa-0"
                           hide-details></v-checkbox>
                       </v-col>
                     </v-row>
-                    <v-row no-gutters class="mt-n5" v-if="appointment.data.type == 'Accompanied'">
+                    <v-row no-gutters class="mt-n2" v-if="appointment.data.type == 'Accompanied'">
                       <v-col cols="12">
                         <v-checkbox label="Field Officer" color="red-darken-3" density="compact" v-model="appointment.data.fieldOfficerConfirmedViaMobile
                           " class="ma-0 pa-0" hide-details></v-checkbox>
@@ -467,10 +467,10 @@
                     </v-row>
                     <v-radio-group color="red-darken-3" v-model="appointment.data.appointmetStatus">
                       <v-radio label="Inspection Completed" value="Inspection Completed"
-                        class="ma-0 pa-0 mt-n1"></v-radio>
+                        class="ma-0 pa-0 mt-n0"></v-radio>
                       <v-radio label="Inspection Rescheduled" value="Inspection Rescheduled"
-                        class="ma-0 pa-0 mt-n3"></v-radio>
-                      <v-radio label="Inspection Cancel" value="Inspection Cancel" class="ma-0 pa-0 mt-n3"></v-radio>
+                        class="ma-0 pa-0 mt-n0"></v-radio>
+                      <v-radio label="Inspection Cancel" value="Inspection Cancel" class="ma-0 pa-0 mt-n0"></v-radio>
                     </v-radio-group>
                     <!-- <v-row no-gutters class="mt-n5">
                           <v-col cols="12">
@@ -634,7 +634,7 @@
 
                       <v-row no-gutters class="ml-2 mr-2">
                         <v-col cols="12" md="6">
-                          <v-combobox v-model="selectedOfficer" :items="officerList" density="compact" variant="solo"
+                          <v-combobox v-model="selectedOfficer" :items="officerList" density="compact"  placeholder="Select a Field Officer" variant="solo"
                             item-value="staffId" item-title="displayText"></v-combobox>
                           <!--                  
                                             <v-select :items="officerList" variant="solo" density="compact"
@@ -4211,6 +4211,7 @@ Tenant's Remarks:
           );
           this.addAppointmet = false;
           this.showAppointmentPopup = false;
+
           break;
         case this.entryPopupTypesEnums.OFFER_POPUP:
           this.buyerOffers = JSON.parse(JSON.stringify(this.tempEntryObject));
@@ -4266,6 +4267,9 @@ Tenant's Remarks:
       this.showCloseConfirmationPopup = false;
     },
     resetForm() {
+       this.showAppointmentPopup = false;
+            this.currentPopupType = null;
+            this.tempEntryObject = null;
       this.$refs.childRef.resetForm();
     },
 
@@ -4465,6 +4469,8 @@ Tenant's Remarks:
       await BuyerLogFunctions.createFinalizingTransactionLog(this.tempEntryObject, dataObj, this.propertyDetailObj, this.selectedBuyer);
 
     },
+
+    
 
 
   },
