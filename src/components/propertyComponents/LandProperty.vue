@@ -3255,6 +3255,7 @@ export default {
       ) {
         this.circularLoading = true;
         this.updateActualValue("Save");
+        CommonFunctions.changeStringApostrophe(this.requestObj);
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
@@ -3267,7 +3268,7 @@ export default {
           const dateEpoch = new Date(this.requestObj.approvedDate).getTime();
           reqObj.approvedDate = dateEpoch;
         }
-        CommonFunctions.changeStringApostrophe(this.reqObj);
+        
         const options = {
           data: reqObj,
         };
