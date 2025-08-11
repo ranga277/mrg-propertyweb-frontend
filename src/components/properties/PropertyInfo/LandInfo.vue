@@ -1427,6 +1427,19 @@
           }}
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Inspection User
+        </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
+          :
+          {{
+            dataObj.inspectionUser
+              ? inspectionUser
+              : "---"
+          }}
+        </v-col>
+      </v-row>
     </div>
 
     <v-row class="rowContainerWrapper my-2 text-label-style" style="
@@ -1618,6 +1631,19 @@
           }}
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0 text-label-style" cols="12" md="3">
+          Promotion User
+        </v-col>
+        <v-col class="pa-0 text-value-style" cols="12" md="9">
+          :
+          {{
+            dataObj.promotionUser
+              ? promotionUser
+              : "---"
+          }}
+        </v-col>
+      </v-row>
     </div>
 
     <v-row class="rowContainerWrapper my-2 text-label-style" style="
@@ -1763,6 +1789,8 @@ export default {
       showLandmarkDetails: false,
       showOtherDetails: false,
       expandAll: false,
+      promotionUser: "",
+      inspectionUser: "",
     };
   },
   props: {
@@ -1776,6 +1804,15 @@ export default {
       handler: function (val) {
         if (Object.keys(val).length > 0) {
           this.dataObj = val;
+        }
+      },
+      deep: true,
+    },
+    dataObj: {
+      handler: function (val) {
+        if (Object.keys(val).length > 0) {
+          this.promotionUser = val.promotionUser ? this.getStaff(val.promotionUser, "promotionUser") : "";
+          this.inspectionUser = val.inspectionUser ? this.getStaff(val.inspectionUser, "inspectionUser")  : "";
         }
       },
       deep: true,
@@ -2212,6 +2249,27 @@ export default {
         default:
           break;
       }
+    },
+    getStaff(id, type) {
+      const options = {
+        id: id,
+      };
+      
+        Service.getStaff(
+          options,
+          (response) => {
+            if(type === "promotionUser") {
+              this.promotionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
+            }
+            if(type === "inspectionUser") {
+              this.inspectionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
+            }
+          },
+          (error) => {
+            console.log("error", error);
+          }
+        );
+      
     },
   },
 };
