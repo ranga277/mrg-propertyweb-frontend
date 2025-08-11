@@ -309,11 +309,13 @@
                 <div style="display: flex; gap: 10px; align-items: center">
                   <div class="pb-2 label-text-style">Overseas Time Zone</div>
                   <v-autocomplete
-                    :items="overseasNumber.timeZonesList"
+                    :items="timeZonesList"
                     v-model="overseasNumber.timeZone"
                     density="compact"
                     variant="outlined"
                     bg-color="white"
+                    item-title="label"
+                    item-value="value"
                     hide-details
                     :disabled="!overseasNumber.contactNumber"
                     :rules="[(value) => !!value || 'Required']"
@@ -850,11 +852,11 @@ export default {
           type: null,
         },
       ],
+      timeZonesList: [],
       overseasNumber: {
         countryCode: "",
         contactNumber: "",
         timeZone: "",
-        timeZonesList: [],
         country: "",
         iso2: "US",
       },
@@ -995,33 +997,98 @@ export default {
     },
     onCountryChange(country) {
       const countryCode = country.iso2;
-      const timezones = moment.tz.zonesForCountry(countryCode);
-      // if (countryCode === "US") {
-      //   // Keep only the major US time zones
-      //   const primaryUSTimezones = [
-      //     "America/New_York",
-      //     "America/Chicago",
-      //     "America/Denver",
-      //     "America/Los_Angeles",
-      //     "America/Anchorage",
-      //     "Pacific/Honolulu",
-      //   ];
-      //   timezones = timezones.filter((zone) =>
-      //     primaryUSTimezones.includes(zone)
-      //   );
-      // }
-      this.overseasNumber.countryCode = country.dialCode;
+      const timezones = moment.tz.zonesForCountry(countryCode) || [];
+
+      const seenLabels = new Set();
+      const formattedTimezones = [];
+
+      const exampleDate = new Date();
+
+      timezones.forEach((tz) => {
+        const offset = moment.tz(tz).format("Z"); // e.g., +05:30
+
+        // Format full long name
+        const formatter = new Intl.DateTimeFormat(undefined, {
+          timeZone: tz,
+          timeZoneName: "long",
+        });
+
+        const parts = formatter.formatToParts(exampleDate);
+        const longName =
+          parts.find((p) => p.type === "timeZoneName")?.value || tz;
+
+        // Get abbreviation (like EDT, PST) via Moment
+        const abbreviation = moment.tz(exampleDate, tz).format("z"); // e.g., EDT
+
+        // Final label: "EDT (Eastern Daylight Time, UTC-04:00)"
+        const label = `${abbreviation} (${longName}, UTC${offset})`;
+
+        if (!seenLabels.has(label)) {
+          seenLabels.add(label);
+          formattedTimezones.push({
+            value: tz,
+            label,
+            offsetMinutes: moment.tz(tz).utcOffset(), // used for sorting
+          });
+        }
+      });
+
+      // Sort by UTC offset
+      formattedTimezones.sort((a, b) => a.offsetMinutes - b.offsetMinutes);
+
+      // Drop `offsetMinutes` from final result
+      const finalList = formattedTimezones.map(({ value, label }) => ({
+        value,
+        label,
+      }));
+
+      // Reset timeZone if list changes
       if (
-        JSON.stringify(this.overseasNumber.timeZonesList) !=
-        JSON.stringify(timezones)
+        JSON.stringify(this.timeZonesList) !==
+        JSON.stringify(finalList)
       ) {
         this.overseasNumber.timeZone = "";
       }
-      this.overseasNumber.timeZonesList = timezones;
+
+      console.log("TIMEZONES", finalList);
+      this.timeZonesList = finalList;
+      this.overseasNumber.countryCode = country.dialCode;
       this.overseasNumber.country = country.name;
       this.overseasNumber.iso2 = country.iso2;
-      if (this.overseasNumber.contactNumber) this.country = country.name;
+
+      if (this.overseasNumber.contactNumber) {
+        this.country = country.name;
+      }
     },
+    // onCountryChange(country) {
+    //   const countryCode = country.iso2;
+    //   const timezones = moment.tz.zonesForCountry(countryCode);
+    //   // if (countryCode === "US") {
+    //   //   // Keep only the major US time zones
+    //   //   const primaryUSTimezones = [
+    //   //     "America/New_York",
+    //   //     "America/Chicago",
+    //   //     "America/Denver",
+    //   //     "America/Los_Angeles",
+    //   //     "America/Anchorage",
+    //   //     "Pacific/Honolulu",
+    //   //   ];
+    //   //   timezones = timezones.filter((zone) =>
+    //   //     primaryUSTimezones.includes(zone)
+    //   //   );
+    //   // }
+    //   this.overseasNumber.countryCode = country.dialCode;
+    //   if (
+    //     JSON.stringify(this.overseasNumber.timeZonesList) !=
+    //     JSON.stringify(timezones)
+    //   ) {
+    //     this.overseasNumber.timeZone = "";
+    //   }
+    //   this.overseasNumber.timeZonesList = timezones;
+    //   this.overseasNumber.country = country.name;
+    //   this.overseasNumber.iso2 = country.iso2;
+    //   if (this.overseasNumber.contactNumber) this.country = country.name;
+    // },
     viewDocument(item) {
       this.viewItem = item;
       if (item.mediaType == "image") {
@@ -1469,11 +1536,11 @@ export default {
           type: null,
         },
       ];
+      this.timeZonesList = [];
       this.overseasNumber = {
         countryCode: "",
         contactNumber: "",
         timeZone: "",
-        timeZonesList: [],
         country: "",
         iso2: "US",
       };
