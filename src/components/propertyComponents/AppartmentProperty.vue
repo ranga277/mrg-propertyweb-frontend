@@ -585,6 +585,25 @@
                         </div>
                       </v-radio-group> -->
                     </v-col>
+                     <v-col class="pa-0" cols="12" md="2" v-if="
+                      requestObj.ownership == 'Joined Owners' ||
+                      requestObj.ownership == 'Power of Attorney'
+                    ">
+                      <v-row class="rowContainerWrapper" size="30">
+                        <!-- <v-icon color="primary" style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      > -->
+                       <v-icon
+                          :color="primaryColor"
+                          style="cursor: pointer"
+                          @click="addOwners"
+                          class="ml-2"
+                          >mdi-plus</v-icon
+                        >
+                        <div>Owners</div>
+                       
+                      </v-row>
+                    </v-col>
                   </v-row>
                   <v-row
                     v-if="
@@ -594,24 +613,15 @@
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
-                    <v-col class="pa-0" cols="12" md="2">
-                      <v-row class="rowContainerWrapper">
-                        <!-- <v-icon color="primary" style="cursor: pointer"
-                        >mdi-plus</v-icon
-                      > -->
-                        <div>Owners</div>
-                        <v-icon
-                          :color="primaryColor"
-                          style="cursor: pointer"
-                          @click="addOwners"
-                          class="ml-2"
-                          >mdi-plus</v-icon
-                        >
-                      </v-row>
+                     <v-col class="pa-0" cols="12" md="2"               
+>
+                     
                     </v-col>
                     <v-col class="pa-0" cols="12" md="10">
+                      
+                    
                       <div
-                        v-for="(item, index) in owners"
+                        v-for="(item, index) in owners  "
                         :key="index"
                         style="display: flex; align-items: center; gap: 10px"
                       >
@@ -633,6 +643,8 @@
                           bg-color="white"
                           v-model="item.name"
                           hide-details
+                          
+                     
                           style="max-width: 300px"
                         ></v-text-field>
                         <v-text-field
@@ -3828,6 +3840,30 @@ export default {
     },
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.APARTMENT) {
+        if ((this.requestObj.ownership == 'Joined Owners' || this.requestObj.ownership == 'Power of Attorney')) {
+          if(Array.isArray(this.owners) && this.owners.length === 0){
+             this.Alert.info(
+          "There should be at least one owner." , 
+          false
+        );
+        return;
+
+          } else{
+            for (let index = 0; index < this.owners.length; index++) {
+          const element = this.owners[index];
+          if (!element.name )
+            this.Alert.info(
+          "One of the owners’ details is incomplete",
+          false
+        );
+         
+           return;
+        
+          }
+          }
+           
+       
+      }
         if (this.id != "x") {
           this.update();
         } else {
@@ -4025,7 +4061,7 @@ export default {
             }
           }
           this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
-          this.owners = this.requestObj.owners ? this.requestObj.owners : [];
+          this.owners = this.requestObj.owners ? JSON.parse(JSON.stringify(this.requestObj.owners)) : [];
           console.log("Owner list", this.owners, this.requestObj.owners);
           this.inspectionUser = this.requestObj.inspectionUser
             ? this.requestObj.inspectionUser
@@ -5620,7 +5656,7 @@ export default {
       } else {
         for (let index = 0; index < this.owners.length; index++) {
           const element = this.owners[index];
-          if (element.name && element.contactNumber && element.email)
+          if (element.name )
             returnVal = false;
           else {
             returnVal = true;
