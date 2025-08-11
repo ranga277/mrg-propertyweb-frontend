@@ -196,6 +196,18 @@
             ">
               Other Phone No1:
               {{ sellerObj.otherContactNumbers[0].contactNumber }}
+              <template
+                v-if="
+                  sellerObj.otherContactNumbers[0].salutation ||
+                  sellerObj.otherContactNumbers[0].name
+                "
+              >
+                ({{ 
+                  [sellerObj.otherContactNumbers[0].salutation, sellerObj.otherContactNumbers[0].name]
+                    .filter(Boolean)
+                    .join(' ')
+                }})
+              </template>
             </span>
           </div>
         </v-col>
@@ -208,6 +220,18 @@
             ">
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Other Phone No2:
               {{ sellerObj.otherContactNumbers[1].contactNumber }}
+              <template
+                v-if="
+                  sellerObj.otherContactNumbers[1].salutation ||
+                  sellerObj.otherContactNumbers[1].name
+                "
+              >
+                ({{ 
+                  [sellerObj.otherContactNumbers[1].salutation, sellerObj.otherContactNumbers[1].name]
+                    .filter(Boolean)
+                    .join(' ')
+                }})
+              </template>
             </span>
           </div>
         </v-col>
