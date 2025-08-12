@@ -803,13 +803,13 @@
                       placeholder="Select Property Inspection Status">
                     </v-select>
                   </v-col>
-                  <v-col v-if="requestObj.propertyInspectionStatus == 'Required'" class="pa-0 ml-2" cols="12" md="2">
+                  <!-- <v-col v-if="requestObj.propertyInspectionStatus == 'Required'" class="pa-0 ml-2" cols="12" md="2">
                     Inspection User
                   </v-col>
                   <v-col v-if="requestObj.propertyInspectionStatus == 'Required'" class="pa-0" cols="12" md="3">
                     <v-combobox v-model="inspectionUser" :items="staffList" density="compact" variant="outlined" dense
                       item-value="staffId" item-title="displayText" hide-details class="my-1"></v-combobox>
-                  </v-col>
+                  </v-col> -->
                 </v-row>
                 <div v-if="
                   requestObj.status !== PropertyStatusEnums.REGISTERED &&
@@ -2692,7 +2692,7 @@ export default {
             }
           }
           if (!this.sellerPrimaryEmail) {
-            this.Alert.error("Seller Primary Email is required", false);
+            this.Alert.error("Seller Primary Email is required", true);
             return;
           }
         }
@@ -4523,9 +4523,9 @@ export default {
     },
     checkPrimarySellerDetails(isPrimarySeller) {
       if (isPrimarySeller && (
-        !this.primarySellerEmail ||
+        !this.sellerPrimaryEmail ||
         !this.sellerName ||
-        !this.sellerObj.contactNumber)
+        !this.sellerObj.primaryContactNumbe)
       )
         EventBus.emit("alert", {
           type: "warning",
