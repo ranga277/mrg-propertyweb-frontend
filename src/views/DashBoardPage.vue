@@ -463,8 +463,8 @@ export default {
             },
           ];
 
-          this.getPropertiesCount(pendingFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, pendingFilter);
+          this.getPropertiesCount(pendingFilter, this.propertySummeryType.PENDING);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, pendingFilter, this.propertySummeryType.PENDING);
           break;
         }
         case this.propertySummeryType.CA_SENT: {
@@ -477,8 +477,8 @@ export default {
             },
           ];
 
-          this.getPropertiesCount(caSentFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, caSentFilter);
+          this.getPropertiesCount(caSentFilter,this.propertySummeryType.CA_SENT);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, caSentFilter, this.propertySummeryType.CA_SENT);
           break;
         }
 
@@ -491,8 +491,8 @@ export default {
               groupingOperator: "AND",
             },
           ];
-          this.getPropertiesCount(caInformFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, caInformFilter);
+          this.getPropertiesCount(caInformFilter,  this.propertySummeryType.CA_INFORM);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, caInformFilter, this.propertySummeryType.CA_INFORM);
           break;
         }
 
@@ -504,9 +504,15 @@ export default {
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "inspectionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
-          this.getPropertiesCount(inspectionRequiredFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter);
+          this.getPropertiesCount(inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
           break;
         }
 
@@ -518,9 +524,15 @@ export default {
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "promotionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
-          this.getPropertiesCount(promotionPendingFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionPendingFilter);
+          this.getPropertiesCount(promotionPendingFilter, this.propertySummeryType.PROMOTION_PENDING);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionPendingFilter, this.propertySummeryType.PROMOTION_PENDING);
           break;
         }
 
@@ -532,9 +544,15 @@ export default {
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "promotionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
-          this.getPropertiesCount(promotionInProgressFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionInProgressFilter);
+          this.getPropertiesCount(promotionInProgressFilter, this.propertySummeryType.PROMOTION_INPROGRESS);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionInProgressFilter, this.propertySummeryType.PROMOTION_INPROGRESS);
           break;
         }
 
@@ -546,9 +564,15 @@ export default {
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "promotionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
-          this.getPropertiesCount(promotionDoneFilter);
-          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionDoneFilter);
+          this.getPropertiesCount(promotionDoneFilter,this.propertySummeryType.PROMOTION_DONE);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionDoneFilter, this.propertySummeryType.PROMOTION_DONE);
           break;
         }
 
@@ -600,6 +624,15 @@ export default {
                     operator: "STRING_NOT_EQUAL",
                     groupingOperator: "AND",
                   },
+                  {
+                    property: "own",
+                    value: this.isfilterByOwn([
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ]),
+                    operator: this.FilteringOperators.CUSTOM,
+                    groupingOperator: "AND",
+                  },
                 ]
                 :
                 type === this.propertySummeryType.CA_SENT
@@ -610,6 +643,15 @@ export default {
                       "operator": "STRING_EQUAL",
                       "groupingOperator": "AND"
                     },
+                    {
+                      property: "own",
+                      value: this.isfilterByOwn([
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                      ]),
+                      operator: this.FilteringOperators.CUSTOM,
+                      groupingOperator: "AND",
+                    },
                   ]
                   : type === this.propertySummeryType.CA_INFORM
                     ? [
@@ -619,6 +661,15 @@ export default {
                         "operator": "STRING_EQUAL",
                         "groupingOperator": "AND"
                       },
+                      {
+                        property: "own",
+                        value: this.isfilterByOwn([
+                          UserRoleEnums.BDE,
+                          UserRoleEnums.FRANCHISEE,
+                        ]),
+                        operator: this.FilteringOperators.CUSTOM,
+                        groupingOperator: "AND",
+                      },
                     ]
                     : type === this.propertySummeryType.INSPECTION_REQUIRED
                       ? [
@@ -627,7 +678,14 @@ export default {
                           "value": "Required",
                           "operator": "STRING_EQUAL",
                           "groupingOperator": "AND"
-                        }
+                        },
+                        {
+                            "property": "inspectionUser",
+                            "value": this.getUser.id,
+                            "operator": "STRING_EQUAL",
+                            "groupingOperator": "AND",
+                          },
+                        
                       ]
                       : type === this.propertySummeryType.PROMOTION_PENDING
                         ? [
@@ -636,7 +694,13 @@ export default {
                             "value": "PENDING",
                             "operator": "STRING_EQUAL",
                             "groupingOperator": "AND"
-                          }
+                          },
+                          {
+                            "property": "promotionUser",
+                            "value": this.getUser.id,
+                            "operator": "STRING_EQUAL",
+                            "groupingOperator": "AND",
+                          },
                         ]
                         : type === this.propertySummeryType.PROMOTION_INPROGRESS
                           ? [
@@ -645,7 +709,13 @@ export default {
                               "value": "INPROGRESS",
                               "operator": "STRING_EQUAL",
                               "groupingOperator": "AND"
-                            }
+                            },
+                            {
+                              "property": "promotionUser",
+                              "value": this.getUser.id,
+                              "operator": "STRING_EQUAL",
+                              "groupingOperator": "AND",
+                            },
                           ]
                           : type === this.propertySummeryType.PROMOTION_DONE
                             ? [
@@ -654,20 +724,17 @@ export default {
                                 "value": "DONE",
                                 "operator": "STRING_EQUAL",
                                 "groupingOperator": "AND"
-                              }
+                              },
+                              {
+                                "property": "promotionUser",
+                                "value": this.getUser.id,
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND",
+                              },
                             ]
                           : []
 
             ),
-            {
-              property: "own",
-              value: this.isfilterByOwn([
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-              ]),
-              operator: this.FilteringOperators.CUSTOM,
-              groupingOperator: "AND",
-            },
           ],
         },
       };
@@ -713,10 +780,41 @@ export default {
       );
     },
 
-    getPropertiesCount(filterArray) {
-      const options = {
-        data: {
-          filterData: [
+    getPropertiesCount(filterArray, propertySummeryType) {
+      let  filterData;
+      if(propertySummeryType && (propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
+        filterData =  [
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
+            
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+
+            ...filterArray || []
+          ];
+      }
+      else {
+        filterData = [
             // {
             //   property: "createdBy",
             //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
@@ -752,7 +850,48 @@ export default {
             },
 
             ...filterArray || []
-          ],
+          ];
+      }
+      const options = {
+        data: {
+          filterData: filterData,
+          // [
+          //   // {
+          //   //   property: "createdBy",
+          //   //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+          //   //     ? this.getUser.id
+          //   //     : null,
+          //   //   operator: this.FilteringOperators.STRING_EQUAL,
+          //   // },
+          //   {
+          //     property: "own",
+          //     value: this.isfilterByOwn([
+          //       UserRoleEnums.BDE,
+          //       UserRoleEnums.FRANCHISEE,
+          //     ]),
+          //     operator: this.FilteringOperators.CUSTOM,
+          //     groupingOperator: "AND",
+          //   },
+          //   // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+          //   //   ? [
+          //   //       {
+          //   //         property: "status",
+          //   //         value: PropertyStatusEnums.REGISTERED,
+          //   //         operator: this.FilteringOperators.STRING_EQUAL,
+          //   //         groupingOperator: "AND",
+          //   //       },
+          //   //     ]
+          //   //   : []),
+          //   {
+          //     property: "propertyId",
+          //     value: this.searchStr,
+          //     operator: "CONTAINS",
+          //     group: "search",
+          //     groupingOperator: "AND",
+          //   },
+
+          //   ...filterArray || []
+          // ],
         },
       };
 
@@ -781,14 +920,42 @@ export default {
       );
     },
 
-    getPropertiesList(currentPage, itemsPerPage, filterArray) {
+    getPropertiesList(currentPage, itemsPerPage, filterArray, propertySummeryType) {
       this.loading = true;
-      const options = {
-        data: {
-          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
-          limit: itemsPerPage,
-          descending: false,
-          filterData: [
+      let  filterData;
+      if(propertySummeryType && (propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
+        filterData =  [
+            // {
+            //   property: "createdBy",
+            //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //     ? this.getUser.id
+            //     : null,
+            //   operator: this.FilteringOperators.STRING_EQUAL,
+            // },
+            
+            // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+            //   ? [
+            //       {
+            //         property: "status",
+            //         value: PropertyStatusEnums.REGISTERED,
+            //         operator: this.FilteringOperators.STRING_EQUAL,
+            //         groupingOperator: "AND",
+            //       },
+            //     ]
+            //   : []),
+            {
+              property: "propertyId",
+              value: this.searchStr,
+              operator: "CONTAINS",
+              group: "search",
+              groupingOperator: "AND",
+            },
+
+            ...filterArray || []
+          ];
+      }
+      else {
+        filterData = [
             // {
             //   property: "createdBy",
             //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
@@ -824,7 +991,51 @@ export default {
             },
 
             ...filterArray || []
-          ],
+          ];
+      }
+      const options = {
+        data: {
+          skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
+          limit: itemsPerPage,
+          descending: false,
+          filterData: filterData,
+          // [
+          //   // {
+          //   //   property: "createdBy",
+          //   //   value: this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+          //   //     ? this.getUser.id
+          //   //     : null,
+          //   //   operator: this.FilteringOperators.STRING_EQUAL,
+          //   // },
+          //   {
+          //     property: "own",
+          //     value: this.isfilterByOwn([
+          //       UserRoleEnums.BDE,
+          //       UserRoleEnums.FRANCHISEE,
+          //     ]),
+          //     operator: this.FilteringOperators.CUSTOM,
+          //     groupingOperator: "AND",
+          //   },
+          //   // ...(this.checkUserPermissions([UserRoleEnums.DATA_ENTRY])
+          //   //   ? [
+          //   //       {
+          //   //         property: "status",
+          //   //         value: PropertyStatusEnums.REGISTERED,
+          //   //         operator: this.FilteringOperators.STRING_EQUAL,
+          //   //         groupingOperator: "AND",
+          //   //       },
+          //   //     ]
+          //   //   : []),
+          //   {
+          //     property: "propertyId",
+          //     value: this.searchStr,
+          //     operator: "CONTAINS",
+          //     group: "search",
+          //     groupingOperator: "AND",
+          //   },
+
+          //   ...filterArray || []
+          // ],
           // orderFields: ["propertyId desc"],
           orderFields: ["updatedAt desc"],
         },
