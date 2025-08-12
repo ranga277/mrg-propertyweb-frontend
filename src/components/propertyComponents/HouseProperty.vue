@@ -378,7 +378,7 @@
                       </v-radio-group> -->
                     </v-col>
                     <v-col class="pa-0" cols="12" md="2" v-if="
-                      requestObj.ownership == 'Joined Owners' ||
+                      requestObj.ownership == 'Joint Owners' ||
                       requestObj.ownership == 'Power of Attorney'
                     ">
                       <v-row class="rowContainerWrapper" size="30">
@@ -398,7 +398,7 @@
                     </v-col>
                   </v-row>
                    <v-row v-if="
-                    requestObj.ownership == 'Joined Owners' ||
+                    requestObj.ownership == 'Joint Owners' ||
                     requestObj.ownership == 'Power of Attorney'
                   " class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="2">
@@ -648,6 +648,23 @@
                       v-model="requestObj.propertyInspectionStatus" :items="['Done', 'Dispensed With', 'Required']"
                       placeholder="Select Property Inspection Status">
                     </v-select>
+                  </v-col>
+                      <v-col  v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus== 'Required'" class="pa-0 ml-4" cols="12" md="2">
+                    Inspection User
+                  </v-col>
+                  <v-col v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus== 'Required'" class="pa-0 ml-n8" cols="12" md="3">
+                    <v-select
+  v-model="inspectionUser"
+  :items="staffList"
+  item-value="staffId"
+  item-title="displayText"
+  density="compact"
+  variant="outlined"
+  hide-details
+  :readonly="requestObj.propertyInspectionStatus == 'Done'"
+
+ 
+></v-select>
                   </v-col>
                 </v-row>
                 <div v-if="
@@ -3191,10 +3208,13 @@ import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
 import PropertyValidation from "@/utils/PropertyValidation.js";
 import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
+
+
 export default {
   data() {
     return {
       PropertyStatusEnums,
+     
       showApplicationConfirmDialog: false,
       showDialog: false,
       UserRoleEnums,
@@ -3302,7 +3322,7 @@ export default {
       sellerList: [],
         sellerStatusList: [
         "Absolute Owner",
-        "Joined Owners",
+        "Joint Owners",
         "Power of Attorney",
       ],
       exclusiveList: [
@@ -3447,6 +3467,8 @@ export default {
       endYear: new Date().getFullYear(),
       circularLoading: false,
       owners:[],
+      staffList:[],
+    inspectionUser:"" 
     };
   },
   computed: {
@@ -3550,6 +3572,7 @@ export default {
     type: String,
     id: String,
   },
+  
   mounted() {
     EventBus.on(
       "property-create-update-action-btn-clicked",
@@ -3567,6 +3590,7 @@ export default {
     // this.getSellersCount();
     this.getAgentsCount();
     this.getCommonSource();
+     this.getStaffList();
     this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
@@ -3735,7 +3759,7 @@ export default {
       e.preventDefault();
     },
     sellerStatusChanged() {
-      if (!this.sellerPrimaryEmail && (this.requestObj.ownership == 'Joined Owners' ||
+      if (!this.sellerPrimaryEmail && (this.requestObj.ownership == 'Joint Owners' ||
         this.requestObj.ownership == 'Power of Attorney')) {
         this.Alert.error("Seller’s primary email does not exist.", true);
       }
@@ -3938,7 +3962,7 @@ export default {
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.HOUSE) {
         if (
-          this.requestObj.ownership == "Joined Owners" ||
+          this.requestObj.ownership == "Joint Owners" ||
           this.requestObj.ownership == "Power of Attorney"
         ) {
           if (Array.isArray(this.owners) && this.owners.length === 0) {
@@ -4019,6 +4043,9 @@ export default {
         //   this.showApplicationConfirmDialog = true;
         // } else {
         this.requestObj.owners = this.owners ? this.owners : [];
+         this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
         CommonFunctions.changeStringApostrophe(this.requestObj);
         
         EventBus.emit("property-create-valid-action-clicked");
@@ -4057,6 +4084,7 @@ export default {
              this.owners = this.requestObj.owners
             ? JSON.parse(JSON.stringify(this.requestObj.owners))
             : [];
+              this.inspectionUser = this.requestObj?.inspectionUser ? this.requestObj.inspectionUser : ""; 
           if (this.requestObj.propertyGrade) {
             //Check if propertyGrade is a number. if it is a string, convert it to a number
             this.requestObj.propertyGrade = parseFloat(
@@ -4240,6 +4268,9 @@ export default {
         //   this.showApplicationConfirmDialog = true;
                 // } else {
                  this.requestObj.owners = this.owners ? this.owners : [];
+                 this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
   CommonFunctions.changeStringApostrophe(this.requestObj);
 
 
@@ -6417,20 +6448,32 @@ export default {
     clearOwner(index) {
       this.owners.splice(index, 1);
     },
-    getStaffList() {
+        getStaffList() {
       const options = {
-        data: {},
+        data: {
+          filterData: [
+            {
+              property: "type",
+              value: "CEO",
+              operator: FilteringOperators.STRING_NOT_EQUAL,
+         
+            },
+          ]
+        },
       };
-      Service.getFieldOfficersList(
+       console.log("STAFF List", "");
+      Service.getStaffList(
         options,
 
         (response) => {
           console.log("STAFF List", response);
-          this.staffList = response.data.map((staff) => ({
-            staffId: staff.staffId,
-            staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`,
-          }));
+        this.staffList = response.data
+  .map((staff) => ({
+    staffId: staff.staffId,
+    displayText: `${staff.salutation} ${staff.fullName}`,
+    fullName: staff.fullName.toLowerCase(), // For case-insensitive sorting
+  }))
+  .sort((a, b) => a.fullName.localeCompare(b.fullName)); // Sort A-Z
         },
         (error) => {
           console.log(error);

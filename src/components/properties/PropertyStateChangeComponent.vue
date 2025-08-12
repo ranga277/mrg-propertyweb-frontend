@@ -212,11 +212,11 @@
             >
             <span
               v-if="
-                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
-                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+                propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
               "
-              >Location Verified</span
+              >Unit Number</span
             >
+            <span>Location Verified</span>
           </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
