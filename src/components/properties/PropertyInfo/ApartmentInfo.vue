@@ -229,18 +229,18 @@
               "
             >
               Other Phone No 1:
-              {{ sellerObj.otherContactNumbers[0].contactNumber }} 
+              <span  style="font-weight: bold">{{ sellerObj.otherContactNumbers[0].contactNumber }}</span>
               <template
                 v-if="
                   sellerObj.otherContactNumbers[0].salutation ||
                   sellerObj.otherContactNumbers[0].name
                 "
-              >
+              ><span  style="font-weight: bold">
                 ({{ 
                   [sellerObj.otherContactNumbers[0].salutation, sellerObj.otherContactNumbers[0].name]
                     .filter(Boolean)
                     .join(' ')
-                }})
+                }})</span>
               </template>
             </span>
           </div>
