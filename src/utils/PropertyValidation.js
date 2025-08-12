@@ -18,7 +18,7 @@ class PropertyValidation {
       applicationList = [],
       conditionList = [],
       // directionList = [],
-          directionList= [
+      directionList = [
         "North",
         "West",
         "East",
@@ -95,25 +95,26 @@ class PropertyValidation {
     console.log("requestObj.", JSON.stringify(requestObj));
     console.log("tempRequestObj.", JSON.stringify(tempRequestObj));
 
-    if (requestObj.owners?.trim()) {
-      if (!tempRequestObj?.owners?.trim()) {
-        changedData.push({
-          key: "Owners",
-          oldValue: "-----",
-          newValue: requestObj.owners.trim(),
-        });
+    // if (requestObj.owners?.trim()) {
+    //   if (!tempRequestObj?.owners?.trim()) {
+    //     changedData.push({
+    //       key: "Owners",
+    //       oldValue: "-----",
+    //       newValue: requestObj.owners.trim(),
+    //     });
 
-      } else if (requestObj.owners.trim() !== tempRequestObj.owners.trim()) {
-        changedData.push({
-          key: "Owners",
-          oldValue: tempRequestObj.owners.trim(),
-          newValue: requestObj.owners.trim(),
-        });
+    //   } else if (requestObj.owners.trim() !== tempRequestObj.owners.trim()) {
+    //     changedData.push({
+    //       key: "Owners",
+    //       oldValue: tempRequestObj.owners.trim(),
+    //       newValue: requestObj.owners.trim(),
+    //     });
 
-      }
+    //   }
 
 
-    }
+    // }
+
     if (requestObj.note?.trim()) {
       if (!tempRequestObj?.note?.trim()) {
         changedData.push({
@@ -203,7 +204,7 @@ class PropertyValidation {
         newValue: locationVerified,
       });
     }
- 
+
 
 
 
@@ -316,7 +317,7 @@ class PropertyValidation {
 
       const tempFloors = tempRequestObj.floors
         .map((floor) => {
-          return `Floor: ${floor.name}, Bedrooms: ${floor.noOfBedRooms}, Attached Bathrooms: ${floor.noOfAttachedBathrooms}, Common Bathrooms: ${floor.noOfCommonBathrooms}, ACs: ${floor.noOfACs}, Other: ${floor.others ? floor.others : ""}`; 
+          return `Floor: ${floor.name}, Bedrooms: ${floor.noOfBedRooms}, Attached Bathrooms: ${floor.noOfAttachedBathrooms}, Common Bathrooms: ${floor.noOfCommonBathrooms}, ACs: ${floor.noOfACs}, Other: ${floor.others ? floor.others : ""}`;
         })
         .join(" | ");
 
@@ -376,7 +377,7 @@ class PropertyValidation {
         newValue: requestObj.noOfOtherRooms,
       });
     }
-   
+
     if (requestObj.noOfFloors !== tempRequestObj.noOfFloors) {
       changedData.push({
         key: "Total No. of Floors",
@@ -386,7 +387,7 @@ class PropertyValidation {
         newValue: requestObj.noOfFloors,
       });
     }
-    
+
 
     if (
       _.isEqual(requestObj.application, tempRequestObj.application) === false
@@ -458,10 +459,10 @@ class PropertyValidation {
     if (requestObj.houseDirection !== tempRequestObj.houseDirection) {
       const direction =
         directionList.find((d) => d === requestObj.houseDirection)
-           || this.emptyText;
+        || this.emptyText;
       const tempDirection =
         directionList.find((d) => d === tempRequestObj.houseDirection)
-           || this.emptyText;
+        || this.emptyText;
 
       changedData.push({
         key: "House Direction",
@@ -596,7 +597,7 @@ class PropertyValidation {
 
     if (
       requestObj.solarType != null &&
-      
+
       requestObj.solarType !== tempRequestObj.solarType
     ) {
       changedData.push({
@@ -947,7 +948,7 @@ class PropertyValidation {
           newValue: requestObj.rentInformation.securityDepositFormatted,
         });
       }
-         if (requestObj.rentInformation.securityDepositMonths !== tempRequestObj.rentInformation.securityDepositMonths) {
+      if (requestObj.rentInformation.securityDepositMonths !== tempRequestObj.rentInformation.securityDepositMonths) {
         changedData.push({
           key: "Security Deposit Duration",
           oldValue: tempRequestObj.rentInformation.securityDepositMonths
@@ -1398,29 +1399,29 @@ class PropertyValidation {
     // }
 
 
-      if (_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
+    if (_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
       const promotionItem =
         requestObj.data.promotionItems.length > 0
           ? requestObj.data.promotionItems
             .map((promotionItem) => `${promotionItem.name} : ${promotionItem.description}`)
             .join(", ")
           : this.emptyText;
-      const tempPromotionItem = (tempRequestObj.data.promotionItems && 
+      const tempPromotionItem = (tempRequestObj.data.promotionItems &&
         tempRequestObj.data.promotionItems.length > 0)
-          ? tempRequestObj.data.promotionItems
-            .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
-            .join(", ")
-          : this.emptyText;
+        ? tempRequestObj.data.promotionItems
+          .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
+          .join(", ")
+        : this.emptyText;
 
       changedData.push({
         key: "Promotion Items",
         oldValue: tempPromotionItem,
-        newValue: promotionItem ,
+        newValue: promotionItem,
       });
     }
 
 
-    
+
 
     if (requestObj.description !== tempRequestObj.description) {
       changedData.push({
@@ -2263,7 +2264,7 @@ class PropertyValidation {
       filterCategoryList = (categories) => categories,
       applicationList = [],
       conditionList = [],
-        directionList= [
+      directionList = [
         "North",
         "West",
         "East",
@@ -2352,7 +2353,7 @@ class PropertyValidation {
     }
 
 
-      if (_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
+    if (_.isEqual(requestObj.categories, tempRequestObj.categories) === false) {
       const categoryListData = filterCategoryList(categoryList);
 
       const categories = requestObj.categories
@@ -2516,7 +2517,7 @@ class PropertyValidation {
         ? "Yes"
         : "No";
       const tempApprovedSurveyPlan = tempRequestObj.approvedSurveyPlan
-         ? "Yes"
+        ? "Yes"
         : "No";
 
       changedData.push({
@@ -2526,16 +2527,15 @@ class PropertyValidation {
       });
     }
 
-   if (new Date(tempRequestObj.approvedDate).getTime() != new Date(requestObj.approvedDate).getTime())
- {
+    if (new Date(tempRequestObj.approvedDate).getTime() != new Date(requestObj.approvedDate).getTime()) {
       const date = tempRequestObj.approvedDate ? new Date(tempRequestObj.approvedDate) : null;
-      const tempDate = requestObj.approvedDate? new Date(requestObj.approvedDate) : null;
+      const tempDate = requestObj.approvedDate ? new Date(requestObj.approvedDate) : null;
       changedData.push({
         key: "Approved Date",
-        oldValue: date? `${date.getDate()}/${date.getMonth() + 1
+        oldValue: date ? `${date.getDate()}/${date.getMonth() + 1
           }/${date.getFullYear()}` : this.emptyText,
-        newValue:tempDate? `${tempDate.getDate()}/${tempDate.getMonth() + 1
-          }/${tempDate.getFullYear()}`: this.emptyText,
+        newValue: tempDate ? `${tempDate.getDate()}/${tempDate.getMonth() + 1
+          }/${tempDate.getFullYear()}` : this.emptyText,
       });
     }
 
@@ -2634,7 +2634,7 @@ class PropertyValidation {
         newValue: requestObj.roadWidth,
       });
     }
-    
+
     if (requestObj.roadFrontage !== tempRequestObj.roadFrontage) {
       changedData.push({
         key: "Road Frontage",
@@ -2646,10 +2646,10 @@ class PropertyValidation {
     }
 
     if (_.isEqual(requestObj.application, tempRequestObj.application) === false) {
-      const application = requestObj.application.length>0
+      const application = requestObj.application.length > 0
         ? requestObj.application
         : this.emptyText;
-      const tempApplication = tempRequestObj.application.length>0
+      const tempApplication = tempRequestObj.application.length > 0
         ? tempRequestObj.application
         : this.emptyText;
 
@@ -3029,7 +3029,7 @@ class PropertyValidation {
         newValue: requestObj.inspectionInstruction,
       });
     }
-       if (requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
+    if (requestObj.isLocationCanShare !== tempRequestObj.isLocationCanShare) {
       const isLocationCanShare = requestObj.isLocationCanShare ? "Yes" : "No";
       const tempIsLocationCanShare = tempRequestObj.isLocationCanShare
         ? "Yes"
@@ -3193,25 +3193,25 @@ class PropertyValidation {
       });
     }
 
-       if (_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
+    if (_.isEqual(requestObj.data.promotionItems, tempRequestObj.data.promotionItems) === false) {
       const promotionItem =
         requestObj.data.promotionItems.length > 0
           ? requestObj.data.promotionItems
             .map((promotionItem) => `${promotionItem.name} : ${promotionItem.description}`)
             .join(", ")
           : this.emptyText;
-      const tempPromotionItem = (tempRequestObj.data.promotionItems && 
+      const tempPromotionItem = (tempRequestObj.data.promotionItems &&
         tempRequestObj.data.promotionItems.length > 0)
-        
-          ? tempRequestObj.data.promotionItems
-            .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
-            .join(", ")
-          : this.emptyText;
+
+        ? tempRequestObj.data.promotionItems
+          .map((promotionItems) => `${promotionItems.name} : ${promotionItems.description}`)
+          .join(", ")
+        : this.emptyText;
 
       changedData.push({
         key: "Promotion Items",
         oldValue: tempPromotionItem,
-        newValue: promotionItem ,
+        newValue: promotionItem,
       });
     }
 

@@ -2692,7 +2692,7 @@ export default {
             }
           }
           if (!this.sellerPrimaryEmail) {
-            this.Alert.error("Seller Primary Email is required", false);
+            this.Alert.error("Seller Primary Email is required", true);
             return;
           }
         }
@@ -4523,9 +4523,9 @@ export default {
     },
     checkPrimarySellerDetails(isPrimarySeller) {
       if (isPrimarySeller && (
-        !this.primarySellerEmail ||
+        !this.sellerPrimaryEmail ||
         !this.sellerName ||
-        !this.sellerObj.contactNumber)
+        !this.sellerObj.primaryContactNumbe)
       )
         EventBus.emit("alert", {
           type: "warning",
