@@ -482,6 +482,38 @@
           </div>
         </v-col>
       </v-row>
+
+
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Property Inspection Status</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-value-style">
+            :
+            {{
+              dataObj.propertyInspectionStatus
+                ? dataObj.propertyInspectionStatus
+                : "---"
+            }}
+          </div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="1" v-if="dataObj.propertyInspectionStatus && dataObj.propertyInspectionStatus!='Dispensed With'">
+          <div class="text-label-style">Inspection User</div>
+        </v-col>
+        <v-col class="pa-0 ml-3" cols="12" md="2" v-if="dataObj.propertyInspectionStatus && dataObj.propertyInspectionStatus!='Dispensed With'" >
+          <div class="text-value-style">
+            :
+            {{
+              dataObj.inspectionUser
+                ? getInspactionUser(dataObj.inspectionUser)
+                : "---"
+            }}
+
+
+          </div>
+        </v-col>
+      </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2" style="align-self: center">
           <div class="text-label-style">Property Sub Categories</div>
@@ -1666,10 +1698,17 @@ import { mapGetters } from "vuex";
 import ApartmentProjectInfo from "@/components/properties/ProjectInfo/ApartmentProjectInfo.vue";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
+import {
+
+  FilteringOperators,
+
+} from "@/commons/enums";
+
 
 export default {
   data() {
     return {
+      FilteringOperators,
       CommonFunctions,
       primaryColor: ColorVariables.mainTxtColor,
       primaryBtnColor: ColorVariables.mainTxtColor,
@@ -1696,7 +1735,12 @@ export default {
       expandAll: false,
       promotionUser: "",
       inspectionUser: "",
+      staffList:[],
     };
+  },
+  mounted(){
+    this.getStaffList() 
+
   },
   components: {
     ApartmentProjectInfo,
@@ -2127,8 +2171,55 @@ export default {
         );
       
     },
+     getStaffList() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "type",
+              value: "CEO",
+              operator: FilteringOperators.STRING_NOT_EQUAL,
+         
+            },
+          ]
+        },
+      };
+       console.log("STAFF List", "");
+      Service.getStaffList(
+        options,
+
+        (response) => {
+          console.log("STAFF List", response);
+          this.staffList = response.data.map((staff) => ({
+            staffId: staff.staffId,
+      
+             displayText: `${staff.salutation} ${staff.fullName} `,
+          }));
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    getInspactionUser(inspectionUser){
+     return this.staffList.find(staff => staff.staffId == inspectionUser)?.displayText || '';
+
+
+    }
   },
 };
 </script>
 
-<style scoped></style>
+<style scoped>
+/* Removes the dropdown arrow icon */
+.no-arrow-select .v-field__append-inner {
+  display: none !important;
+}
+
+/* Optional: Removes any remaining focus effects */
+.no-arrow-select .v-field__outline {
+  display: none !important;
+}
+
+
+</style>

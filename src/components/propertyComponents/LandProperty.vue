@@ -380,7 +380,7 @@
                       </v-radio-group> -->
                     </v-col>
                      <v-col class="pa-0" cols="12" md="2" v-if="
-                      requestObj.ownership == 'Joined Owners' ||
+                      requestObj.ownership == 'Joint Owners' ||
                       requestObj.ownership == 'Power of Attorney'
                     ">
                    
@@ -401,7 +401,7 @@
                     </v-col>
                   </v-row>
                     <v-row v-if="
-                    requestObj.ownership == 'Joined Owners' ||
+                    requestObj.ownership == 'Joint Owners' ||
                     requestObj.ownership == 'Power of Attorney'
                   " class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="2"> </v-col>
@@ -656,7 +656,7 @@
                     </v-col>
                   </v-row>
                 </div>
-                <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center">
+                  <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center">
                   <v-col class="pa-0" cols="12" md="2">
                     Property Inspection Status
                   </v-col>
@@ -666,7 +666,25 @@
                       placeholder="Select Property Inspection Status">
                     </v-select>
                   </v-col>
+                  <v-col v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus=='Required'" class="pa-0 ml-4" cols="12" md="2">
+                    Inspection User
+                  </v-col>
+                  <v-col  v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus=='Required'" class="pa-0 ml-n8" cols="12" md="3">
+                    <v-select
+  v-model="inspectionUser"
+  :items="staffList"
+  item-value="staffId"
+  item-title="displayText"
+  density="compact"
+  variant="outlined"
+  hide-details
+  :readonly="requestObj.propertyInspectionStatus == 'Done'"
+
+ 
+></v-select>
+                  </v-col>
                 </v-row>
+
                 <div v-if="
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
                   this.id != 'x'
@@ -2770,7 +2788,7 @@ export default {
       sellerList: [],
       sellerStatusList: [
         "Absolute Owner",
-        "Joined Owners",
+        "Joint Owners",
         "Power of Attorney",
       ],
       exclusiveList: [
@@ -2962,6 +2980,8 @@ export default {
       circularLoading: false,
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
+       staffList: [],
+      inspectionUser: "",
     };
   },
   computed: {
@@ -3071,6 +3091,7 @@ export default {
   created() {
     this.setType();
     // this.getSellersCount();
+     this.getStaffList();
     this.getCommonSource();
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
@@ -3216,7 +3237,7 @@ export default {
       e.preventDefault();
     },
     sellerStatusChanged() {
-      if (!this.sellerPrimaryEmail && (this.requestObj.ownership == 'Joined Owners' ||
+      if (!this.sellerPrimaryEmail && (this.requestObj.ownership == 'Joint Owners' ||
         this.requestObj.ownership == 'Power of Attorney')) {
         this.Alert.error("Seller’s primary email does not exist.", true);
       }
@@ -3305,7 +3326,7 @@ export default {
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.LAND) {
         if (
-          this.requestObj.ownership == "Joined Owners" ||
+          this.requestObj.ownership == "Joint Owners" ||
           this.requestObj.ownership == "Power of Attorney"
         ) {
           if (Array.isArray(this.owners) && this.owners.length === 0) {
@@ -3372,6 +3393,9 @@ export default {
         this.circularLoading = true;
         this.updateActualValue("Save");
          this.requestObj.owners = this.owners ? this.owners : [];
+           this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
         CommonFunctions.changeStringApostrophe(this.requestObj);
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -3423,6 +3447,7 @@ export default {
            this.owners = this.requestObj.owners
             ? JSON.parse(JSON.stringify(this.requestObj.owners))
             : [];
+            this.inspectionUser = this.requestObj?.inspectionUser ? this.requestObj.inspectionUser : ""; 
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3578,6 +3603,9 @@ export default {
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
          this.requestObj.owners = this.owners ? this.owners : [];
+           this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
          CommonFunctions.changeStringApostrophe(this.requestObj);
         var reqObj = JSON.parse(JSON.stringify(this.requestObj));
         if (this.requestObj.approvedDate) {
@@ -5305,18 +5333,30 @@ export default {
     },
     getStaffList() {
       const options = {
-        data: {},
+        data: {
+          filterData: [
+            {
+              property: "type",
+              value: "CEO",
+              operator: FilteringOperators.STRING_NOT_EQUAL,
+         
+            },
+          ]
+        },
       };
-      Service.getFieldOfficersList(
+       console.log("STAFF List", "");
+      Service.getStaffList(
         options,
 
         (response) => {
           console.log("STAFF List", response);
-          this.staffList = response.data.map((staff) => ({
-            staffId: staff.staffId,
-            staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`,
-          }));
+        this.staffList = response.data
+  .map((staff) => ({
+    staffId: staff.staffId,
+    displayText: `${staff.salutation} ${staff.fullName}`,
+    fullName: staff.fullName.toLowerCase(), // For case-insensitive sorting
+  }))
+  .sort((a, b) => a.fullName.localeCompare(b.fullName)); // Sort A-Z
         },
         (error) => {
           console.log(error);
