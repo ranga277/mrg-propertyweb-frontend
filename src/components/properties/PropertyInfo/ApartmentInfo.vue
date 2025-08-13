@@ -198,7 +198,7 @@
           <div class="mr-2 text-label-style">Seller Name</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div
+          <!-- <div
             :style="{
               color: setSeller(dataObj) == 'Private Seller' ? '#B12721' : '',
               fontWeight: setSeller(dataObj) == 'Private Seller' ? 'bold' : '',
@@ -206,7 +206,17 @@
             class="text-value-style"
           >
             : {{ setSeller(dataObj) }}
+          </div> -->
+              <div
+            :style="{
+              color: sellerVal == 'Private Seller' ? '#B12721' : '',
+              fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
+            }"
+            class="text-value-style"
+          >
+            : {{ sellerVal }}
           </div>
+
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper">
@@ -1883,12 +1893,12 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-    setSeller(item) {
-      this.setProcessing(true);
-      this.getSeller(item.sellerId);
-      this.setProcessing(false);
-      return this.sellerVal;
-    },
+    // setSeller(item) {
+    //   this.setProcessing(true);
+    //   this.getSeller(item.sellerId);
+    //   this.setProcessing(false);
+    //   return this.sellerVal;
+    // },
     setSellerName(item) {
       console.log("Get seller", this.sellerObj.type);
 
