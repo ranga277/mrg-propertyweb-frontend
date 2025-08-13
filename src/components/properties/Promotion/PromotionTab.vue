@@ -323,7 +323,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration in weeks </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate"
+                    :readonly="!canUpdate || this.item.promotionId == 1"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.durationWeeks"
@@ -369,7 +369,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate"
+                              :disabled="!canUpdate || this.item.promotionId == 1"
                               size="40"
                               @click="viewAddDateTimeDialog = true"
                             >
@@ -503,7 +503,7 @@
                     variant="outlined"
                     density="compact"
                     hide-details
-                    :readonly="!canUpdate"
+                    :readonly="!canUpdate || this.item.promotionId == 1"
                     class="multi-line-dates mb-1"
                     prepend-icon=""
                     append-inner-icon="mdi-calendar"
@@ -612,7 +612,7 @@
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.boardNumber"
-                    :readonly="!canUpdate"
+                    :readonly="!canUpdate || this.item.promotionId == 1"
                     type="number"
                     density="compact"
                     @keypress="onKeyPress"
@@ -637,7 +637,7 @@
                         density="compact"
                         variant="outlined"
                         :items="['Days', 'Weeks']"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                       >
                       </v-autocomplete>
                     </v-col>
@@ -651,7 +651,7 @@
                       <v-text-field
                         hide-details
                         v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         variant="outlined"
                         type="number"
                         density="compact"
@@ -680,7 +680,7 @@
                       <v-autocomplete
                         hide-details
                         v-model="promotionObj.duration.type"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         density="compact"
                         variant="outlined"
                         :items="['Days', 'Weeks']"
@@ -697,7 +697,7 @@
                       <v-text-field
                         hide-details
                         v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         variant="outlined"
                         type="number"
                         density="compact"
@@ -743,7 +743,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate"
+                              :disabled="!canUpdate || this.item.promotionId == 1"
                               size="40"
                               @click="viewAddFrequencyDialog = true"
                             >
@@ -865,7 +865,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate || this.item.promotionId == 1"
                       v-model="promotionObj.frequency"
                       density="compact"
                       variant="outlined"
@@ -917,7 +917,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate"
+                              :disabled="!canUpdate || this.item.promotionId == 1"
                               size="40"
                               @click="viewAddDemographicDialog = true"
                             >
@@ -1083,7 +1083,7 @@
                     <v-col>
                       <v-select
                         multiple
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         chips
                         v-model="selectedCarrier"
                         hide-details
@@ -1107,7 +1107,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :disabled="!canUpdate"
+                        :disabled="!canUpdate || this.item.promotionId == 1"
                         size="40"
                         @click="addNewItem('Carrier')"
                       >
@@ -1147,7 +1147,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       v-model="promotionObj.adSize"
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate || this.item.promotionId == 1"
                       hide-details
                       density="compact"
                       variant="outlined"
@@ -1157,7 +1157,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
-                      :disabled="!canUpdate"
+                      :disabled="!canUpdate || this.item.promotionId == 1"
                       size="40"
                       @click="addNewItem('Ad Size')"
                       >mdi-plus</v-icon
@@ -1190,7 +1190,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate || this.item.promotionId == 1"
                       v-model="promotionObj.destributionMethod"
                       density="compact"
                       variant="outlined"
@@ -1222,7 +1222,7 @@
                       <v-select
                         chips
                         v-model="selectedTargetAudience"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         hide-details
                         density="compact"
                         variant="outlined"
@@ -1243,7 +1243,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :disabled="!canUpdate"
+                        :disabled="!canUpdate || this.item.promotionId == 1"
                         size="40"
                         @click="addNewItem('Target Audience')"
                       >
@@ -1261,7 +1261,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate"
+                    :readonly="!canUpdate || this.item.promotionId == 1"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.quantity"
@@ -1331,7 +1331,7 @@
                   <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
                     <v-text-field
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate || this.item.promotionId == 1"
                       hide-details
                       variant="outlined"
                       v-model="promotionObj.adContent.heading"
@@ -1412,7 +1412,7 @@
                       </v-btn>
                       <v-btn
                         @click="ViewPropertyImages"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         class="main-btn-theme-class mb-1"
                         variant="outlined"
                         style="
@@ -1426,7 +1426,7 @@
                       </v-btn>
                       <v-btn
                         @click="selectFiles"
-                        :readonly="!canUpdate"
+                        :readonly="!canUpdate || this.item.promotionId == 1"
                         class="main-btn-theme-class mb-1"
                         variant="outlined"
                         style="
@@ -1483,7 +1483,7 @@
                   <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
                     <v-text-field
-                      :readonly="!canUpdate"
+                      :readonly="!canUpdate || this.item.promotionId == 1"
                       hide-details
                       variant="outlined"
                       v-model="promotionObj.adContent.link"
@@ -1529,7 +1529,7 @@
                       View
                     </v-btn>
                     <v-btn
-                      :disabled="!canUpdate"
+                      :disabled="!canUpdate  || this.item.promotionId == 1"
                       variant="outlined"
                       :color="btnColor"
                       width="200px"
@@ -1564,6 +1564,7 @@
                     </v-btn>
 
                     <input
+                    :disabled="this.item.promotionId == 1"
                       ref="fileInputAddFinalImage"
                       type="file"
                       style="display: none"
@@ -1605,7 +1606,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Comment </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate"
+                    :readonly="!canUpdate || this.item.promotionId == 1"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.comment"
