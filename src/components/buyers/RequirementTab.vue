@@ -521,6 +521,7 @@
       <!-- Title and Upload Button -->
     </v-card>
   </v-dialog>
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="circularLoading" />
 </template>
 
 <script>
@@ -533,6 +534,7 @@ import globals from "@/globals";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { PropertyStatusEnums, ShareInterestStatusEnums } from "@/commons/enums";
 import AudioPlay from "../mediaViewers/AudioPlay.vue";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -583,6 +585,7 @@ export default {
       ],
       items: [],
       showDialog: false,
+      circularLoading: false,
     };
   },
   props: {
@@ -606,7 +609,8 @@ export default {
   },
   components: {
     // TableThumbnailImageComponent,
-    AudioPlay
+    AudioPlay,
+    LoadingComponent,
   },
   created() {
     this.getBuyerRequirement();
@@ -674,7 +678,7 @@ export default {
       return CommonFunctions.underScoreRemove(item);
     },
     setBuyerDeclined(item) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         id: item.pid,
         data: {
@@ -688,7 +692,7 @@ export default {
           if (response) {
             this.Alert.success("Status changed successfully!", false);
             this.getBuyerRequirementShareList();
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         },
         (error) => {
@@ -698,12 +702,12 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
     setInterest(interest, item) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         id: this.selectedTab,
         pid: item.pid,
@@ -718,7 +722,7 @@ export default {
           if (response) {
             this.Alert.success("Interest status changed successfully!", false);
             this.getBuyerRequirementShareList();
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         },
         (error) => {
@@ -728,7 +732,7 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
@@ -772,7 +776,7 @@ export default {
     },
     getBuyerRequirement() {
       console.log("here");
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         id: this.selectedTab,
         data: {},
@@ -783,7 +787,7 @@ export default {
         (response) => {
           if (response) {
             this.requirementObj = response.data;
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         },
         (error) => {
@@ -793,7 +797,7 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
@@ -847,7 +851,7 @@ export default {
       e.target.value = "";
     },
     uploadAttachment(image, mediaType) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       let formData = new FormData();
       formData.append("name", image.name.slice(0, 17) + "...");
       formData.append(
@@ -877,12 +881,12 @@ export default {
             this.requirementObj.attachments.push(obj);
             console.log("ATTACHMENTS", this.requirementObj.attachments);
             this.updateBuyerRequirement();
-            this.setProcessing(false);
+            this.circularLoading = false;
             obj = {};
           }
         },
         (error) => {
-          this.setProcessing(false);
+          this.circularLoading = false;
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -893,7 +897,7 @@ export default {
       );
     },
     deleteDocument(index, documentId) {
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         id: documentId,
       };
@@ -903,11 +907,11 @@ export default {
           if (response.status === 204) {
             this.requirementObj.attachments.splice(index, 1);
             this.updateBuyerRequirement();
-            this.setProcessing(false);
+            this.circularLoading = false;
           }
         },
         (error) => {
-          this.setProcessing(false);
+          this.circularLoading = false;
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -921,7 +925,7 @@ export default {
       this.showDialog = false;
     },
     updateBuyerRequirement() {
-      this.setProcessing(true);
+      this.circularLoading = true;
       //   this.inputObj.name = "RQ " + (this.requirementList.length + 1);
       const options = {
         data: this.requirementObj,
@@ -940,13 +944,13 @@ export default {
         },
         (error) => {
           console.log("error", error);
-          this.setProcessing(false);
+          this.circularLoading = false;
         }
       );
     },
     getAudioUrl(audio) {
       if (!audio || !audio.documentId) return "";
-      this.setProcessing(true);
+      this.circularLoading = true;
       const options = {
         isThumb: false,
         id: audio.documentId,
@@ -958,7 +962,7 @@ export default {
         console.error("Failed to load audio:", e);
         audioUrl = ""; // or handle error
       } finally {
-        this.setProcessing(false);
+        this.circularLoading = false;
       }
       return audioUrl;
     },
