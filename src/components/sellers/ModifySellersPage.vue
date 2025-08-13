@@ -517,52 +517,84 @@
                       >
                     </div>
                   </v-col>
-                  <v-col cols="2" class="pb-0"></v-col>
-                  <v-col cols="5" class="pb-0">
-                    <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2 label-text-style">Overseas Number</div>
-                      <vue-tel-input
-                        style="width: min-content"
-                        v-model="overseasNumber.countryCode"
-                        :inputOptions="{ showDialCode: false, tabindex: 0 }"
-                        :defaultCountry="overseasNumber.iso2"
-                        @country-changed="countryChanged"
-                        :key="overseasNumber.iso2"
-                      ></vue-tel-input>
-                      <v-text-field
-                        class="custom-prefix-text"
-                        v-model="overseasNumber.contactNumber"
-                        placeholder="Enter Overseas Number"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                        :prefix="overseasNumber.countryCode"
-                        active
-                        @update:modelValue="overseasContactNumberChaged"
-                        @update:focused="overseasContactNumberFocused"
-                        v-on:keypress="isNumberPositive($event)"
-                      ></v-text-field>
-                    </div>
-                  </v-col>
-                  <v-col class="pb-0">
-                    <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2 label-text-style">Country</div>
-                      <v-text-field
-                        v-model="overseasNumber.country"
-                        placeholder="Country Auto Generated"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        hide-details
-                        readonly
-                        :disabled="!overseasNumber.contactNumber"
-                        :rules="[(value) => !!value || 'Required']"
-                        class="custom-prefix-text custom-error-field"
-                        required
-                      ></v-text-field>
-                    </div>
-                  </v-col>
+                  <v-row
+                    class="rowContainerWrapper"
+                    style="display: flex; align-items: center"
+                  >
+                    <v-col cols="4" class="pb-0">
+                      <div
+                        style="display: flex; gap: 10px; align-items: center"
+                      >
+                        <div style="flex: 0;" class="pb-2 label-text-style">Overseas Number</div>
+                        <vue-tel-input
+                          style="width: min-content"
+                          v-model="overseasNumber.countryCode"
+                          :inputOptions="{ showDialCode: false, tabindex: 0 }"
+                          :defaultCountry="overseasNumber.iso2"
+                          @country-changed="onCountryChange"
+                          :key="overseasNumber.iso2"
+                        ></vue-tel-input>
+                        <v-text-field
+                          class="custom-prefix-text"
+                          v-model="overseasNumber.contactNumber"
+                          placeholder="Enter Overseas Number"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                          :prefix="overseasNumber.countryCode"
+                          active
+                          @update:modelValue="overseasContactNumberChaged"
+                          @update:focused="overseasContactNumberFocused"
+                          v-on:keypress="isNumberPositive($event)"
+                        ></v-text-field>
+                      </div>
+                    </v-col>
+                    <v-col cols="4" mb="12" class="pb-0">
+                      <div
+                        style="display: flex; gap: 10px; align-items: center"
+                      >
+                        <div style="flex: 0;" class="pb-2 label-text-style">
+                          Overseas Time Zone
+                        </div>
+                        <v-autocomplete
+                          :items="timeZonesList"
+                          v-model="overseasNumber.timeZone"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          item-title="label"
+                          item-value="value"
+                          hide-details
+                          :disabled="!overseasNumber.contactNumber"
+                          :rules="[(value) => !!value || 'Required']"
+                          class="custom-error-field"
+                          required
+                        ></v-autocomplete>
+                      </div>
+                    </v-col>
+                    <v-col cols="4" class="pb-0">
+                      <div
+                        style="display: flex; gap: 10px; align-items: center"
+                      >
+                        <div style="flex: 0;" class="pb-2 label-text-style">Country</div>
+                        <v-text-field
+                          v-model="overseasNumber.country"
+                          placeholder="Country Auto Generated"
+                          density="compact"
+                          variant="outlined"
+                          bg-color="white"
+                          hide-details
+                          readonly
+                          :disabled="!overseasNumber.contactNumber"
+                          :rules="[(value) => !!value || 'Required']"
+                          class="custom-prefix-text custom-error-field"
+                          required
+                        ></v-text-field>
+                      </div>
+                    </v-col>
+                  </v-row>
+
                   <!-- <v-col cols="6" class="pb-0">
                     <div class="pb-2">Second Email</div>
                     <v-text-field
@@ -574,27 +606,6 @@
                       hide-details
                     ></v-text-field>
                   </v-col> -->
-                  <v-col cols="12" mb="12" class="pb-0">
-                    <div style="display: flex; gap: 10px; align-items: center">
-                      <div class="pb-2 label-text-style">
-                        Overseas Time Zone
-                      </div>
-                      <v-autocomplete
-                        :items="timeZonesList"
-                        v-model="overseasNumber.timeZone"
-                        density="compact"
-                        variant="outlined"
-                        bg-color="white"
-                        item-title="label"
-                        item-value="value"
-                        hide-details
-                        :disabled="!overseasNumber.contactNumber"
-                        :rules="[(value) => !!value || 'Required']"
-                        class="custom-error-field"
-                        required
-                      ></v-autocomplete>
-                    </div>
-                  </v-col>
                   <v-col cols="12" mb="12" class="pb-0">
                     <div style="display: flex; gap: 3%">
                       <div
@@ -1273,6 +1284,7 @@ export default {
         iso2: "US",
       },
       timeZonesList: [],
+      skipTimezoneReset: false,
       // secondEmail: "",
       sourceType: null,
       note: "",
@@ -1530,10 +1542,10 @@ export default {
         this.country = this.overseasNumber.country;
       }
     },
-    countryChanged(country) {
-      // console.log("COUNTRY", country);
-      this.onCountryChange(country);
-    },
+    // countryChanged(country) {
+    //   // console.log("COUNTRY", country);
+    //   this.onCountryChange(country);
+    // },
     onCountryChange(country) {
       const countryCode = country.iso2;
       const timezones = moment.tz.zonesForCountry(countryCode) || [];
@@ -1583,8 +1595,8 @@ export default {
 
       // Reset timeZone if list changes
       if (
-        JSON.stringify(this.timeZonesList) !==
-        JSON.stringify(finalList)
+        !this.skipTimezoneReset &&
+        JSON.stringify(this.timeZonesList) !== JSON.stringify(finalList)
       ) {
         this.overseasNumber.timeZone = "";
       }
@@ -1809,6 +1821,7 @@ export default {
     },
     getSeller(id) {
       this.loading = true;
+      this.skipTimezoneReset = true;
       this.setProcessing(true);
       const options = {
         id: id,
@@ -1858,6 +1871,9 @@ export default {
               ? new Date(res.data.dateOfAdvertisement)
               : null;
           this.overseasNumber = res.data.overseasNumber;
+          this.$nextTick(() => {
+            this.skipTimezoneReset = false;
+          });
 
           // this.secondEmail = res.data.secondEmail;
           this.directContact = res.data.directContact;
@@ -1913,6 +1929,7 @@ export default {
           console.log(err);
           this.setProcessing(false);
           this.loading = false;
+          this.skipTimezoneReset = false;
         }
       );
     },
@@ -2143,9 +2160,9 @@ export default {
         country: "",
         iso2: "US",
       };
-      this.timeZonesList = [],
-      // this.secondEmail = "";
-      this.sourceType = "";
+      (this.timeZonesList = []),
+        // this.secondEmail = "";
+        (this.sourceType = "");
       this.city = "";
       this.country = "";
       this.idNumber = "";
