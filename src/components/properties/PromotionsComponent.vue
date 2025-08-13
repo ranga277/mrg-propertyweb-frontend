@@ -1208,8 +1208,12 @@
 
                   <v-row class="ma-0 pa-0">
                     <v-col>
-                      <v-row style="align-items: center;
-          justify-content: space-between;">
+                      <v-row
+                        style="
+                          align-items: center;
+                          justify-content: space-between;
+                        "
+                      >
                         <v-col
                           v-for="(value, key) in promotionTypesList"
                           :key="value.type"
@@ -2318,7 +2322,7 @@ export default {
     this.tempBudget = this.promotionPlanObj.promotionBudget;
     this.tempTotalCost = this.promotionPlanObj.totalCost;
     this.getStaffList();
-    
+
     //this.getPromotionPlansList();
   },
   computed: {
@@ -3878,7 +3882,7 @@ export default {
             staffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
             displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
-          }));
+          })).sort((a, b) => a.displayText.localeCompare(b.displayText));
           this.setProcessing(false);
         },
         (error) => {
@@ -3888,9 +3892,7 @@ export default {
       );
     },
     getProperty() {
-      if (
-        this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
-      ) {
+      if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         this.getApartmentDetails(this.propertyDetailObj.pid);
       } else if (
         this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
@@ -3914,15 +3916,14 @@ export default {
         (res) => {
           console.log("getApartment", res.data);
           this.newPropertyDetailObj = res.data;
-          if(this.newPropertyDetailObj.promotionUser) {
+          if (this.newPropertyDetailObj.promotionUser) {
             var findIndex = this.staffList.findIndex(
-        (x) => x.staffId == this.newPropertyDetailObj.promotionUser 
-      );
-        this.selectedPromotionUser = this.staffList[findIndex];
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
           } else {
             this.selectedPromotionUser = null;
           }
-          
         },
         (err) => {
           console.log(err);
@@ -3940,13 +3941,13 @@ export default {
         (res) => {
           console.log("Got House", res.data);
           this.newPropertyDetailObj = res.data;
-          if(this.newPropertyDetailObj.promotionUser) {
+          if (this.newPropertyDetailObj.promotionUser) {
             var findIndex = this.staffList.findIndex(
-        (x) => x.staffId == this.newPropertyDetailObj.promotionUser 
-      );
-        this.selectedPromotionUser = this.staffList[findIndex];
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
           } else {
-            this.selectedPromotionUser = {};
+            this.selectedPromotionUser = null;
           }
           this.setProcessing(false);
         },
@@ -3967,13 +3968,13 @@ export default {
         (res) => {
           console.log(res.data);
           this.newPropertyDetailObj = res.data;
-          if(this.newPropertyDetailObj.promotionUser) {
+          if (this.newPropertyDetailObj.promotionUser) {
             var findIndex = this.staffList.findIndex(
-        (x) => x.staffId == this.newPropertyDetailObj.promotionUser 
-      );
-        this.selectedPromotionUser = this.staffList[findIndex];
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
           } else {
-            this.selectedPromotionUser = {};
+            this.selectedPromotionUser = null;
           }
           this.setProcessing(false);
         },
@@ -3984,14 +3985,16 @@ export default {
       );
     },
     async updateProperty() {
-      console.log("Inside update- newPropertyDetailObj",this.newPropertyDetailObj);
-      if(this.selectedPromotionUser != null) {
-        this.newPropertyDetailObj.promotionUser = this.selectedPromotionUser.staffId;
+      console.log(
+        "Inside update- newPropertyDetailObj",
+        this.newPropertyDetailObj
+      );
+      if (this.selectedPromotionUser != null) {
+        this.newPropertyDetailObj.promotionUser =
+          this.selectedPromotionUser.staffId;
       }
 
-      if (
-        this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
-      ) {
+      if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         this.updateApartment(this.newPropertyDetailObj);
       } else if (
         this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
@@ -4012,7 +4015,10 @@ export default {
 
       Service.updateApartment(
         options,
-        (res) => {console.log(res);
+        (res) => {
+          console.log(res);
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
           this.getProperty();
         },
         (err) => {
