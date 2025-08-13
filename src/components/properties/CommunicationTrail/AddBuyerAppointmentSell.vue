@@ -2225,7 +2225,7 @@
             :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="attorneyAppointmentRef"
             @data-loaded="setTempEntryObject"
           />
@@ -2264,7 +2264,7 @@
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
             :pClass="propertyDetailObj.propertyClass"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="docementsRef"
             @data-loaded="setTempEntryObject"
           />
@@ -2302,7 +2302,7 @@
             :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="titleSearchRef"
             @data-loaded="setTempEntryObject"
           />
@@ -2348,7 +2348,7 @@
             :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="receivingFeedbackRef"
             @data-loaded="setTempEntryObject"
           />
@@ -2395,7 +2395,7 @@
             :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="additonalFollowupRef"
             @data-loaded="setTempEntryObject"
           />
@@ -2442,7 +2442,7 @@
             :pid="propertyDetailObj.pid"
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
-            @close-panel="closePanal"
+            @close-panel="closeConfirmation"
             ref="salesAndPurchasesRef"
             @data-loaded="setTempEntryObject"
           />
@@ -3271,6 +3271,7 @@ export default {
             toastId: "00001",
           });
           this.getWorkFlows("appointment", { setTempEntryObject: true });
+          this.showAppointmentPopup = false;
           this.closePanal();
         },
         (error) => {
@@ -4187,6 +4188,7 @@ Buyer's Remarks:
           console.log("COM ENTRY", type, offerName, comment, time);
           this.createCommunicationTrail(type, comment, time);
           this.getWorkFlows("offerSheet", { setTempEntryObject: true });
+          this.showOfferPopup = false;
         },
         (error) => {
           console.log(error);

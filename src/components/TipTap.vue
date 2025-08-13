@@ -8,42 +8,42 @@
       <!-- Text Formatting Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().toggleBold().run()"
+          @click.stop.prevent="editor.chain().focus().toggleBold().run()"
           :class="{ 'is-active': editor.isActive('bold') }"
           title="Bold"
         >
           <i class="icon-bold">𝐁</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleItalic().run()"
+          @click.stop.prevent="editor.chain().focus().toggleItalic().run()"
           :class="{ 'is-active': editor.isActive('italic') }"
           title="Italic"
         >
           <i class="icon-italic">𝐼</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleUnderline().run()"
+          @click.stop.prevent="editor.chain().focus().toggleUnderline().run()"
           :class="{ 'is-active': editor.isActive('underline') }"
           title="Underline"
         >
           <i class="icon-underline">U̲</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleStrike().run()"
+          @click.stop.prevent="editor.chain().focus().toggleStrike().run()"
           :class="{ 'is-active': editor.isActive('strike') }"
           title="Strikethrough"
         >
           <i class="icon-strike">S̶</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleSuperscript().run()"
+          @click.stop.prevent="editor.chain().focus().toggleSuperscript().run()"
           :class="{ 'is-active': editor.isActive('superscript') }"
           title="Superscript"
         >
           <i class="icon-super">X²</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleSubscript().run()"
+          @click.stop.prevent="editor.chain().focus().toggleSubscript().run()"
           :class="{ 'is-active': editor.isActive('subscript') }"
           title="Subscript"
         >
@@ -93,13 +93,13 @@
       <!-- Link and Image Group -->
       <div class="toolbar-group">
         <button
-          @click="toggleLink()"
+          @click.stop.prevent="toggleLink()"
           :class="{ 'is-active': editor.isActive('link') }"
           title="Add/Remove Link"
         >
           <i class="icon-link">🔗</i>
         </button>
-        <button @click="addImage()" title="Add Image">
+        <button @click.stop.prevent="addImage()" title="Add Image">
           <i class="icon-image">🖼️</i>
         </button>
         <input
@@ -114,21 +114,21 @@
       <!-- Headings Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().toggleHeading({ level: 1 }).run()"
+          @click.stop.prevent="editor.chain().focus().toggleHeading({ level: 1 }).run()"
           :class="{ 'is-active': editor.isActive('heading', { level: 1 }) }"
           title="Heading 1"
         >
           <i class="heading-btn">H1</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
+          @click.stop.prevent="editor.chain().focus().toggleHeading({ level: 2 }).run()"
           :class="{ 'is-active': editor.isActive('heading', { level: 2 }) }"
           title="Heading 2"
         >
           <i class="heading-btn">H2</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
+          @click.stop.prevent="editor.chain().focus().toggleHeading({ level: 3 }).run()"
           :class="{ 'is-active': editor.isActive('heading', { level: 3 }) }"
           title="Heading 3"
         >
@@ -139,28 +139,28 @@
       <!-- Text Alignment Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().setTextAlign('left').run()"
+          @click.stop.prevent="editor.chain().focus().setTextAlign('left').run()"
           :class="{ 'is-active': editor.isActive({ textAlign: 'left' }) }"
           title="Align Left"
         >
           <i class="icon-align">⊧</i>
         </button>
         <button
-          @click="editor.chain().focus().setTextAlign('center').run()"
+          @click.stop.prevent="editor.chain().focus().setTextAlign('center').run()"
           :class="{ 'is-active': editor.isActive({ textAlign: 'center' }) }"
           title="Align Center"
         >
           <i class="icon-align">⊨</i>
         </button>
         <button
-          @click="editor.chain().focus().setTextAlign('right').run()"
+          @click.stop.prevent="editor.chain().focus().setTextAlign('right').run()"
           :class="{ 'is-active': editor.isActive({ textAlign: 'right' }) }"
           title="Align Right"
         >
           <i class="icon-align">⊩</i>
         </button>
         <button
-          @click="editor.chain().focus().setTextAlign('justify').run()"
+          @click.stop.prevent="editor.chain().focus().setTextAlign('justify').run()"
           :class="{ 'is-active': editor.isActive({ textAlign: 'justify' }) }"
           title="Justify"
         >
@@ -171,28 +171,28 @@
       <!-- Lists Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().toggleBulletList().run()"
+          @click.stop.prevent="editor.chain().focus().toggleBulletList().run()"
           :class="{ 'is-active': editor.isActive('bulletList') }"
           title="Bullet List"
         >
           <i class="icon-list">☰</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleOrderedList().run()"
+          @click.stop.prevent="editor.chain().focus().toggleOrderedList().run()"
           :class="{ 'is-active': editor.isActive('orderedList') }"
           title="Numbered List"
         >
           <i class="icon-list">☱</i>
         </button>
         <button
-          @click="toggleLetterList()"
+          @click.stop.prevent="toggleLetterList()"
           :class="{ 'is-active': isLetterListActive() }"
           title="Letter List (A, B, C)"
         >
           <i class="icon-list">Ⓐ</i>
         </button>
         <button
-          @click="editor.chain().focus().toggleTaskList().run()"
+          @click.stop.prevent="editor.chain().focus().toggleTaskList().run()"
           :class="{ 'is-active': editor.isActive('taskList') }"
           title="Task List"
         >
@@ -202,10 +202,10 @@
 
       <!-- Indentation Group -->
       <div class="toolbar-group">
-        <button @click="indentText()" title="Increase Indent (Tab)">
+        <button @click.stop.prevent="indentText()" title="Increase Indent (Tab)">
           <i class="icon-indent">⇥</i>
         </button>
-        <button @click="outdentText()" title="Decrease Indent (Shift+Tab)">
+        <button @click.stop.prevent="outdentText()" title="Decrease Indent (Shift+Tab)">
           <i class="icon-indent">⇤</i>
         </button>
       </div>
@@ -227,7 +227,7 @@
             :key="color.value"
             :style="{ backgroundColor: color.value }"
             class="color-swatch"
-            @click="setColor(color.value)"
+            @click.stop.prevent="setColor(color.value)"
             :title="color.name"
           ></button>
         </div>
@@ -235,13 +235,13 @@
       <!-- Other Actions Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().setHorizontalRule().run()"
+          @click.stop.prevent="editor.chain().focus().setHorizontalRule().run()"
           title="Horizontal Rule"
         >
           <i class="icon-hr">―</i>
         </button>
         <button
-          @click="editor.chain().focus().clearNodes().unsetAllMarks().run()"
+          @click.stop.prevent="editor.chain().focus().clearNodes().unsetAllMarks().run()"
           title="Clear Formatting"
         >
           <i class="icon-clear">🧹</i>
@@ -251,14 +251,14 @@
       <!-- Undo/Redo Group -->
       <div class="toolbar-group">
         <button
-          @click="editor.chain().focus().undo().run()"
+          @click.stop.prevent="editor.chain().focus().undo().run()"
           :disabled="!editor.can().undo()"
           title="Undo"
         >
           <i class="icon-undo">↶</i>
         </button>
         <button
-          @click="editor.chain().focus().redo().run()"
+          @click.stop.prevent="editor.chain().focus().redo().run()"
           :disabled="!editor.can().redo()"
           title="Redo"
         >
@@ -269,7 +269,7 @@
       <!-- Table Group -->
       <div class="toolbar-group">
         <!-- <button 
-          @click="showTableMenu = !showTableMenu"
+          @click.stop.prevent="showTableMenu = !showTableMenu"
           title="Table Options"
           class="dropdown-toggle"
         >
@@ -279,7 +279,7 @@
 
         <div style="display: flex; flex-wrap: wrap; gap: 2px">
           <button
-            @click="
+            @click.stop.prevent="
               insertTable();
               showTableMenu = false;
             "
@@ -287,7 +287,7 @@
             <i class="menu-icon">➕</i> Insert Table
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().addColumnBefore().run();
               showTableMenu = false;
             "
@@ -296,7 +296,7 @@
             <i class="menu-icon">⫷</i> Add Column Before
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().addColumnAfter().run();
               showTableMenu = false;
             "
@@ -305,7 +305,7 @@
             <i class="menu-icon">⫸</i> Add Column After
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().deleteColumn().run();
               showTableMenu = false;
             "
@@ -314,7 +314,7 @@
             <i class="menu-icon">🗑</i> Delete Column
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().addRowBefore().run();
               showTableMenu = false;
             "
@@ -323,7 +323,7 @@
             <i class="menu-icon">⬆</i> Add Row Before
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().addRowAfter().run();
               showTableMenu = false;
             "
@@ -332,7 +332,7 @@
             <i class="menu-icon">⬇</i> Add Row After
           </button>
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().deleteRow().run();
               showTableMenu = false;
             "
@@ -341,25 +341,25 @@
             <i class="menu-icon">🗑</i> Delete Row
           </button>
           <button
-            @click="editor.chain().focus().mergeCells().run()"
+            @click.stop.prevent="editor.chain().focus().mergeCells().run()"
             :disabled="!editor.can().mergeCells()"
           >
             <i class="menu-icon">🧩</i> Merge Cells
           </button>
           <button
-            @click="editor.chain().focus().splitCell().run()"
+            @click.stop.prevent="editor.chain().focus().splitCell().run()"
             :disabled="!editor.can().splitCell()"
           >
             <i class="menu-icon">🔀</i> Split Cell
           </button>
           <!-- <button
             :disabled="!editor.can().deleteSelection()"
-            @click="editor.chain().focus().deleteSelection().run()"
+            @click.stop.prevent="editor.chain().focus().deleteSelection().run()"
           >
             <i class="menu-icon">🧹</i> Clear Cell
           </button> -->
           <button
-            @click="
+            @click.stop.prevent="
               editor.chain().focus().deleteTable().run();
               showTableMenu = false;
             "
@@ -376,7 +376,7 @@
     <!-- <div class="html-output">
       <div class="output-header">
         <h3>🔧 HTML Output</h3>
-        <button @click="copyToClipboard" class="copy-btn">
+        <button @click.stop.prevent="copyToClipboard" class="copy-btn">
           <i class="copy-icon">📋</i> Copy HTML
         </button>
       </div>

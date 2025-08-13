@@ -466,6 +466,7 @@ export default {
       isEmailValid2: false,
       loading: false,
       templateTypes: [],
+      ownerBy:"",
 
       emailRules: [
         // v => !!v || "Email is required",
@@ -765,16 +766,19 @@ export default {
         // ? ","+ this.commissionAgreemetICC[this.selectedEmailType].join(",")
         // : "";
         let ccTemp = "";
+     
         if (globals.DEFAULT_CALENDAR == "cal-prop-web") {
           ccTemp = this.ccTo.join(",");
         } else {
           ccTemp = this.ccTo.join(",") + "," + this.IccTo.join(",");
         }
+        
 
         const boundary = "boundary_string";
         const email = [
           "To: " + this.primaryTo.join(", "),
           `From: ${this.senderName} <${this.userEmail}>`,
+         
           "Cc:" + ccTemp,
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
@@ -896,6 +900,7 @@ export default {
               this.ccTo = this.ccToEmails;
               // this.IccTo = null;
               this.isEmailSending = false;
+              this.ownerBy="";
             },
             (error) => {
               EventBus.emit("showToast", {
@@ -1084,7 +1089,14 @@ export default {
         .filter((email) => email.type === "Primary")
         .map((email) => email.name);
       //   this.primarySetToemails=this.primaryToEmails;
-      this.primaryTo = this.primaryToEmails;
+      if(this.propertyDetailObj.ownership=="Absolute Owner"){
+            this.primaryTo = this.primaryToEmails;
+
+        }else if (this.propertyDetailObj.owners.length > 0){
+          this.primaryTo= this.propertyDetailObj.owners.map(owner => owner.email);
+        }
+
+    
 
       this.ccToEmails = this.seller.emails
         .filter((email) => email.type === "CC")
@@ -1223,12 +1235,17 @@ export default {
           );
           // }
           // this.emailTempalteDetailBody = this.emailTempalteDetail.body.datareplace("{{name}}",this.getUserDetails.fullName);
-          const sellerName = this.setSellerName(this.propertyDetailObj);
+
+
+          // const sellerName = this.setSellerName(this.propertyDetailObj);
+
+
+          
           //   const senderName =
           //     this.getUserDetails.salutation + " " + this.getUserDetails.fullName;
           if (this.emailTempalteDetailBody) {
             this.emailTempalteDetailBody = this.emailTempalteDetailBody
-              .replace("SellerName", sellerName)
+              .replace("SellerName", this.ownerBy)
               .replace("SenderName", this.signature);
             // const base64Encoded = btoa(unescape(encodeURIComponent(this.emailTempalteDetailBody)));
           } else {
@@ -1365,8 +1382,25 @@ export default {
       return doc.body.innerHTML;
     },
     setSubject() {
+      
       if (!this.propertyDetailObj) return;
+ 
+      if(this.propertyDetailObj. ownership == "Absolute Owner"){
+        this.ownerBy=this.setSellerName(this.propertyDetailObj)
 
+      }else if (this.propertyDetailObj.owners.length > 0){
+        const owners = this.propertyDetailObj.owners.map(owner => `${owner.salutation} ${owner.name}`);
+
+if (owners.length === 1) {
+  this.ownerBy = owners[0];
+} else if (owners.length === 2) {
+  this.ownerBy = `${owners[0]} and ${owners[1]}`;
+} else if (owners.length > 2) {
+  const last = owners.pop();
+  this.ownerBy = `${owners.join(", ")} and ${last}`;
+}
+
+      }
       this.subjects = [
         // {propertyCategory: "HOUSE", type: "SELL", subject: "SALE OF " + this.propertyDetailObj.landAreaPerch + "PERCH LAND AT NO ." + this.propertyDetailObj.addressAssessmentNo + "," + this.propertyDetailObj.addressStreetName + "," + this.propertyDetailObj.addressTown + "- OWNED BY " + this.propertyDetailObj.sellerSalutation + " " + this.propertyDetailObj.sellerName },
         {
@@ -1385,7 +1419,7 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName.trim()
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
@@ -1407,7 +1441,7 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
@@ -1421,7 +1455,7 @@ export default {
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
@@ -1435,7 +1469,7 @@ export default {
             (this.project?.address ? this.project.address : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
@@ -1457,7 +1491,7 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"
@@ -1479,7 +1513,7 @@ export default {
               : "") +
             (this.propertyDetailObj.sellerSalutation &&
             this.propertyDetailObj.sellerName
-              ? " - OWNED BY " + this.setSellerName(this.propertyDetailObj)
+              ? " - OWNED BY " + this.ownerBy
               : "") +
             (this.propertyDetailObj.propertyId
               ? " - (PROPERTY ID: " + this.propertyDetailObj.propertyId + ")"

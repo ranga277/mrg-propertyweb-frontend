@@ -379,6 +379,75 @@
                         </div>
                       </v-radio-group> -->
                     </v-col>
+                     <v-col class="pa-0" cols="12" md="2" v-if="
+                      requestObj.ownership == 'Joint Owners' ||
+                      requestObj.ownership == 'Power of Attorney'
+                    ">
+                   
+                      <v-row class="rowContainerWrapper" size="30">
+                        <!-- <v-icon color="primary" style="cursor: pointer"
+                        >mdi-plus</v-icon
+                      > -->
+                       <v-icon
+                          :color="primaryColor"
+                          style="cursor: pointer"
+                          @click="addOwners"
+                          class="ml-2"
+                          >mdi-plus</v-icon
+                        >
+                        <div>Owners</div>
+                       
+                      </v-row>
+                    </v-col>
+                  </v-row>
+                    <v-row v-if="
+                    requestObj.ownership == 'Joint Owners' ||
+                    requestObj.ownership == 'Power of Attorney'
+                  " class="rowContainerWrapper" style="display: flex; align-items: center">
+                    <v-col class="pa-0" cols="12" md="2"> </v-col>
+                    <v-col class="pa-0" cols="12" md="10">
+                      <div v-for="(item, index) in owners" :key="index"
+                        style="display: flex; align-items: center; gap: 10px">
+                        <v-select class="mb-2" :items="salutationList" v-model="item.salutation" density="compact"
+                          :readonly="item.primarySeller" variant="outlined" bg-color="white" hide-details
+                          style="max-width: 100px"></v-select>
+                        <v-text-field class="mb-2" placeholder="Owner Name" density="compact" variant="outlined"
+                          bg-color="white" v-model="item.name" hide-details style="max-width: 300px"
+                          :readonly="item.primarySeller"
+                          @click="checkPrimarySellerDetails(item.primarySeller)"></v-text-field>
+                        <v-text-field class="mb-2" :placeholder="'Contact Number'" density="compact" variant="outlined"
+                          v-model="item.contactNumber" bg-color="white" hide-details style="max-width: 200px"
+                          :readonly="item.primarySeller" @click="checkPrimarySellerDetails(item.primarySeller)"
+                          v-on:keypress="isNumberPhoneNumber($event)" @paste="
+                            (e) =>
+                              onPastePhoneNumber(
+                                e,
+                                `owners[${index}].contactNumber`
+                              )
+                          "></v-text-field>
+                        <v-text-field class="mb-2" type="Email" placeholder="Owner Email" density="compact"
+                          variant="outlined" bg-color="white" v-model="item.email" hide-details
+                          :readonly="item.primarySeller" style="max-width: 300px"
+                          @click="checkPrimarySellerDetails(item.primarySeller)"></v-text-field>
+                        <v-icon class="mb-2" :color="primaryColor" @click="clearOwner(index)"
+                          :disabled="owners.length < 2">mdi-close</v-icon>
+                      </div>
+                      <!-- <v-col cols="12" md="7" class="pb-0">
+                    <div
+                      class="pb-2"
+                      style="display: flex; align-items: center; gap: 3%"
+                    >
+                      <div class="label-text-style">Other Numbers</div>
+                      <v-icon
+                        :color="primaryColor"
+                        style="cursor: pointer"
+                        @click="addOtherContacts"
+                        >mdi-plus</v-icon
+                      >
+                    </div>
+                    
+                  </v-col> -->
+                    </v-col>
                   </v-row>
                   <v-row v-if="requestObj.ownership == 'One of Owners'" class="rowContainerWrapper"
                     style="display: flex; align-items: center">
@@ -587,7 +656,7 @@
                     </v-col>
                   </v-row>
                 </div>
-                <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center">
+                  <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center">
                   <v-col class="pa-0" cols="12" md="2">
                     Property Inspection Status
                   </v-col>
@@ -597,7 +666,25 @@
                       placeholder="Select Property Inspection Status">
                     </v-select>
                   </v-col>
+                  <v-col v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus=='Required'" class="pa-0 ml-4" cols="12" md="2">
+                    Inspection User
+                  </v-col>
+                  <v-col  v-if="requestObj.propertyInspectionStatus == 'Done' || requestObj.propertyInspectionStatus=='Required'" class="pa-0 ml-n8" cols="12" md="3">
+                    <v-select
+  v-model="inspectionUser"
+  :items="staffList"
+  item-value="staffId"
+  item-title="displayText"
+  density="compact"
+  variant="outlined"
+  hide-details
+  :readonly="requestObj.propertyInspectionStatus == 'Done'"
+
+ 
+></v-select>
+                  </v-col>
                 </v-row>
+
                 <div v-if="
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
                   this.id != 'x'
@@ -2701,7 +2788,7 @@ export default {
       sellerList: [],
       sellerStatusList: [
         "Absolute Owner",
-        "One of Owners",
+        "Joint Owners",
         "Power of Attorney",
       ],
       exclusiveList: [
@@ -2887,11 +2974,14 @@ export default {
       prevPropertyGrade: null,
       sellerName: "",
       sellerObj: {},
-
+      owners:[],
+      sellerPrimaryEmail:"",
       tempRequestObj: {},
       circularLoading: false,
       // prevPromotionalTargetBudget: 0,
       // prevPromotionDeadline: null,
+       staffList: [],
+      inspectionUser: "",
     };
   },
   computed: {
@@ -3001,6 +3091,7 @@ export default {
   created() {
     this.setType();
     // this.getSellersCount();
+     this.getStaffList();
     this.getCommonSource();
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
@@ -3076,6 +3167,10 @@ export default {
           // }
           //this.setProcessing(false);
           console.log("SELLER", this.sellerObj);
+               const primaryEmailObj = this.sellerObj.emails.find(
+        (e) => e.type === "Primary"
+      );
+      this.sellerPrimaryEmail = primaryEmailObj ? primaryEmailObj.name : "";
         },
         (error) => {
           this.loadingData = false;
@@ -3142,6 +3237,23 @@ export default {
       e.preventDefault();
     },
     sellerStatusChanged() {
+      if (!this.sellerPrimaryEmail && (this.requestObj.ownership == 'Joint Owners' ||
+        this.requestObj.ownership == 'Power of Attorney')) {
+        this.Alert.error("Seller’s primary email does not exist.", true);
+      }
+      const primarySellerExists = this.owners.some(
+        (owner) => owner.primarySeller
+      );
+
+      if (!primarySellerExists) {
+        this.owners.push({
+          salutation: this.sellerObj.salutation || "",
+          name: this.sellerObj.fullName || "",
+          contactNumber: this.sellerObj.primaryContactNumber || "",
+          email: this.sellerPrimaryEmail || "",
+          primarySeller: true,
+        });
+      }
       this.requestObj.owners = null;
       this.requestObj.note = null;
     },
@@ -3213,6 +3325,31 @@ export default {
     },
     actionButtonClicked(type) {
       if (type == PropertyTypeEnums.LAND) {
+        if (
+          this.requestObj.ownership == "Joint Owners" ||
+          this.requestObj.ownership == "Power of Attorney"
+        ) {
+          if (Array.isArray(this.owners) && this.owners.length === 0) {
+            this.Alert.info("There should be at least one owner.", false);
+            return;
+          } else {
+
+            for (let index = 0; index < this.owners.length; index++) {
+              const element = this.owners[index];
+              if (!element.name) {
+                this.Alert.info(
+                  "One of the owners’ details is incomplete",
+                  false
+                );
+                return;
+              }
+            }
+          }
+          if (!this.sellerPrimaryEmail) {
+            this.Alert.error("Seller Primary Email is required", true);
+            return;
+          }
+        }
         if (this.id != "x") {
           this.update();
         } else {
@@ -3255,6 +3392,10 @@ export default {
       ) {
         this.circularLoading = true;
         this.updateActualValue("Save");
+         this.requestObj.owners = this.owners ? this.owners : [];
+           this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
         CommonFunctions.changeStringApostrophe(this.requestObj);
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
@@ -3262,6 +3403,7 @@ export default {
         // if (this.$route.params.id == "x" && this.requestObj.houseAtLandValue) {
         //   this.showApplicationConfirmDialog = true;
         // } else {
+        
         EventBus.emit("property-create-valid-action-clicked");
         var reqObj = JSON.parse(JSON.stringify(this.requestObj));
         if (this.requestObj.approvedDate) {
@@ -3302,6 +3444,10 @@ export default {
           this.requestObj = res.data;
           // this.setZeroIntToEmpty();
           this.tempRequestObj = JSON.parse(JSON.stringify(this.requestObj));
+           this.owners = this.requestObj.owners
+            ? JSON.parse(JSON.stringify(this.requestObj.owners))
+            : [];
+            this.inspectionUser = this.requestObj?.inspectionUser ? this.requestObj.inspectionUser : ""; 
           if (this.id != "x") {
             this.getSeller(this.requestObj.sellerId);
           }
@@ -3456,6 +3602,10 @@ export default {
         const dateEpoch =
           new Date(this.requestObj.promotionDeadline).getTime() / 1000;
         this.requestObj.promotionDeadline = dateEpoch;
+         this.requestObj.owners = this.owners ? this.owners : [];
+           this.requestObj.inspectionUser = this.inspectionUser
+          ? this.inspectionUser
+          : "";
          CommonFunctions.changeStringApostrophe(this.requestObj);
         var reqObj = JSON.parse(JSON.stringify(this.requestObj));
         if (this.requestObj.approvedDate) {
@@ -3465,7 +3615,8 @@ export default {
         // if (this.requestObj.houseAtLandValue && !this.onGetHouseAtLandValue) {
         //   this.showApplicationConfirmDialog = true;
         // } else {
-       
+      
+        console.log("requestObj.owners",this.requestObj.owners);
         EventBus.emit("property-create-valid-action-clicked");
         const options = {
           data: reqObj,
@@ -5145,6 +5296,88 @@ export default {
         this.requestObj[propertyName] = 0;
       }
     },
+         addOwners() {
+      if (this.isOwnersValuesEmpty() == false) {
+        this.owners.push({
+          salutation: "",
+          name: "",
+          contactNumber: "",
+          email: "",
+          primarySeller: false,
+        });
+      } else {
+        this.Alert.info(
+          "Fill Existing other contacts text box to add new",
+          false
+        );
+      }
+    },
+    isOwnersValuesEmpty() {
+      var returnVal = false;
+      if (Array.isArray(this.owners) && this.owners.length === 0) {
+        returnVal = false;
+      } else {
+        for (let index = 0; index < this.owners.length; index++) {
+          const element = this.owners[index];
+          if (element.name) returnVal = false;
+          else {
+            returnVal = true;
+            break;
+          }
+        }
+      }
+      return returnVal;
+    },
+     clearOwner(index) {
+      this.owners.splice(index, 1);
+    },
+    getStaffList() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "type",
+              value: "CEO",
+              operator: FilteringOperators.STRING_NOT_EQUAL,
+         
+            },
+          ]
+        },
+      };
+       console.log("STAFF List", "");
+      Service.getStaffList(
+        options,
+
+        (response) => {
+          console.log("STAFF List", response);
+        this.staffList = response.data
+  .map((staff) => ({
+    staffId: staff.staffId,
+    displayText: `${staff.salutation} ${staff.fullName}`,
+    fullName: staff.fullName.toLowerCase(), // For case-insensitive sorting
+  }))
+  .sort((a, b) => a.fullName.localeCompare(b.fullName)); // Sort A-Z
+        },
+        (error) => {
+          console.log(error);
+        }
+      );
+    },
+    checkPrimarySellerDetails(isPrimarySeller) {
+      if (isPrimarySeller && (
+        !this.sellerPrimaryEmail ||
+        !this.sellerName ||
+        !this.sellerObj.primaryContactNumber 
+)
+      )
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You can’t edit seller information on this page.",
+          toastId: "00003",
+        });
+    }, 
+  
+    
   },
 };
 </script>

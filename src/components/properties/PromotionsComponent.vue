@@ -1207,27 +1207,49 @@
                   </v-row>
 
                   <v-row class="ma-0 pa-0">
-                    <v-col
-                      v-for="(value, key) in promotionTypesList"
-                      :key="value.type"
-                      cols="auto"
-                      class="ma-0 pa-0"
-                      style="font-size: 12px"
-                    >
-                      <v-checkbox
-                        v-model="item.promotionTypes[key]"
-                        :label="value.tabName"
-                        :key="key"
-                        :readonly="!(n == promotionPlansList.length - 1)"
-                        hide-details
-                        required
-                        :error="!isOneSelected"
-                        density="compact"
-                        class="ma-0 pa-0 pr-1 checkbox-label-small"
-                        @change="checkIsSubmitted(item)"
-                      ></v-checkbox>
+                    <v-col>
+                      <v-row
+                        style="
+                          align-items: center;
+                          justify-content: space-between;
+                        "
+                      >
+                        <v-col
+                          v-for="(value, key) in promotionTypesList"
+                          :key="value.type"
+                          cols="auto"
+                          class="ma-0 pa-0"
+                          style="font-size: 12px"
+                        >
+                          <v-checkbox
+                            v-model="item.promotionTypes[key]"
+                            :label="value.tabName"
+                            :key="key"
+                            :readonly="!(n == promotionPlansList.length - 1)"
+                            hide-details
+                            required
+                            :error="!isOneSelected"
+                            density="compact"
+                            class="ma-0 pa-0 pr-1 checkbox-label-small"
+                            @change="checkIsSubmitted(item)"
+                          ></v-checkbox>
+                        </v-col>
+                        <v-spacer></v-spacer>
+                        <div class="mx-1">Promotion User</div>
+                        <v-combobox
+                          v-model="selectedPromotionUser"
+                          :items="staffList"
+                          density="compact"
+                          variant="outlined"
+                          dense
+                          item-value="staffId"
+                          item-title="displayText"
+                          hide-details
+                          class="my-1"
+                        ></v-combobox>
+                        <v-spacer></v-spacer>
+                      </v-row>
                     </v-col>
-                    <v-spacer></v-spacer>
                     <v-btn
                       @click="actionButtonClicked(item, n)"
                       :disabled="!(n == promotionPlansList.length - 1)"
@@ -2108,7 +2130,7 @@
 
 <script>
 import Service from "@/services/api.service";
-//import { PropertyTypeEnums } from "@/commons/enums";
+import { PropertyTypeEnums } from "@/commons/enums";
 import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 //import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
@@ -2227,6 +2249,9 @@ export default {
       isUnsavedPromotion: false,
       isCompletedButtonDisabled: false,
       promotionPlanIndex: 1,
+      staffList: [],
+      selectedPromotionUser: {},
+      newPropertyDetailObj: {},
     };
   },
   components: {
@@ -2249,6 +2274,7 @@ export default {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0 && !this.isPublic) {
         this.getPromotionPlansList();
+        this.getProperty();
         this.tempBudget = this.promotionPlanObj.promotionBudget;
         this.tempTotalCost = this.promotionPlanObj.totalCost;
         // this.promotionObj.publishDate =
@@ -2295,6 +2321,8 @@ export default {
     this.getFullTotal();
     this.tempBudget = this.promotionPlanObj.promotionBudget;
     this.tempTotalCost = this.promotionPlanObj.totalCost;
+    this.getStaffList();
+
     //this.getPromotionPlansList();
   },
   computed: {
@@ -2797,7 +2825,8 @@ export default {
           this.isOneSelected
         ) {
           this.isSubmitted = false;
-          this.update(item, n);
+          //await this.getProperty();
+          await this.update(item, n);
 
           //this.isOneSelected = false;
           // Prevent saving if field is empty
@@ -2826,6 +2855,7 @@ export default {
           this.tempBudget > 0.0 &&
           this.isOneSelected
         ) {
+          //await this.getProperty();
           this.save(item, n);
 
           this.isSubmitted = false;
@@ -2912,6 +2942,7 @@ export default {
           options,
           (res) => {
             console.log(res.data);
+            this.updateProperty();
             this.Alert.success("Promotion Plan created!", true);
             this.isAddButtonDisabled = false;
             this.getPromotionPlansList("NEW");
@@ -2954,7 +2985,7 @@ export default {
       }
     },
 
-    update(item, n) {
+    async update(item, n) {
       console.log("Update plan:::::::::");
 
       if (this.$refs.formPromotionPlan.validate()) {
@@ -3044,8 +3075,9 @@ export default {
 
         Service.updatePromotionPlan(
           options,
-          (response) => {
+          async (response) => {
             console.log(response.data);
+            await this.updateProperty();
             this.Alert.success("Promotion plan updated!", true);
             //console.log("Updated plan:::::::::");
             this.getPromotionPlansList(item.promotionPlanId);
@@ -3825,6 +3857,230 @@ export default {
       });
 
       return summary.trim();
+    },
+
+    getStaffList() {
+      this.setProcessing(true);
+      const options = {
+        data: {},
+      };
+
+      Service.getStaffList(
+        options,
+        (response) => {
+          console.log("response", response.data);
+          // if (response.data.length > 0) {
+          //   response.data.forEach((element) => {
+          //     element.createdAtReadable = CommonFunctions.getReadableDateTime(
+          //       element.createdAt
+          //     );
+          //   });
+          // }
+
+          //this.staffList = Response.data;
+          this.staffList = response.data.map((staff) => ({
+            staffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+            staffEmails: staff.emails,
+            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+          })).sort((a, b) => a.displayText.localeCompare(b.displayText));
+          this.setProcessing(false);
+        },
+        (error) => {
+          console.log("error", error);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getProperty() {
+      if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+        this.getApartmentDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.getHouseDetails(this.propertyDetailObj.pid);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.getLandDetails(this.propertyDetailObj.pid);
+      }
+    },
+    getApartmentDetails(id) {
+      console.log("Inside get Apt");
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getApartment(
+        options,
+        (res) => {
+          console.log("getApartment", res.data);
+          this.newPropertyDetailObj = res.data;
+          if (this.newPropertyDetailObj.promotionUser) {
+            var findIndex = this.staffList.findIndex(
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
+          } else {
+            this.selectedPromotionUser = null;
+          }
+        },
+        (err) => {
+          console.log(err);
+        }
+      );
+    },
+    getHouseDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getHouse(
+        options,
+        (res) => {
+          console.log("Got House", res.data);
+          this.newPropertyDetailObj = res.data;
+          if (this.newPropertyDetailObj.promotionUser) {
+            var findIndex = this.staffList.findIndex(
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
+          } else {
+            this.selectedPromotionUser = null;
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    getLandDetails(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+      Service.getLand(
+        options,
+        (res) => {
+          console.log(res.data);
+          this.newPropertyDetailObj = res.data;
+          if (this.newPropertyDetailObj.promotionUser) {
+            var findIndex = this.staffList.findIndex(
+              (x) => x.staffId == this.newPropertyDetailObj.promotionUser
+            );
+            this.selectedPromotionUser = this.staffList[findIndex];
+          } else {
+            this.selectedPromotionUser = null;
+          }
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.setProcessing(false);
+        }
+      );
+    },
+    async updateProperty() {
+      console.log(
+        "Inside update- newPropertyDetailObj",
+        this.newPropertyDetailObj
+      );
+      if (this.selectedPromotionUser != null) {
+        this.newPropertyDetailObj.promotionUser =
+          this.selectedPromotionUser.staffId;
+      }
+
+      if (this.propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
+        this.updateApartment(this.newPropertyDetailObj);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        this.updateHouse(this.newPropertyDetailObj);
+      } else if (
+        this.propertyDetailObj.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        this.updateLand(this.newPropertyDetailObj);
+      }
+      //here need to add update requests for types as well
+      this.setProcessing(false);
+    },
+    updateApartment(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateApartment(
+        options,
+        (res) => {
+          console.log(res);
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateHouse(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateHouse(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.adLinkChanged = false;
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    updateLand(requestObj) {
+      const options = {
+        data: requestObj,
+      };
+
+      Service.updateLand(
+        options,
+        (res) => {
+          this.newPropertyDetailObj = res.data;
+          this.$emit("property-data-edited", res.data);
+          EventBus.emit("property-data-edited", res.data);
+          this.adLinkChanged = false;
+          this.getProperty();
+        },
+        (err) => {
+          console.log(err);
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
     },
 
     // refresh(obj) {

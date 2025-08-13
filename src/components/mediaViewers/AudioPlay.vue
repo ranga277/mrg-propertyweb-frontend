@@ -8,23 +8,28 @@
       Your browser does not support the audio element.
     </audio>
 
-    <v-progress-circular
+    <LoadingComponent :loadingText="'Please Wait...'" :loading="circularLoading" />
+    <!-- <v-progress-circular
       v-if="loadingAudio"
       indeterminate
       color="red"
       size="60"
       class="audio-spinner"
-    />
+    /> -->
   </div>
 </template>
 
 <script>
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 export default {
   data() {
     return {
-      loadingAudio:false,
+      circularLoading:false,
   
     };
+  },
+  components: {
+    LoadingComponent,
   },
   props: {
     audioSrc: String,
@@ -36,7 +41,7 @@ export default {
   methods: {
     async loadAndPlay() {
       // this.setProcessing(true);
-      this.loadingAudio = true; // show spinner
+      this.circularLoading = true; // show spinner
       try {
         const url = this.audioSrc;
         
@@ -54,7 +59,7 @@ export default {
       } catch (error) {
         console.error("Error loading audio:", error);
       } finally {
-        this.loadingAudio = false;
+        this.circularLoading = false;
         // this.setProcessing(false);
       }
     },
