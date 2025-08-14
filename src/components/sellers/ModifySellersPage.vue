@@ -2059,8 +2059,13 @@ export default {
             //   this.resetData();
             // }, 1000);
           },
-          (err) => {
-            console.log(err);
+          (error) => {
+            this.Alert.error(
+              error.response
+                ? error.response.data.fault.description
+                : "Something went wrong !",
+              true
+            );
             this.setProcessing(false);
           }
         );
@@ -2435,7 +2440,7 @@ export default {
             this.Alert.success("New seller",true);
           }
           else {
-            this.Alert.error( "Phone number already registered for another seller!",
+            this.Alert.error( "Phone number already registered with another seller!",
             true
           );
           }
