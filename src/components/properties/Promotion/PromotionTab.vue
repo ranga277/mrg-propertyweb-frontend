@@ -9744,76 +9744,76 @@ export default {
         this.finalImage.forEach((file) => {
           this.emailFiles.push(file);
         });
-        this.attachments.forEach((file) => {
-          this.emailFiles.push(file);
-        });
+        // this.attachments.forEach((file) => {
+        //   this.emailFiles.push(file);
+        // });
         //ad content attachments attach
-        if (this.attachments.length > 0) {
-          for (let i = 0; i < this.attachments.length; i++) {
-            const attachment = this.attachments[i];
-            try {
-              const response = await fetch(attachment.documentUrlOriginal);
-              const blob = await response.blob();
+        // if (this.attachments.length > 0) {
+        //   for (let i = 0; i < this.attachments.length; i++) {
+        //     const attachment = this.attachments[i];
+        //     try {
+        //       const response = await fetch(attachment.documentUrlOriginal);
+        //       const blob = await response.blob();
 
-              // Get extension from MIME type, fallback to 'jpg'
-              const ext = blob.type.split("/")[1] || "jpg";
-              const filename = `Image ${i + 1}.${ext}`;
+        //       // Get extension from MIME type, fallback to 'jpg'
+        //       const ext = blob.type.split("/")[1] || "jpg";
+        //       const filename = `Image ${i + 1}.${ext}`;
 
-              const base64Content = await this.blobToBase64(blob);
+        //       const base64Content = await this.blobToBase64(blob);
 
-              email.push(
-                "--" + boundary,
-                `Content-Type: ${blob.type}; name="${filename}"`,
-                "Content-Transfer-Encoding: base64",
-                `Content-Disposition: attachment; filename="${filename}"`,
-                "",
-                base64Content
-              );
-            } catch (error) {
-              console.error("Error fetching or converting file:", error);
-              EventBus.emit("showToast", {
-                type: "error",
-                message: "Failed to process attachments.",
-                toastId: "00004",
-              });
-              return;
-            }
-          }
-        }
+        //       email.push(
+        //         "--" + boundary,
+        //         `Content-Type: ${blob.type}; name="${filename}"`,
+        //         "Content-Transfer-Encoding: base64",
+        //         `Content-Disposition: attachment; filename="${filename}"`,
+        //         "",
+        //         base64Content
+        //       );
+        //     } catch (error) {
+        //       console.error("Error fetching or converting file:", error);
+        //       EventBus.emit("showToast", {
+        //         type: "error",
+        //         message: "Failed to process attachments.",
+        //         toastId: "00004",
+        //       });
+        //       return;
+        //     }
+        //   }
+        // }
 
         //Final image attach
-        if (this.finalImage.length > 0) {
-          for (let i = 0; i < this.finalImage.length; i++) {
-            const attachment = this.finalImage[i];
-            try {
-              const response = await fetch(attachment.documentUrlOriginal);
-              const blob = await response.blob();
+        // if (this.finalImage.length > 0) {
+        //   for (let i = 0; i < this.finalImage.length; i++) {
+        //     const attachment = this.finalImage[i];
+        //     try {
+        //       const response = await fetch(attachment.documentUrlOriginal);
+        //       const blob = await response.blob();
 
-              // Get extension from MIME type, fallback to 'jpg'
-              const ext = blob.type.split("/")[1] || "jpg";
-              const filename = `Final Image ${i + 1}.${ext}`;
+        //       // Get extension from MIME type, fallback to 'jpg'
+        //       const ext = blob.type.split("/")[1] || "jpg";
+        //       const filename = `Final Image ${i + 1}.${ext}`;
 
-              const base64Content = await this.blobToBase64(blob);
+        //       const base64Content = await this.blobToBase64(blob);
 
-              email.push(
-                "--" + boundary,
-                `Content-Type: ${blob.type}; name="${filename}"`,
-                "Content-Transfer-Encoding: base64",
-                `Content-Disposition: attachment; filename="${filename}"`,
-                "",
-                base64Content
-              );
-            } catch (error) {
-              console.error("Error fetching or converting file:", error);
-              EventBus.emit("showToast", {
-                type: "error",
-                message: "Failed to process attachments.",
-                toastId: "00004",
-              });
-              return;
-            }
-          }
-        }
+        //       email.push(
+        //         "--" + boundary,
+        //         `Content-Type: ${blob.type}; name="${filename}"`,
+        //         "Content-Transfer-Encoding: base64",
+        //         `Content-Disposition: attachment; filename="${filename}"`,
+        //         "",
+        //         base64Content
+        //       );
+        //     } catch (error) {
+        //       console.error("Error fetching or converting file:", error);
+        //       EventBus.emit("showToast", {
+        //         type: "error",
+        //         message: "Failed to process attachments.",
+        //         toastId: "00004",
+        //       });
+        //       return;
+        //     }
+        //   }
+        // }
 
         // Join the email parts into a single string
         email.push("--" + boundary + "--");
