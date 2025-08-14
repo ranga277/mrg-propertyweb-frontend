@@ -24,7 +24,7 @@
           <div>2. Offer Sheets</div>
 
           <div class="d-flex align-center">
-            <AddOffer :propertyDetailObj="propertyDetailObj" :buyer="selectedBuyer"
+            <AddOffer :propertyDetailObj="propertyDetailObj" :buyer="selectedBuyer"  :key="addOfferKey"
               @get-offers="getWorkFlows('offerSheet')" @get-Tratil-count="getCommunicationTrailsCount">
             </AddOffer>
 
@@ -2208,6 +2208,7 @@ export default {
       tempEntryObject: null,
       calendarList: [],
       InvoicePopupKey:0, 
+      addOfferKey:0,
     };
   },
   props: {
@@ -4469,6 +4470,10 @@ Tenant's Remarks:
       await BuyerLogFunctions.createFinalizingTransactionLog(this.tempEntryObject, dataObj, this.propertyDetailObj, this.selectedBuyer);
 
     },
+    getOfferSheetTamplate(){
+      this.addOfferKey++;
+
+    }
 
     
 

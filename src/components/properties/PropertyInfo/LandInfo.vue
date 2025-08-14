@@ -388,7 +388,7 @@
               </template>
 
               <span v-if="item.contactNumber"> - {{ item.contactNumber }}</span>
-              <span v-if="item.email"> ({{ item.email }})</span>
+              <span v-if="item.email"> - {{ item.email }}</span>
             </div>
           </div>
 

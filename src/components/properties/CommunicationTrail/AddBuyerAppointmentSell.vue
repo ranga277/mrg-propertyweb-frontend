@@ -72,6 +72,7 @@
               :buyer="selectedBuyer"
               @get-offers="getWorkFlows('offerSheet')"
               @get-Tratil-count="getCommunicationTrailsCount"
+            :key="addOfferKey"
             >
             </AddOffer>
 
@@ -2939,6 +2940,7 @@ export default {
 
       currentPopupType: null,
       tempEntryObject: null,
+      addOfferKey:0,
     };
   },
   props: {
@@ -4883,6 +4885,10 @@ Buyer's Remarks:
     getCommunicationTrailsCount() {
       this.$emit("get-Tratil-count");
     },
+     getOfferSheetTamplate(){
+    this.addOfferKey++;
+
+    }
   },
 };
 </script>

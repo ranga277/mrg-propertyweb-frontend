@@ -885,6 +885,10 @@ userAddinginviteesList:[],
 });
 console.log(this.previousFieldOfficerEmail);
     },
+     getOfferSheetTamplate(){
+    console.log("Add Appointment component")
+
+    }
   },
 };
 </script>

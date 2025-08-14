@@ -1731,7 +1731,7 @@ export default {
         return;
       }
 
-      this.initializeGapi();
+      // this.initializeGapi();
     },
     selectedBuyerId: {
       handler() {
@@ -1743,7 +1743,11 @@ export default {
 
     newEntryUserType(newValue, oldValue) {
       if (newValue !== oldValue) {
-        this.initializeGapi();
+        if(newValue == "Buyer"){
+           this.initializeGapi();
+
+        }
+       
         this.action = null;
         this.selectedBuyer = null;
         this.selectedBuyerId = null;
@@ -1904,6 +1908,7 @@ export default {
         return Service.signIn(
           () => {
             this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            this.$refs.childRef.getOfferSheetTamplate();
             this.getCalendarsList(); // Then call getCalendarsList()
           },
           (error) => console.error("Sign-in error:", error)
@@ -2787,6 +2792,7 @@ this.loading = false;
     },
 
     getPopertiBuyerList() {
+      
       const options = {
         id: this.propertyDetailObj.pid,
         data: {},

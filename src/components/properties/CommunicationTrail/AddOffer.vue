@@ -168,7 +168,11 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
-    this.getOfferSheetTamplate();
+    if( sessionStorage.getItem("loggedIn") == "true"){
+       this.getOfferSheetTamplate();
+
+    }
+   
     this.setDocument();
     this.getStaffList();
     if (this.buyer) {
