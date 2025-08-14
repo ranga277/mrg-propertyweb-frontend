@@ -1676,6 +1676,7 @@ export default {
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
             { title: "Project Name", key: "projectName", minWidth: "200px" },
+            { title: "Status", key: "status" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
@@ -1743,7 +1744,6 @@ export default {
             //   minWidth: "200px",
             // },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            // { title: "Status", key: "status" },
             // {
             //   title: "Created At",
             //   key: "createdAtReadable",
@@ -1769,6 +1769,7 @@ export default {
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "100px" },
             // { title: "Area/City", key: "locationCity" },
+            { title: "Status", key: "status" },
             { title: "Town", key: "addressTown" },
             // { title: "Seller Status", key: "ownership", minWidth: "200px" },
             {
@@ -1789,7 +1790,6 @@ export default {
             // { title: "Owners", key: "owners" },
             // { title: "Note", key: "note" },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            // { title: "Status", key: "status" },
             {
               title: "Land Perch",
               key: "landAreaPerch",
@@ -1834,6 +1834,7 @@ export default {
             { title: "ID", key: "propertyId", minWidth: "120px" },
             { title: "Seller Name", key: "sellerName", minWidth: "200px" },
             { title: "Seller Phone", key: "sellerMobile", minWidth: "100px" },
+            { title: "Status", key: "status" },
             // { title: "Project Name", key: "projectName", minWidth: "200px" },
             // { title: "Address", key: "address", minWidth: "200px" },
             { title: "Town", key: "addressTown" },
@@ -1858,7 +1859,6 @@ export default {
             // { title: "Note", key: "note" },
             // { title: "Condition", key: "condition", minWidth: "200px" },
             // { title: "Sales Division", key: "rentOrSell", minWidth: "75px" },
-            // { title: "Status", key: "status" },
             // { title: "Sqft Area", key: "houseAreaSqft" },
             {
               title: "Land Perch",
