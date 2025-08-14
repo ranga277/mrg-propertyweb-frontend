@@ -133,10 +133,7 @@
   </v-dialog>
   <v-dialog v-model="showDialogNoAddressAssessmentNo" max-width="368px">
     <v-card class="pa-2" style="border-radius: 5px">
-      <v-col
-        class="colContainerWrapper d-flex pt-2"
-        style="flex: 0"
-      >
+      <v-col class="colContainerWrapper d-flex pt-2" style="flex: 0">
         <div
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
@@ -144,29 +141,28 @@
           Property assessment no. is empty! Please update it to continue
         </div>
         <div class="mb-2" style="display: flex">
-          <span style="font-weight: bold; padding-right: 2px;">Note: </span> Please check the
-          following list.
-          
+          <span style="font-weight: bold; padding-right: 2px">Note: </span>
+          Please check the following list.
         </div>
         <div style="display: flex; flex-direction: column">
-            <span>Commission Agreement Status</span>
-            <span>Property Inspection Status</span>
-            <!-- <span>Property Grade</span> -->
-            <span
-              v-if="
-                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
-                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
-              "
-              >Assessment Number</span
-            >
-            <span
-              v-if="
-                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
-                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
-              "
-              >Location Verified</span
-            >
-          </div>
+          <span>Commission Agreement Status</span>
+          <span>Property Inspection Status</span>
+          <!-- <span>Property Grade</span> -->
+          <span
+            v-if="
+              propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+              propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+            "
+            >Assessment Number</span
+          >
+          <span
+            v-if="
+              propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+              propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+            "
+            >Location Verified</span
+          >
+        </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
@@ -184,10 +180,7 @@
   </v-dialog>
   <v-dialog v-model="showDialogPropertyStatus" max-width="368px">
     <v-card class="pa-2" style="border-radius: 5px">
-      <v-col
-        class="colContainerWrapper d-flex pt-2"
-        style="flex: 0"
-      >
+      <v-col class="colContainerWrapper d-flex pt-2" style="flex: 0">
         <div
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
@@ -195,29 +188,28 @@
           {{ propertyStatusFaultMsg }} Please update it to continue
         </div>
         <div class="mb-2" style="display: flex">
-          <span style="font-weight: bold; padding-right: 2px;">Note: </span> Please check the
-          following list.
-          
+          <span style="font-weight: bold; padding-right: 2px">Note: </span>
+          Please check the following list.
         </div>
         <div style="display: flex; flex-direction: column">
-            <span>Commission Agreement Status</span>
-            <span>Property Inspection Status</span>
-            <!-- <span>Property Grade</span> -->
-            <span
-              v-if="
-                propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
-                propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
-              "
-              >Assessment Number</span
-            >
-            <span
-              v-if="
-                propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
-              "
-              >Unit Number</span
-            >
-            <span>Location Verified</span>
-          </div>
+          <span>Commission Agreement Status</span>
+          <span>Property Inspection Status</span>
+          <!-- <span>Property Grade</span> -->
+          <span
+            v-if="
+              propertyDetailObj.propertyClass == PropertyTypeEnums.LAND ||
+              propertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
+            "
+            >Assessment Number</span
+          >
+          <span
+            v-if="
+              propertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
+            "
+            >Unit Number</span
+          >
+          <span>Location Verified</span>
+        </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
@@ -334,16 +326,26 @@ export default {
       }
       return filteredData;
     },
-    
- 
-    saveChanges() {
-      if(this.propertyDetailObj.propertyInspectionStatus && this.propertyDetailObj.propertyInspectionStatus=='Required' ){
-        this.showDialogPropertyStatus = true;
-      }else{
-        this.setPropertyStatus();
 
+    saveChanges() {
+      console.log(
+        "TRY CHANGE STATUS TO",
+        this.selectedStatus.value,
+        this.propertyDetailObj.propertyInspectionStatus
+      );
+
+      if (this.selectedStatus.value === "READY_TO_SELL") {
+        console.log(
+        "STATE RTS"
+      );
+        if (this.propertyDetailObj.propertyInspectionStatus !== "Required") {
+          this.showDialogPropertyStatus = true;
+        } else {
+          this.setPropertyStatus();
+        }
+      } else {
+        this.setPropertyStatus();
       }
-      
     },
     setPropertyStatus() {
       const options = {
