@@ -50,7 +50,11 @@ export const sellerActions =  [
       
     ],
     SUPER_ADMIN: [],
-    STAFF_GENERAL: [],
+    STAFF_GENERAL: [
+      { action: "Ads removed", color: "blue" },
+      { action: "Ads published", color: "teal" },
+      { action: "Ads modified", color: "#FF8F00" },
+    ],
     TC: [
       { action: "Call Seller", color: "teal" },
       { action: "Call Buyer", color: "#FF8F00" },
