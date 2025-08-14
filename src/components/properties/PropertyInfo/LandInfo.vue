@@ -360,6 +360,40 @@
           </div>
         </v-col>
       </v-row>
+      <v-row class="rowContainerWrapper" v-if="(dataObj.ownership == 'Joint Owners' || dataObj.ownership == 'Power of Attorney') &&
+                dataObj.owners &&
+                dataObj.owners.length >= 1
+              ">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style">Owners</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="10">
+          <div
+            class="text-value-style"
+            v-if="
+              dataObj.owners &&
+              dataObj.owners.length >= 1 &&
+              dataObj.owners[0].name
+            "
+          >
+            <div
+              v-for="(item, index) in dataObj.owners"
+              :key="index"
+              style="margin-bottom: 4px;"
+            >
+              <template v-if="item.salutation || item.name">
+                <span v-if="index === 0">:</span>
+                <span v-if="index != 0">&nbsp;</span>
+                {{ [item.salutation, item.name].filter(Boolean).join(' ') }}
+              </template>
+
+              <span v-if="item.contactNumber"> - {{ item.contactNumber }}</span>
+              <span v-if="item.email"> ({{ item.email }})</span>
+            </div>
+          </div>
+
+        </v-col>
+      </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style">
@@ -500,7 +534,7 @@
           </v-btn>
         </v-col>
       </v-row>
-      <v-row
+      <!-- <v-row
         v-if="dataObj.ownership == 'One of Owners'"
         class="rowContainerWrapper"
       >
@@ -512,7 +546,7 @@
             : {{ dataObj.owners ? dataObj.owners : "---" }}
           </div>
         </v-col>
-      </v-row>
+      </v-row> -->
       <v-row
         v-if="dataObj.ownership == 'Power of Attorney'"
         class="rowContainerWrapper"
