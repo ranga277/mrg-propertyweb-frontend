@@ -455,31 +455,31 @@ export default {
           this.emailTempalteDetailBody,
         ];
 
-        if (this.emailFiles.length > 0) {
-          for (const attachment of this.emailFiles) {
-            try {
-              const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
-              email.push(
-                "--" + boundary,
-                `Content-Type: ${attachment.type}; name="${attachment.name}"`,
-                "Content-Transfer-Encoding: base64",
-                `Content-Disposition: attachment; filename="${attachment.name}"`,
-                "",
-                base64Content
-              );
-            } catch (error) {
-              console.error("Error converting file to Base64:", error);
-              EventBus.emit("showToast", {
-                type: "error",
-                message: "Failed to process attachments.",
-                toastId: "00004",
-              });
-              return;
-            }
-            // Close the email boundary
-            // email.push("--boundary_string--");
-          }
-        }
+        // if (this.emailFiles.length > 0) {
+        //   for (const attachment of this.emailFiles) {
+        //     try {
+        //       const base64Content = await this.fileToBase64(attachment); // Convert file to Base64
+        //       email.push(
+        //         "--" + boundary,
+        //         `Content-Type: ${attachment.type}; name="${attachment.name}"`,
+        //         "Content-Transfer-Encoding: base64",
+        //         `Content-Disposition: attachment; filename="${attachment.name}"`,
+        //         "",
+        //         base64Content
+        //       );
+        //     } catch (error) {
+        //       console.error("Error converting file to Base64:", error);
+        //       EventBus.emit("showToast", {
+        //         type: "error",
+        //         message: "Failed to process attachments.",
+        //         toastId: "00004",
+        //       });
+        //       return;
+        //     }
+        //     // Close the email boundary
+        //     // email.push("--boundary_string--");
+        //   }
+        // }
 
         // Join the email parts into a single string
         email.push("--" + boundary + "--");
