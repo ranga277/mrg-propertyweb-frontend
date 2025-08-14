@@ -335,10 +335,7 @@ export default {
       );
 
       if (this.selectedStatus.value === "READY_TO_SELL") {
-        console.log(
-        "STATE RTS"
-      );
-        if (this.propertyDetailObj.propertyInspectionStatus !== "Required") {
+        if (this.propertyDetailObj.propertyInspectionStatus === "Required") {
           this.showDialogPropertyStatus = true;
         } else {
           this.setPropertyStatus();
