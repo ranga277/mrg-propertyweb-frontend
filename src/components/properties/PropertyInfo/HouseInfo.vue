@@ -207,14 +207,14 @@
           >
             : {{ setSeller(dataObj) }}
           </div> -->
-            <div
+          <div
             class="text-value-style"
             :style="{
               color: this.sellerVal == 'Private Seller' ? '#B12721' : '',
               fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
             }"
           >
-            : {{ this.sellerVal}}
+            : {{ this.sellerVal }}
           </div>
         </v-col>
       </v-row>
@@ -229,10 +229,13 @@
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper" v-if="
-                sellerObj.otherContactNumbers &&
-                sellerObj.otherContactNumbers.length >= 1
-              ">
+      <v-row
+        class="rowContainerWrapper"
+        v-if="
+          sellerObj.otherContactNumbers &&
+          sellerObj.otherContactNumbers.length >= 1
+        "
+      >
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Other Contact Numbers</div>
         </v-col>
@@ -245,17 +248,22 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-            <template
+              <template
                 v-if="
                   sellerObj.otherContactNumbers[0].salutation ||
                   sellerObj.otherContactNumbers[0].name
                 "
-              ><span>
-                : {{ 
-                  [sellerObj.otherContactNumbers[0].salutation, sellerObj.otherContactNumbers[0].name]
-                    .filter(Boolean)
-                    .join(' ')
-                }}- </span>
+                ><span>
+                  :
+                  {{
+                    [
+                      sellerObj.otherContactNumbers[0].salutation,
+                      sellerObj.otherContactNumbers[0].name,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")
+                  }}-
+                </span>
               </template>
               <span>{{ sellerObj.otherContactNumbers[0].contactNumber }}</span>
             </span>
@@ -266,18 +274,21 @@
                 sellerObj.otherContactNumbers[0].contactNumber
               "
             >
-              
               <template
                 v-if="
                   sellerObj.otherContactNumbers[1].salutation ||
                   sellerObj.otherContactNumbers[1].name
                 "
               >
-                ,  {{ 
-                  [sellerObj.otherContactNumbers[1].salutation, sellerObj.otherContactNumbers[1].name]
+                ,
+                {{
+                  [
+                    sellerObj.otherContactNumbers[1].salutation,
+                    sellerObj.otherContactNumbers[1].name,
+                  ]
                     .filter(Boolean)
-                    .join(' ')
-                }}- 
+                    .join(" ")
+                }}-
               </template>
               {{ sellerObj.otherContactNumbers[1].contactNumber }}
             </span>
@@ -390,15 +401,20 @@
         >
           <div class="text-value-style">
             :
-    
-                 {{
-      dataObj.addressAssessmentNo || dataObj.addressStreetName || dataObj.addressTown
-        ? 
-          (dataObj.addressAssessmentNo ? "No." + dataObj.addressAssessmentNo + ", " : "") +
-          (dataObj.addressStreetName ? dataObj.addressStreetName + ", " : "") +
-          (dataObj.addressTown ? dataObj.addressTown + ". " : "")
-        : "---"
-    }}
+
+            {{
+              dataObj.addressAssessmentNo ||
+              dataObj.addressStreetName ||
+              dataObj.addressTown
+                ? (dataObj.addressAssessmentNo
+                    ? "No." + dataObj.addressAssessmentNo + ", "
+                    : "") +
+                  (dataObj.addressStreetName
+                    ? dataObj.addressStreetName + ", "
+                    : "") +
+                  (dataObj.addressTown ? dataObj.addressTown + ". " : "")
+                : "---"
+            }}
           </div>
         </v-col>
       </v-row>
@@ -493,7 +509,7 @@
           </div>
         </v-col>
       </v-row>
-       <v-row class="rowContainerWrapper">
+      <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Property Inspection Status</div>
         </v-col>
@@ -507,19 +523,33 @@
             }}
           </div>
         </v-col>
-        <v-col class="pa-0" cols="12" md="1" v-if="dataObj.propertyInspectionStatus && dataObj.propertyInspectionStatus!='Dispensed With'">
+        <v-col
+          class="pa-0"
+          cols="12"
+          md="1"
+          v-if="
+            dataObj.propertyInspectionStatus &&
+            dataObj.propertyInspectionStatus != 'Dispensed With'
+          "
+        >
           <div class="text-label-style">Inspection User</div>
         </v-col>
-        <v-col class="pa-0 ml-3" cols="12" md="2" v-if="dataObj.propertyInspectionStatus && dataObj.propertyInspectionStatus!='Dispensed With'" >
+        <v-col
+          class="pa-0 ml-3"
+          cols="12"
+          md="2"
+          v-if="
+            dataObj.propertyInspectionStatus &&
+            dataObj.propertyInspectionStatus != 'Dispensed With'
+          "
+        >
           <div class="text-value-style">
             :
             {{
               dataObj.inspectionUser
-                ? getInspactionUser( dataObj.inspectionUser)
+                ? getInspactionUser(dataObj.inspectionUser)
                 : "---"
             }}
-
-
           </div>
         </v-col>
       </v-row>
@@ -615,14 +645,8 @@
       @click="toggleSections('LOCATION_DETAILS')"
     >
       House Location Details
-      <v-icon
-        v-if="showLocationDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showLocationDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div
       v-if="showLocationDetails"
@@ -810,14 +834,8 @@
       @click="toggleSections('HOUSE_DETAILS')"
     >
       House Details
-      <v-icon
-        v-if="showHouseDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showHouseDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div v-if="showHouseDetails">
       <v-row
@@ -1460,14 +1478,8 @@
         @click="toggleSections('INDIVIDUAL_DETAILS')"
       >
         Individual House Features
-        <v-icon
-          v-if="showIndividualDetails"
-        >
-          mdi-chevron-up
-        </v-icon>
-        <v-icon v-else >
-          mdi-chevron-down
-        </v-icon>
+        <v-icon v-if="showIndividualDetails"> mdi-chevron-up </v-icon>
+        <v-icon v-else> mdi-chevron-down </v-icon>
       </v-row>
     </v-col>
     <div v-if="showIndividualDetails">
@@ -2058,14 +2070,8 @@
         @click="toggleSections('RENT_DETAILS')"
       >
         For Rent
-        <v-icon
-          v-if="showRentDetails"
-        >
-          mdi-chevron-up
-        </v-icon>
-        <v-icon v-else >
-          mdi-chevron-down
-        </v-icon>
+        <v-icon v-if="showRentDetails"> mdi-chevron-up </v-icon>
+        <v-icon v-else> mdi-chevron-down </v-icon>
       </v-row>
       <div
         v-if="showRentDetails"
@@ -2282,14 +2288,8 @@
         @click="toggleSections('SELL_DETAILS')"
       >
         Price To Be Quoted
-        <v-icon
-          v-if="showSellDetails"
-        >
-          mdi-chevron-up
-        </v-icon>
-        <v-icon v-else >
-          mdi-chevron-down
-        </v-icon>
+        <v-icon v-if="showSellDetails"> mdi-chevron-up </v-icon>
+        <v-icon v-else> mdi-chevron-down </v-icon>
       </v-row>
       <div
         v-if="showSellDetails"
@@ -2392,14 +2392,8 @@
       @click="toggleSections('CONTACT_DETAILS')"
     >
       Contact person details for inspection
-      <v-icon
-        v-if="showContactDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showContactDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div
       v-if="hideContactInfo && showContactDetails"
@@ -2492,14 +2486,8 @@
       @click="toggleSections('LANDMARK_DETAILS')"
     >
       Landmarks and Other Details
-      <v-icon
-        v-if="showLandmarkDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showLandmarkDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div v-if="showLandmarkDetails">
       <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
@@ -2633,14 +2621,8 @@
       @click.stop="toggleSections('PROMOTION_DETAILS')"
     >
       Promotional and Advertising Data
-      <v-icon
-        v-if="showPromotionDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showPromotionDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div v-if="showPromotionDetails">
       <v-row class="rowContainerWrapper">
@@ -2712,11 +2694,7 @@
         </v-col>
         <v-col class="pa-0 text-value-style" cols="12" md="9">
           :
-          {{
-            dataObj.promotionUser
-              ? promotionUser
-              : "---"
-          }}
+          {{ dataObj.promotionUser ? promotionUser : "---" }}
         </v-col>
       </v-row>
     </div>
@@ -2736,14 +2714,8 @@
       @click="toggleSections('OTHER_DETAILS')"
     >
       Other Data
-      <v-icon
-        v-if="showOtherDetails"
-      >
-        mdi-chevron-up
-      </v-icon>
-      <v-icon v-else >
-        mdi-chevron-down
-      </v-icon>
+      <v-icon v-if="showOtherDetails"> mdi-chevron-up </v-icon>
+      <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <v-row
       class="rowContainerWrapper"
@@ -2783,16 +2755,16 @@
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper text-value-style">
           <!-- : {{ dataObj.description ? dataObj.description : "---" }} -->
-           <v-textarea
-  v-model.trim="dataObj.description"
-  placeholder="Comments"
-  density="compact"
-  bg-color="white"
-  hide-details
-  rows="6"
-  readonly
-  variant="outlined"
-/>
+          <v-textarea
+            v-model.trim="dataObj.description"
+            placeholder="Comments"
+            density="compact"
+            bg-color="white"
+            hide-details
+            rows="6"
+            readonly
+            variant="outlined"
+          />
         </v-row>
       </v-col>
     </v-row>
@@ -2809,18 +2781,13 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import StarRatingComponent from "@/components/utils/StarRatingComponent.vue";
-import {
-
-  FilteringOperators,
-
-} from "@/commons/enums";
-
+import { FilteringOperators } from "@/commons/enums";
 
 export default {
   data() {
     return {
       CommonFunctions,
-       FilteringOperators,
+      FilteringOperators,
       primaryColor: ColorVariables.mainTxtColor,
       primaryBtnColor: ColorVariables.mainTxtColor,
       btnColor: ColorVariables.mainBtnColor,
@@ -2886,7 +2853,7 @@ export default {
       expandAll: false,
       promotionUser: "",
       inspectionUser: "",
-      staffList:[],
+      staffList: [],
     };
   },
   props: {
@@ -2895,9 +2862,8 @@ export default {
     isBuyerRequirementMode: Boolean,
     hideContactInfo: Boolean,
   },
-    mounted(){
-    this.getStaffList() 
-
+  mounted() {
+    this.getStaffList();
   },
   components: {
     StarRatingComponent,
@@ -2914,8 +2880,12 @@ export default {
     dataObj: {
       handler: function (val) {
         if (Object.keys(val).length > 0) {
-          this.promotionUser = val.promotionUser ? this.getStaff(val.promotionUser, "promotionUser") : "";
-          this.inspectionUser = val.inspectionUser ? this.getStaff(val.inspectionUser, "inspectionUser")  : "";
+          this.promotionUser = val.promotionUser
+            ? this.getStaff(val.promotionUser, "promotionUser")
+            : "";
+          this.inspectionUser = val.inspectionUser
+            ? this.getStaff(val.inspectionUser, "inspectionUser")
+            : "";
         }
       },
       deep: true,
@@ -3342,46 +3312,34 @@ export default {
       const options = {
         id: id,
       };
-      
-        Service.getStaff(
-          options,
-          (response) => {
-            if(type === "promotionUser") {
-              this.promotionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
-            }
-            if(type === "inspectionUser") {
-              this.inspectionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
-            }
-          },
-          (error) => {
-            console.log("error", error);
+
+      Service.getStaff(
+        options,
+        (response) => {
+          if (type === "promotionUser") {
+            this.promotionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
           }
-        );
-      
-    },
-         getStaffList() {
-      const options = {
-        data: {
-          filterData: [
-            {
-              property: "type",
-              value: "CEO",
-              operator: FilteringOperators.STRING_NOT_EQUAL,
-         
-            },
-          ]
+          if (type === "inspectionUser") {
+            this.inspectionUser = `${response.data.fullName} - ${response.data.mobileNumber}`;
+          }
         },
+        (error) => {
+          console.log("error", error);
+        }
+      );
+    },
+    getStaffList() {
+      const options = {
+        data: {},
       };
-       console.log("STAFF List", "");
-      Service.getStaffList(
+      Service.getFieldOfficersList(
         options,
 
         (response) => {
           console.log("STAFF List", response);
           this.staffList = response.data.map((staff) => ({
-            staffId: staff.staffId,
-      
-             displayText: `${staff.salutation} ${staff.fullName} `,
+            fullName: staff.fullName,
+            displayText: `${staff.fullName} - ${staff.mobileNumber}`,
           }));
         },
         (error) => {
@@ -3389,12 +3347,12 @@ export default {
         }
       );
     },
-    getInspactionUser(inspectionUser){
-     return this.staffList.find(staff => staff.staffId == inspectionUser)?.displayText || '';
-
-
-    }
-  
+    getInspactionUser(inspectionUser) {
+      return (
+        this.staffList.find((staff) => staff.fullName == inspectionUser)
+          ?.displayText || ""
+      );
+    },
   },
 };
 </script>

@@ -1256,7 +1256,7 @@
                     <v-select
                       v-model="inspectionUser"
                       :items="staffList"
-                      item-value="staffId"
+                      item-value="fullName"
                       item-title="displayText"
                       density="compact"
                       variant="outlined"
@@ -5726,10 +5726,9 @@ export default {
           console.log("STAFF List", response);
           this.staffList = response.data
             .map((staff) => ({
-              satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
               staffEmails: staff.emails,
               displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
-              fullName: staff.fullName.toLowerCase(),
+              fullName: staff.fullName,
             }))
             .sort((a, b) => a.fullName.localeCompare(b.fullName)); // Sort A-Z;
         },
