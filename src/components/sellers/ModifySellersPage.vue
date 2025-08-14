@@ -327,6 +327,16 @@
                               "
                             ></v-text-field>
                           </div>
+                          <v-btn
+                            :color="primaryColor"
+                            style="color: white"
+                            size="small"
+                            @click="validatePhoneNumberClicked"
+                            outlined
+                            :disabled="primaryContact === ''"
+                          >
+                            Validate
+                          </v-btn>
                         </div>
                       </v-col>
                     </v-row>
@@ -341,9 +351,11 @@
                             align-items: center;
                             gap: 10px;
                           "
+                          
                         >
                           <div
                             class="pb-2 mr-4 label-text-style"
+                            :class="{ 'disabled-text': !newSellerValidated }"
                             style="display: flex; gap: 5px"
                           >
                             Whatsapp Number
@@ -367,6 +379,7 @@
                               bg-color="white"
                               hide-details
                               :readonly="sameAsMobile"
+                              :disabled="!newSellerValidated"
                               v-on:keypress="isNumberPhoneNumber($event)"
                               @paste="
                                 (e) => onPastePhoneNumber(e, 'whatsAppNumber')
@@ -388,8 +401,9 @@
                                 hide-details
                                 density="compact"
                                 @update:modelValue="sameAsMobileChanged"
+                                :disabled="!newSellerValidated"
                               ></v-checkbox>
-                              <div class="label-text-style">Same as Mobile</div>
+                              <div class="label-text-style" :class="{ 'disabled-text': !newSellerValidated }">Same as Mobile</div>
                             </div>
                           </div>
                         </div>
@@ -401,11 +415,12 @@
                       class="pb-2"
                       style="display: flex; align-items: center; gap: 3%"
                     >
-                      <div class="label-text-style">Other Numbers</div>
+                      <div class="label-text-style" :class="{ 'disabled-text': !newSellerValidated }">Other Numbers</div>
                       <v-icon
                         :color="primaryColor"
                         style="cursor: pointer"
                         @click="addOtherContacts"
+                        :disabled="!newSellerValidated"
                         >mdi-plus</v-icon
                       >
                     </div>
@@ -423,6 +438,7 @@
                         bg-color="white"
                         hide-details
                         style="max-width: 100px"
+                        :disabled="!newSellerValidated"
                       ></v-select>
                       <v-text-field
                         class="mb-2"
@@ -433,6 +449,7 @@
                         v-model="item.name"
                         hide-details
                         style="max-width: 300px"
+                        :disabled="!newSellerValidated"
                       ></v-text-field>
                       <v-text-field
                         class="mb-2"
@@ -451,12 +468,13 @@
                               `contactNumbers[${index}].contactNumber`
                             )
                         "
+                        :disabled="!newSellerValidated"
                       ></v-text-field>
                       <v-icon
                         class="mb-2"
                         :color="primaryColor"
                         @click="clearContactNumbers(index)"
-                        :disabled="contactNumbers.length < 2"
+                        :disabled="contactNumbers.length < 2 || !newSellerValidated"
                         >mdi-close</v-icon
                       >
                     </div>
@@ -467,11 +485,12 @@
                       class="pb-2 label-text-style"
                       style="display: flex; gap: 3%; align-items: center"
                     >
-                      <div>Emails</div>
+                      <div :class="{ 'disabled-text': !newSellerValidated }">Emails</div>
                       <v-icon
                         :color="primaryColor"
                         style="cursor: pointer"
                         @click="addEmails"
+                        :disabled="!newSellerValidated"
                         >mdi-plus</v-icon
                       >
                     </div>
@@ -491,6 +510,7 @@
                         hide-details
                         :rules="[emailRule]"
                         @update:modelValue="emailChanged(item)"
+                        :disabled="!newSellerValidated"
                       ></v-text-field>
                       <v-select
                         class="custom-error-field mb-2"
@@ -503,7 +523,7 @@
                         clearable
                         placeholder="Select email type"
                         style="max-width: 170px; width: min-content"
-                        :disabled="!item.name"
+                        :disabled="!item.name || !newSellerValidated"
                         :rules="getEmailTypeRules(item)"
                       ></v-select>
                       <!-- :rules="requiredRule"
@@ -512,7 +532,7 @@
                         class="mb-2"
                         :color="primaryColor"
                         @click="clearEmails(index)"
-                        :disabled="emails.length < 2"
+                        :disabled="emails.length < 2 || !newSellerValidated"
                         >mdi-close</v-icon
                       >
                     </div>
@@ -525,7 +545,7 @@
                       <div
                         style="display: flex; gap: 10px; align-items: center"
                       >
-                        <div style="flex: 0;" class="pb-2 label-text-style">Overseas Number</div>
+                        <div style="flex: 0;" class="pb-2 label-text-style" :class="{ 'disabled-text': !newSellerValidated }">Overseas Number</div>
                         <vue-tel-input
                           style="width: min-content"
                           v-model="overseasNumber.countryCode"
@@ -533,6 +553,7 @@
                           :defaultCountry="overseasNumber.iso2"
                           @country-changed="onCountryChange"
                           :key="overseasNumber.iso2"
+                          :disabled="!newSellerValidated"
                         ></vue-tel-input>
                         <v-text-field
                           class="custom-prefix-text"
@@ -547,6 +568,7 @@
                           @update:modelValue="overseasContactNumberChaged"
                           @update:focused="overseasContactNumberFocused"
                           v-on:keypress="isNumberPositive($event)"
+                          :disabled="!newSellerValidated"
                         ></v-text-field>
                       </div>
                     </v-col>
@@ -554,7 +576,7 @@
                       <div
                         style="display: flex; gap: 10px; align-items: center"
                       >
-                        <div style="flex: 0;" class="pb-2 label-text-style">
+                        <div style="flex: 0;" class="pb-2 label-text-style" :class="{ 'disabled-text': !newSellerValidated }">
                           Overseas Time Zone
                         </div>
                         <v-autocomplete
@@ -566,10 +588,11 @@
                           item-title="label"
                           item-value="value"
                           hide-details
-                          :disabled="!overseasNumber.contactNumber"
+                          :disabled="!overseasNumber.contactNumber || !newSellerValidated"
                           :rules="[(value) => !!value || 'Required']"
                           class="custom-error-field"
                           required
+                          
                         ></v-autocomplete>
                       </div>
                     </v-col>
@@ -577,7 +600,7 @@
                       <div
                         style="display: flex; gap: 10px; align-items: center"
                       >
-                        <div style="flex: 0;" class="pb-2 label-text-style">Country</div>
+                        <div style="flex: 0;" class="pb-2 label-text-style" :class="{ 'disabled-text': !newSellerValidated }">Country</div>
                         <v-text-field
                           v-model="overseasNumber.country"
                           placeholder="Country Auto Generated"
@@ -586,7 +609,7 @@
                           bg-color="white"
                           hide-details
                           readonly
-                          :disabled="!overseasNumber.contactNumber"
+                          :disabled="!overseasNumber.contactNumber || !newSellerValidated"
                           :rules="[(value) => !!value || 'Required']"
                           class="custom-prefix-text custom-error-field"
                           required
@@ -611,6 +634,7 @@
                       <div
                         class="pb-2 mr-4 label-text-style"
                         style="display: flex; gap: 5px"
+                        :class="{ 'disabled-text': !newSellerValidated }"
                       >
                         Address
                         <!-- <div style="color: red">*</div> -->
@@ -623,6 +647,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        :disabled="!newSellerValidated"
                       ></v-textarea>
                     </div>
                   </v-col>
@@ -667,10 +692,12 @@
                         hide-details
                         density="compact"
                         @update:modelValue="isIdNumberAvailableChanged"
+                        :disabled="!newSellerValidated"
                       ></v-checkbox>
                       <div
                         style="display: flex; gap: 5px"
                         class="label-text-style"
+                        :class="{ 'disabled-text': !newSellerValidated }"
                       >
                         NIC / Passport Number / Business Registration Number
                         <!-- <div style="color: red">*</div> -->
@@ -688,6 +715,7 @@
                         v-model="idType"
                         style="width: min-content"
                         @update:modelValue="idTypeChanged"
+                        :disabled="!newSellerValidated"
                       >
                         <div
                           style="
@@ -718,6 +746,7 @@
                         variant="outlined"
                         bg-color="white"
                         hide-details
+                        :disabled="!newSellerValidated"
                       ></v-text-field>
                     </div>
                   </v-col>
@@ -806,7 +835,7 @@
                     ></v-date-input>
                   </v-col> -->
                   <v-col cols="12" md="12" class="pb-3">
-                    <div class="pb-2" style="display: flex; gap: 5px">Note</div>
+                    <div class="pb-2" style="display: flex; gap: 5px" :class="{ 'disabled-text': !newSellerValidated }">Note</div>
                     <v-textarea
                       placeholder="Note"
                       density="compact"
@@ -815,6 +844,7 @@
                       v-model="note"
                       hide-details
                       rows="2"
+                      :disabled="!newSellerValidated"
                     ></v-textarea>
                   </v-col>
                 </v-row>
@@ -834,6 +864,7 @@
               <div
                 style="font-size: 18px; font-weight: bold"
                 class="secondary-txt-color mb-2 label-text-style"
+                :class="{ 'disabled-text': !newSellerValidated }"
               >
                 NIC / Passport Number / Business Registration Number
               </div>
@@ -880,6 +911,7 @@
                             : 'UPLOAD'
                         )
                     "
+                    :disabled="!newSellerValidated"
                   />
                   <v-img
                     class="main-v-card-border-color-class"
@@ -902,6 +934,7 @@
                       "
                     >
                       <v-icon size="30" @click="removeFront" :color="'white'"
+                      :disabled="!newSellerValidated"
                         >mdi-close</v-icon
                       >
                     </div>
@@ -917,9 +950,10 @@
                     variant="outlined"
                     :color="btnColor"
                     @click="$refs.nicFrontUpload.click()"
+                    :disabled="!newSellerValidated"
                   >
                     <div style="text-align: center">
-                      <v-icon> mdi-upload </v-icon>
+                      <v-icon :disabled="!newSellerValidated"> mdi-upload </v-icon>
                       {{
                         Object.keys(frontObj).length > 0
                           ? idType == "NIC"
@@ -954,6 +988,7 @@
                           Object.keys(backObj).length > 0 ? 'REPLACE' : 'UPLOAD'
                         )
                     "
+                    :disabled="!newSellerValidated"
                   />
                   <v-img
                     class="main-v-card-border-color-class"
@@ -975,7 +1010,7 @@
                         border-radius: 50%;
                       "
                     >
-                      <v-icon @click="removeBack" size="30" :color="'white'"
+                      <v-icon @click="removeBack" size="30" :color="'white'" :disabled="!newSellerValidated"
                         >mdi-close</v-icon
                       >
                     </div>
@@ -991,9 +1026,10 @@
                     :color="btnColor"
                     variant="outlined"
                     @click="$refs.nicBackUpload.click()"
+                    :disabled="!newSellerValidated"
                   >
                     <div style="text-align: center">
-                      <v-icon> mdi-upload </v-icon>
+                      <v-icon :disabled="!newSellerValidated"> mdi-upload </v-icon>
                       {{
                         Object.keys(backObj).length > 0
                           ? idType == "NIC"
@@ -1026,7 +1062,7 @@
                 "
                 class="secondary-txt-color mb-2"
               >
-                <div class="label-text-style">Related Documents</div>
+                <div class="label-text-style" :class="{ 'disabled-text': !newSellerValidated }">Related Documents</div>
                 <div>
                   <v-btn
                     @click="openDrawerNavigation"
@@ -1037,8 +1073,9 @@
                       display: flex;
                       background-color: white;
                     "
+                    :disabled="!newSellerValidated"
                   >
-                    <v-icon class="mr-3">mdi-upload</v-icon>
+                    <v-icon class="mr-3" :disabled="!newSellerValidated">mdi-upload</v-icon>
                     Upload
                   </v-btn>
                 </div>
@@ -1069,6 +1106,7 @@
                   class="custom-table"
                   @click:row="selectedRow"
                   hide-default-footer
+                  :class="{ 'disabled-text': !newSellerValidated }"
                 >
                   <!-- <template v-slot:[`item.docLink`]="props">
           <div v-for="(item, index) in props.item.docLink" :key="index">
@@ -1129,6 +1167,7 @@
                         :color="btnColor"
                         width="100px"
                         @click.stop="viewDocument(props.item)"
+                        :disabled="!newSellerValidated"
                         >View</v-btn
                       >
                       <!-- <v-btn
@@ -1179,6 +1218,7 @@
                               props.item.received == true))
                         "
                         @click.stop="deleteDocument(props.item)"
+                        :disabled="!newSellerValidated"
                         >Delete</v-btn
                       >
                     </div>
@@ -1197,6 +1237,7 @@
             :color="primaryColor"
             variant="outlined"
             style="font-weight: bold"
+            :disabled="!newSellerValidated"
             >{{
               $route.params.id != "x"
                 ? "Update " + getTitle("Seller")
@@ -1346,11 +1387,13 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
+        newSellerValidated: false,
     };
   },
   created() {
     if (this.$route.params.id != "x") {
       this.getSeller(this.$route.params.id);
+      this.newSellerValidated = true;
     }
     this.getCommon();
   },
@@ -2366,6 +2409,49 @@ export default {
         },
       ];
     },
+    validatePhoneNumberClicked() {
+      this.getSellersCount();
+    },
+    getSellersCount() {
+      const options = {
+        data: {
+          filterData: [
+            {
+              property: "primaryContactNumber",
+              value: this.primaryContact,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+              group: "search",
+            },
+          ],
+        },
+      };
+
+      Service.getSellersCount(
+        options,
+        (response) => {
+          if(response.data.count === 0) {
+            this.newSellerValidated = true;
+            this.Alert.success("New seller",true);
+          }
+          else {
+            this.Alert.error( "Phone number already registered for another seller!",
+            true
+          );
+          }
+          this.totalCount = response.data.count;
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+
   },
 };
 </script>
@@ -2388,4 +2474,9 @@ export default {
 .label-text-style {
   font-size: 15px;
 }
+.disabled-text {
+  color: rgba(0, 0, 0, 0.38); /* Vuetify's disabled text color */
+  pointer-events: none;
+}
+
 </style>
