@@ -2011,6 +2011,7 @@ export default {
   },
   created() {
     this.dataObj = this.unitRequestObj;
+    this.getSeller(this.dataObj.sellerId);
     this.categoryList = JSON.parse(JSON.stringify(SubCategoriesJson))[
       PropertyTypeEnums.LAND
     ];
