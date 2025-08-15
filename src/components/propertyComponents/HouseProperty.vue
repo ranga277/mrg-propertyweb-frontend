@@ -3189,7 +3189,7 @@
                                 style="display: flex; align-items: center"
                               >
                                 <v-col class="pa-0" cols="12" md="2">
-                                  <div>Security Deposit Duration</div>
+                                  <div>Security Deposit</div>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row
@@ -3212,7 +3212,7 @@
                                         setDefaultZero('securityDepositMonths')
                                       "
                                     >
-                                    </v-text-field>
+                                    </v-text-field> 
                                   </v-row>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="1">
@@ -3224,18 +3224,18 @@
                                       justify-content: flex-end;
                                     "
                                   >
-                                    <div>Months</div>
+                                  <div>Months</div>
                                   </v-row>
                                 </v-col>
-                              </v-row>
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
-                                <v-col class="pa-0" cols="12" md="2">
-                                  <div>Security Deposit</div>
-                                </v-col>
-                                <v-col class="pa-0" cols="12" md="3">
+                                <v-col class="pa-0 pl-4" cols="12" md="3">
+                                  <v-row
+                                    class="rowContainerWrapper"
+                                    style="
+                                      display: flex;
+                                      align-items: center;
+                                      justify-content: flex-end;
+                                    "
+                                  >
                                   <v-text-field
                                     v-model="
                                       requestObj.rentInformation
@@ -3261,6 +3261,8 @@
                                     "
                                   >
                                   </v-text-field>
+                                    
+                                  </v-row>
                                 </v-col>
                               </v-row>
                               <v-row
