@@ -28,6 +28,7 @@
         v-for="(item, index) in videos"
         :key="item.sortIndex"
       >
+      
         <video :src="item.url" controls class="video-preview"></video>
         <div class="video-details pa-2">
           <span>Video: {{ index + 1 }}</span>

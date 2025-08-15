@@ -209,10 +209,42 @@
 
              <v-col cols="3">
               <v-btn @click="openRecordings" style="height: 28px">
-                Recordings : {{ requirementObj.attachments?.length }}
+                Call Recordings : {{ requirementObj.attachments?.length }}
               </v-btn>
             </v-col>
-            <v-col cols="6">
+        
+           
+          </v-row>
+           <v-row class="rowContainerWrapper mt-n4">
+                 <v-col cols="3" class="pb-0">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Created At :</div>
+                <div class="info-text">
+                  {{
+                    requirementObj.createdAt
+                      ? getReadableDateTime(requirementObj.createdAt)
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+                       <v-col cols="3" class="pb-0">
+              <div style="display: flex; gap: 3%; align-items: center">
+                <div class="info-header">Updated At :</div>
+                <div class="info-text">
+                  {{
+                    requirementObj.updatedAt
+                      ? getReadableDateTime(requirementObj.updatedAt)
+                      : "---"
+                  }}
+                </div>
+              </div>
+            </v-col>
+
+
+          </v-row>
+          <v-row class="rowContainerWrapper">
+                <v-col cols="12">
               <div
                 style="
                   display: flex;
@@ -222,7 +254,7 @@
                 "
               >
                 <div class="info-header">Shared Property Link :</div>
-                <div class="info-text">
+                <div class="info-text ml-n8">
                   <a
                     :href="
                       domainUrl +
@@ -239,11 +271,12 @@
                         : "---"
                     }}
                   </a>
+                
                 </div>
               </div>
             </v-col>
-           
           </v-row>
+         
         </div>
       </div>
       <v-row
@@ -455,8 +488,8 @@
       </v-row>
     </v-col>
   </v-row>
-  <v-dialog v-model="showDialog" max-width="500px" persistent>
-    <v-card class="pa-4" style="border-radius: 5px" height="700px">
+  <v-dialog v-model="showDialog" max-width="500px" width="500px" persistent>
+    <v-card class="pa-4" style="border-radius: 5px" height="700px" width="800px">
       <v-col class="pa-0">
         <v-row
           class="rowContainerWrapper pb-2"
@@ -465,7 +498,8 @@
           <div class="text-h6 font-weight-bold">
             Recordings List<v-btn
               class="ml-2"
-              @click="$refs.audioInput.click()"
+             
+              @click="setAudioDataDialog"
             >
               Upload new
             </v-btn>
@@ -497,11 +531,31 @@
           >
             <v-col class="pa-0">
               <v-row class="rowContainerWrapper">
-                <div class="text-body-2 font-weight-medium mb-1">
-                  {{ audio.name || "Untitled Recording" }}
-                </div>
+<div class="text-body-2 font-weight-medium mb-1 d-flex align-center">
+  <v-btn 
+    icon 
+    x-small
+    @click="selectedAudio=index" 
+    class="mr-2 minimal-button"
+    :disabled="selectedAudio==index"
+  >
+    <v-icon>mdi-chevron-down</v-icon>
+  </v-btn>
+  <v-tooltip location="top" content-class="custom-tooltip">
+    <template #activator="{ props }">
+      <span v-bind="props">
+      {{ audio?.name && audio.name.length > 100 ? audio.name.slice(0, 100) + "..." : audio?.name || "Untitled Recording" }}
+      </span>
+    </template>
+    <v-card class="tooltip-card">
+      <v-card-text>
+        {{ audio?.name || "Untitled Recording" }}
+      </v-card-text>
+    </v-card>
+  </v-tooltip>
+</div>
               </v-row>
-              <v-row class="rowContainerWrapper" style="align-items: center">
+              <v-row class="rowContainerWrapper" style="align-items: center" v-if="selectedAudio==index">
                 <AudioPlay :audioSrc="getAudioUrl(audio)" style="flex: 1"></AudioPlay>
                 <!-- <audio :src="getAudioUrl(audio)" controls style="flex: 1" /> -->
                 <v-btn
@@ -521,6 +575,64 @@
       <!-- Title and Upload Button -->
     </v-card>
   </v-dialog>
+  <v-dialog v-model="audioDataDialog" max-width="500" persistent>
+      <v-card>
+        <v-card-title class="headline">Add Entry</v-card-title>
+        
+   <v-card-title>Schedule Event</v-card-title>
+       <v-card-text>
+        <!-- Date Picker -->
+         <div class="mb-4">
+          <label>Date: </label>
+        <input 
+          type="date"
+          v-model="date"
+          :max="today"
+          class="input-field mr-3"
+        />
+
+        <!-- Time Picker -->
+        <label>Time : </label>
+        <input
+          type="time"
+          v-model="time"
+          step="900"
+          class="input-field"
+        />
+
+         </div>
+        
+
+        <!-- Description -->
+              <v-textarea
+          v-model="description"
+          label="Description"
+          rows="2"
+          variant="outlined"
+        />
+          <v-row
+          class="rowContainerWrapper"
+          align="center"
+          justify="space-between"
+        >
+          <!-- Hidden audio file input -->
+          <input
+            ref="audioInput"
+            type="file"
+            accept="audio/*"
+            style="display: none"
+            @change="handleFileUpload($event, 'audio')"
+          />
+        </v-row>
+      </v-card-text>
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn text @click="audioDataDialog = false">Cancel</v-btn>
+          <v-btn color="primary" :disabled="!description || !date || !time"  @click="$refs.audioInput.click(), audioDataDialog = false ">Ok</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   <LoadingComponent :loadingText="'Please Wait...'" :loading="circularLoading" />
 </template>
 
@@ -586,6 +698,12 @@ export default {
       items: [],
       showDialog: false,
       circularLoading: false,
+      selectedAudio:-1,
+      audioDataDialog:false,
+      date: "",
+      time: "",
+      description: "",
+      today: new Date().toISOString().split("T")[0], // today's date in YYYY-MM-DD
     };
   },
   props: {
@@ -598,6 +716,14 @@ export default {
       // Combine protocol and host from window.location
       return `${window.location.protocol}//${window.location.host}`;
     },
+        formattedDate() {
+      return this.date ? new Date(this.date).toLocaleDateString() : ''
+    },
+    truncatedName() {
+      const name = this.audio?.name || "Untitled Recording";
+      return name.length > 60 ? name.slice(0, 60) + "..." : name;
+    }
+
   },
   watch: {
     selectedTab: function (val) {
@@ -622,6 +748,9 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.on("refresh-after-share-child-component", this.refresh);
+
+    this.setCurrentDateTime();
+  
   },
   beforeUnmount() {
     EventBus.off(
@@ -659,6 +788,11 @@ export default {
     },
     closeNavigationDrawer() {
       this.getBuyerRequirementShareList();
+    },
+    
+    
+  allowedMinutes(minute) {
+      return minute % 15 === 0; // only allow 0, 15, 30, 45
     },
     refresh(id) {
       console.log(id);
@@ -832,6 +966,7 @@ export default {
     handleFileUpload(e, mediaType, type = "UPLOAD") {
       const files = Array.from(e.target.files || e.dataTransfer.files); // Convert FileList to Array
 
+
       if (!files.length) return;
 
       files.forEach((file) => {
@@ -853,10 +988,10 @@ export default {
     uploadAttachment(image, mediaType) {
       this.circularLoading = true;
       let formData = new FormData();
-      formData.append("name", image.name.slice(0, 17) + "...");
+      formData.append("name", this.date+ " " +this.time+" " + this.description );
       formData.append(
         "description",
-        "Buyer Requirement: " + this.requirementObj.buyerRequirementId
+        this.description
       );
       if (image) {
         formData.append("file", image);
@@ -908,6 +1043,7 @@ export default {
             this.requirementObj.attachments.splice(index, 1);
             this.updateBuyerRequirement();
             this.circularLoading = false;
+            this.selectedAudio=-1;
           }
         },
         (error) => {
@@ -923,6 +1059,7 @@ export default {
     },
     closeDialog() {
       this.showDialog = false;
+      this.selectedAudio=-1;
     },
     updateBuyerRequirement() {
       this.circularLoading = true;
@@ -966,7 +1103,32 @@ export default {
       }
       return audioUrl;
     },
+    getReadableDateTime(time){
+      return CommonFunctions.getReadableDateTime(time);
+    },
+     setAudioDataDialog(){
+    this.audioDataDialog=true;
+    
+     this.setCurrentDateTime();
+    this.description="";
   },
+    setCurrentDateTime(){
+    const now = new Date();
+
+    // Set today's date in YYYY-MM-DD format
+    this.today = now.toISOString().split("T")[0];
+    this.date = this.today;
+
+    // Round up to the next 15-minute interval
+    now.setMinutes(Math.ceil(now.getMinutes() / 15) * 15);
+    now.setSeconds(0);
+
+    // Format time as HH:MM (24-hour)
+    this.time = now.toTimeString().slice(0, 5);
+  }
+  },
+ 
+
 };
 </script>
 
@@ -989,4 +1151,52 @@ export default {
   background-color: rgb(252, 200, 69);
   padding: 5px;
 }
+.input-field {
+  /* display: block; */
+  
+  /* margin: 8px 0 16px; */
+  padding: 5px;
+  border: 1px solid #ccc; /* light gray border */
+  border-radius: 4px;      /* rounded corners */
+  box-sizing: border-box;
+}
+.tooltip-card {
+  background-color: #faefce !important;
+  color: #e74b02 !important;
+  min-width: 200px;
+  box-shadow: none !important;
+  border: none !important;
+   max-width: 600px;
+  white-space: normal;
+}
+
+/* Nuclear option - targets Vuetify's internal classes */
+:deep(.v-overlay__content) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+:deep(.v-overlay__content::before) {
+  display: none !important;
+}
+.minimal-button {
+  min-width: 0 !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 4px 0 0 !important;
+}
+
+.minimal-button .v-btn__content {
+  padding: 0 !important;
+}
+
+.minimal-icon {
+  font-size: 16px !important;
+}
+
+
+
 </style>
