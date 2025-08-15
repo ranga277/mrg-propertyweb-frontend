@@ -295,8 +295,8 @@ rentOrSell<template>
                 <v-text-field :disabled="isAccordionOpen" variant="plain" density="compact" hide-details
                   v-model="searchStr" @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked"
                   :placeholder="tabValue == PropertyTypeEnums.APARTMENT
-                      ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Town '
-                      : 'ID | Seller Name | Seller Mobile | Description | Town '
+                    ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Town '
+                    : 'ID | Seller Name | Seller Mobile | Description | Town '
                     " append-inner-icon="mdi-magnify"></v-text-field>
               </div>
 
@@ -1860,13 +1860,13 @@ export default {
       //   //   groupingOperator: "AND",
       //   // },
       // ];
-       let baseFilters = [];
+    const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -1888,32 +1888,41 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
 
       const rentOrSellFilters = this.checkUserPermissions([
@@ -1969,7 +1978,7 @@ export default {
             operator: this.FilteringOperators.CONTAINS,
             groupingOperator: "OR",
             group: "search",
-          }, 
+          },
 
           ...searchFields.map((field) => ({
             property: field,
@@ -2099,13 +2108,13 @@ export default {
       //   // },
       // ];
 
-       let baseFilters = [];
+   const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -2127,32 +2136,41 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
 
       // Renter or Seller Filters
@@ -2341,13 +2359,13 @@ export default {
       //   //   groupingOperator: "AND",
       //   // },
       // ];
- let baseFilters = [];
+      const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -2369,32 +2387,41 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
 
       const rentOrSellFilters = isBDEOrFranchisee
@@ -2554,13 +2581,13 @@ export default {
       //   //   groupingOperator: "AND",
       //   // },
       // ];
- let baseFilters = [];
+   const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -2582,34 +2609,42 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
-
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
           {
@@ -2772,13 +2807,13 @@ export default {
       //   //   groupingOperator: "AND",
       //   // },
       // ];
-       let baseFilters = [];
+    const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -2800,34 +2835,42 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
-
       const rentOrSellFilters = isBDEOrFranchisee
         ? [
           {
@@ -2983,13 +3026,13 @@ export default {
       //   //   groupingOperator: "AND",
       //   // },
       // ];
-       let baseFilters = [];
+   const baseFilters = [];
 
       if (this.filteredStatus) {
-        if (this.filteredStatus == PropertyStatusEnums.ALL) {
+        if (this.filteredStatus === PropertyStatusEnums.ALL) {
           baseFilters.push({
             property: "p.status",
-            value: PropertyStatusEnums.ALL,
+            value: PropertyStatusEnums.INACTIVE,
             operator: this.FilteringOperators.STRING_NOT_EQUAL,
             groupingOperator: "AND",
           }
@@ -3011,32 +3054,41 @@ export default {
 
           );
 
-        } else {
+        }
+        else {
           baseFilters.push(
             {
               property: "p.status",
-              value: PropertyStatusEnums.INACTIVE,
-              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
               groupingOperator: "AND"
             }
           );
 
         }
         baseFilters.push(
-                   {
-          property: "p.commissionAgreementStatus",
-          value: this.filters.cAStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
-          groupingOperator: "AND",
-        },
-        {
-          property: "p.propertyInspectionStatus",
-          value: this.filters.inspectionStatus,
-          operator: this.FilteringOperators.STRING_EQUAL,
+          {
+            property: "p.commissionAgreementStatus",
+            value: this.filters.cAStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          },
+          {
+            property: "p.propertyInspectionStatus",
+            value: this.filters.inspectionStatus,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            groupingOperator: "AND",
+          }
+        );
+
+      } else {
+        baseFilters.push({
+          property: "p.status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: this.FilteringOperators.STRING_NOT_EQUAL,
           groupingOperator: "AND",
         }
-          );
-
+        )
       }
 
       const rentOrSellFilters = isBDEOrFranchisee
