@@ -93,12 +93,17 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     videosEmitted(items) {
+      console.log("items",items);
       this.videos = items;
+      //  this.refreshKey = Math.random();
+  
+      EventBus.emit("videos-items-after-sorting-emitted", items);
     },
     async saveSortingOrder() {
       if (this.videos.length > 0) {
         this.setProcessing(true);
         this.successComplete(this.videos);
+       
       } else {
         this.Alert.error("No videos found!", true);
       }
@@ -124,9 +129,11 @@ export default {
     successComplete(items) {
       if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT) {
         this.detailObj.attachedVideos = items;
+        
         this.updateApartment(this.detailObj);
       } else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE) {
         this.detailObj.attachedVideos = items;
+         this.refreshKey = Math.random();
         this.updateHouse(this.detailObj);
       } else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND) {
         this.detailObj.attachedVideos = items;
@@ -148,6 +155,7 @@ export default {
               this.detailObj.attachedVideos
             );
             this.setProcessing(false);
+             this.refreshKey = Math.random();
             this.closeNaviationdrawer();
           }
         },
@@ -178,6 +186,7 @@ export default {
               this.detailObj.attachedVideos
             );
             this.setProcessing(false);
+             this.refreshKey = Math.random();
             this.closeNaviationdrawer();
           }
         },
@@ -208,6 +217,7 @@ export default {
               this.detailObj.attachedVideos
             );
             this.setProcessing(false);
+             this.refreshKey = Math.random();
             this.closeNaviationdrawer();
           }
         },

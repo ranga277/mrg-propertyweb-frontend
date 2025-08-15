@@ -93,7 +93,9 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     imagesEmitted(items) {
+      console.log(items);
       this.images = items;
+      
       EventBus.emit("images-items-after-sorting-emitted", items);
     },
     async saveSortingOrder() {

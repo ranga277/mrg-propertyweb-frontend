@@ -488,8 +488,8 @@
       </v-row>
     </v-col>
   </v-row>
-  <v-dialog v-model="showDialog" max-width="500px" persistent>
-    <v-card class="pa-4" style="border-radius: 5px" height="700px">
+  <v-dialog v-model="showDialog" max-width="500px" width="500px" persistent>
+    <v-card class="pa-4" style="border-radius: 5px" height="700px" width="800px">
       <v-col class="pa-0">
         <v-row
           class="rowContainerWrapper pb-2"
@@ -499,7 +499,7 @@
             Recordings List<v-btn
               class="ml-2"
              
-              @click="audioDataDialog=true"
+              @click="setAudioDataDialog"
             >
               Upload new
             </v-btn>
@@ -544,7 +544,7 @@
   <v-tooltip location="top" content-class="custom-tooltip">
     <template #activator="{ props }">
       <span v-bind="props">
-      {{ audio?.name && audio.name.length > 60 ? audio.name.slice(0, 50) + "..." : audio?.name || "Untitled Recording" }}
+      {{ audio?.name && audio.name.length > 100 ? audio.name.slice(0, 100) + "..." : audio?.name || "Untitled Recording" }}
       </span>
     </template>
     <v-card class="tooltip-card">
@@ -587,7 +587,7 @@
         <input 
           type="date"
           v-model="date"
-          :min="today"
+          :max="today"
           class="input-field mr-3"
         />
 
@@ -629,7 +629,7 @@
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn text @click="audioDataDialog = false">Cancel</v-btn>
-          <v-btn color="primary" :disabled="!description || !date || !time"  @click="$refs.audioInput.click(), audioDataDialog = false">Ok</v-btn>
+          <v-btn color="primary" :disabled="!description || !date || !time"  @click="$refs.audioInput.click(), audioDataDialog = false ">Ok</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -748,18 +748,9 @@ export default {
       this.closeNavigationDrawer
     );
     EventBus.on("refresh-after-share-child-component", this.refresh);
-     const now = new Date();
 
-    // Set today's date in YYYY-MM-DD format
-    this.today = now.toISOString().split("T")[0];
-    this.date = this.today;
-
-    // Round up to the next 15-minute interval
-    now.setMinutes(Math.ceil(now.getMinutes() / 15) * 15);
-    now.setSeconds(0);
-
-    // Format time as HH:MM (24-hour)
-    this.time = now.toTimeString().slice(0, 5);
+    this.setCurrentDateTime();
+  
   },
   beforeUnmount() {
     EventBus.off(
@@ -1114,8 +1105,30 @@ export default {
     },
     getReadableDateTime(time){
       return CommonFunctions.getReadableDateTime(time);
-    }
+    },
+     setAudioDataDialog(){
+    this.audioDataDialog=true;
+    
+     this.setCurrentDateTime();
+    this.description="";
   },
+    setCurrentDateTime(){
+    const now = new Date();
+
+    // Set today's date in YYYY-MM-DD format
+    this.today = now.toISOString().split("T")[0];
+    this.date = this.today;
+
+    // Round up to the next 15-minute interval
+    now.setMinutes(Math.ceil(now.getMinutes() / 15) * 15);
+    now.setSeconds(0);
+
+    // Format time as HH:MM (24-hour)
+    this.time = now.toTimeString().slice(0, 5);
+  }
+  },
+ 
+
 };
 </script>
 
@@ -1153,6 +1166,8 @@ export default {
   min-width: 200px;
   box-shadow: none !important;
   border: none !important;
+   max-width: 600px;
+  white-space: normal;
 }
 
 /* Nuclear option - targets Vuetify's internal classes */
