@@ -2026,10 +2026,6 @@
                                 value: 'Unfurnished',
                               },
                               {
-                                name: 'Refurbishment required',
-                                value: 'Refurbishment required',
-                              },
-                              {
                                 name: 'Furnished',
                                 value: 'Furnished',
                               },
@@ -3193,41 +3189,6 @@
                                 style="display: flex; align-items: center"
                               >
                                 <v-col class="pa-0" cols="12" md="2">
-                                  <div>Security Deposit</div>
-                                </v-col>
-                                <v-col class="pa-0" cols="12" md="3">
-                                  <v-text-field
-                                    v-model="
-                                      requestObj.rentInformation
-                                        .securityDepositFormatted
-                                    "
-                                    density="compact"
-                                    placeholder="Enter Security Deposit Amount"
-                                    hide-details
-                                    variant="outlined"
-                                    @input="
-                                      onInput(
-                                        $event,
-                                        requestObj.rentOrSell,
-                                        'securityDeposit'
-                                      )
-                                    "
-                                    v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        requestObj.rentOrSell,
-                                        'securityDeposit'
-                                      )
-                                    "
-                                  >
-                                  </v-text-field>
-                                </v-col>
-                              </v-row>
-                              <v-row
-                                class="rowContainerWrapper"
-                                style="display: flex; align-items: center"
-                              >
-                                <v-col class="pa-0" cols="12" md="2">
                                   <div>Security Deposit Duration</div>
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="2">
@@ -3265,6 +3226,41 @@
                                   >
                                     <div>Months</div>
                                   </v-row>
+                                </v-col>
+                              </v-row>
+                              <v-row
+                                class="rowContainerWrapper"
+                                style="display: flex; align-items: center"
+                              >
+                                <v-col class="pa-0" cols="12" md="2">
+                                  <div>Security Deposit</div>
+                                </v-col>
+                                <v-col class="pa-0" cols="12" md="3">
+                                  <v-text-field
+                                    v-model="
+                                      requestObj.rentInformation
+                                        .securityDepositFormatted
+                                    "
+                                    density="compact"
+                                    placeholder="Enter Security Deposit Amount"
+                                    hide-details
+                                    variant="outlined"
+                                    @input="
+                                      onInput(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'securityDeposit'
+                                      )
+                                    "
+                                    v-on:keypress="
+                                      blockFirstZero(
+                                        $event,
+                                        requestObj.rentOrSell,
+                                        'securityDeposit'
+                                      )
+                                    "
+                                  >
+                                  </v-text-field>
                                 </v-col>
                               </v-row>
                               <v-row
@@ -5221,7 +5217,7 @@ export default {
         "South East",
         "South West",
       ],
-      conditionList: ["Brand New", "Refurbished", "Used"],
+      conditionList: ["Brand New", "Refurbished", "Refurbishment required", "Used"],
       viewsList: [
         "Sea View",
         "Mountain View",
