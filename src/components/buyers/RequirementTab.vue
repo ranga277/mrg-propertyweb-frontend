@@ -1105,11 +1105,11 @@ export default {
      setAudioDataDialog(){
     this.audioDataDialog=true;
     
-     this.setCurrentDateTime;
+     this.setCurrentDateTime();
     this.description="";
   },
     setCurrentDateTime(){
-       const now = new Date();
+    const now = new Date();
 
     // Set today's date in YYYY-MM-DD format
     this.today = now.toISOString().split("T")[0];
