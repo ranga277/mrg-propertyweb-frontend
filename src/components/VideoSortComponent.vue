@@ -13,6 +13,15 @@
       @end="onEnd"
     >
       <div class="video-container" v-for="item in videos" :key="item.sortIndex">
+          <v-btn
+          icon
+          size="small"
+          class="position-absolute top-0 right-0"
+          @click="deleteVideo(item)"
+          style="z-index: 1; width: 25px; height: 25px"
+        >
+          <v-icon>mdi-close</v-icon> </v-btn
+        >
         <video
           :src="item.documentUrlOriginal"
           alt="Uploaded video"
@@ -44,6 +53,7 @@ export default {
     videos: {
       handler: function (val) {
         this.$emit("videos-items-after-sorting-emitted", val);
+         console.log("video images", val);
       },
       deep: true,
     },
@@ -77,6 +87,10 @@ export default {
         });
       }
     },
+    deleteVideo(item){
+      this.videos = this.videos.filter( video => video.documentId !== item.documentId);
+
+    }
   },
   mounted() {
     EventBus.on("attachedVideos-emitted", this.attachedVideosEmitted);
