@@ -262,8 +262,10 @@ export default {
 
     createGoogleForm(fileName) {
       // this.enableCreate = true;
+      console.log(fileName);
 
       const { newTitle, copyFolderId } = this.setTitel();
+
 
 
 
@@ -276,7 +278,7 @@ export default {
       };
 
 
-      if (this.buyerPrimaryEmail) {
+      // if (this.buyerPrimaryEmail) {
         // EventBus.emit("showToast", {
         //   type: "loading",
         //   message: "Offer sheet is being created...",
@@ -298,7 +300,7 @@ export default {
             this.loading = false;
           }
         );
-      }
+      // }
     },
 
     setTitel() {
@@ -741,12 +743,15 @@ export default {
       );
         if(exists){
           fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
-          ExistingForm = (this.currentGoogleForms.find(form => form.name === fileName) || {}).id;
+     
+          ExistingForm = this.currentGoogleForms.legth >0 ? (this.currentGoogleForms.find(form => form.name === fileName) || null).id : null;
+          console.log("ExistingForm ",ExistingForm );
   
     
 
         }else{
           ExistingForm=this.selectedTemplate;
+          console.log(ExistingForm);
 
         }
       
@@ -773,7 +778,7 @@ export default {
       const { newTitle, copyFolderId } = this.setTitel();
       console.log(copyFolderId);
 
-      if (this.buyerPrimaryEmail) {
+      // if (this.buyerPrimaryEmail) {
         // EventBus.emit("showToast", {
         //   type: "loading",
         //   message: "Offer sheet is being shared...",
@@ -782,7 +787,7 @@ export default {
         this.getEmailTempalteDetail(newTitle);
 
         // this.enableCreate = false;
-      }
+      // }
     },
 
     createOfferSheet() {
