@@ -1908,8 +1908,14 @@ export default {
         return Service.signIn(
           () => {
             this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+              this.getCalendarsList(); // Then call getCalendarsList()
+             if( this.newEntryUserType == 'Buyer'){
             this.$refs.childRef.getOfferSheetTamplate();
-            this.getCalendarsList(); // Then call getCalendarsList()
+            }
+            
+            
+          
+           
           },
           (error) => console.error("Sign-in error:", error)
         );
@@ -2708,8 +2714,27 @@ this.loading = false;
     // },
 
     handleCreate(eventData) {
+      if( !this.calendarId && eventData.calendarList.length > 0){
+      
+        this.calendarList=eventData.calendarList;
+        const defaulCalendarName = globals.DEFAULT_CALENDAR;
+        this.calendarId = this.getCalendarIdBySummary(
+            defaulCalendarName
+            // "cal-prop-web"
+          );
+
+      }
+
+   
       if (this.calendarId) {
         this.createAppointment(eventData, "Seller-Sellf");
+      }else{
+        console.error("Calender ID could not be found.")
+        this.Alert.error(
+            "Something went wrong.",
+            true
+          );
+
       }
     },
     // handleSelectedCalandar(selectedCalendar){
