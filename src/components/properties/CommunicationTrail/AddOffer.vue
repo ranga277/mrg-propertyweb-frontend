@@ -44,7 +44,12 @@
                       @click="openOfferSheetTamplate(template.id)">View</v-btn>
                   </div>
                 </v-radio-group>
-
+                <v-row justify="center" no-gutters class="ma-2">
+                  <v-col cols="12" class="d-flex justify-center align-center">
+                    <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn"> Create Offer
+                      Sheet</v-btn>
+                  </v-col>
+                </v-row>
 
                 <v-radio-group v-model="selectedTemplate" color="red-darken-3"
                   style="border: 1px solid #000000; padding: 10px; border-radius: 8px; margin-bottom: 5px;">
@@ -104,8 +109,8 @@
 
             <v-row justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="manageGoogleForm" :disabled="!enableCreate || isShareOfferSheetOn">Share the Offer
-                  Sheet</v-btn>
+                <v-btn @click="manageGoogleForm" :disabled="!enableShare || isShareOfferSheetOn"> Share Offer Sheet
+                </v-btn>
               </v-col>
             </v-row>
           </v-card-text>
@@ -154,6 +159,7 @@ export default {
       emailBody: null,
       isShareOfferSheetOn: false,
       loading: false,
+      enableShare: false,
     };
   },
   components: {
@@ -168,11 +174,11 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
   mounted() {
-    if( sessionStorage.getItem("loggedIn") == "true"){
-       this.getOfferSheetTamplate();
+    if (sessionStorage.getItem("loggedIn") == "true") {
+      this.getOfferSheetTamplate();
 
     }
-   
+
     this.setDocument();
     this.getStaffList();
     if (this.buyer) {
@@ -202,12 +208,38 @@ export default {
     },
 
 
+
   },
   methods: {
     updateenableCreate() {
       console.log("CONTROLL", this.emailTo.length, this.selectedTemplate);
-      this.enableCreate =
-        this.emailTo.length > 0 && this.selectedTemplate !== null;
+
+      if (this.offerSheetTemplates && this.offerSheetTemplates.length > 0) {
+
+
+
+        const exists = this.offerSheetTemplates.some(
+          (template) => template.id === this.selectedTemplate
+        );
+        if (exists) {
+          this.enableShare = false;
+          this.enableCreate = this.selectedTemplate !== null;
+
+        } else {
+          this.enableCreate = false;
+          this.enableShare =
+            this.emailTo.length > 0 && this.selectedTemplate !== null;
+
+        }
+      } else {
+        // this.Alert.error("No offer sheet template found",
+        
+        //   true
+        // );
+        console.log("No offer sheet template found");
+
+      }
+
     },
     clearDoc() {
       this.dialog = false;
@@ -279,27 +311,32 @@ export default {
 
 
       // if (this.buyerPrimaryEmail) {
-        // EventBus.emit("showToast", {
-        //   type: "loading",
-        //   message: "Offer sheet is being created...",
-        //   toastId: "00001",
-        // });
+      // EventBus.emit("showToast", {
+      //   type: "loading",
+      //   message: "Offer sheet is being created...",
+      //   toastId: "00001",
+      // });
 
-        Service.createGoogleForm(
-          oprions,
+      Service.createGoogleForm(
+        oprions,
 
-          (res) => {
-            console.log("script excecuted>>>>>", res);
-            this.currentGoogleFormId = res.data;
-            this.getEmailTempalteDetail(oprions.newTitle);
+        (res) => {
+          console.log("script excecuted>>>>>", res);
+          this.currentGoogleFormId = res.data;
+          // this.getEmailTempalteDetail(oprions.newTitle);   
 
-            // this.dialog = false;
-          },
-          (error) => {
-            console.log(error);
-            this.loading = false;
-          }
-        );
+          // this.dialog = false;
+          this.searchGoogleForm();
+
+          this.selectedTemplate = null;
+          this.loading = false;
+          this.isShareOfferSheetOn = false;
+        },
+        (error) => {
+          console.log(error);
+          this.loading = false;
+        }
+      );
       // }
     },
 
@@ -673,11 +710,11 @@ export default {
             //   updateTo: "success",
             //   autoClose: 5000,
             // });
-              EventBus.emit("showToast", {
-            type: "success",
-            message:  "Offer sheet  " + response.data.labelIds[0] + "!",
-            toastId: "00001",
-          });
+            EventBus.emit("showToast", {
+              type: "success",
+              message: "Offer sheet  " + response.data.labelIds[0] + "!",
+              toastId: "00001",
+            });
 
             this.createOfferSheet();
           },
@@ -689,11 +726,11 @@ export default {
             //   updateTo: "error",
             //   autoClose: 5000,
             // });
-             EventBus.emit("showToast", {
-            type: "error",
-            message: error,
-            toastId: "00004",
-          });
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00004",
+            });
             console.log("Error creating event:", error);
           }
         );
@@ -707,7 +744,7 @@ export default {
       // }
     },
     searchGoogleForm() {
-       console.log("script excecuted>>>>>", this.propertyDetailObj)
+      console.log("script excecuted>>>>>", this.propertyDetailObj)
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
         : null;
@@ -724,7 +761,7 @@ export default {
 
         (res) => {
           console.log("script excecuted>>>>>", res)
-          this.currentGoogleForms = res? res : [];
+          this.currentGoogleForms = res ? res : [];
 
         },
         (error) => {
@@ -735,34 +772,44 @@ export default {
     manageGoogleForm() {
       this.loading = true;
       this.isShareOfferSheetOn = true;
-      let ExistingForm=null;
-       let fileName ="";
+      let ExistingForm = null;
+      let fileName = "";
       console.log("offerSheetTemplates", this.currentGoogleForms);
-         const exists = this.offerSheetTemplates.some(
+      const exists = this.offerSheetTemplates.some(
         (template) => template.id === this.selectedTemplate
       );
-        if(exists){
-          fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
-     
-          ExistingForm = this.currentGoogleForms.legth >0 ? (this.currentGoogleForms.find(form => form.name === fileName) || null).id : null;
-          console.log("ExistingForm ",ExistingForm );
-  
-    
+      if (exists) {
+        fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
 
-        }else{
-          ExistingForm=this.selectedTemplate;
-          console.log(ExistingForm);
+        ExistingForm = this.currentGoogleForms.length > 0 ? (this.currentGoogleForms.find(form => form.name === fileName) || {}).id : null;
+        // console.log("ExistingForm ", ExistingForm);
+        if(ExistingForm ){
+          this.loading=false;
+          this.isShareOfferSheetOn = false;
+          this.Alert.info(
+          "This offer sheet has already been created",
+          false
+        );
+        return
 
         }
-      
-    
-      
+
+
+
+      } else {
+        ExistingForm = this.selectedTemplate;
+        console.log(ExistingForm);
+
+      }
+
+
+
       if (!ExistingForm) {
         this.createGoogleForm(fileName);
 
 
       } else {
-      
+
         this.currentGoogleFormId = ExistingForm;
 
 
@@ -779,14 +826,14 @@ export default {
       console.log(copyFolderId);
 
       // if (this.buyerPrimaryEmail) {
-        // EventBus.emit("showToast", {
-        //   type: "loading",
-        //   message: "Offer sheet is being shared...",
-        //   toastId: "00001",
-        // });
-        this.getEmailTempalteDetail(newTitle);
+      // EventBus.emit("showToast", {
+      //   type: "loading",
+      //   message: "Offer sheet is being shared...",
+      //   toastId: "00001",
+      // });
+      this.getEmailTempalteDetail(newTitle);
 
-        // this.enableCreate = false;
+      // this.enableCreate = false;
       // }
     },
 
@@ -1071,7 +1118,7 @@ export default {
 
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
-      return CommonFunctions.getReadableDateTime(timestamp); 
+      return CommonFunctions.getReadableDateTime(timestamp);
     },
 
 

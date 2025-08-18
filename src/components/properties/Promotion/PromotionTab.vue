@@ -323,7 +323,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Duration in weeks </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate || this.item.promotionId == 1"
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.durationWeeks"
@@ -369,7 +369,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate || this.item.promotionId == 1"
+                              :disabled="!canUpdate"
                               size="40"
                               @click="viewAddDateTimeDialog = true"
                             >
@@ -503,7 +503,7 @@
                     variant="outlined"
                     density="compact"
                     hide-details
-                    :readonly="!canUpdate || this.item.promotionId == 1"
+                    :readonly="!canUpdate"
                     class="multi-line-dates mb-1"
                     prepend-icon=""
                     append-inner-icon="mdi-calendar"
@@ -612,7 +612,7 @@
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.boardNumber"
-                    :readonly="!canUpdate || this.item.promotionId == 1"
+                    :readonly="!canUpdate"
                     type="number"
                     density="compact"
                     @keypress="onKeyPress"
@@ -637,7 +637,7 @@
                         density="compact"
                         variant="outlined"
                         :items="['Days', 'Weeks']"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                       >
                       </v-autocomplete>
                     </v-col>
@@ -651,7 +651,7 @@
                       <v-text-field
                         hide-details
                         v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         variant="outlined"
                         type="number"
                         density="compact"
@@ -680,7 +680,7 @@
                       <v-autocomplete
                         hide-details
                         v-model="promotionObj.duration.type"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         density="compact"
                         variant="outlined"
                         :items="['Days', 'Weeks']"
@@ -697,7 +697,7 @@
                       <v-text-field
                         hide-details
                         v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         variant="outlined"
                         type="number"
                         density="compact"
@@ -743,7 +743,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate || this.item.promotionId == 1"
+                              :disabled="!canUpdate"
                               size="40"
                               @click="viewAddFrequencyDialog = true"
                             >
@@ -865,7 +865,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
-                      :readonly="!canUpdate || this.item.promotionId == 1"
+                      :readonly="!canUpdate"
                       v-model="promotionObj.frequency"
                       density="compact"
                       variant="outlined"
@@ -917,7 +917,7 @@
                           <th class="text-left text-center">
                             <v-icon
                               :color="primaryColor"
-                              :disabled="!canUpdate || this.item.promotionId == 1"
+                              :disabled="!canUpdate"
                               size="40"
                               @click="viewAddDemographicDialog = true"
                             >
@@ -1083,7 +1083,7 @@
                     <v-col>
                       <v-select
                         multiple
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         chips
                         v-model="selectedCarrier"
                         hide-details
@@ -1107,7 +1107,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :disabled="!canUpdate || this.item.promotionId == 1"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Carrier')"
                       >
@@ -1147,7 +1147,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       v-model="promotionObj.adSize"
-                      :readonly="!canUpdate || this.item.promotionId == 1"
+                      :readonly="!canUpdate"
                       hide-details
                       density="compact"
                       variant="outlined"
@@ -1157,7 +1157,7 @@
                     </v-autocomplete>
                     <v-icon
                       :color="primaryColor"
-                      :disabled="!canUpdate || this.item.promotionId == 1"
+                      :disabled="!canUpdate"
                       size="40"
                       @click="addNewItem('Ad Size')"
                       >mdi-plus</v-icon
@@ -1190,7 +1190,7 @@
                   <v-row class="rowContainerWrapper py-1">
                     <v-autocomplete
                       hide-details
-                      :readonly="!canUpdate || this.item.promotionId == 1"
+                      :readonly="!canUpdate"
                       v-model="promotionObj.destributionMethod"
                       density="compact"
                       variant="outlined"
@@ -1222,7 +1222,7 @@
                       <v-select
                         chips
                         v-model="selectedTargetAudience"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         hide-details
                         density="compact"
                         variant="outlined"
@@ -1243,7 +1243,7 @@
                     <v-col cols="auto">
                       <v-icon
                         :color="primaryColor"
-                        :disabled="!canUpdate || this.item.promotionId == 1"
+                        :disabled="!canUpdate"
                         size="40"
                         @click="addNewItem('Target Audience')"
                       >
@@ -1261,7 +1261,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate || this.item.promotionId == 1"
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model.number="promotionObj.quantity"
@@ -1331,7 +1331,7 @@
                   <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
                     <v-text-field
-                      :readonly="!canUpdate || this.item.promotionId == 1"
+                      :readonly="!canUpdate"
                       hide-details
                       variant="outlined"
                       v-model="promotionObj.adContent.heading"
@@ -1412,7 +1412,7 @@
                       </v-btn>
                       <v-btn
                         @click="ViewPropertyImages"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         class="main-btn-theme-class mb-1"
                         variant="outlined"
                         style="
@@ -1426,7 +1426,7 @@
                       </v-btn>
                       <v-btn
                         @click="selectFiles"
-                        :readonly="!canUpdate || this.item.promotionId == 1"
+                        :readonly="!canUpdate"
                         class="main-btn-theme-class mb-1"
                         variant="outlined"
                         style="
@@ -1483,7 +1483,7 @@
                   <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
                     <v-text-field
-                      :readonly="!canUpdate || this.item.promotionId == 1"
+                      :readonly="!canUpdate"
                       hide-details
                       variant="outlined"
                       v-model="promotionObj.adContent.link"
@@ -1529,7 +1529,7 @@
                       View
                     </v-btn>
                     <v-btn
-                      :disabled="!canUpdate  || this.item.promotionId == 1"
+                      :disabled="!canUpdate"
                       variant="outlined"
                       :color="btnColor"
                       width="200px"
@@ -1564,7 +1564,6 @@
                     </v-btn>
 
                     <input
-                    :disabled="this.item.promotionId == 1"
                       ref="fileInputAddFinalImage"
                       type="file"
                       style="display: none"
@@ -1606,7 +1605,7 @@
                 <v-col class="pa-0 pr-2" cols="4"> Comment </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field
-                    :readonly="!canUpdate || this.item.promotionId == 1"
+                    :readonly="!canUpdate"
                     hide-details
                     variant="outlined"
                     v-model="promotionObj.comment"
@@ -1622,6 +1621,7 @@
             <v-col
               cols="5"
               v-if="promotionObj.promotionType == 'Paper Advertisement'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
@@ -1877,6 +1877,7 @@
             <v-col
               cols="5"
               v-if="promotionObj.promotionType == 'Website Advertisement'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
@@ -2209,6 +2210,7 @@
               v-if="
                 promotionObj.promotionType == 'Website Advertisement Promotions'
               "
+              :class="{ 'disabled-text': item.promotionId == 1 }"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
@@ -2644,7 +2646,11 @@
                 </div>
               </v-col>
             </v-col>
-            <v-col cols="5" v-if="promotionObj.promotionType == 'Social Media'">
+            <v-col
+              cols="5"
+              v-if="promotionObj.promotionType == 'Social Media'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
+            >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
               </div>
@@ -3192,6 +3198,7 @@
             <v-col
               cols="5"
               v-if="promotionObj.promotionType == 'Onsite-Sign Board'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
             >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
@@ -3848,7 +3855,11 @@
                 </div>
               </v-col>
             </v-col>
-            <v-col cols="5" v-if="promotionObj.promotionType == 'Brochure'">
+            <v-col
+              cols="5"
+              v-if="promotionObj.promotionType == 'Brochure'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
+            >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
@@ -4395,7 +4406,11 @@
                 </div>
               </v-col>
             </v-col>
-            <v-col cols="5" v-if="promotionObj.promotionType == 'E-flyer'">
+            <v-col
+              cols="5"
+              v-if="promotionObj.promotionType == 'E-flyer'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
+            >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
@@ -4891,7 +4906,11 @@
                 </div>
               </v-col>
             </v-col>
-            <v-col cols="5" v-if="promotionObj.promotionType == 'Google Ads'">
+            <v-col
+              cols="5"
+              v-if="promotionObj.promotionType == 'Google Ads'"
+              :class="{ 'disabled-text': item.promotionId == 1 }"
+            >
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
@@ -5753,6 +5772,7 @@
                         alt="Uploaded image"
                         class="image-preview rounded-lg mr-1 mt-1"
                         lazy-src="@/assets/placeholder.png"
+                        @click.stop="viewDocument(item)"
                       />
                     </div>
                   </div>
@@ -5960,6 +5980,7 @@
                         aspect-ratio="1.5"
                         class="rounded-lg"
                         width="100%"
+                        @click.stop="viewDocument(document)"
                       >
                       </v-img>
                       <p>Final Image {{ index + 1 }}</p>
@@ -7373,7 +7394,7 @@ export default {
       console.log("socialMediaFrequency", this.frequencyList);
       // console.log("PROMO_OBJ_UPDATE", this.promotionObj);
       if (this.$refs.formPromotion.validate()) {
-        this.setProcessing(true);
+        this.loading = true;
         if (this.promotionObj.adContent) {
           this.promotionObj.adContent.attachments = this.attachments;
         }
@@ -7508,7 +7529,7 @@ export default {
             if (this.adLinkChanged == true) {
               this.updateProperty();
             }
-            this.setProcessing(false);
+            this.loading = false;
 
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
@@ -7548,7 +7569,7 @@ export default {
                 : "Something went wrong !",
               true
             );
-            this.setProcessing(false);
+            this.loading = false;
           }
         );
       }
@@ -7617,8 +7638,10 @@ export default {
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
-      this.setProcessing(true);
+      
+      //this.setProcessing(true);
       if (this.$refs.formPromotion.validate()) {
+        this.loading = true;
         //this.setProcessing(true);
         const options = {
           id: this.pid,
@@ -7629,14 +7652,17 @@ export default {
         Service.updateChecklist(
           options,
           (response) => {
-            this.tempChecklistValues.forEach((item) => {
+            if(!this.tempChecklistValues || this.tempChecklistValues.length === 0) {
+              this.update();
+            }
+            this.tempChecklistValues.forEach(async (item) => {
               if (
                 (item.key == "readyToPublish" || item.key == "readyToPost") &&
                 item.value == true
               ) {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
-                this.NotifyAgentDialog = true;
+                
                 const time = Math.floor(new Date().getTime() / 1000);
                 this.referenceNo =
                   this.propertyDetailObj.propertyId +
@@ -7647,21 +7673,33 @@ export default {
                   "-" +
                   this.getCurrentDateTime();
 
-                this.createCommunicationTrail(
+                await this.createCommunicationTrail(
                   this.referenceNo,
                   this.pid,
                   "Promotion Ready to Publish!",
                   time
                 );
+                
+                console.log("Checklist Item updated", response.data);
+                this.Alert.success("Checklist updated!", true);
+                this.update();
+                this.tempChecklistValues = [];
+                //this.setProcessing(false);
+            
+                this.NotifyAgentDialog = true;
               } else {
+                
+                console.log("Checklist Item updated", response.data);
+                this.Alert.success("Checklist updated!", true);
+                this.update();
+                this.tempChecklistValues = [];
+                this.loading = false;
+            //this.setProcessing(false);
                 return;
               }
             });
-            console.log("Checklist Item updated", response.data);
-            this.Alert.success("Checklist updated!", true);
-            this.update();
-            this.tempChecklistValues = [];
-            this.setProcessing(false);
+            
+            
 
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
@@ -9855,8 +9893,8 @@ export default {
             this.primaryTo = [];
             this.ccTo = [];
             this.IccTo = null;
-            this.NotifyAgentDialog = false;
             this.agentEmail = "";
+            this.loading = false;
           },
           (error) => {
             EventBus.emit("showToast", {
@@ -9991,11 +10029,12 @@ export default {
           !this.promotionObj.adContent.attachments ||
           this.promotionObj.adContent.attachments.length === 0
         ) {
-          this.Alert.error("No ad content or attachments found.", true);
+          this.Alert.error("No images or attachments found.", true);
           return;
         } else {
           documentsArrray = this.promotionObj.adContent.attachments;
           prefix = "Image";
+          this.loading = true;
           console.log("AdContent documentsArrray", documentsArrray);
         }
       } else if (type == "finalImages") {
@@ -10008,6 +10047,7 @@ export default {
         } else {
           documentsArrray = this.promotionObj.finalAdImages;
           prefix = "Final Image";
+          this.loading = true;
           console.log("Final image documentsArrray", documentsArrray);
         }
       }
@@ -10031,8 +10071,10 @@ export default {
           link.click();
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
+          this.loading = false;
         } catch (error) {
           console.error(`Error downloading ${attachment.name}:`, error);
+          this.loading = false;
         }
         // const link = document.createElement("a");
         // link.href = attachment.documentUrlOriginal;
@@ -10044,6 +10086,8 @@ export default {
       });
     },
     async saveChangesEmail() {
+      this.NotifyAgentDialog = false;
+      this.loading = true;
       console.log("Inside save changes");
 
       const time = Math.floor(new Date().getTime() / 1000);
@@ -10055,7 +10099,7 @@ export default {
       await this.sendEmail();
     },
     async createCommunicationTrail(type, pid, alert, time) {
-      this.setProcessing(true);
+      //this.setProcessing(true);
       const options = {
         data: {
           propertyId: pid,
@@ -10632,5 +10676,9 @@ export default {
 }
 th {
   background-color: #ede0d4; /* light beige background */
+}
+.disabled-text {
+  color: rgba(0, 0, 0, 0.38); /* Vuetify's disabled text color */
+  pointer-events: none;
 }
 </style>
