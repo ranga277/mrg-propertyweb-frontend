@@ -742,7 +742,7 @@ export default {
         if(exists){
           fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
      
-          ExistingForm = this.currentGoogleForms.legth >0 ? (this.currentGoogleForms.find(form => form.name === fileName) || null).id : null;
+          ExistingForm = this.currentGoogleForms.length >0 ? (this.currentGoogleForms.find(form => form.name === fileName) || {}).id : null;
           console.log("ExistingForm ",ExistingForm );
   
     
