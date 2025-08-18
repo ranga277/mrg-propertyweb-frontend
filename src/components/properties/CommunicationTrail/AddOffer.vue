@@ -232,9 +232,11 @@ export default {
 
         }
       } else {
-        this.Alert.error("No offer sheet template found",
-          true
-        );
+        // this.Alert.error("No offer sheet template found",
+        
+        //   true
+        // );
+        console.log("No offer sheet template found");
 
       }
 
@@ -778,7 +780,17 @@ export default {
         fileName = this.propertyDetailObj.propertyId + " : " + this.getSelectedTemplate()?.name;
 
         ExistingForm = this.currentGoogleForms.length > 0 ? (this.currentGoogleForms.find(form => form.name === fileName) || {}).id : null;
-        console.log("ExistingForm ", ExistingForm);
+        // console.log("ExistingForm ", ExistingForm);
+        if(ExistingForm ){
+          this.loading=false;
+          this.isShareOfferSheetOn = false;
+          this.Alert.info(
+          "This offer sheet has already been created",
+          false
+        );
+        return
+
+        }
 
 
 
