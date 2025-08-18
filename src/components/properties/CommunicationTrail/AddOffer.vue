@@ -214,7 +214,7 @@ export default {
     updateenableCreate() {
       console.log("CONTROLL", this.emailTo.length, this.selectedTemplate);
 
-      if (this.offerSheetTemplates.length > 0) {
+      if (this.offerSheetTemplates && this.offerSheetTemplates.length > 0) {
 
 
 
@@ -232,7 +232,7 @@ export default {
 
         }
       } else {
-        this.Alert.error("There is no offer sheet template in the given folder.",
+        this.Alert.error("No offer sheet template found",
           true
         );
 

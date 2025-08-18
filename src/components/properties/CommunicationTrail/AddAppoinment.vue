@@ -18,13 +18,10 @@
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
 
-            <v-icon
-              @click="
-                isActive.value = false;
-                resetForm();
-              "
-              >mdi-close</v-icon
-            >
+            <v-icon @click="
+              isActive.value = false;
+            resetForm();
+            ">mdi-close</v-icon>
           </v-card-title>
 
           <v-card-text class="ma-2">
@@ -38,75 +35,51 @@
               <label class="mb-1 mt-3"><strong> Title</strong> </label>
               <br />
 
-              <input
-                type="text"
-                placeholder="Appointment Title"
-                v-model="eventData.title"
-                style="
+              <input type="text" placeholder="Appointment Title" v-model="eventData.title" style="
                   width: 500px;
                   margin-left: 10px;
                   border: none;
                   outline: none;
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                "
-                class="rounded-lg pa-2"
-              />
+                " class="rounded-lg pa-2" />
             </v-row>
             <!-- Date and Time Inputs -->
             <v-row class="align-center justify-left">
               <v-col cols="3">
                 <label class="mr-2"><strong>Start Date</strong></label>
-                <input
-                  type="date"
-                  id="date"
-                  name="date"
-                  v-model="eventData.startDate"
-                  class="mr-3 rounded-lg pa-2"
+                <input type="date" id="date" name="date" v-model="eventData.startDate" class="mr-3 rounded-lg pa-2"
                   style="
                     width: 180px;
                     height: 40px;
                     border: none;
                     outline: none;
                     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                  "
-                />
+                  " />
               </v-col>
               <v-col cols="3">
                 <div class="ml-8">
                   <label class="mr-2"><strong>Time</strong></label>
-                  <input
-                    type="time"
-                    id="time"
-                    name="time"
-                    v-model="eventData.startTime"
-                    class="mr-3 rounded-lg pa-2"
+                  <input type="time" id="time" name="time" v-model="eventData.startTime" class="mr-3 rounded-lg pa-2"
                     style="
                       width: 130px;
                       height: 40px;
                       border: none;
                       outline: none;
                       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                    "
-                  />
+                    " />
                 </div>
               </v-col>
               <v-col cols="3">
                 <div class="ml-8">
                   <label class="mr-2"><strong>End Time</strong></label>
-                  <input
-                    type="time"
-                    id="time"
-                    name="time"
-                    v-model="eventData.endTime"
-                    class="mr-3 rounded-lg pa-2"
+                  <input type="time" id="time" name="time" v-model="eventData.endTime" class="mr-3 rounded-lg pa-2"
                     style="
                       width: 130px;
                       height: 40px;
                       border: none;
                       outline: none;
                       box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                    "
-                  />
+                    " />
                 </div>
               </v-col>
             </v-row>
@@ -142,37 +115,27 @@
               </v-col>
             </v-row> -->
 
- <v-row class="d-flex">
+            <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
                 <v-chip color="#32C818" text-color="amber darken-2">Seller/Landlord</v-chip>
               </v-col>
               <v-col cols="3">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
-              <v-col cols="4" >
-                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd" class="mt-n5"></v-checkbox>
+              <v-col cols="4">
+                <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd"
+                  class="mt-n5"></v-checkbox>
               </v-col>
             </v-row>
 
             <v-row class="d-flex" v-if="newEntryUserType == 'Seller'">
               <v-col cols="2" class="d-flex">
-                <v-chip color="#C8A218" text-color="amber darken-2"
-                  >Field Officer</v-chip
-                >
+                <v-chip color="#C8A218" text-color="amber darken-2">Field Officer</v-chip>
               </v-col>
               <v-col cols="8">
-                <v-select
-                  v-model="eventData.fieldOfficer"
-                  :items="officerList"
-                  density="compact"
-                  variant="solo"
-                  dense
-                  hide-details
-                  item-value="staffId"
-                  item-title="displayText"
-                  return-object
-                  @update:model-value="changeFieldOfficer"
-                ></v-select>
+                <v-select v-model="eventData.fieldOfficer" :items="officerList" density="compact" variant="solo" dense
+                  hide-details item-value="staffId" item-title="displayText" return-object
+                  @update:model-value="changeFieldOfficer"></v-select>
               </v-col>
             </v-row>
 
@@ -190,31 +153,16 @@
                    
                   " /> -->
 
-                <v-text-field
-                  v-model="inputEmail"
-                  label="Enter a Email"
-                  clearable
-                  :rules="emailRules"
-                ></v-text-field>
-                <v-btn
-                  color="primary"
-                  @click="addInvitee"
-                  class="ma-2"
-                  :disabled="!isEmailValid"
-                  >Add</v-btn
-                >
+                <v-text-field v-model="inputEmail" label="Enter a Email" clearable :rules="emailRules"></v-text-field>
+                <v-btn color="primary" @click="addInvitee" class="ma-2" :disabled="!isEmailValid">Add</v-btn>
               </v-col>
             </v-row>
 
             <v-row class="d-flex mt-1" no-gutters>
               <v-col cols="12" class="d-flex align-center">
                 <v-chip-group>
-                  <v-chip
-                    v-for="(invitee, index) in userAddinginviteesList"
-                    :key="invitee.email"
-                    closable
-                    @click:close="removeInvitee(index)"
-                  >
+                  <v-chip v-for="(invitee, index) in userAddinginviteesList" :key="invitee.email" closable
+                    @click:close="removeInvitee(index)">
                     {{ invitee.email }}
                   </v-chip>
                 </v-chip-group>
@@ -224,49 +172,26 @@
             <!-- Location Selection -->
             <v-row class="d-flex ma-1">
               <div class="mr-3 d-flex align-center">
-                <label class="mr-r"
-                  ><strong
-                    ><span class="mr-1">Location</span>
+                <label class="mr-r"><strong><span class="mr-1">Location</span>
                     <!-- <span style="color: red">*</span> -->
-                  </strong></label
-                >
+                  </strong></label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="propertyLocation"
-                  name="location"
-                  value="propertyLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
-                <label for="propertyLocation" class="ma-1"
-                  >Property Location</label
-                >
+                <input type="radio" id="propertyLocation" name="location" value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
+                <label for="propertyLocation" class="ma-1">Property Location</label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="bimsaraHO"
-                  name="location"
-                  value="bimsaraHO"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
+                <input type="radio" id="bimsaraHO" name="location" value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
                 <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
               </div>
 
               <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="setLocation"
-                  name="location"
-                  value="setLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedLocation"
-                />
+                <input type="radio" id="setLocation" name="location" value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px" v-model="selectedLocation" />
                 <label for="setLocation" class="ma-1">Set The Location</label>
               </div>
             </v-row>
@@ -279,35 +204,18 @@
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                 " class="rounded-lg pa-2" /> -->
 
-              <v-textarea
-                class="custom-error-field"
-                hide-details
-                v-model="locationPinValue"
-                placeholder="Location Details"
-                density="compact"
-                variant="solo"
-                bg-color="white"
-                readonly
-                :rules="requiredRule"
-                required
-                rows="2"
-              ></v-textarea>
+              <v-textarea class="custom-error-field" hide-details v-model="locationPinValue"
+                placeholder="Location Details" density="compact" variant="solo" bg-color="white" readonly
+                :rules="requiredRule" required rows="2"></v-textarea>
 
-              <v-icon
-                size="40"
-                style="cursor: pointer"
-                @click="onClickLocationPin"
-                >mdi-map-marker-outline</v-icon
-              >
+              <v-icon size="40" style="cursor: pointer" @click="onClickLocationPin">mdi-map-marker-outline</v-icon>
             </v-row>
 
             <v-row class="ma-1">
               <label class="mb-1 mt-3"><strong> General Note</strong> </label>
               <br />
 
-              <textarea
-                v-model="eventData.description"
-                style="
+              <textarea v-model="eventData.description" style="
                   width: 750px;
                   outline: none;
                   border: 1px solid gainsboro;
@@ -315,21 +223,15 @@
                   font-size: 14px;
                   display: flex;
                   padding: 10px;
-                "
-                class="rounded-lg pa-2"
-              ></textarea>
+                " class="rounded-lg pa-2"></textarea>
             </v-row>
             <v-row class="ma-2">
               <v-expansion-panels>
                 <v-expansion-panel title="Shared Calendar List">
                   <v-expansion-panel-text>
                     <v-radio-group v-model="eventData.selectedCalendar">
-                      <v-radio
-                        v-for="(calendar, index) in calendarList"
-                        :key="index"
-                        :label="calendar.summary"
-                        :value="calendar.id"
-                      ></v-radio>
+                      <v-radio v-for="(calendar, index) in calendarList" :key="index" :label="calendar.summary"
+                        :value="calendar.id"></v-radio>
                     </v-radio-group>
                   </v-expansion-panel-text>
                 </v-expansion-panel>
@@ -340,44 +242,26 @@
           <!-- Card Actions -->
           <v-card-actions class="ma-3">
             <v-spacer></v-spacer>
-            <v-btn
-              @click="
-                isActive.value = false;
-                resetForm();
-              "
-              style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-              >Cancel</v-btn
-            >
+            <v-btn @click="
+              isActive.value = false;
+            resetForm();
+            " style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)">Cancel</v-btn>
 
-            <v-btn
-              @click="handleClick"
-              style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)"
-              :disabled="
-                eventData.startDate === '' ||
-                eventData.startTime === '' ||
-                eventData.selectedCalendar === ''
-              "
-              >Create Appointment</v-btn
-            >
+            <v-btn @click="handleClick" style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)" :disabled="eventData.startDate === '' ||
+              eventData.startTime === '' ||
+              eventData.selectedCalendar === ''
+              ">Create Appointment</v-btn>
           </v-card-actions>
         </v-card>
       </template>
     </v-dialog>
 
-    <SetAcceptableLocation
-      :title="'Set Acceptable Location'"
-      :locationSelectTopic="'Select Location'"
-      :isRadiusInputAvailable="false"
-      :showLoactionsDialog="showLoactionsDialog"
-      :locationPinsLimit="1"
-      :selectedLocationObj="selectedLocationObj"
-      @close-dialog-set-location="closeAddLocationsDialog"
-      @set-locations-emitted="setLocationsTriggered"
-    />
+    <SetAcceptableLocation :title="'Set Acceptable Location'" :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false" :showLoactionsDialog="showLoactionsDialog" :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj" @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered" />
   </div>
-  <LoadingComponent
-        :loadingText="'Please Wait...'"
-        :loading="loadingVideo" />
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loadingVideo" />
 
 </template>
 
@@ -422,27 +306,29 @@ export default {
           localAuthorityArea: "",
         },
         inviteesList: [],
+        calendarList:[],
+
       },
       localDialogVisible: false,
       showLoactionsDialog: false,
       selectedLocationObj: {},
 
-        
-      isSellereSelectd: false,
-      seller:null,
 
-userAddinginviteesList:[],
+      isSellereSelectd: false,
+      seller: null,
+
+      userAddinginviteesList: [],
 
       locationPinValue: "",
       inputEmail: "",
       officerList: [],
       previousFieldOfficerEmail: [],
-      calendarList:[],
+      calendarList: [],
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
   },
   computed: {
-      backgroundColor() {
+    backgroundColor() {
       return this.loggedIn ? "green" : "grey";
     },
     computedLocation() {
@@ -517,8 +403,8 @@ userAddinginviteesList:[],
         this.eventData.requestObj.locationLongitude = 79.89480650658733;
       }
     },
-        isSellereSelectd(newValue, oldValue) {
-      if (newValue != oldValue ) {
+    isSellereSelectd(newValue, oldValue) {
+      if (newValue != oldValue) {
         if (newValue) {
           if (this.seller.emails.length > 0) {
             if (
@@ -529,7 +415,7 @@ userAddinginviteesList:[],
               this.seller.emails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-              
+
 
 
                   if (!this.eventData.inviteesList.some((e) => e.email === email.name)) {
@@ -539,18 +425,18 @@ userAddinginviteesList:[],
 
                 });
             } else {
-               this.Alert.error("Seller primary email is empty", true);
-                 this.isSellereSelectd = false;
+              this.Alert.error("Seller primary email is empty", true);
+              this.isSellereSelectd = false;
               return;
             }
           } else {
-          this.Alert.error("Seller has no emails added", true);
+            this.Alert.error("Seller has no emails added", true);
             this.isSellereSelectd = false;
             return;
           }
 
         } else {
-          
+
           if (this.seller.emails.length > 0) {
             if (
               this.seller.emails.filter((email) => email.type === "Primary")
@@ -560,7 +446,7 @@ userAddinginviteesList:[],
               this.seller.emails
                 .filter((email) => email.type === "Primary")
                 .forEach((email) => {
-                
+
 
 
                   this.eventData.inviteesList = this.eventData.inviteesList.filter(
@@ -576,7 +462,7 @@ userAddinginviteesList:[],
 
         }
 
-       
+
 
       }
 
@@ -591,12 +477,16 @@ userAddinginviteesList:[],
     SetAcceptableLocation,
     LoadingComponent,
   },
-    created() {
+  created() {
     this.getSeller();
   },
 
   methods: {
-        getSeller() {
+     getOfferSheetTamplate() {
+      console.log("Add Appointment component")
+
+    },
+    getSeller() {
       const options = {
         id: this.propertyDetailObj.sellerId,
       };
@@ -611,11 +501,11 @@ userAddinginviteesList:[],
         }
       );
     },
- addInvitee() {
+    addInvitee() {
       // this.eventData.inviteesList = this.eventData.inviteesList || [];
       if (this.inputEmail.trim() !== "") {
         // this.eventData.inviteesList.push({ email: this.inputEmail });
-         this.userAddinginviteesList.push({ email: this.inputEmail });
+        this.userAddinginviteesList.push({ email: this.inputEmail });
         this.inputEmail = ""; // Clear the input field after adding
       }
     },
@@ -626,39 +516,39 @@ userAddinginviteesList:[],
     //   );
     // },
 
-      removeInvitee(index) {
+    removeInvitee(index) {
       // this.eventData.inviteesList.splice(index, 1); // Remove item by index
       this.userAddinginviteesList.splice(index, 1);
     },
     checkLogin() {
-      this. initializeGapi();
-  
-},
- initializeGapi() {
+      this.initializeGapi();
+
+    },
+    initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
       if (sessionStorage.getItem("loggedIn") == "true") {
-          
-  
-         this.$emit("logged-in",'true');
+
+
+        this.$emit("logged-in", 'true');
         console.log("User is already signed in");
         return this.getCalendarsList();
       }
 
       // If GAPI is already initialized, attempt to sign in
       if (Service.initialized) {
-        this.localDialogVisible = false 
-       
-                EventBus.emit("alert", {
-      type: "warning",
-      message: "You are not logged into your Gmail account.",
-      toastId: "00003",
-    })
+        this.localDialogVisible = false
+
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        })
         return Service.signIn(
           () => {
-      
-    
-            this.$emit("logged-in",'true');// Call your method AFTER successful sign-in
+
+
+            this.$emit("logged-in", 'true');// Call your method AFTER successful sign-in
             this.getCalendarsList(); // Then call getCalendarsList()
           },
           (error) => console.error("Sign-in error:", error)
@@ -688,7 +578,7 @@ userAddinginviteesList:[],
       //   (error) => console.error("Error initializing GAPI:", error)
       // );
     },
-    
+
     getCalendarsList() {
       const options = {};
       Service.getCalendarList(
@@ -699,6 +589,8 @@ userAddinginviteesList:[],
           this.calendarList = response.data.items.filter(
             (cal) => cal.summary !== "Holidays in Sri Lanka"
           );
+           this.eventData.calendarList=this.calendarList;
+          
 
         },
         (error) => {
@@ -720,10 +612,10 @@ userAddinginviteesList:[],
       this.localDialogVisible = false;
       this.selectedLocation = {};
       this.locationPinValue = null;
-      this.isSellereSelectd=false;
-      this.userAddinginviteesList=[],
-      this.previousFieldOfficerEmail=[],
-      (this.inviteesList = []),
+      this.isSellereSelectd = false;
+      this.userAddinginviteesList = [],
+        this.previousFieldOfficerEmail = [],
+        (this.inviteesList = []),
         (this.inputEmail = null),
         (this.eventData = {
           startDate: "",
@@ -733,7 +625,7 @@ userAddinginviteesList:[],
           description: "",
           selectedCalendar: "",
           fieldOfficer: null,
-          inviteesList:[],
+          inviteesList: [],
           requestObj: {
             locationLatitude: null,
             locationLongitude: null,
@@ -752,15 +644,17 @@ userAddinginviteesList:[],
       console.log("Form cleared!");
     },
     handleClick() {
-     
+
       // console.log(this.selectedCalendar);
+      console.log("handleClick")
       this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];
-      if(this.previousFieldOfficerEmail){
+      if (this.previousFieldOfficerEmail) {
 
         this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.previousFieldOfficerEmail];
 
       }
-      
+      console.log(this.eventData.inviteesList);
+
       this.$emit("appointment-create-clicked", this.eventData);
 
       // this.$emit("selected-calandar", this.selectedCalendar);
@@ -837,26 +731,26 @@ userAddinginviteesList:[],
       );
     },
     changeFieldOfficer(newOfficer) {
-     
+
       console.log("NEWOFFICER", newOfficer);
-     
-      if (!newOfficer || !newOfficer.staffEmails){
+
+      if (!newOfficer || !newOfficer.staffEmails) {
         this.Alert.error("Feield Officer primary email is empty", true);
-        this.eventData.fieldOfficer=null;
+        this.eventData.fieldOfficer = null;
         return;
-      } 
+      }
 
       // const primaryEmail = newOfficer.staffEmails.find(
       //   (e) => e.type === "Primary"
       // )?.name;
       const primaryEmail = newOfficer.staffEmails.filter((e) => e.type === "Primary");
       console.log(primaryEmail);
-      if (!primaryEmail){
+      if (!primaryEmail) {
         this.Alert.error("Feield Officer primary email is empty", true);
-         this.eventData.fieldOfficer=null;
+        this.eventData.fieldOfficer = null;
         return;
 
-      } 
+      }
 
       // Remove previously added field officer (based on matching email)
       // if (
@@ -878,17 +772,15 @@ userAddinginviteesList:[],
       // this.previousFieldOfficerEmail = primaryEmail;
 
       primaryEmail.forEach((emailObj) => {
-  this.previousFieldOfficerEmail.push({
-    email: emailObj.name, // assuming "name" is the email address
-    role: "Field Officer"
-  });
-});
-console.log(this.previousFieldOfficerEmail);
+        this.previousFieldOfficerEmail.push({
+          email: emailObj.name, // assuming "name" is the email address
+          role: "Field Officer"
+        });
+      });
+      console.log(this.previousFieldOfficerEmail);
     },
-     getOfferSheetTamplate(){
-    console.log("Add Appointment component")
 
-    }
+   
   },
 };
 </script>
