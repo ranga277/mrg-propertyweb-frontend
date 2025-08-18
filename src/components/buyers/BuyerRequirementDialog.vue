@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="dialog" max-width="1870" height="100vh" persistent>
+  <v-dialog v-model="dialog" max-width="100vw" height="100vh" persistent>
     <v-card
       class="pa-2"
       style="display: flex; flex-direction: column; flex: 1 0 auto"
@@ -14,15 +14,124 @@
           font-weight: bold;
         "
       >
-        <div style="font-size: 18px" class="main-txt-color-class">
-          {{
-            buyerRequirementObjWithLimitedProperties.name
-              ? buyerRequirementObjWithLimitedProperties.name +
-                " - Property List"
-              : "RQ " + (requirementList.length + 1) + " - Property List"
-          }}
-        </div>
-        <v-icon @click="closePopup"> mdi-close </v-icon>
+        <v-col
+          cols="4"
+          class="rowContainerWrapper pa-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
+          <div style="font-size: 18px" class="main-txt-color-class">
+            {{
+              buyerRequirementObjWithLimitedProperties.name
+                ? buyerRequirementObjWithLimitedProperties.name +
+                  " - Property List"
+                : "RQ " + (requirementList.length + 1) + " - Property List"
+            }}
+          </div>
+        </v-col>
+        <v-col
+          cols="8"
+          class="rowContainerWrapper pa-0"
+          style="display: flex; flex-direction: column; flex: 1 0 auto"
+        >
+          <v-row
+            class="rowContainerWrapper pa-0"
+            style="display: flex; flex: 1 0 auto; align-items: center"
+          >
+            <v-col
+              cols="11"
+              class="rowContainerWrapper pa-0"
+              style="display: flex; flex-direction: column; flex: 1 0 auto"
+            >
+              <v-row
+                class="rowContainerWrapper pa-0"
+                style="
+                  display: flex;
+                  flex: 1 0 auto;
+                  align-items: center;
+                  gap: 5px;
+                "
+              >
+                <v-select
+                  :items="statuses"
+                  width="130"
+                  variant="outlined"
+                  density="compact"
+                  hide-details
+                  label="Status"
+                  v-model="filteredStatus"
+                  @update:modelValue="filterStatusValueChanged"
+                ></v-select>
+                <v-row class="rowContainerWrapper d-flex align-center">
+                  Order By :
+                  <v-checkbox
+                    :color="primaryBtnColor"
+                    label="Price"
+                    v-model="orderBy"
+                    multiple
+                    :value="
+                      requestObj.transactionType === 'RENT'
+                        ? 'p.rentInformation.rentFee desc'
+                        : 'p.sellInformation.price desc'
+                    "
+                    density="compact"
+                    hide-details
+                  ></v-checkbox>
+                  <v-checkbox
+                    :color="primaryBtnColor"
+                    v-if="requestObj.propertyClass !== 'APARTMENT'"
+                    label="Land Extent"
+                    v-model="orderBy"
+                    multiple
+                    :value="
+                      requestObj.propertyClass === 'HOUSE'
+                        ? 'h.landAreaPerch desc'
+                        : 'l.landAreaPerch desc'
+                    "
+                    density="compact"
+                    hide-details
+                  ></v-checkbox>
+                  <v-checkbox
+                    :color="primaryBtnColor"
+                    v-if="requestObj.propertyClass !== 'LAND'"
+                    label="Area Sqft"
+                    v-model="orderBy"
+                    multiple
+                    :value="
+                      requestObj.propertyClass === 'HOUSE'
+                        ? 'h.houseAreaSqft desc'
+                        : 'au.unitAreaSqft desc'
+                    "
+                    density="compact"
+                    hide-details
+                  ></v-checkbox>
+                </v-row>
+                <v-btn
+                  @click="
+                    refresh({
+                      id: buyerRequirementId,
+                      transactionType:
+                        searchedTransactionType == 'RENT' ? 'RENT' : 'BUY',
+                    })
+                  "
+                >
+                  Apply
+                </v-btn>
+              </v-row>
+            </v-col>
+            <v-col
+              cols="1"
+              class="rowContainerWrapper pa-0"
+              style="
+                display: flex;
+                flex-direction: column;
+                flex: 1 0 auto;
+                align-items: flex-end;
+              "
+            >
+              <v-icon @click="closePopup"> mdi-close </v-icon>
+            </v-col>
+          </v-row>
+        </v-col>
       </v-row>
       <v-row class="rowContainerWrapper pt-2" style="flex: 1 0 auto">
         <v-col
@@ -229,14 +338,33 @@
                             {{ "ID: " + item.propertyItemCol.propertyId }}
                           </h3>
                           <h4 class="mb-0">
-                            {{ "Project: " + item.propertyItemCol.projectName }}
+                            {{
+                              "Project: " +
+                              item.propertyItemCol.projectName +
+                              ", " +
+                              item.propertyItemCol.budget +
+                              (requestObj.propertyClass !== "LAND"
+                                ? ", Area Sqft: " +
+                                  item.propertyItemCol.areaSqft
+                                : "") +
+                              (requestObj.propertyClass !== "APARTMENT"
+                                ? ", Area Sqft: " +
+                                  item.propertyItemCol.areaSqft
+                                : "")
+                            }},
                           </h4>
                           <!-- <h4 class="mb-0" v-if="item.propertyItemCol.name">
                       {{ "Name: " + item.propertyItemCol.name }}
                     </h4> -->
-                          <h4 class="mb-0">
+                          <!-- <h4 class="mb-0">
                             {{ item.propertyItemCol.budget }}
                           </h4>
+                          <h4 class="mb-0">
+                            {{ "Area Sqft: " +item.propertyItemCol.areaSqft }}
+                          </h4>
+                          <h4 class="mb-0">
+                            {{ "Extent: " +item.propertyItemCol.landExtent }}
+                          </h4> -->
                         </span>
                       </template>
 
@@ -581,27 +709,27 @@ export default {
         {
           title: "Property Item",
           key: "propertyItemCol",
-          minWidth: "200px",
+          minWidth: "300px",
         },
         {
           title: "Other Details",
           key: "otherDetails",
-          minWidth: "200px",
+          minWidth: "150px",
         },
         {
           title: "Is Interest",
           key: "shareInterestStatus",
-          minWidth: "200px",
+          minWidth: "150px",
         },
         {
           title: "",
           key: "data-table-expand",
-          // minWidth: "200px",
+          width: "20px",
         },
         {
           title: "Action",
           key: "action",
-          minWidth: "200px",
+          minWidth: "100px",
         },
       ],
       loading: false,
@@ -624,7 +752,22 @@ export default {
       sellerVal: "",
       totalCount: 0,
       currentPage: 1,
-      itemsPerPage: 10,
+      itemsPerPage: 50,
+      statuses: [
+        "READY_TO_SELL",
+        "REGISTERED",
+        "PENDING",
+        "INACTIVE",
+        "TRANSACTION_PENDING",
+        "TRANSACTION_COMPLETED",
+        "SALE_CONFIRMED",
+        "BUYER_DECLINED",
+        "SOLD",
+        "INCOMPLETED",
+        "ALL",
+      ],
+      filteredStatus: null,
+      orderBy: [],
     };
   },
   components: {
@@ -670,6 +813,7 @@ export default {
   watch: {
     showPropertyListDialog: function (val) {
       if (val) {
+        this.resetFilters();
         if (this.requirementMode == "EDIT") {
           this.getBuyerRequirement();
           this.buyerRequirementId =
@@ -1103,7 +1247,23 @@ export default {
     },
     searchBuyerRequirementCount(id) {
       this.setProcessing(true);
-      const options = { id: id, data: {} };
+      const options = {
+        id: id,
+        data: {
+          filterData: [
+            {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+          ],
+          orderFields: ["p.propertyId desc"],
+        },
+      };
+      if (this.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+        options.data.orderFields = this.orderBy.concat(currentOrderBy);
+      }
 
       Service.searchBuyerRequirementCount(
         options,
@@ -1129,8 +1289,20 @@ export default {
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
+          filterData: [
+            {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+          ],
+          orderFields: ["p.propertyId desc"],
         },
       };
+      if (this.orderBy.length > 0) {
+        const currentOrderBy = options.data.orderFields;
+        options.data.orderFields = this.orderBy.concat(currentOrderBy);
+      }
 
       Service.searchBuyerRequirement(
         options,
@@ -1165,6 +1337,17 @@ export default {
                     element.propertyClass == PropertyTypeEnums.HOUSE
                       ? element.name || "---"
                       : "",
+                  areaSqft:
+                    element.propertyClass == PropertyTypeEnums.HOUSE
+                      ? element.houseAreaSqft
+                      : element.propertyClass == PropertyTypeEnums.HOUSE
+                      ? element.unitAreaSqft
+                      : null,
+                  landExtent:
+                    element.propertyClass == PropertyTypeEnums.HOUSE ||
+                    element.propertyClass == PropertyTypeEnums.LAND
+                      ? element.landAreaPerch || null
+                      : null, // Only for HOUSE
                 };
 
                 obj.otherDetails = {
@@ -1384,10 +1567,9 @@ export default {
       );
       console.log(this.trueAttributes);
 
-      if(emit){
+      if (emit) {
         EventBus.emit("search-clicked-emitted", propertyClass);
       }
-      
     },
     onSelect(item, event) {
       this.selected.push(item);
@@ -1478,6 +1660,10 @@ export default {
         this.items.slice(startIndex, startIndex + expectedCount).length ===
         expectedCount
       );
+    },
+    resetFilters() {
+      this.filteredStatus = null;
+      this.orderBy = [];
     },
   },
 };
