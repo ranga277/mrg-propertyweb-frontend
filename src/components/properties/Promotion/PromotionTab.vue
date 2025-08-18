@@ -5772,6 +5772,7 @@
                         alt="Uploaded image"
                         class="image-preview rounded-lg mr-1 mt-1"
                         lazy-src="@/assets/placeholder.png"
+                        @click.stop="viewDocument(item)"
                       />
                     </div>
                   </div>
@@ -5979,6 +5980,7 @@
                         aspect-ratio="1.5"
                         class="rounded-lg"
                         width="100%"
+                        @click.stop="viewDocument(document)"
                       >
                       </v-img>
                       <p>Final Image {{ index + 1 }}</p>
@@ -7636,9 +7638,10 @@ export default {
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
-      this.loading = true;
+      
       //this.setProcessing(true);
       if (this.$refs.formPromotion.validate()) {
+        this.loading = true;
         //this.setProcessing(true);
         const options = {
           id: this.pid,
@@ -7649,6 +7652,9 @@ export default {
         Service.updateChecklist(
           options,
           (response) => {
+            if(!this.tempChecklistValues || this.tempChecklistValues.length === 0) {
+              this.update();
+            }
             this.tempChecklistValues.forEach(async (item) => {
               if (
                 (item.key == "readyToPublish" || item.key == "readyToPost") &&
@@ -7675,19 +7681,19 @@ export default {
                 );
                 
                 console.log("Checklist Item updated", response.data);
-            this.Alert.success("Checklist updated!", true);
-            await this.update();
-            this.tempChecklistValues = [];
-            //this.setProcessing(false);
+                this.Alert.success("Checklist updated!", true);
+                this.update();
+                this.tempChecklistValues = [];
+                //this.setProcessing(false);
             
                 this.NotifyAgentDialog = true;
               } else {
                 
                 console.log("Checklist Item updated", response.data);
-            this.Alert.success("Checklist updated!", true);
-            this.update();
-            this.tempChecklistValues = [];
-            this.loading = false;
+                this.Alert.success("Checklist updated!", true);
+                this.update();
+                this.tempChecklistValues = [];
+                this.loading = false;
             //this.setProcessing(false);
                 return;
               }
@@ -10023,7 +10029,7 @@ export default {
           !this.promotionObj.adContent.attachments ||
           this.promotionObj.adContent.attachments.length === 0
         ) {
-          this.Alert.error("No ad content or attachments found.", true);
+          this.Alert.error("No images or attachments found.", true);
           return;
         } else {
           documentsArrray = this.promotionObj.adContent.attachments;
