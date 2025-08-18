@@ -681,7 +681,7 @@ import Service from "@/services/api.service";
 import ApartmentRequirementModifyForm from "@/components/buyers/ApartmentRequirementModifyForm.vue";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";
-import { PropertyTypeEnums, UserRoleEnums } from "@/commons/enums";
+import { PropertyTypeEnums,PropertyStatusEnums,  UserRoleEnums } from "@/commons/enums";
 import globals from "@/globals";
 import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModifyForm.vue";
 import LandRequirementModifyForm from "@/components/buyers/LandRequirementModifyForm.vue";
@@ -757,16 +757,16 @@ export default {
         "READY_TO_SELL",
         "REGISTERED",
         "PENDING",
-        "INACTIVE",
-        "TRANSACTION_PENDING",
-        "TRANSACTION_COMPLETED",
-        "SALE_CONFIRMED",
-        "BUYER_DECLINED",
-        "SOLD",
-        "INCOMPLETED",
-        "ALL",
+        // "INACTIVE",
+        // "TRANSACTION_PENDING",
+        // "TRANSACTION_COMPLETED",
+        // "SALE_CONFIRMED",
+        // "BUYER_DECLINED",
+        // "SOLD",
+        // "INCOMPLETED",
+        // "ALL",
       ],
-      filteredStatus: null,
+      filteredStatus: "READY_TO_SELL",
       orderBy: [],
     };
   },
@@ -1246,25 +1246,49 @@ export default {
       });
     },
     searchBuyerRequirementCount(id) {
+      const baseFilters = [];
       this.setProcessing(true);
-      const options = {
-        id: id,
-        data: {
-          filterData: [
+      if (this.filteredStatus == PropertyStatusEnums.READY_TO_SELL) {
+          baseFilters.push(
             {
               property: "p.status",
               value: this.filteredStatus,
               operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND"
             },
-          ],
-          orderFields: ["p.propertyId desc"],
+            {
+              property: "p.availableAt",
+              value: Math.floor(Date.now() / 1000),
+              operator: this.FilteringOperators.LESS_THAN,
+              groupingOperator: "AND",
+            },
+
+          );
+
+        }
+        else {
+          baseFilters.push(
+            {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND"
+            }
+          );
+
+        }
+      const options = {
+        id: id,
+        data: {
+          filterData: baseFilters,
+          orderFields: ["p.createdAt desc","p.propertyId desc"],
         },
       };
       if (this.orderBy.length > 0) {
         const currentOrderBy = options.data.orderFields;
         options.data.orderFields = this.orderBy.concat(currentOrderBy);
       }
-
+console.log("optons",options)
       Service.searchBuyerRequirementCount(
         options,
         (response) => {
@@ -1662,7 +1686,7 @@ export default {
       );
     },
     resetFilters() {
-      this.filteredStatus = null;
+      this.filteredStatus = "READY_TO_SELL";
       this.orderBy = [];
     },
   },
