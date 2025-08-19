@@ -19,13 +19,27 @@
           class="rowContainerWrapper pa-0"
           style="display: flex; flex-direction: column; flex: 1 0 auto"
         >
-          <div style="font-size: 18px" class="main-txt-color-class">
+          <!-- <div style="font-size: 18px" class="main-txt-color-class" >
             {{
               buyerRequirementObjWithLimitedProperties.name
                 ? buyerRequirementObjWithLimitedProperties.name +
                   " - Property List"
                 : "RQ " + (requirementList.length + 1) + " - Property List"
             }}
+          </div> -->
+        
+          <div v class="mr-4">
+              <v-text-field
+              style="font-size: 18px" class="main-txt-color-class"
+                hide-details
+                variant="outlined"
+                density="compact"
+                v-model="requirementName"
+                
+             
+              >
+              </v-text-field>
+
           </div>
         </v-col>
         <v-col
@@ -62,6 +76,7 @@
                   @update:modelValue="filterStatusValueChanged"
                 ></v-select>
                 <v-row class="rowContainerWrapper d-flex align-center">
+                  
                   Order By :
                   <v-checkbox
                     :color="primaryBtnColor"
@@ -70,8 +85,8 @@
                     multiple
                     :value="
                       requestObj.transactionType === 'RENT'
-                        ? 'p.rentInformation.rentFee desc'
-                        : 'p.sellInformation.price desc'
+                        ? 'ori.rentFee desc'
+                        : 'osi.price desc'
                     "
                     density="compact"
                     hide-details
@@ -104,6 +119,7 @@
                     density="compact"
                     hide-details
                   ></v-checkbox>
+ 
                 </v-row>
                 <v-btn
                   @click="
@@ -265,6 +281,7 @@
                   :headers="headers"
                   :loading="loading"
                   :items="paginatedItems"
+                  :items-per-page="-1"
                   :fixed-header="true"
                   item-value="propertyId"
                   return-object
@@ -331,28 +348,32 @@
                     >
                       <template v-slot:activator="{ props }">
                         <span v-bind="props">
-                          <h2 class="mb-0">
-                            {{ "City: " + item.propertyItemCol.city }}
-                          </h2>
                           <h3 class="mb-0">
-                            {{ "ID: " + item.propertyItemCol.propertyId }}
+                            {{ "City: " + item.propertyItemCol.city }}
                           </h3>
-                          <h4 class="mb-0">
-                            {{
+                         <p>{{(requestObj.propertyClass == "APARTMENT" ?
                               "Project: " +
                               item.propertyItemCol.projectName +
-                              ", " +
+                              " , " :"") }}</p>
+                             <P class="mb-0">
+                             <strong>{{ item.propertyItemCol.propertyId }}</strong>
+                       
+                         
+                            {{
+                              
                               item.propertyItemCol.budget +
                               (requestObj.propertyClass !== "LAND"
-                                ? ", Area Sqft: " +
-                                  item.propertyItemCol.areaSqft
-                                : "") +
+                                ? " , Area Sqft: " +
+                                   item.propertyItemCol.areaSqft || ""
+                                : "" ) +
                               (requestObj.propertyClass !== "APARTMENT"
-                                ? ", Area Sqft: " +
-                                  item.propertyItemCol.areaSqft
+                                ? " , Land Extent (perches): " +
+                                  item.propertyItemCol.landExtent
                                 : "")
-                            }},
-                          </h4>
+                            }}
+                          </P> 
+
+                    
                           <!-- <h4 class="mb-0" v-if="item.propertyItemCol.name">
                       {{ "Name: " + item.propertyItemCol.name }}
                     </h4> -->
@@ -365,6 +386,7 @@
                           <h4 class="mb-0">
                             {{ "Extent: " +item.propertyItemCol.landExtent }}
                           </h4> -->
+                      
                         </span>
                       </template>
 
@@ -466,8 +488,9 @@
                     </v-tooltip>
                   </template>
 
-                  <template v-slot:[`item.otherDetails`]="{ item }">
-                    <h3 class="mb-0">
+                  <!-- <template v-slot:[`item.otherDetails`]="{ item }" >
+                 
+                    <h4 class="mb-0"  style="text-align: right;">
                       {{
                         item.otherDetails.contactPersonContactNo
                           ? item.otherDetails.contactPersonName +
@@ -475,9 +498,9 @@
                             item.otherDetails.contactPersonContactNo
                           : item.otherDetails.contactPersonName
                       }}
-                    </h3>
-                  </template>
-                  <template v-slot:[`item.action`]="{ item }"
+                    </h4>
+                  </template> -->
+                  <!-- <template v-slot:[`item.action`]="{ item }"
                     ><v-btn
                       v-if="
                         item.otherDetails &&
@@ -488,7 +511,7 @@
                     >
                       Request Permission
                     </v-btn>
-                  </template>
+                  </template> -->
 
                   <!-- <template v-slot:[`item.data-table-expand`]="{ item }">
                   <v-btn
@@ -613,6 +636,12 @@
               "
             >
               <v-col class="px-0" cols="7">
+     <div style="font-weight: bold;" v-if="orderBy.length > 0">
+      Order By: 
+      <span v-for="(val, index) in orderBy" :key="val">
+        {{ getLabelByValue(val) }}<span v-if="index !== orderBy.length -1"> -> </span>
+      </span>
+    </div>
                 <div style="font-weight: bold">
                   Total items: {{ totalCount }}
                 </div>
@@ -711,11 +740,11 @@ export default {
           key: "propertyItemCol",
           minWidth: "300px",
         },
-        {
-          title: "Other Details",
-          key: "otherDetails",
-          minWidth: "150px",
-        },
+        // {
+        //   title: "Other Details",
+        //   key: "otherDetails",
+        //   minWidth: "150px",
+        // }, 
         {
           title: "Is Interest",
           key: "shareInterestStatus",
@@ -768,6 +797,7 @@ export default {
       ],
       filteredStatus: "READY_TO_SELL",
       orderBy: [],
+      requirementName:"",
     };
   },
   components: {
@@ -798,8 +828,21 @@ export default {
       const end = start + this.itemsPerPage;
       return this.items.slice(start, end);
     },
+     selectedLabels() {
+      const labelsMap = [
+        { value: this.requestObj.transactionType === 'RENT' ? 'ori.rentFee desc' : 'osi.price desc', label: 'Price' },
+        { value: this.requestObj.propertyClass === 'HOUSE' ? 'h.landAreaPerch desc' : 'l.landAreaPerch desc', label: 'Land Extent' },
+        { value: this.requestObj.propertyClass === 'HOUSE' ? 'h.houseAreaSqft desc' : 'au.unitAreaSqft desc', label: 'Area Sqft' },
+      ];
+
+      // Filter only selected values
+      return labelsMap
+        .filter(item => this.orderBy.includes(item.value))
+        .map(item => item.label);
+    },
 
     ...mapGetters(["getUser", "getUserDetails"]),
+
   },
 
   props: {
@@ -875,7 +918,10 @@ export default {
           this.searchedTransactionType = "";
         }
         this.dialog = true;
+        
+        this.requirementName=this.buyerRequirementObjWithLimitedProperties.name ? this.buyerRequirementObjWithLimitedProperties.name: "Requirement "+ (this.requirementList.length + 1);
       }
+
     },
   },
   mounted() {
@@ -1279,16 +1325,18 @@ export default {
         }
       const options = {
         id: id,
+         
         data: {
+      
           filterData: baseFilters,
-          orderFields: ["p.createdAt desc","p.propertyId desc"],
+          // orderFields: ["p.createdAt desc","p.propertyId desc"],
         },
       };
-      if (this.orderBy.length > 0) {
-        const currentOrderBy = options.data.orderFields;
-        options.data.orderFields = this.orderBy.concat(currentOrderBy);
-      }
-console.log("optons",options)
+      // if (this.orderBy.length > 0) {
+      //   const currentOrderBy = options.data.orderFields;
+      //   options.data.orderFields = this.orderBy.concat(currentOrderBy);
+      // }
+
       Service.searchBuyerRequirementCount(
         options,
         (response) => {
@@ -1308,19 +1356,43 @@ console.log("optons",options)
       reset = false
     ) {
       this.setProcessing(true);
+       const baseFilters = [];
+        if (this.filteredStatus == PropertyStatusEnums.READY_TO_SELL) {
+          baseFilters.push(
+            {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND"
+            },
+            {
+              property: "p.availableAt",
+              value: Math.floor(Date.now() / 1000),
+              operator: this.FilteringOperators.LESS_THAN,
+              groupingOperator: "AND",
+            },
+
+          );
+
+        }
+        else {
+          baseFilters.push(
+            {
+              property: "p.status",
+              value: this.filteredStatus,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND"
+            }
+          );
+
+        }
       const options = {
         id: id,
         data: {
           skip: (currentPage - 1) * itemsPerPage, // 1-> 0-10 , 2-> 10-20
           limit: itemsPerPage,
-          filterData: [
-            {
-              property: "p.status",
-              value: this.filteredStatus,
-              operator: this.FilteringOperators.STRING_EQUAL,
-            },
-          ],
-          orderFields: ["p.propertyId desc"],
+          filterData: baseFilters,
+          orderFields: ["p.createdAt desc","p.propertyId desc"],
         },
       };
       if (this.orderBy.length > 0) {
@@ -1349,28 +1421,30 @@ console.log("optons",options)
                     : "-- No Project --",
                   pid: element.pid,
                   propertyId: element.propertyId,
-                  budget:
-                    searchedTransactionType == "RENT"
-                      ? CommonFunctions.numberWithCommas(
-                          this.setBudget(searchedTransactionType, element)
-                        ) + "/month"
-                      : CommonFunctions.numberWithCommas(
-                          this.setBudget(searchedTransactionType, element)
+                  budget: CommonFunctions.numberWithCommas(
+                          this.setBudget(searchedTransactionType, element) , "Rs" 
                         ),
+                    // searchedTransactionType == "RENT"
+                    //   ? CommonFunctions.numberWithCommas(
+                    //       this.setBudget(searchedTransactionType, element)
+                    //     ) + "/month"
+                    //   : CommonFunctions.numberWithCommas(
+                    //       this.setBudget(searchedTransactionType, element)
+                    //     ), 
                   name:
                     element.propertyClass == PropertyTypeEnums.HOUSE
                       ? element.name || "---"
                       : "",
                   areaSqft:
                     element.propertyClass == PropertyTypeEnums.HOUSE
-                      ? element.houseAreaSqft
-                      : element.propertyClass == PropertyTypeEnums.HOUSE
-                      ? element.unitAreaSqft
+                      ? element.houseAreaSqft || 0
+                      : element.propertyClass == PropertyTypeEnums.APARTMENT
+                      ? element.unitAreaSqft || 0
                       : null,
                   landExtent:
                     element.propertyClass == PropertyTypeEnums.HOUSE ||
                     element.propertyClass == PropertyTypeEnums.LAND
-                      ? element.landAreaPerch || null
+                      ? element.landAreaPerch || 0
                       : null, // Only for HOUSE
                 };
 
@@ -1592,7 +1666,12 @@ console.log("optons",options)
       console.log(this.trueAttributes);
 
       if (emit) {
-        EventBus.emit("search-clicked-emitted", propertyClass);
+        console.log("requirementName", this.requirementName);
+        
+        EventBus.emit("search-clicked-emitted", {
+           propertyClass: propertyClass,
+  requirementName: this.requirementName,
+});
       }
     },
     onSelect(item, event) {
@@ -1688,6 +1767,17 @@ console.log("optons",options)
     resetFilters() {
       this.filteredStatus = "READY_TO_SELL";
       this.orderBy = [];
+    },
+      getLabelByValue(val) {
+      const map = {
+        'ori.rentFee desc': 'Price',
+        'osi.price desc': 'Price',
+        'h.landAreaPerch desc': 'Land Extent',
+        'l.landAreaPerch desc': 'Land Extent',
+        'h.houseAreaSqft desc': 'Area Sqft',
+        'au.unitAreaSqft desc': 'Area Sqft',
+      };
+      return map[val] || val;
     },
   },
 };

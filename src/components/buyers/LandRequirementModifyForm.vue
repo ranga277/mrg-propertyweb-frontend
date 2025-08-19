@@ -1200,9 +1200,10 @@ export default {
         }
       }
     },
-    createBuyerRequirement() {
+    createBuyerRequirement(requirementName) {
       this.setProcessing(true);
-      this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+      // this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+        this.inputObj.name = requirementName;
       const options = {
         data: this.inputObj,
       };
@@ -1224,9 +1225,9 @@ export default {
         }
       );
     },
-    updateBuyerRequirement() {
+    updateBuyerRequirement(requirementName) {
       this.setProcessing(true);
-      //   this.inputObj.name = "RQ " + (this.requirementList.length + 1);
+        this.inputObj.name = requirementName;
       const options = {
         data: this.inputObj,
       };
@@ -1247,7 +1248,7 @@ export default {
         }
       );
     },
-    searchClicked(propertyClass) {
+    searchClicked({ propertyClass, requirementName }) {
       if (propertyClass == PropertyTypeEnums.LAND) {
         if (
           this.minPriceError ||
@@ -1258,8 +1259,8 @@ export default {
           // console.log("ERRORR---", this.minPriceError, this.maxPriceError);
           this.scrollIntoErrorField();
         } else {
-          if (this.requirementMode == "NEW") this.createBuyerRequirement();
-          else this.updateBuyerRequirement();
+          if (this.requirementMode == "NEW") this.createBuyerRequirement(requirementName);
+          else this.updateBuyerRequirement(requirementName);
         }
       }
     },
