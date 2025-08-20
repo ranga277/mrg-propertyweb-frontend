@@ -309,6 +309,7 @@ export default {
                 element.rolesPermission = [
                   UserRoleEnums.CEO,
                   UserRoleEnums.MANAGER,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == StaffStatusEnums.REGISTERED) {
                 element.rolesPermission = [
