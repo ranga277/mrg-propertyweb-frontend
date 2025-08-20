@@ -201,6 +201,7 @@ export default {
             UserRoleEnums.MANAGER,
             UserRoleEnums.DATA_ENTRY,
             UserRoleEnums.FRANCHISEE,
+            UserRoleEnums.STAFF,
           ],
         },
         {
