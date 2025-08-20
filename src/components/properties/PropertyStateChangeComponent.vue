@@ -429,6 +429,7 @@ export default {
                   UserRoleEnums.MANAGER,
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
+                  UserRoleEnums.STAFF,
                 ];
               } else if (element.value == PropertyStatusEnums.REGISTERED) {
                 element.rolesPermission = [

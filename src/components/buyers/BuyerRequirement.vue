@@ -44,7 +44,16 @@
               class="mr-1 secondary-txt-color"
               @click="tabChanged(item)"
             >
-              {{ item.name }}
+             
+  <v-tooltip location="top">
+    <template v-slot:activator="{ props }">
+      <span v-bind="props">
+        {{ item.name.length > 10 ? item.name.slice(0, 10) + "..." : item.name }}
+      </span>
+    </template>
+    <span>{{ item.name }}</span>
+  </v-tooltip>
+
             </v-tab>
           </template>
         </v-tabs>

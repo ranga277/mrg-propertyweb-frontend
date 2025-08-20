@@ -1176,7 +1176,7 @@
         >
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style">
-              House Available
+              Livable House Available
             </v-row>
           </v-col>
           <v-col class="pa-0" cols="12" md="8">
@@ -1285,7 +1285,7 @@
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style">
-              Road Level
+              Land Level
             </v-row>
           </v-col>
           <v-col class="pa-0" cols="12" md="8">
