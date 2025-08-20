@@ -29,16 +29,15 @@
           </div> -->
         
           <div v class="mr-4">
-              <v-text-field
-              style="font-size: 18px" class="main-txt-color-class"
-                hide-details
-                variant="outlined"
-                density="compact"
-                v-model="requirementName"
-                
-             
-              >
-              </v-text-field>
+             <v-text-field
+  v-model="requirementName"  
+  style="font-size: 18px"
+  class="main-txt-color-class"
+  hide-details="auto"
+  variant="outlined"
+  density="compact"
+  :rules="[v => !!v && v.trim().length > 0 || 'Requirement name is required']"
+/>
 
           </div>
         </v-col>
@@ -236,6 +235,7 @@
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
+              :disabled="!requirementName"
               @click="searchClicked(requestObj.propertyClass)"
               >Search</v-btn
             >
@@ -351,11 +351,12 @@
                           <h3 class="mb-0">
                             {{ "City: " + item.propertyItemCol.city }}
                           </h3>
-                         <p>{{(requestObj.propertyClass == "APARTMENT" ?
+                        <strong style="font-weight: bold;">{{(requestObj.propertyClass == "APARTMENT" ?
                               "Project: " +
                               item.propertyItemCol.projectName +
-                              " , " :"") }}</p>
+                              " , " :"") }} </strong>
                              <P class="mb-0">
+                             
                              <strong>{{ item.propertyItemCol.propertyId }}</strong>
                        
                          
@@ -367,7 +368,7 @@
                                    item.propertyItemCol.areaSqft || ""
                                 : "" ) +
                               (requestObj.propertyClass !== "APARTMENT"
-                                ? " , Land Extent (perches): " +
+                                ? " , Land Extent: " +
                                   item.propertyItemCol.landExtent
                                 : "")
                             }}
@@ -486,6 +487,24 @@
                         </v-card-text>
                       </v-card>
                     </v-tooltip>
+                    <div v-else>
+    <h3 class="mb-0">
+      Town: {{ item.propertyItemCol.city }}
+    </h3>
+    <strong v-if="requestObj.propertyClass == 'APARTMENT'">
+      Project: {{ item.propertyItemCol.projectName }}
+    </strong>
+    <p class="mb-0">
+      <strong>{{ item.propertyItemCol.propertyId }}</strong>
+      {{ item.propertyItemCol.budget }}
+      <span v-if="requestObj.propertyClass !== 'LAND'">
+        , Area Sqft: {{ item.propertyItemCol.areaSqft }}
+      </span>
+      <span v-if="requestObj.propertyClass !== 'APARTMENT'">
+        , Land Extent: {{ item.propertyItemCol.landExtent }}
+      </span>
+    </p>
+  </div>
                   </template>
 
                   <!-- <template v-slot:[`item.otherDetails`]="{ item }" >
@@ -553,7 +572,7 @@
               class="main-btn-theme-class"
             >
               <div>
-                <v-btn
+                <!-- <v-btn
                   density="compact"
                   style="min-width: 0; padding: 0; margin: 5px"
                 >
@@ -566,7 +585,7 @@
                   @click="reloadList"
                 >
                   <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
-                </v-btn>
+                </v-btn> -->
               </div>
 
               <!-- <div class="d-flex align-center">
@@ -636,9 +655,9 @@
               "
             >
               <v-col class="px-0" cols="7">
-     <div style="font-weight: bold;" v-if="orderBy.length > 0">
-      Order By: 
-      <span v-for="(val, index) in orderBy" :key="val">
+     <div  v-if="orderBy.length > 0">
+  <strong>Order By : </strong> 
+      <span  v-for="(val, index) in orderBy" :key="val">
         {{ getLabelByValue(val) }}<span v-if="index !== orderBy.length -1"> -> </span>
       </span>
     </div>
@@ -919,7 +938,7 @@ export default {
         }
         this.dialog = true;
         
-        this.requirementName=this.buyerRequirementObjWithLimitedProperties.name ? this.buyerRequirementObjWithLimitedProperties.name: "Requirement "+ (this.requirementList.length + 1);
+        this.requirementName=this.buyerRequirementObjWithLimitedProperties.name ? this.buyerRequirementObjWithLimitedProperties.name: "RQ "+ (this.requirementList.length + 1);
       }
 
     },
@@ -1415,7 +1434,7 @@ export default {
               for (const element of response.data) {
                 var obj = {};
                 obj.propertyItemCol = {
-                  city: element.locationCity,
+                  city: element.addressTown ? element.addressTown :"- -",
                   projectName: element.projectName
                     ? element.projectId + " - " + element.projectName
                     : "-- No Project --",
@@ -1470,7 +1489,9 @@ export default {
 
                 this.items.push(obj); // Add to the list after async operations are complete
               }
+              
             }
+            console.log(this.items)
             this.setProcessing(false);
           }
         },

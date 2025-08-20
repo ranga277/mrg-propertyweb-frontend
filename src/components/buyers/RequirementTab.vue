@@ -431,8 +431,8 @@
                 <template v-slot:[`item.shareInterestStatus`]="{ item }">
                   {{ underScoreRemove(item.shareInterestStatus) }}
                 </template>
-                <template v-slot:[`item.locationCity`]="{ item }">
-                  {{ item.locationCity ? item.locationCity : "---" }}
+                <template v-slot:[`item.addressTown`]="{ item }">
+                  {{ item.addressTown ? item.addressTown : "- - -" }}
                 </template>
 
                 <template v-slot:[`item.action`]="props">
@@ -673,8 +673,8 @@ export default {
           minWidth: "150px",
         },
         {
-          title: "Area / City",
-          key: "locationCity",
+          title: "Town",
+          key: "addressTown",
           minWidth: "150px",
         },
         {
