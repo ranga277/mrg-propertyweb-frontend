@@ -1907,6 +1907,12 @@
                             hide-details
                             v-model="requestObj.houseAtLandValue"
                             :color="primaryColor"
+                            @update:model-value="
+                              requestObj.houseAtLandValue == true &&
+                              !onGetHouseAtLandValue
+                                ? (showApplicationConfirmDialog = true)
+                                : null
+                            "
                           ></v-checkbox>
                         </v-col>
                         <v-col
