@@ -1963,7 +1963,7 @@
                         <template
                           v-if="
                             requestObj.level &&
-                            requestObj.level !== 'Same as Road level'
+                            requestObj.level !== 'Same as the load level'
                           "
                         >
                           <v-col class="pa-0" cols="12" md="2">
@@ -4695,7 +4695,7 @@ export default {
       );
     },
     levelChanged() {
-      if (this.requestObj.level == "Same as Road level") {
+      if (this.requestObj.level == "Same as the load level") {
         this.requestObj.levelDifference = 0;
         console.log("LEVEL DIFF", this.requestObj.levelDifference);
       }
