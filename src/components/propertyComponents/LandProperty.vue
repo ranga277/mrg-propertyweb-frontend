@@ -1545,7 +1545,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-date-input
-                            placeholder="Approved Date of Survey Plan"
+                            placeholder="Date of Survey"
                             density="compact"
                             variant="outlined"
                             bg-color="white"
