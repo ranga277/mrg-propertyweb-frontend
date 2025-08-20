@@ -35,7 +35,7 @@
     "gapi-script": "^1.2.0",
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.1",
-    "libphonenumber-js": "1.11.20",
+    "libphonenumber-js": "^1.11.20",
     "luxon": "^3.5.0",
     "mitt": "^3.0.1",
     "moment-timezone": "^0.5.46",
