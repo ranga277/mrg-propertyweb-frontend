@@ -1942,14 +1942,14 @@
                       <v-row class="rowContainerWrapper pt-2">
                         <v-col class="pa-0" cols="12" md="2">
                           <div style="display: flex; gap: 5px">
-                            Road Level
+                            Land Level
                             <!-- <div style="color: red">*</div> -->
                           </div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
                             hide-details
-                            placeholder="Select Road Level"
+                            placeholder="Select Land Level"
                             variant="outlined"
                             density="compact"
                             clearable
@@ -4469,7 +4469,7 @@ export default {
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Above", "Below", "Same as Road level"],
+      levelList: ["Above the road level", "Below the road level", "Same as the Road level"],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
