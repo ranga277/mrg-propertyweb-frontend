@@ -1963,7 +1963,7 @@
                         <template
                           v-if="
                             requestObj.level &&
-                            requestObj.level !== 'Same as the load level'
+                            requestObj.level !== 'Same as the road level'
                           "
                         >
                           <v-col class="pa-0" cols="12" md="2">
@@ -4469,7 +4469,7 @@ export default {
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Above the road level", "Below the road level", "Same as the Road level"],
+      levelList: ["Above the road level", "Below the road level", "Same as the road level"],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
@@ -4695,7 +4695,7 @@ export default {
       );
     },
     levelChanged() {
-      if (this.requestObj.level == "Same as the load level") {
+      if (this.requestObj.level == "Same as the road level") {
         this.requestObj.levelDifference = 0;
         console.log("LEVEL DIFF", this.requestObj.levelDifference);
       }
