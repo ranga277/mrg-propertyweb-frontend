@@ -258,6 +258,7 @@ import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import CommonFunctions from "@/commons/CommonFunctions";
+import { mapGetters } from "vuex";
 import { PropertyTypeEnums,UserRoleEnums,CommonEnums, } from "@/commons/enums";
 import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
@@ -290,6 +291,9 @@ export default {
   components:{
     LoadingComponent,
     AddItemDialog
+  },
+  computed: {
+    ...mapGetters(["getUser", "getUserDetails"]),
   },
   created() {
     this.getCommon("ADD", CommonEnums.ADDITIONAL_DOCUMENTS);
