@@ -1854,7 +1854,7 @@
                           </div>
                         </v-col>
                       </v-row>
-                      <v-row
+                      <!-- <v-row
                         class="rowContainerWrapper pt-4"
                         style="display: flex; align-items: center"
                         v-if="requestObj.rentOrSell == 'SELL'"
@@ -1877,7 +1877,7 @@
                             "
                           ></v-checkbox>
                         </v-col>
-                      </v-row>
+                      </v-row> -->
                       <v-row
                         class="rowContainerWrapper pt-0"
                         v-if="requestObj.rentOrSell == 'SELL'"
