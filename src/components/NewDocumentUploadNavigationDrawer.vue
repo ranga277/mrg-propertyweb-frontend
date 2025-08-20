@@ -40,6 +40,7 @@
         >
         </v-select>
         <div
+          v-if="checkUserPermissions([UserRoleEnums.CEO])"
           @click="addNewItem('Document Type')"
           style="display: flex"
         >
