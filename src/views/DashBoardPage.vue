@@ -498,7 +498,7 @@ export default {
 
         case this.propertySummeryType.INSPECTION_REQUIRED: {
           let inspectionRequiredFilter = [];
-          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+          if(this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
             inspectionRequiredFilter = [
             {
               property: "propertyInspectionStatus",
@@ -531,7 +531,7 @@ export default {
 
         case this.propertySummeryType.PROMOTION_PENDING: {
           let promotionPendingFilter = [];
-          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+          if(this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
            promotionPendingFilter = [
             {
               property: "promotionPlanStatus",
@@ -563,7 +563,7 @@ export default {
 
         case this.propertySummeryType.PROMOTION_INPROGRESS: {
           let promotionInProgressFilter = [];
-          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+          if(this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
             promotionInProgressFilter = [
             {
               property: "promotionPlanStatus",
@@ -595,7 +595,7 @@ export default {
 
         case this.propertySummeryType.PROMOTION_DONE: {
           let promotionDoneFilter = [];
-          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+          if(this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
             promotionDoneFilter = [
               {
                 property: "promotionPlanStatus",
@@ -721,7 +721,7 @@ export default {
                       },
                     ]
                     : type === this.propertySummeryType.INSPECTION_REQUIRED
-                      ? (this.getUserDetails.type === UserRoleEnums.CEO) 
+                      ? (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) 
                         ? [
                             {
                               "property": "propertyInspectionStatus",
@@ -746,7 +746,7 @@ export default {
                           ]
                       : type === this.propertySummeryType.PROMOTION_PENDING
                         ? 
-                        (this.getUserDetails.type === UserRoleEnums.CEO) 
+                        (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) 
                           ? [
                               {
                                 "property": "promotionPlanStatus",
@@ -771,7 +771,7 @@ export default {
                             ]
                         : type === this.propertySummeryType.PROMOTION_INPROGRESS
                           ? 
-                          (this.getUserDetails.type === UserRoleEnums.CEO)
+                          (this.getUser.roles.some((role) => role === UserRoleEnums.CEO))
                             ? [
                                 {
                                   "property": "promotionPlanStatus",
@@ -796,7 +796,7 @@ export default {
                               ]
                           : type === this.propertySummeryType.PROMOTION_DONE
                             ? 
-                            (this.getUserDetails.type === UserRoleEnums.CEO)
+                            (this.getUser.roles.some((role) => role === UserRoleEnums.CEO))
                             ? [
                               {
                                 "property": "promotionPlanStatus",
