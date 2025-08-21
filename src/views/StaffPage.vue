@@ -263,9 +263,12 @@
                   {{ setEmailValue(item.emails) }}
                 </div>
               </template>
-              <template v-slot:[`item.type`]="{ item }">
-                <div v-if="item">
-                  {{ underScoreRemove(item.type) }}
+              <template v-slot:[`item.roles`]="{ item }">
+                <div>
+                  <span v-if="item.roles && item.roles.length">
+                    {{ item.roles.map((r) => underScoreRemove(r)).join(", ") }}
+                  </span>
+                  <span v-else>—</span>
                 </div>
               </template>
               <template v-slot:[`item.country`]="{ item }">
@@ -396,7 +399,7 @@ export default {
       itemsPerPage: 13,
       headers: [
         { title: "Name", key: "fullName" },
-        { title: "Role Type", key: "type" },
+        { title: "Roles", key: "roles" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "Address", key: "address" },
@@ -521,8 +524,9 @@ export default {
     goToAddNewStaffsPage() {
       this.$router.push("/staff/modify/x");
     },
-    getStaffList(currentPage, itemsPerPage) {
+    async getStaffList(currentPage, itemsPerPage) {
       this.loading = true;
+
       const options = {
         data: {
           skip: (currentPage - 1) * itemsPerPage,
@@ -562,26 +566,58 @@ export default {
         },
       };
 
-      Service.getStaffList(
-        options,
-        (response) => {
-          console.log("response", response);
-          if (response.data.length > 0) {
-            response.data.forEach((element) => {
+      // Wrap Service.getStaffList in a Promise
+      const fetchStaffList = (opts) => {
+        return new Promise((resolve) => {
+          Service.getStaffList(
+            opts,
+            (response) => resolve(response),
+          );
+        });
+      };
+
+      try {
+        const response = await fetchStaffList(options);
+
+        if (response.data.length > 0) {
+          // Fetch roles for all staff in parallel
+          const enriched = await Promise.all(
+            response.data.map(async (element) => {
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
-            });
-          }
+              element.roles = await this.getAccount(element.staffId); // roles fetched before assigning
+              return element;
+            })
+          );
 
-          this.items = response.data;
-          this.loading = false;
-        },
-        (error) => {
-          console.log("error", error);
-          this.loading = false;
+          this.items = enriched;
+        } else {
+          this.items = [];
         }
-      );
+      } catch (error) {
+        console.error("Error fetching staff list:", error);
+        this.items = [];
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    getAccount(id) {
+      return new Promise((resolve) => {
+        const options = { id, data: {} };
+        Service.getAccount(
+          options,
+          (response) => {
+            console.log(`Roles for staff ${id}:`, response.data.roles);
+            resolve(response.data.roles || []); // always return an array
+          },
+          (error) => {
+            console.error(`Error fetching account for staff ${id}:`, error);
+            resolve([]); // fallback to empty array so table doesn't break
+          }
+        );
+      });
     },
     getStaffCount() {
       const options = {
