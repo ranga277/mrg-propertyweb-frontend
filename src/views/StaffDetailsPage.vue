@@ -29,15 +29,14 @@
           </div>
           <div style="display: flex; gap: 20px">
             <v-btn
-               v-if="(checkUserPermissions([
-                  UserRoleEnums.CEO,
-                  UserRoleEnums.MANAGER,
-                ]))"
+              v-if="
+                checkUserPermissions([UserRoleEnums.CEO, UserRoleEnums.MANAGER])
+              "
               class="main-btn-theme-class"
               variant="outlined"
               style="font-weight: 600; display: flex; background-color: white"
               @click="openAddRolesDialog"
-            > 
+            >
               <v-icon class="mr-1">mdi-plus</v-icon>
               Add Roles
             </v-btn>
@@ -113,20 +112,31 @@
                   flex: 0;
                 "
               >
-                <div
-                  style="font-weight: bold"
-                  class="px-3 pt-3"
-                  :class="!showDetails ? 'pb-3' : ''"
-                >
-                
-                  <span>
+                <div class="px-3 pt-3" :class="!showDetails ? 'pb-3' : ''">
+                  <!-- Bold title + name -->
+                  <span style="font-weight: bold">
                     Staff Member Information
+                    <span v-if="!showDetails">
+                      &nbsp; : &nbsp;
+                      {{
+                        staffObj.fullName && staffObj.salutation
+                          ? staffObj.salutation + " " + staffObj.fullName
+                          : "---"
+                      }}
+                    </span>
                   </span>
-                  <span v-if="!showDetails">
-                    &nbsp; : &nbsp; {{
-                      staffObj.fullName && staffObj.salutation
-                            ? staffObj.salutation + " " + staffObj.fullName
-                            : "---"
+
+                  <!-- Roles, not bold, inside brackets -->
+                  <span>
+                    &nbsp;
+                    {{
+                      staffObj.hasAccount && account?.roles?.length
+                        ? "(" +
+                          account.roles
+                            .map((r) => underScoreRemove(r))
+                            .join(", ") +
+                          ")"
+                        : ""
                     }}
                   </span>
                 </div>
@@ -149,7 +159,7 @@
               </v-row>
               <div v-if="showDetails" style="flex: 0">
                 <v-row class="rowContainerWrapper">
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Name :</div>
                       <div class="info-text">
@@ -161,7 +171,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -207,15 +217,15 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div style="display: flex; gap: 3%; align-items: center">
                       <div class="info-header">Field Officer :</div>
                       <div class="info-text">
-                         {{ staffObj.fieldOfficer ? "Yes" : "No" }}
+                        {{ staffObj.fieldOfficer ? "Yes" : "No" }}
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -232,7 +242,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -251,7 +261,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -266,7 +276,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -285,7 +295,7 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -304,8 +314,8 @@
                       </div>
                     </div>
                   </v-col>
-                  <v-col cols="6" style="padding-top:0px;"></v-col>
-                  <v-col cols="6" style="padding-top:0px;">
+                  <v-col cols="6" style="padding-top: 0px"></v-col>
+                  <v-col cols="6" style="padding-top: 0px">
                     <div
                       style="
                         display: flex;
@@ -857,16 +867,14 @@
     transition="dialog-transition"
   >
     <v-card>
-      <v-card-title class="text-h5">
-        Add Roles to Staff Member
-      </v-card-title>
+      <v-card-title class="text-h5"> Add Roles to Staff Member </v-card-title>
       <v-card-text>
-        <v-checkbox 
+        <v-checkbox
           v-for="(role, index) in allRoles"
           :key="index"
-          multiple 
-          :label="role" 
-          v-model="userRoles" 
+          multiple
+          :label="role"
+          v-model="userRoles"
           :value="role"
           hide-details
           density="compact"
@@ -881,17 +889,12 @@
         >
           Save
         </v-btn>
-        <v-btn
-          color="error"
-          @click="showAddRolesDialog = false"
-          class="mr-4"
-        >
+        <v-btn color="error" @click="showAddRolesDialog = false" class="mr-4">
           Close
         </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
-
 </template>
 
 <script>
@@ -1052,9 +1055,7 @@ export default {
         this.staffId = staffId;
         this.getStaff();
       } else {
-        this.Alert.error("Agent ID not found !",
-            true
-          );
+        this.Alert.error("Agent ID not found !", true);
       }
     },
     refreshStatusChanges() {
@@ -1307,18 +1308,18 @@ export default {
             group: "search",
           },
           this.filteredStatus
-              ? {
-                  property: "status",
-                  value: this.filteredStatus,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                }
-              : {
-                  property: "status",
-                  value: PropertyStatusEnums.INACTIVE,
-                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
-                  groupingOperator: "AND",
-                },
+            ? {
+                property: "status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "status",
+                value: PropertyStatusEnums.INACTIVE,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              },
           {
             property: "locationCity",
             value: this.searchStr,
@@ -1555,18 +1556,18 @@ export default {
             group: "search",
           },
           this.filteredStatus
-              ? {
-                  property: "status",
-                  value: this.filteredStatus,
-                  operator: this.FilteringOperators.STRING_EQUAL,
-                  groupingOperator: "AND",
-                }
-              : {
-                  property: "status",
-                  value: PropertyStatusEnums.INACTIVE,
-                  operator: this.FilteringOperators.STRING_NOT_EQUAL,
-                  groupingOperator: "AND",
-                },
+            ? {
+                property: "status",
+                value: this.filteredStatus,
+                operator: this.FilteringOperators.STRING_EQUAL,
+                groupingOperator: "AND",
+              }
+            : {
+                property: "status",
+                value: PropertyStatusEnums.INACTIVE,
+                operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                groupingOperator: "AND",
+              },
           {
             property: "locationCity",
             value: this.searchStr,
@@ -1751,7 +1752,6 @@ export default {
           this.drawer = false;
           this.setProcessing(false);
           this.Alert.success("Account Created Successfully !", false);
-          
         },
         (error) => {
           this.loadingData = false;
@@ -1786,7 +1786,6 @@ export default {
           this.drawer = false;
           this.setProcessing(false);
           this.Alert.success("Password Changed Successfully !", false);
-          
         },
         (error) => {
           this.loadingData = false;
@@ -1804,18 +1803,17 @@ export default {
       return CommonFunctions.underScoreRemove(item);
     },
     openAddRolesDialog() {
-      console.log('this.getUser', this.account);
+      console.log("this.getUser", this.account);
       this.userRoles = this.account.roles;
       this.showAddRolesDialog = true;
     },
     updateRoles() {
-
       const options = {
         data: {
           id: this.account.id,
           roles: this.userRoles,
         },
-      }
+      };
       Service.updateRoles(
         options,
         (response) => {
@@ -1832,8 +1830,8 @@ export default {
             true
           );
         }
-      )
-    }
+      );
+    },
   },
 };
 </script>

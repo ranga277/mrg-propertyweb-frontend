@@ -29,7 +29,13 @@
           :active="item.value == selectedNav.name ? true : false"
           :prepend-icon="item.prependIcon"
           active-class="main-item-active-class"
-          :title="item.title == 'Sellers' ? getTitle(item.title) : item.title == 'Buyers' ? getBuyerTitle(item.title): item.title"
+          :title="
+            item.title == 'Sellers'
+              ? getTitle(item.title)
+              : item.title == 'Buyers'
+              ? getBuyerTitle(item.title)
+              : item.title
+          "
           :value="item.value"
           :append-icon="item.appendIcon"
         >
@@ -105,15 +111,17 @@
             color: white;
             align-items: center;
             border-radius: 10px;
-            cursor: pointer;
           "
         >
-          <v-avatar>
-            <v-img
-              alt="Avatar"
-              src="https://avatars0.githubusercontent.com/u/9064066?v=4&s=460"
-            ></v-img>
-          </v-avatar>
+          <v-avatar
+  :color="getAvatarColor(getUser.username)"
+  @click="goToAccount"
+  class="clickable-avatar"
+>
+  <span class="white--text">
+    {{ getInitials(getUser.username) }}
+  </span>
+</v-avatar>
           <div>
             <div>User Profile</div>
             <div>{{ getUser != null ? getUser.username : "---" }}</div>
@@ -136,7 +144,7 @@
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
-import { StaffTypesEnums, UserRoleEnums } from "@/commons/enums";
+import { StaffTypesEnums, UserRoleEnums, UserTypeEnums } from "@/commons/enums";
 import { mapGetters, mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
@@ -336,7 +344,7 @@ export default {
             UserRoleEnums.FRANCHISEE,
           ],
         },
-  
+
         // {
         //   title: "Call Recordings",
         //   value: "Call Recordings",
@@ -369,7 +377,7 @@ export default {
             UserRoleEnums.TC,
             UserRoleEnums.DATA_ENTRY,
             UserRoleEnums.STAFF,
-            UserRoleEnums.SUPER_ADMIN
+            UserRoleEnums.SUPER_ADMIN,
           ],
         },
       ],
@@ -464,10 +472,13 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-    getTitle(title){
-      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
-          (role) => role === StaffTypesEnums.BDE
-        )))){
+    getTitle(title) {
+      if (
+        this.getUser &&
+        (this.getUser.type == "AGENT" ||
+          (this.getUser.type == "STAFF" &&
+            this.getUser.roles.some((role) => role === StaffTypesEnums.BDE)))
+      ) {
         if (this.getUserDetails.transactionType == "RENT") {
           return "Landlords";
         } else if (this.getUserDetails.transactionType == "SELL") {
@@ -475,14 +486,17 @@ export default {
         } else {
           return title;
         }
-      }else{
+      } else {
         return title;
       }
     },
-    getBuyerTitle(title){
-      if(this.getUser && (this.getUser.type == "AGENT" || (this.getUser.type == "STAFF" && this.getUser.roles.some(
-          (role) => role === StaffTypesEnums.BDE
-        )))){
+    getBuyerTitle(title) {
+      if (
+        this.getUser &&
+        (this.getUser.type == "AGENT" ||
+          (this.getUser.type == "STAFF" &&
+            this.getUser.roles.some((role) => role === StaffTypesEnums.BDE)))
+      ) {
         if (this.getUserDetails.transactionType == "RENT") {
           return "Tenants";
         } else if (this.getUserDetails.transactionType == "SELL") {
@@ -490,10 +504,60 @@ export default {
         } else {
           return title;
         }
-      }else{
+      } else {
         return title;
       }
-    }
+    },
+    getInitials(name) {
+      if (!name) return "?";
+      const words = name.split(" ");
+      if (words.length === 1) return words[0].charAt(0).toUpperCase();
+      return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+    },
+
+    getAvatarColor(name) {
+      if (!name) return "grey";
+      const colors = [
+        "blue lighten-2",
+        "green lighten-2",
+        "teal lighten-2",
+        "purple lighten-2",
+        "indigo lighten-2",
+        "cyan lighten-2",
+        "pink lighten-2",
+        "amber lighten-4", // softer yellow
+      ];
+      // Hash the name to a number and pick a color
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) {
+        hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      const index = Math.abs(hash) % colors.length;
+      return colors[index];
+    },
+    goToAccount() {
+      if (this.getUser.type == UserTypeEnums.STAFF) {
+        this.$router.push("/staff/" + this.getUser.id);
+        this.selectedNav = {
+          name: "Staff",
+          sublink: "",
+        };
+        window.sessionStorage.setItem(
+          "selectedTab",
+          JSON.stringify(this.selectedNav)
+        );
+      } else {
+        this.$router.push("/agents/" + this.getUser.id);
+        this.selectedNav = {
+          name: "Franchisees",
+          sublink: "",
+        };
+        window.sessionStorage.setItem(
+          "selectedTab",
+          JSON.stringify(this.selectedNav)
+        );
+      }
+    },
   },
   mounted() {
     EventBus.on("redirect-to-dashbaord-by-default", this.goToDefaultRoute);
@@ -543,5 +607,15 @@ export default {
 };
 </script>
 
-<style>
+<style scoped>
+.clickable-avatar {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clickable-avatar:hover {
+  transform: scale(1.05);          /* subtle enlarge */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* subtle shadow */
+}
+
 </style>
