@@ -497,7 +497,18 @@ export default {
         }
 
         case this.propertySummeryType.INSPECTION_REQUIRED: {
-          const inspectionRequiredFilter = [
+          let inspectionRequiredFilter = [];
+          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+            inspectionRequiredFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          } else {
+            inspectionRequiredFilter = [
             {
               property: "propertyInspectionStatus",
               value: "Required",
@@ -511,13 +522,26 @@ export default {
               groupingOperator: "AND",
             },
           ];
+          }
+          
           this.getPropertiesCount(inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
           this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
           break;
         }
 
         case this.propertySummeryType.PROMOTION_PENDING: {
-          const promotionPendingFilter = [
+          let promotionPendingFilter = [];
+          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+           promotionPendingFilter = [
+            {
+              property: "promotionPlanStatus",
+              value: "PENDING",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ]; 
+          } else {
+          promotionPendingFilter = [
             {
               property: "promotionPlanStatus",
               value: "PENDING",
@@ -531,46 +555,71 @@ export default {
               groupingOperator: "AND",
             },
           ];
+          }
           this.getPropertiesCount(promotionPendingFilter, this.propertySummeryType.PROMOTION_PENDING);
           this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionPendingFilter, this.propertySummeryType.PROMOTION_PENDING);
           break;
         }
 
         case this.propertySummeryType.PROMOTION_INPROGRESS: {
-          const promotionInProgressFilter = [
+          let promotionInProgressFilter = [];
+          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+            promotionInProgressFilter = [
             {
               property: "promotionPlanStatus",
               value: "INPROGRESS",
               operator: "STRING_EQUAL",
               groupingOperator: "AND",
             },
-            {
-              property: "promotionUser",
-              value: this.getUser.id,
-              operator: "STRING_EQUAL",
-              groupingOperator: "AND",
-            },
-          ];
+            ];
+          } else {
+            promotionInProgressFilter = [
+              {
+                property: "promotionPlanStatus",
+                value: "INPROGRESS",
+                operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+              {
+                property: "promotionUser",
+                value: this.getUser.id,
+                operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+            ];
+          }
           this.getPropertiesCount(promotionInProgressFilter, this.propertySummeryType.PROMOTION_INPROGRESS);
           this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionInProgressFilter, this.propertySummeryType.PROMOTION_INPROGRESS);
           break;
         }
 
         case this.propertySummeryType.PROMOTION_DONE: {
-          const promotionDoneFilter = [
-            {
-              property: "promotionPlanStatus",
-              value: "DONE",
-              operator: "STRING_EQUAL",
-              groupingOperator: "AND",
-            },
-            {
-              property: "promotionUser",
-              value: this.getUser.id,
-              operator: "STRING_EQUAL",
-              groupingOperator: "AND",
-            },
-          ];
+          let promotionDoneFilter = [];
+          if(this.getUserDetails.type === UserRoleEnums.CEO) {
+            promotionDoneFilter = [
+              {
+                property: "promotionPlanStatus",
+                value: "DONE",
+                operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+            ];
+          } else {
+            promotionDoneFilter = [
+              {
+                property: "promotionPlanStatus",
+                value: "DONE",
+                operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+              {
+                property: "promotionUser",
+                value: this.getUser.id,
+                operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+            ];
+          }
           this.getPropertiesCount(promotionDoneFilter,this.propertySummeryType.PROMOTION_DONE);
           this.getPropertiesList(this.currentPage, this.itemsPerPage, promotionDoneFilter, this.propertySummeryType.PROMOTION_DONE);
           break;
@@ -672,53 +721,91 @@ export default {
                       },
                     ]
                     : type === this.propertySummeryType.INSPECTION_REQUIRED
-                      ? [
-                        {
-                          "property": "propertyInspectionStatus",
-                          "value": "Required",
-                          "operator": "STRING_EQUAL",
-                          "groupingOperator": "AND"
-                        },
-                        {
-                            "property": "inspectionUser",
-                            "value": this.getUser.id,
-                            "operator": "STRING_EQUAL",
-                            "groupingOperator": "AND",
-                          },
-                        
-                      ]
-                      : type === this.propertySummeryType.PROMOTION_PENDING
+                      ? (this.getUserDetails.type === UserRoleEnums.CEO) 
                         ? [
-                          {
-                            "property": "promotionPlanStatus",
-                            "value": "PENDING",
-                            "operator": "STRING_EQUAL",
-                            "groupingOperator": "AND"
-                          },
-                          {
-                            "property": "promotionUser",
-                            "value": this.getUser.id,
-                            "operator": "STRING_EQUAL",
-                            "groupingOperator": "AND",
-                          },
-                        ]
-                        : type === this.propertySummeryType.PROMOTION_INPROGRESS
-                          ? [
                             {
-                              "property": "promotionPlanStatus",
-                              "value": "INPROGRESS",
+                              "property": "propertyInspectionStatus",
+                              "value": "Required",
+                              "operator": "STRING_EQUAL",
+                              "groupingOperator": "AND"
+                            },
+                          ]
+                        : [
+                            {
+                              "property": "propertyInspectionStatus",
+                              "value": "Required",
                               "operator": "STRING_EQUAL",
                               "groupingOperator": "AND"
                             },
                             {
-                              "property": "promotionUser",
+                              "property": "inspectionUser",
                               "value": this.getUser.id,
                               "operator": "STRING_EQUAL",
                               "groupingOperator": "AND",
                             },
                           ]
-                          : type === this.propertySummeryType.PROMOTION_DONE
+                      : type === this.propertySummeryType.PROMOTION_PENDING
+                        ? 
+                        (this.getUserDetails.type === UserRoleEnums.CEO) 
+                          ? [
+                              {
+                                "property": "promotionPlanStatus",
+                                "value": "PENDING",
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND"
+                              },
+                            ]
+                          : [
+                              {
+                                "property": "promotionPlanStatus",
+                                "value": "PENDING",
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND"
+                              },
+                              {
+                                "property": "promotionUser",
+                                "value": this.getUser.id,
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND",
+                              },
+                            ]
+                        : type === this.propertySummeryType.PROMOTION_INPROGRESS
+                          ? 
+                          (this.getUserDetails.type === UserRoleEnums.CEO)
                             ? [
+                                {
+                                  "property": "promotionPlanStatus",
+                                  "value": "INPROGRESS",
+                                  "operator": "STRING_EQUAL",
+                                  "groupingOperator": "AND"
+                                },
+                              ]
+                            : [
+                                {
+                                  "property": "promotionPlanStatus",
+                                  "value": "INPROGRESS",
+                                  "operator": "STRING_EQUAL",
+                                  "groupingOperator": "AND"
+                                },
+                                {
+                                  "property": "promotionUser",
+                                  "value": this.getUser.id,
+                                  "operator": "STRING_EQUAL",
+                                  "groupingOperator": "AND",
+                                },
+                              ]
+                          : type === this.propertySummeryType.PROMOTION_DONE
+                            ? 
+                            (this.getUserDetails.type === UserRoleEnums.CEO)
+                            ? [
+                              {
+                                "property": "promotionPlanStatus",
+                                "value": "DONE",
+                                "operator": "STRING_EQUAL",
+                                "groupingOperator": "AND"
+                              },
+                            ]
+                            : [
                               {
                                 "property": "promotionPlanStatus",
                                 "value": "DONE",
