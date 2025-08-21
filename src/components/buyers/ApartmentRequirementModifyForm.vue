@@ -859,6 +859,9 @@
       </v-col>
     </v-card>
   </v-dialog>
+    <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
@@ -871,6 +874,7 @@ import { mapActions } from "vuex";
 import { mapGetters } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import CommonFunctions from "@/commons/CommonFunctions";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -928,10 +932,12 @@ export default {
       showTownDialog: false,
       selectedTown: null,
       townsList: [],
+      loading:false,
     };
   },
   components: {
     SetAcceptableLocation,
+    LoadingComponent,
   },
   watch: {
     requestObj: {
@@ -1233,7 +1239,7 @@ export default {
       }
     },
     createBuyerRequirement(requirementName) {
-      this.setProcessing(true);
+      // this.setProcessing(true);
       // this.inputObj.name = "RQ " + (this.requirementList.length + 1);
        this.inputObj.name = requirementName;
       const options = {
