@@ -399,7 +399,7 @@ export default {
       itemsPerPage: 13,
       headers: [
         { title: "Name", key: "fullName" },
-        { title: "Role Type", key: "roles" },
+        { title: "Roles", key: "roles" },
         { title: "WhatsApp", key: "whatsAppNumber" },
         { title: "Mobile", key: "mobileNumber" },
         { title: "Address", key: "address" },
