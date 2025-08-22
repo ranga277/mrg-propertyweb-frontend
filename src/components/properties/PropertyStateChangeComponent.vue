@@ -142,7 +142,7 @@
         </div>
         <div class="mb-2" style="display: flex">
           <span style="font-weight: bold; padding-right: 2px">Note: </span>
-          Please check the following list.
+          Please also check the following list.
         </div>
         <div style="display: flex; flex-direction: column">
           <span>Commission Agreement Status</span>
@@ -189,7 +189,7 @@
         </div>
         <div class="mb-2" style="display: flex">
           <span style="font-weight: bold; padding-right: 2px">Note: </span>
-          Please check the following list.
+          Please also check the following list.
         </div>
         <div style="display: flex; flex-direction: column">
           <span>Commission Agreement Status</span>
@@ -336,6 +336,15 @@ export default {
 
       if (this.selectedStatus.value === "READY_TO_SELL") {
         if (this.propertyDetailObj.propertyInspectionStatus === "Required") {
+          this.propertyStatusFaultMsg = "Property inspection status is required."
+          this.showDialogPropertyStatus = true;
+        } else if (
+          !this.propertyDetailObj.uniqueSellingProposition ||
+          !this.propertyDetailObj.technicalBrandedFeatures ||
+          !this.propertyDetailObj.aestheticDesignFeatures ||
+          !this.propertyDetailObj.inspectionArrangements
+        ) {
+          this.propertyStatusFaultMsg = "Promotional and Advertising Data is missing."
           this.showDialogPropertyStatus = true;
         } else {
           this.setPropertyStatus();
