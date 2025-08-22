@@ -2452,7 +2452,7 @@
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
-                                <v-col class="pa-0 pl-4" cols="12" md="7">
+                                <v-col class="pa-0 pl-4" cols="12" md="3">
                                   <div
                                     style="
                                       display: flex;
@@ -2478,7 +2478,41 @@
                                         includeManagementFeeChanged('rent')
                                       "
                                     ></v-checkbox> -->
-                                    <v-checkbox
+                                    <v-radio-group
+                                      class="custom-error-field"
+                                      v-model="
+                                        requestObj.rentInformation.negotiable
+                                      "
+                                      inline
+                                      hide-details
+                                      density="compact"
+                                      :color="primaryColor"
+                                      required
+                                      :rules="requiredRadioRule"
+                                    >
+                                      <div
+                                        style="
+                                          display: flex;
+                                          align-items: center;
+                                          flex: 1;
+                                          gap: 20px;
+                                        "
+                                      >
+                                        <div style="display: flex; gap: 5px">
+                                          Negotiable
+                                          <div style="color: red">*</div>
+                                        </div>
+                                        <v-radio
+                                          label="Yes"
+                                          :value="true"
+                                        ></v-radio>
+                                        <v-radio
+                                          label="No"
+                                          :value="false"
+                                        ></v-radio>
+                                      </div>
+                                    </v-radio-group>
+                                    <!-- <v-checkbox
                                       v-model="
                                         requestObj.rentInformation.negotiable
                                       "
@@ -2486,7 +2520,7 @@
                                       hide-details
                                       label="Negotiable"
                                       :color="primaryColor"
-                                    ></v-checkbox>
+                                    ></v-checkbox> -->
                                   </div>
                                 </v-col>
                               </v-row>
@@ -2819,7 +2853,41 @@
                                   </v-row>
                                 </v-col>
                                 <v-col class="pa-0 pl-4" cols="12" md="3">
-                                  <v-checkbox
+                                  <v-radio-group
+                                    class="custom-error-field"
+                                    v-model="
+                                      requestObj.sellInformation.negotiable
+                                    "
+                                    inline
+                                    hide-details
+                                    density="compact"
+                                    :color="primaryColor"
+                                    required
+                                    :rules="requiredRadioRule"
+                                  >
+                                    <div
+                                      style="
+                                        display: flex;
+                                        align-items: center;
+                                        flex: 1;
+                                        gap: 20px;
+                                      "
+                                    >
+                                      <div style="display: flex; gap: 5px">
+                                        Negotiable
+                                        <div style="color: red">*</div>
+                                      </div>
+                                      <v-radio
+                                        label="Yes"
+                                        :value="true"
+                                      ></v-radio>
+                                      <v-radio
+                                        label="No"
+                                        :value="false"
+                                      ></v-radio>
+                                    </div>
+                                  </v-radio-group>
+                                  <!-- <v-checkbox
                                     v-model="
                                       requestObj.sellInformation.negotiable
                                     "
@@ -2827,7 +2895,7 @@
                                     hide-details
                                     label="Negotiable "
                                     :color="primaryColor"
-                                  ></v-checkbox>
+                                  ></v-checkbox> -->
                                 </v-col>
                               </v-row>
                               <v-row
@@ -2962,16 +3030,20 @@
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
                                   Inspection Person Name
+                                  <div style="color: red">*</div>
                                 </div>
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
                                 <v-text-field
+                                  class="custom-error-field"
                                   v-model.trim="requestObj.inspectionPersonName"
                                   density="compact"
                                   variant="outlined"
                                   hide-details
                                   placeholder="Enter Inspection Person Name"
                                   :readonly="requestObj.sameAsOwner"
+                                  :rules="requiredRule"
+                                  required
                                 ></v-text-field>
                               </v-col>
                             </v-row>
@@ -2979,10 +3051,12 @@
                               <v-col class="pa-0" cols="12" md="2">
                                 <div style="display: flex; gap: 5px">
                                   Inspection Person Contact
+                                  <div style="color: red">*</div>
                                 </div>
                               </v-col>
                               <v-col class="pa-0" cols="12" md="3">
                                 <v-text-field
+                                  class="custom-error-field"
                                   v-model.trim="
                                     requestObj.inspectionPersonContact
                                   "
@@ -2991,6 +3065,8 @@
                                   hide-details
                                   placeholder="Enter Inspection Person Contact"
                                   :readonly="requestObj.sameAsOwner"
+                                  :rules="requiredRule"
+                                  required
                                 ></v-text-field>
                               </v-col>
                             </v-row>
@@ -4396,6 +4472,9 @@ export default {
       viewDialog: false,
       addItemObj: {},
       requiredRule: [(v) => !!v || "*Required"],
+      requiredRadioRule: [
+        (v) => (v !== null && v !== undefined) || "*Required",
+      ],
       data: {},
       locationPinValue: "",
       idCode: "",
@@ -4469,7 +4548,11 @@ export default {
       soilConditionList: ["Natural Gravel", "Filled", "Marshy", "Sandy"],
       neighbourhoodList: ["Residential", "Commercial", "Agricultural"],
       noiseAndPopulationList: ["Insignificant", "Medium", "High"],
-      levelList: ["Above the road level", "Below the road level", "Same as the road level"],
+      levelList: [
+        "Above the road level",
+        "Below the road level",
+        "Same as the road level",
+      ],
       permittedUseList: ["Residential", "Commercial Properties", "Mixed"],
       isCommissionAgreementSent: false,
       isCommissionAgreementInformed: false,
@@ -4879,10 +4962,19 @@ export default {
           document.querySelector(
             // Matches checkbox group or other v-input-based components with errors
             ".custom-error-field .v-input--error:not(.v-input--disabled)"
+          ) ||
+          document.querySelector(
+            // Matches radio group with errors
+            ".custom-error-field.v-input.v-input--error:not(.v-input--disabled)"
           );
         if (errorField) {
           // Scroll the element into view smoothly and align it to the center
           errorField.scrollIntoView({ behavior: "smooth", block: "center" });
+          // Add flash highlight
+          errorField.classList.add("flash-error");
+          setTimeout(() => {
+            errorField.classList.remove("flash-error");
+          }, 1500);
         }
       }, 100);
     },
@@ -4900,6 +4992,8 @@ export default {
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
+        this.requestObj.inspectionPersonName &&
+        this.requestObj.inspectionPersonContact &&
         !this.commissionAgreementInformedMethodError
       ) {
         this.circularLoading = true;
@@ -5104,6 +5198,8 @@ export default {
         this.requestObj.exclusive !== null &&
         this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
+        this.requestObj.inspectionPersonName &&
+        this.requestObj.inspectionPersonContact &&
         !this.commissionAgreementInformedMethodError
       ) {
         this.circularLoading = true;
@@ -5665,7 +5761,7 @@ export default {
         managementFee: 0,
         managementFeeFormatted: "",
         managementFeeType: null,
-        negotiable: false,
+        negotiable: null,
         includingSinkingFund: false,
         sinkingFund: 0,
         sinkingFundFormatted: "",
@@ -5686,7 +5782,7 @@ export default {
         currencyValueFormatted: "",
         managementFee: 0,
         managementFeeFormatted: "",
-        negotiable: false,
+        negotiable: null,
         includingSinkingFund: false,
         sinkingFund: 0,
         sinkingFundFormatted: "",
@@ -6158,6 +6254,7 @@ export default {
             if (
               this.requestObj.rentAgentId &&
               this.requestObj.rentInformation.rentFee > 0 &&
+              this.requestObj.rentInformation.negotiable !== null &&
               (this.requestObj.rentInformation.includeManagementFee
                 ? this.requestObj.rentInformation.managementFeeType != null
                   ? true
@@ -6175,6 +6272,7 @@ export default {
             if (
               this.requestObj.sellAgentId &&
               this.requestObj.sellInformation.price > 0 &&
+              this.requestObj.sellInformation.negotiable !== null &&
               (this.requestObj.sellInformation.includeManagementFee
                 ? this.requestObj.sellInformation.managementFeeType != null
                   ? true
@@ -6908,5 +7006,21 @@ export default {
   border-radius: 10px;
   margin: 5px;
   font-weight: bold;
+}
+
+.flash-error {
+  animation: flashBorder 1.5s ease-in-out;
+}
+
+@keyframes flashBorder {
+  0% {
+    box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.8);
+  }
 }
 </style>
