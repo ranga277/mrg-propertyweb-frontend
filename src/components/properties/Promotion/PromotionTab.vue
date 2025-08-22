@@ -1,5 +1,4 @@
 <template>
-  <div></div>
   <v-form
     ref="formPromotion"
     style="display: flex; flex-direction: column; flex: 1 0 auto"
@@ -5593,8 +5592,7 @@
         </div>
       </v-col>
     </v-row>
-  </v-form>
-  <v-dialog
+    <v-dialog
     :retain-focus="false"
     v-model="viewPropertyImagesDialog"
     persistent
@@ -6553,6 +6551,8 @@
     :items="selectedItem"
   /> -->
   <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
+  </v-form>
+  
 </template>
 
 <script>
@@ -7112,6 +7112,9 @@ export default {
       "unsaved-promotion-alert-emitted",
       this.openUnsavedPromotionAlert
     );
+    EventBus.on("save-changes", this.actionButtonClicked);
+    EventBus.on("cancel-changes", this.cancel);
+    EventBus.emit("promotion-mounted", this.$el);
     // EventBus.on(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -7124,7 +7127,10 @@ export default {
       "unsaved-promotion-alert-emitted",
       this.openUnsavedPromotionAlert
     );
-    EventBus.on("loading-occured", this.handLoading);
+    EventBus.off("loading-occured", this.handLoading);
+    EventBus.off("save-changes", this.actionButtonClicked);
+    EventBus.off("cancel-changes", this.cancel);
+    EventBus.emit("promotion-unmounted");
     // EventBus.off(
     //   "close-property-detail-navigation-drawer",
     //   this.closeNavigationDrawer
@@ -7638,7 +7644,7 @@ export default {
 
     async updateChecklist() {
       console.log("Checklist Items Updating", this.tempChecklistValues);
-      
+
       //this.setProcessing(true);
       if (this.$refs.formPromotion.validate()) {
         this.loading = true;
@@ -7652,7 +7658,10 @@ export default {
         Service.updateChecklist(
           options,
           (response) => {
-            if(!this.tempChecklistValues || this.tempChecklistValues.length === 0) {
+            if (
+              !this.tempChecklistValues ||
+              this.tempChecklistValues.length === 0
+            ) {
               this.update();
             }
             this.tempChecklistValues.forEach(async (item) => {
@@ -7662,7 +7671,7 @@ export default {
               ) {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
-                
+
                 const time = Math.floor(new Date().getTime() / 1000);
                 this.referenceNo =
                   this.propertyDetailObj.propertyId +
@@ -7679,27 +7688,24 @@ export default {
                   "Promotion Ready to Publish!",
                   time
                 );
-                
+
                 console.log("Checklist Item updated", response.data);
                 this.Alert.success("Checklist updated!", true);
                 this.update();
                 this.tempChecklistValues = [];
                 //this.setProcessing(false);
-            
+
                 this.NotifyAgentDialog = true;
               } else {
-                
                 console.log("Checklist Item updated", response.data);
                 this.Alert.success("Checklist updated!", true);
                 this.update();
                 this.tempChecklistValues = [];
                 this.loading = false;
-            //this.setProcessing(false);
+                //this.setProcessing(false);
                 return;
               }
             });
-            
-            
 
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
