@@ -117,6 +117,7 @@
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
                   UserRoleEnums.TC,
+                  UserRoleEnums.STAFF,
                 ]) &&
                 ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == true) ||
@@ -169,6 +170,7 @@
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
                   UserRoleEnums.TC,
+                  UserRoleEnums.STAFF,
                 ]) &&
                 ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == true) ||
@@ -189,6 +191,7 @@
                   UserRoleEnums.BDE,
                   UserRoleEnums.FRANCHISEE,
                   UserRoleEnums.TC,
+                  UserRoleEnums.STAFF,
                 ]) &&
                 ((props.item.status == DocumentStatusEnums.NEW &&
                   props.item.received == true) ||

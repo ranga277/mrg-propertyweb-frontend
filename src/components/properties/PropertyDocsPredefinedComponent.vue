@@ -1,101 +1,60 @@
 <template>
-  <div
-    v-if="activeTab === tabType.PREDEFINED"
-    style="
+  <div v-if="activeTab === tabType.PREDEFINED" style="
       display: flex;
       flex-direction: column;
       flex: 1 0 auto;
       border-radius: 10px;
-    "
-    class="main-v-card-border-color-class mt-2"
-  >
+    " class="main-v-card-border-color-class mt-2">
     <!-- {{items}} -->
-    <v-data-table
-      style="flex: 1 0 auto; overflow-y: auto; height: 200px"
-      :headers="propertyDocsTableHeaders"
-      :loading="loading"
-      :items="items"
-      :fixed-header="true"
-      item-value="adGroupID"
-      :items-per-page="itemsPerPage"
-      class="custom-table"
-      @click:row="selectedRow"
-      hide-default-footer
-    >
+    <v-data-table style="flex: 1 0 auto; overflow-y: auto; height: 200px" :headers="propertyDocsTableHeaders"
+      :loading="loading" :items="items" :fixed-header="true" item-value="adGroupID" :items-per-page="itemsPerPage"
+      class="custom-table" @click:row="selectedRow" hide-default-footer>
       <!-- <template v-slot:[`item.docLink`]="props">
           <div v-for="(item, index) in props.item.docLink" :key="index">
             <a :href="props.item.docLink">{{ item }}</a>
           </div>
         </template> -->
       <template v-slot:[`item.docIcon`]="props">
-        <v-img
-          width="50"
-          v-if="props.item.status == 'NEW' && props.item.received == false"
-          src="@/assets/img/emptyDocIcon.svg"
-        ></v-img>
-        <v-img
-          width="50"
-          v-else-if="props.item.mediaType == 'pdf'"
-          src="@/assets/img/pdfIcon.svg"
-        ></v-img>
-        <v-img
-          width="50"
-          v-else-if="props.item.mediaType == 'image'"
-          src="@/assets/img/docIcon.svg"
-        ></v-img>
+        <v-img width="50" v-if="props.item.status == 'NEW' && props.item.received == false"
+          src="@/assets/img/emptyDocIcon.svg"></v-img>
+        <v-img width="50" v-else-if="props.item.mediaType == 'pdf'" src="@/assets/img/pdfIcon.svg"></v-img>
+        <v-img width="50" v-else-if="props.item.mediaType == 'image'" src="@/assets/img/docIcon.svg"></v-img>
       </template>
       <template v-slot:[`item.remark`]="props">
         {{ props.item.remark ? props.item.remark : "---" }}
       </template>
       <template v-slot:[`item.action`]="props">
-        <div
-          v-if="props"
-          style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap"
-        >
-          <v-btn
-            v-if="
-              checkUserPermissions([
-                UserRoleEnums.CEO,
-                UserRoleEnums.MANAGER,
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-                UserRoleEnums.TC
-              ]) &&
-              ((props.item.status == DocumentStatusEnums.NEW &&
-                props.item.received == false) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
-            "
-            rounded
-            variant="outlined"
-            :color="btnColor"
-            @click.stop="uploadDocument(props.item)"
-            width="100px"
-            >Upload</v-btn
-          >
-          <v-btn
-            v-if="
-              checkUserPermissions([
-                UserRoleEnums.CEO,
-                UserRoleEnums.MANAGER,
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-                UserRoleEnums.TC
-              ]) &&
-              ((props.item.status == DocumentStatusEnums.NEW &&
+        <div v-if="props" style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap">
+          <v-btn v-if="
+            checkUserPermissions([
+              UserRoleEnums.CEO,
+              UserRoleEnums.MANAGER,
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+              UserRoleEnums.TC
+            ]) &&
+            ((props.item.status == DocumentStatusEnums.NEW &&
+              props.item.received == false) ||
+              (props.item.status == DocumentStatusEnums.REJECTED &&
+                props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
+          " rounded variant="outlined" :color="btnColor" @click.stop="uploadDocument(props.item)"
+            width="100px">Upload</v-btn>
+          <v-btn v-if="
+            checkUserPermissions([
+              UserRoleEnums.CEO,
+              UserRoleEnums.MANAGER,
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+              UserRoleEnums.TC
+            ]) &&
+            ((props.item.status == DocumentStatusEnums.NEW &&
+              props.item.received == true) ||
+              (props.item.status == DocumentStatusEnums.REJECTED &&
                 props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
-            "
-            rounded
-            variant="outlined"
-            :color="btnColor"
-            width="100px"
-            @click.stop="viewDocument(props.item)"
-            >View</v-btn
-          >
+              (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
+          " rounded variant="outlined" :color="btnColor" width="100px"
+            @click.stop="viewDocument(props.item)">View</v-btn>
           <!-- <v-btn
             rounded
             variant="outlined"
@@ -120,52 +79,31 @@
             @click.stop="rejectDocument(props.item)"
             >Reject</v-btn
           > -->
-          <v-btn
-            rounded
-            variant="outlined"
-            :color="primaryColor"
-            width="100px"
-            v-if="
-              checkUserPermissions([
-                UserRoleEnums.CEO,
-                UserRoleEnums.MANAGER,
-                UserRoleEnums.BDE,
-                UserRoleEnums.FRANCHISEE,
-                UserRoleEnums.TC
-              ]) &&
-              ((props.item.status == DocumentStatusEnums.NEW &&
+          <v-btn rounded variant="outlined" :color="primaryColor" width="100px" v-if="
+            checkUserPermissions([
+              UserRoleEnums.CEO,
+              UserRoleEnums.MANAGER,
+              UserRoleEnums.BDE,
+              UserRoleEnums.FRANCHISEE,
+              UserRoleEnums.TC
+            ]) &&
+            ((props.item.status == DocumentStatusEnums.NEW &&
+              props.item.received == true) ||
+              (props.item.status == DocumentStatusEnums.REJECTED &&
                 props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.REJECTED &&
-                  props.item.received == true) ||
-                (props.item.status == DocumentStatusEnums.ACCEPTED &&
-                  props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
-            "
-            @click.stop="clearDocument(props.item)"
-            >Clear</v-btn
-          >
+              (props.item.status == DocumentStatusEnums.ACCEPTED &&
+                props.item.received == true)) && hasEditPropertyAccess(propertyDetailObj)
+          " @click.stop="clearDocument(props.item)">Clear</v-btn>
         </div>
       </template>
     </v-data-table>
-    <input
-      type="file"
-      ref="existDocUpload"
-      accept="application/pdf,image/jpg,image/jpeg,image/png"
-      style="display: none"
-      @change="(event) => handleFileUpload(event)"
-    />
+    <input type="file" ref="existDocUpload" accept="application/pdf,image/jpg,image/jpeg,image/png"
+      style="display: none" @change="(event) => handleFileUpload(event)" />
   </div>
-  <PdfViewerDialog
-    :title="'View PDF'"
-    :viewItem="viewItem"
-    :showDialog="showPdfDialog"
-    @close-dialog="closePdfDialog"
-  />
-  <ImageViewerDialog
-    :title="'View Image'"
-    :viewItem="viewItem"
-    :showDialog="showImageDialog"
-    @close-dialog="closeImageDialog"
-  />
+  <PdfViewerDialog :title="'View PDF'" :viewItem="viewItem" :showDialog="showPdfDialog"
+    @close-dialog="closePdfDialog" />
+  <ImageViewerDialog :title="'View Image'" :viewItem="viewItem" :showDialog="showImageDialog"
+    @close-dialog="closeImageDialog" />
 </template>
 
 <script>
@@ -225,7 +163,7 @@ export default {
       showImageDialog: false,
     };
   },
-  created() {},
+  created() { },
   watch: {
     propertyDetailObj: function (val) {
       if (Object.keys(val).length > 0) {
@@ -539,9 +477,13 @@ export default {
             ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
             : "";
         });
-        tempArr.sort(function (a, b) {
-          return b.createdAt - a.createdAt;
-        });
+        // tempArr.sort(function (a, b) {
+        //   return b.createdAt - a.createdAt;
+        // });
+        
+      tempArr.sort(function (a, b) {
+  return a.name.localeCompare(b.name);
+});
       }
       this.items = tempArr;
       this.loading = false;
@@ -550,5 +492,4 @@ export default {
 };
 </script>
 
-<style>
-</style>
+<style></style>
