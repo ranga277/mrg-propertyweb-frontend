@@ -338,11 +338,11 @@ export default {
         if (this.propertyDetailObj.propertyInspectionStatus === "Required") {
           this.propertyStatusFaultMsg = "Property inspection status is required."
           this.showDialogPropertyStatus = true;
-        } else if (
-          !this.propertyDetailObj.uniqueSellingProposition ||
+        } else if (this.propertyDetailObj.exclusive &&
+          (!this.propertyDetailObj.uniqueSellingProposition ||
           !this.propertyDetailObj.technicalBrandedFeatures ||
           !this.propertyDetailObj.aestheticDesignFeatures ||
-          !this.propertyDetailObj.inspectionArrangements
+          !this.propertyDetailObj.inspectionArrangements)
         ) {
           this.propertyStatusFaultMsg = "Promotional and Advertising Data is missing."
           this.showDialogPropertyStatus = true;
