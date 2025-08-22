@@ -716,6 +716,9 @@
       <!-- {{ requestObj }} -->
     </v-card>
   </v-dialog>
+    <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loadingData" />
 </template>
 
 <script>
@@ -735,6 +738,7 @@ import HouseRequirementModifyForm from "@/components/buyers/HouseRequirementModi
 import LandRequirementModifyForm from "@/components/buyers/LandRequirementModifyForm.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -743,6 +747,7 @@ export default {
       primaryBtnColor: ColorVariables.mainTxtColor,
       secondaryBtnColor: ColorVariables.greyColor,
       dialog: false,
+      loadingData:false,
       selected: [],
       expanded: [],
       requestObj: JSON.parse(
@@ -817,6 +822,7 @@ export default {
       filteredStatus: "READY_TO_SELL",
       orderBy: [],
       requirementName:"",
+      
     };
   },
   components: {
@@ -825,6 +831,8 @@ export default {
     ApartmentRequirementModifyForm,
     HouseRequirementModifyForm,
     LandRequirementModifyForm,
+    LoadingComponent
+
   },
   computed: {
     domainUrl() {
@@ -1312,7 +1320,8 @@ export default {
     },
     searchBuyerRequirementCount(id) {
       const baseFilters = [];
-      this.setProcessing(true);
+      // this.setProcessing(true);
+      this.loadingData=true;
       if (this.filteredStatus == PropertyStatusEnums.READY_TO_SELL) {
           baseFilters.push(
             {
@@ -1360,9 +1369,11 @@ export default {
         options,
         (response) => {
           this.totalCount = response.data.count;
+           this.loadingData=false;
         },
         (error) => {
           this.setProcessing(false);
+           this.loadingData=false;
           console.log("error", error);
         }
       );
@@ -1374,7 +1385,8 @@ export default {
       itemsPerPage,
       reset = false
     ) {
-      this.setProcessing(true);
+      // this.setProcessing(true);
+       this.loadingData=true;
        const baseFilters = [];
         if (this.filteredStatus == PropertyStatusEnums.READY_TO_SELL) {
           baseFilters.push(
@@ -1493,16 +1505,20 @@ export default {
             }
             console.log(this.items)
             this.setProcessing(false);
+             this.loadingData=false;
           }
         },
         (error) => {
           this.setProcessing(false);
+           this.loadingData=false;
           console.log("error", error);
         }
       );
     },
 
     searchClicked(propertyClass, emit = true) {
+    this.loadingData=true;
+
       console.log(
         "getBuyerRequirement" + JSON.stringify(this.requestObj, null, 2)
       );
@@ -1688,7 +1704,7 @@ export default {
 
       if (emit) {
         console.log("requirementName", this.requirementName);
-        
+        this.loadingData=false;
         EventBus.emit("search-clicked-emitted", {
            propertyClass: propertyClass,
   requirementName: this.requirementName,

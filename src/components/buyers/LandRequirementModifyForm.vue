@@ -840,7 +840,11 @@
     @close-dialog-set-location="closeAddLocationsDialog"
     @set-locations-emitted="setLocationsTriggered"
   />
+    <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
+
 
 <script>
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
@@ -852,6 +856,7 @@ import { mapActions } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -1012,6 +1017,7 @@ export default {
   },
   components: {
     SetAcceptableLocation,
+    LoadingComponent,
   },
   watch: {
     requestObj: {
@@ -1201,7 +1207,8 @@ export default {
       }
     },
     createBuyerRequirement(requirementName) {
-      this.setProcessing(true);
+      // this.setProcessing(true);
+      this.loading=true;
       // this.inputObj.name = "RQ " + (this.requirementList.length + 1);
         this.inputObj.name = requirementName;
       const options = {
@@ -1211,6 +1218,7 @@ export default {
       Service.createBuyerRequirement(
         options,
         (response) => {
+          this.loading=false;
           if (response.data) {
             EventBus.emit("refresh-buyer-requirement-list", {
               id: response.data.buyerRequirementId,
@@ -1221,12 +1229,14 @@ export default {
         },
         (error) => {
           console.log("error", error);
+          this.loading=false;
           this.setProcessing(false);
         }
       );
     },
     updateBuyerRequirement(requirementName) {
-      this.setProcessing(true);
+      // this.setProcessing(true);
+      this.loading=true;
         this.inputObj.name = requirementName;
       const options = {
         data: this.inputObj,
@@ -1235,6 +1245,7 @@ export default {
       Service.updateBuyerRequirement(
         options,
         (response) => {
+          this.loading=false;
           if (response.data) {
             EventBus.emit("refresh-buyer-requirement-list", {
               id: response.data.buyerRequirementId,
@@ -1244,6 +1255,7 @@ export default {
         },
         (error) => {
           console.log("error", error);
+          this.loading=false;
           this.setProcessing(false);
         }
       );

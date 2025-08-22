@@ -1058,6 +1058,9 @@
     @close-dialog-set-location="closeAddLocationsDialog"
     @set-locations-emitted="setLocationsTriggered"
   />
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
@@ -1070,6 +1073,7 @@ import { mapActions } from "vuex";
 import SubCategoriesJson from "@/components/defaultJsons/subCategoriesJson.json";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -1152,10 +1156,12 @@ export default {
       showTownDialog: false,
       selectedTown: null,
       townsList: [],
+      loading:false,
     };
   },
   components: {
     SetAcceptableLocation,
+    LoadingComponent,
   },
   watch: {
     requestObj: {
@@ -1385,7 +1391,8 @@ export default {
       }
     },
     createBuyerRequirement(requirementName) {
-      this.setProcessing(true);
+      // this.setProcessing(true);
+      this.loading=true;
       // this.inputObj.name = "RQ " + (this.requirementList.length + 1);
         this.inputObj.name = requirementName;
       const options = {
@@ -1396,21 +1403,27 @@ export default {
         options,
         (response) => {
           if (response.data) {
+             this.loading=false;
+          
             EventBus.emit("refresh-buyer-requirement-list", {
               id: response.data.buyerRequirementId,
               transactionType: response.data.transactionType,
             });
             this.inputObj.buyerRequirementId = response.data.buyerRequirementId;
+            
           }
         },
         (error) => {
           console.log("error", error);
           this.setProcessing(false);
+           this.loading=false;
         }
       );
     },
     updateBuyerRequirement(requirementName) {
-      this.setProcessing(true);
+      this.loading=true;
+      // this.setProcessing(true);
+      
         this.inputObj.name = requirementName;
       const options = {
         data: this.inputObj,
@@ -1420,6 +1433,7 @@ export default {
         options,
         (response) => {
           if (response.data) {
+              this.loading=false;
             EventBus.emit("refresh-buyer-requirement-list", {
               id: response.data.buyerRequirementId,
               transactionType: response.data.transactionType,
@@ -1428,6 +1442,7 @@ export default {
         },
         (error) => {
           console.log("error", error);
+          this.loading=false;
           this.setProcessing(false);
         }
       );
