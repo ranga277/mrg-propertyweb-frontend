@@ -1,11 +1,41 @@
 <template>
-  <div v-if="activeTab === tabType.PREDEFINED" style="
+  <div
+    v-if="activeTab === tabType.PREDEFINED"
+    style="display: flex; flex-direction: column; flex: 1 0 auto"
+  >
+    <v-row
+      class="rowContainerWrapper mb-2"
+      style="display: flex; justify-content: flex-end; flex: 0"
+      v-if="
+        checkUserPermissions([
+          UserRoleEnums.CEO,
+          UserRoleEnums.MANAGER,
+          UserRoleEnums.BDE,
+          UserRoleEnums.STAFF,
+          UserRoleEnums.FRANCHISEE,
+          UserRoleEnums.TC,
+        ]) && hasEditPropertyAccess(propertyDetailObj)
+      "
+    >
+      <v-btn
+        @click="openSelectDocument"
+        class="main-btn-theme-class mr-2"
+        variant="outlined"
+        style="font-weight: 600; display: flex; background-color: white"
+      >
+        <v-icon class="mr-3">mdi-email</v-icon>
+        Email Documents
+      </v-btn>
+     
+    </v-row>
+  <div  style="
       display: flex;
       flex-direction: column;
       flex: 1 0 auto;
       border-radius: 10px;
     " class="main-v-card-border-color-class mt-2">
     <!-- {{items}} -->
+     
     <v-data-table style="flex: 1 0 auto; overflow-y: auto; height: 200px" :headers="propertyDocsTableHeaders"
       :loading="loading" :items="items" :fixed-header="true" item-value="adGroupID" :items-per-page="itemsPerPage"
       class="custom-table" @click:row="selectedRow" hide-default-footer>
@@ -103,10 +133,257 @@
     <input type="file" ref="existDocUpload" accept="application/pdf,image/jpg,image/jpeg,image/png"
       style="display: none" @change="(event) => handleFileUpload(event)" />
   </div>
+  </div>
   <PdfViewerDialog :title="'View PDF'" :viewItem="viewItem" :showDialog="showPdfDialog"
     @close-dialog="closePdfDialog" />
   <ImageViewerDialog :title="'View Image'" :viewItem="viewItem" :showDialog="showImageDialog"
     @close-dialog="closeImageDialog" />
+     <v-dialog
+      :retain-focus="false"
+      v-model="sendEmail"
+      persistent
+      max-width="500"
+    >
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Send Email</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="clearDialogBox"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef" >
+        
+            <v-container>
+              <v-checkbox
+                color="#B12721"
+                v-for="doc in uploadedItems"
+                :key="doc.documentId"
+                :label="`${doc.name}`"
+                :value="doc"
+                v-model="selectedDocuments"
+                hide-details
+                density="compact"
+              ></v-checkbox>
+            </v-container>
+          </v-form>
+        </v-card-text>
+
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn
+            color="#B12721"
+            width="200px"
+            class="px-4"
+            variant="outlined"
+            rounded
+            @click="clearDialogBox"
+          >
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn
+            :disabled="!selectedDocuments.length > 0"
+            color="#B12721"
+            class="px-4"
+            width="200px"
+            variant="flat"
+            rounded
+            @click="loadRichText"
+          >
+            OK
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+     <v-dialog
+      :retain-focus="false"
+      v-model="showRichTextEditorPopupEdit"
+      persistent
+      max-width="100vw"
+      min-height="80vh"
+      min-width="52vw"
+    >
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Send Email</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="clearTextEditorPopupEdit"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text>
+          <v-container
+            style="max-height: 450px; overflow-y: auto"
+            class="mt-n4 pb-0"
+          >
+            <v-row class="rowContainerWrapper ma-0 pa-0">
+              <v-col>
+                <v-row no-gutters class="ma-0 pa-0 mt-0">
+                  <v-col cols="12" md="12">
+                    <v-row no-gutters>
+                      <v-col md="1">
+                        <div class="ma-1">
+                          <span class="label-text-style"> Primary</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex" md="11">
+                        <span class="text-label-style ma-1">:</span>
+
+                        <div style="width: 100%; min-width: 300px">
+                          <v-combobox
+                            v-model="primaryTo"
+                            multiple
+                            variant="underlined"
+                            chips
+                            closable-chips
+                            hide-selected
+                            hide-details
+                            density="compact"
+                          >
+                          </v-combobox>
+                        </div>
+                      </v-col>
+                    </v-row>
+
+                    <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+                      <v-col cols="1" md="1">
+                        <div>
+                          <span class="label-text-style"> CC</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex" cols="11" md="11">
+                        <span class="label-text-style">:</span>
+                        <div class="ml-1" style="width: 100%; min-width: 300px">
+                          <v-combobox
+                            v-model="ccTo"
+                            multiple
+                            variant="underlined"
+                            chips
+                            closable-chips
+                            hide-selected
+                            hide-details
+                            density="compact"
+                          >
+                          </v-combobox>
+                        </div>
+                      </v-col>
+                    </v-row>
+
+                    <v-row no-gutters class="ma-0 pa-0 mt-1 ml-1">
+                      <v-col cols="1" md="1">
+                        <div>
+                          <span class="label-text-style"> Subject</span>
+                        </div>
+                      </v-col>
+                      <v-col class="d-flex align-center" cols="11" md="11">
+                        <span class="label-text-style">:</span>
+                        <div class="ml-1" style="width: 100%">
+                          <!-- {{ this.propertyDetailObj.landAreaPerch }} -->
+
+                          <v-text-field
+                            v-model="emailSubject"
+                            hide-details
+                            variant="underlined"
+                            density="compact"
+                            class="pa-0"
+                          ></v-text-field>
+                        </div>
+                      </v-col>
+                    </v-row>
+                    <v-row no-gutters class="ma-0 pa-0 mt-1">
+                      <v-col cols="12" md="12">
+                        <v-row>
+                          <v-col cols="1" md="1">
+                            <v-icon left small class="ml-3"
+                              >mdi-paperclip</v-icon
+                            >
+                          </v-col>
+                          <v-col class="d-flex align-center" cols="11" md="11">
+                            <span class="label-text-style">:</span>
+                            <div
+                              style="
+                                min-height: 40px;
+                                padding: 4px;
+                                width: 100%;
+                              "
+                              class="ml-1"
+                            >
+                              <!-- <v-combobox
+  v-model="selectedDocuments"
+  :items="selectedDocuments"
+  item-title="name"
+  item-value="name"
+  multiple
+  variant="underlined"
+  chips
+  closable-chips
+  hide-selected
+  hide-details
+  density="compact">
+</v-combobox> -->
+                              <v-chip
+                                v-for="(file, index) in selectedDocuments"
+                                :key="index"
+                                class="pa-1"
+                                color="primary"
+                              >
+                                {{ file.name }}
+                                <v-icon
+                                  @click="removeFile(index)"
+                                  class="ml-2"
+                                  color="blue"
+                                  >mdi-close</v-icon
+                                >
+                              </v-chip>
+                            </div>
+                          </v-col>
+                        </v-row>
+                      </v-col>
+                    </v-row>
+                  </v-col>
+                </v-row>
+
+                <v-row style="display: flex; flex: 1 0 auto; margin-top: 0">
+                  <v-col cols="12" md="12">
+                    <TipTap
+                      v-model="editorHtml"
+                      :readOnlyEditor="false"
+                      @update:text="editorText = $event"
+                    />
+                  </v-col>
+                </v-row>
+              </v-col>
+            </v-row>
+          </v-container>
+        </v-card-text>
+
+        <v-card-actions class="px-9 pb-4 mt-0">
+          <v-btn
+            color="#B12721"
+            width="200px"
+            class="px-4"
+            variant="outlined"
+            rounded
+            @click="clearTextEditorPopupEdit"
+          >
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+
+          <v-btn
+            :disabled="!selectedDocuments.length > 0 || !primaryTo.length > 0"
+            color="#B12721"
+            class="px-4"
+            width="200px"
+            variant="flat"
+            rounded
+            @click="saveChangesEmail"
+          >
+            Send
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+     <LoadingComponent :loadingText="'Please Wait...'" :loading="loading2" />
 </template>
 
 <script>
@@ -119,6 +396,8 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
 import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import { mapGetters } from "vuex";
+import TipTap from "@/components/TipTap.vue";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -129,6 +408,7 @@ export default {
       btnColor: ColorVariables.mainBtnColor,
       itemsPerPage: -1,
       loading: false,
+    
       items: [],
       propertyDocsTableHeaders: [
         {
@@ -164,6 +444,23 @@ export default {
       viewItem: {},
       detailObj: {},
       showImageDialog: false,
+      sendEmail:false,
+      showRichTextEditorPopupEdit:false, 
+         primaryTo: [],
+      ccTo: [],
+      selectedDocuments: [],
+      editorHtml: "",
+      editorText: "",
+      emailSubject: "",
+      signature: "",
+      uploadedItems :[],
+      emailRules: [
+        (v) => !!v || "*Required",
+        (v) =>
+          /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(v) ||
+          "Please enter a valid email",
+      ],
+      loading2:false,
     };
   },
   created() { },
@@ -181,6 +478,8 @@ export default {
   components: {
     PdfViewerDialog,
     ImageViewerDialog,
+    TipTap,
+    LoadingComponent,
   },
   props: {
     activeTab: String,
@@ -207,6 +506,26 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+      initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+        console.log("User is already signed in");
+        return this.getCalendarsList();
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => {
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
+          (error) => console.error("Sign-in error:", error)
+        );
+      }
+    },
     hasEditPropertyAccess(propertyDetailObj) {
       if (
         Object.keys(propertyDetailObj).length > 0 &&
@@ -280,6 +599,7 @@ export default {
               this.items[index].received = false;
               this.items[index].status = DocumentStatusEnums.NEW;
               this.items[index].remark = "";
+              this.uploadedItems = this.items.filter(item => item.received);
               EventBus.emit(
                 "transfer-document-updation-details-to-other-property-detail-component",
                 this.items
@@ -431,6 +751,7 @@ export default {
             var index = this.items.findIndex((x) => x.documentId == options.id);
             if (index != -1) {
               this.items[index] = obj;
+              this.uploadedItems = this.items.filter(item => item.received);
               EventBus.emit(
                 "transfer-document-updation-details-to-other-property-detail-component",
                 this.items
@@ -452,6 +773,7 @@ export default {
         }
       );
     },
+   
     selectedRow() {
       console.log("selectedRow");
     },
@@ -460,7 +782,7 @@ export default {
       this.$refs.existDocUpload.click();
     },
     getDocumentItems(items) {
-      this.loading = true;
+     
       var tempArr = [];
       if (items && items.length > 0) {
         tempArr = items.filter((x) => x.predefined == true);
@@ -489,7 +811,237 @@ export default {
 });
       }
       this.items = tempArr;
-      this.loading = false;
+      this.uploadedItems = this.items.filter(item => item.received);
+      
+    },
+
+      loadRichText() {
+      const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+      if (!loggedIn) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+        this.initializeGapi();
+      } else {
+        this.showRichTextEditorPopupEdit = true;
+        this.sendEmail = false;
+      }
+    },
+
+    async saveChangesEmail() {
+      this.loading2 = true;
+      // this.primaryTo.push(this.agentEmail);
+      console.log("login user Email", sessionStorage.getItem("userEmail"));
+
+      this.userEmail = sessionStorage.getItem("userEmail")
+        ? sessionStorage.getItem("userEmail")
+        : null;
+
+      if (this.userEmail) {
+        if (!this.signature) {
+          await this.fetchSignature();
+        }
+
+        this.emailTempalteDetailBody =
+          this.editorHtml + `<p>Regards,<br/>${this.signature}</p>`;
+        console.log(this.emailTempalteDetailBody);
+
+        const boundary = "boundary_string";
+        const email = [
+          "To: " + this.primaryTo.join(", "),
+          "From:" + this.userEmail,
+          "Cc:" + this.ccTo.join(","),
+          "Subject:" + this.emailSubject,
+          "MIME-Version: 1.0",
+          // "Content-Type: text/html; charset=UTF-8",
+          "Content-Type: multipart/mixed; boundary=" + boundary,
+          "",
+          "--" + boundary,
+          "Content-Type: text/html; charset=UTF-8",
+          "",
+          this.emailTempalteDetailBody,
+        ];
+        console.log(email);
+        //ad content attachments attach
+        if (this.selectedDocuments.length > 0) {
+          for (let i = 0; i < this.selectedDocuments.length; i++) {
+            const attachment = this.selectedDocuments[i];
+            try {
+              const response = await fetch(attachment.documentUrlOriginal);
+              const blob = await response.blob();
+
+              // Get extension from MIME type, fallback to 'jpg'
+              const ext = blob.type.split("/")[1] || "pdf";
+              const filename = `${attachment.name}.${ext}`;
+
+              const base64Content = await this.blobToBase64(blob);
+
+              email.push(
+                "--" + boundary,
+                `Content-Type: ${blob.type}; name="${filename}"`,
+                "Content-Transfer-Encoding: base64",
+                `Content-Disposition: attachment; filename="${filename}"`,
+                "",
+                base64Content
+              );
+            } catch (error) {
+              this.loading2 = false;
+              console.error("Error fetching or converting file:", error);
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Failed to process attachments.",
+                toastId: "00004",
+              });
+              return;
+            }
+          }
+        }
+
+        // Join the email parts into a single string
+        email.push("--" + boundary + "--");
+        const emailString = email.join("\n");
+        console.log(emailString);
+
+        // Encode email in Base64 URL-safe format
+        const base64EncodedEmail = btoa(
+          unescape(encodeURIComponent(emailString))
+        )
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+
+        const options = {
+          data: JSON.stringify({
+            raw: base64EncodedEmail,
+          }),
+        };
+        // EventBus.emit("showToast", {
+        //   type: "loading",
+        //   message: "Sending email...",
+        //   toastId: "00001",
+        // });
+
+        Service.sendEmail(
+          options,
+          (response) => {
+            this.loading2 = false;
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: "Email sent! " + response.data.labelIds[0],
+            //   toastId: "00001",
+            //   updateTo: "success",
+            //   autoClose: 5000,
+            // });
+            EventBus.emit("showToast", {
+              type: "success",
+              message: "Email sent!",
+              toastId: response.data.labelIds[0],
+            });
+            this.emailTempalteDetailBody = "";
+
+            this.sendEmail = false;
+
+            this.clearTextEditorPopupEdit();
+          },
+          (error) => {
+            this.loading2 = false;
+            EventBus.emit("showToast", {
+              type: "error",
+              message: error,
+              toastId: "00004",
+            });
+            // EventBus.emit("showToast", {
+            //   type: "update",
+            //   message: error,
+            //   toastId: "00001",
+            //   updateTo: "error",
+            //   autoClose: 5000,
+            // });
+            console.log("Error creating event:", error);
+          }
+        );
+      } else {
+        this.loading2 = false;
+        EventBus.emit("alertt", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+      }
+    },
+    blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          // remove `data:*/*;base64,` header
+          const base64 = reader.result.split(",")[1];
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    },
+    clearDialogBox() {
+      this.sendEmail = false;
+      this.agentEmail = "";
+      this.selectedDocuments = [];
+    },
+    removeFile(index) {
+      this.selectedDocuments.splice(index, 1);
+    },
+    sendEmailtest() {
+      console.log(this.editorText);
+      console.log(this.editorHtml);
+    },
+    openSelectDocument() {
+      const loggedIn = sessionStorage.getItem("loggedIn") === "true";
+      if (!loggedIn) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "You are not logged into your Gmail account.",
+          toastId: "00003",
+        });
+        this.initializeGapi();
+      }
+      this.sendEmail = true;
+    },
+    clearTextEditorPopupEdit() {
+      this.showRichTextEditorPopupEdit = false;
+      (this.primaryTo = []),
+        (this.ccTo = []),
+        (this.editorText = ""),
+        (this.editorHtml = "");
+      this.selectedDocuments = [];
+    },
+    async fetchSignature() {
+      try {
+        const signature = await new Promise((resolve, reject) => {
+          Service.fetchSignature(
+            {},
+            (response) => {
+              const signatureText = response.data.sendAs[0].signature;
+              this.signature = signatureText;
+              resolve(signatureText);
+            },
+            (error) => {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Error fetching signature: " + error,
+                toastId: "00003",
+              });
+              console.error("Error fetching signature:", error);
+              reject(error);
+            }
+          );
+        });
+
+        // Optional: do something after it's loaded
+        console.log("Signature loaded:", signature);
+      } catch (error) {
+        console.error("Error fetching signature:", error);
+      }
     },
   },
 };
