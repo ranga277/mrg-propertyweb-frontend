@@ -1032,8 +1032,8 @@ export default {
             : "";
         });
         tempArr.sort(function (a, b) {
-          return b.createdAt - a.createdAt;
-        });
+  return (a.name).localeCompare(b.name);
+});
       }
       this.items = tempArr;
       this.loading = false;
