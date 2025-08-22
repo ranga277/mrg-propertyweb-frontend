@@ -102,7 +102,7 @@ export default {
 
     // Only trigger dialog when clicked outside
     if (this.isUnsaved) {
-      this.showConfirm = true;
+      //this.showConfirm = true;
     }
   },
     saveChanges() {
