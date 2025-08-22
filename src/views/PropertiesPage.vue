@@ -233,6 +233,7 @@ rentOrSell<template>
             Property List
           </div>
         </div> -->
+        <div   style="height: calc(100vh - 170px); overflow-y: auto;">
         <div class="pt-4 px-0 pl-4" style="display: flex; justify-content: start; align-items: center">
           <div style="border: 2px solid #cbcbcb; border-radius: 10px; width: 100%">
             <div style="
@@ -419,8 +420,8 @@ rentOrSell<template>
             flex-direction: column;
             flex: 1 0 auto;
           " rounded="lg" class="mx-3">
-          <div style="display: flex; flex-direction: column; flex: 1 0 auto" class="main-txt-color-class">
-            <v-data-table style="flex: 1 0 auto; height: 200px; overflow-y: auto" :headers="headers" :loading="loading"
+          <div style="display: flex; flex-direction: column; flex: 1 0 auto " class="main-txt-color-class" >
+            <v-data-table style="flex: 1 0 auto;  " :headers="headers" :loading="loading"
               :items="items" :fixed-header="true" :items-per-page="itemsPerPage" @click:row="openSelectedRowDialog"
               class="custom-table" hide-default-footer density="compact" :row-props="colorItem">
               <template v-slot:[`item.propertyId`]="{ item }">
@@ -809,6 +810,7 @@ rentOrSell<template>
             <!-- <v-row> -->
           </div>
         </v-card>
+        </div>
         <div style="
             display: flex;
             justify-content: space-between;
