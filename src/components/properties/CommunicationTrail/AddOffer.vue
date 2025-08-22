@@ -257,6 +257,8 @@ export default {
     },
 
     openOfferSheetTamplate(id) {
+      console.log("openOfferSheetTamplate", id);
+      console.log(`${globals.GOOGLE_FORM_API}${id}`);
       window.open(`${globals.GOOGLE_FORM_API}${id}`, "_blank");
     },
 
@@ -684,7 +686,7 @@ export default {
           // "</html>",
         ].join("\n");
 
-        console.log(email);
+        console.log("XEMAIL>>>>",email);
         // Encode email in Base64 URL-safe format
         // Encode email in Base64 URL-safe format
         const base64EncodedEmail = btoa(email)
@@ -697,7 +699,7 @@ export default {
             raw: base64EncodedEmail,
           }),
         };
-
+        console.log("ZZZZZZ>>", options.data);
         Service.sendEmail(
           options,
           (response) => {

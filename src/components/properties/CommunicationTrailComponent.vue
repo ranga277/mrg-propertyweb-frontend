@@ -2061,6 +2061,7 @@ export default {
           // );
 
           const defaulCalendarName = globals.DEFAULT_CALENDAR;
+          console.log("XXXXXXXXXXXXXXXXXXXXX",defaulCalendarName)
           this.calendarId = this.getCalendarIdBySummary(
             defaulCalendarName
             // "cal-prop-web"
