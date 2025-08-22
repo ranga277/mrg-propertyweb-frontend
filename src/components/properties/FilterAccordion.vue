@@ -6,7 +6,7 @@
           <v-card flat class="rounded-lg" color="white">
             <v-container fluid>
               <!-- Row 1 -->
-              <v-row v-if="!hasPermission" class="mt-n6">
+              <v-row v-if="!hasPermission" >
                 <v-radio-group
                   v-model="rentOrSell"
                   inline
@@ -19,7 +19,7 @@
                   <v-radio label="SELL" value="SELL"></v-radio>
                 </v-radio-group>
               </v-row>
-              <v-row dense class="mt-n6">
+              <v-row dense class="mb-2">
                 <v-col cols="2" md="2.4">
                   <v-text-field
                     :prefix="getPropertyPrefix"
@@ -33,7 +33,7 @@
                     label="Ref No"
                     type="number"
                     @blur="formatNumber"
-                    class="compact-form"
+                  
                   />
                 </v-col>
                 <v-col cols="2" md="2.4">
@@ -96,7 +96,7 @@
               </v-row>
 
               <!-- Row 2 -->
-              <v-row dense class="mt-n1">
+              <v-row dense class="mb-2">
                 <v-col cols="2" md="2.4">
                   <v-text-field
                     :disabled="tabValue === PropertyTypeEnums.APARTMENT"
@@ -176,7 +176,7 @@
                 </v-col>
               </v-row >
 
-              <v-row class="mt-n1">
+              <v-row >
                 <div
                   style="display: flex; align-items: start; flex-direction: row"
                 >
@@ -448,7 +448,7 @@ export default {
 .v-expansion-panel-text__wrapper {
   padding: 0px 0px 0px 0px !important;
 }
-compact-form {
+/* compact-form {
             max-width: 900px;
             margin: 20px auto;
             padding: 16px;
@@ -488,7 +488,7 @@ compact-form {
         .search-btn {
             min-height: 36px;
             font-size: 13px;
-        }
+        } */
 </style>
 
 <style>
