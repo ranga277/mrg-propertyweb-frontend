@@ -1590,7 +1590,9 @@
                     type="text"
                     density="compact"
                     :readonly="
-                      !isLatest || item.promotionId == 1 || isCompletedPlan
+                      !isLatest || item.promotionId == 1 || isCompletedPlan ||
+                        !(promotionObj.checklist.readyToPublish === true ||
+                        promotionObj.checklist.readyToPost === true)
                     "
                     :aria-disabled="item.promotionId == 1"
                   >
@@ -5618,7 +5620,7 @@
           <v-container fluid style="overflow-y: auto; height: 500px">
             <v-row dense>
               <v-col
-                v-for="item in propertyImages"
+                v-for="(item, index) in propertyImages"
                 :key="item.documentId"
                 cols="6"
                 class="d-flex flex-column align-center"
@@ -5646,7 +5648,8 @@
                   <div
                     v-if="item.mediaType === 'image'"
                     @click.stop="viewDocument(item)"
-                    style="cursor: pointer"
+                    style="cursor: pointer;display: flex; flex-direction: column"
+                    class="align-center justify-center"
                   >
                     <v-img
                       :src="getMedia(item.documentId, true)"
@@ -5654,6 +5657,7 @@
                       class="rounded-lg"
                       width="100%"
                     ></v-img>
+                    <div>{{index+1}}</div>
                   </div>
 
                   <div v-else-if="item.mediaType === 'pdf'">
@@ -7603,17 +7607,22 @@ export default {
         const currentValue = this.promotionObj.checklist[key];
 
         console.log(`Original: ${originalValue}, Current: ${currentValue}`);
-
-        if (originalValue !== currentValue) {
-          this.tempChecklistValues.push({
+        this.tempChecklistValues.push({
             key: key,
             value: value,
             index: index,
           });
-          console.log("Value changed, added to tempChecklistValues");
-        } else {
-          console.log("No change detected, not adding");
-        }
+
+        // if (originalValue !== currentValue) {
+        //   this.tempChecklistValues.push({
+        //     key: key,
+        //     value: value,
+        //     index: index,
+        //   });
+        //   console.log("Value changed, added to tempChecklistValues");
+        // } else {
+        //   console.log("No change detected, not adding");
+        // }
 
         console.log("tempChecklistValues", this.tempChecklistValues);
       }
