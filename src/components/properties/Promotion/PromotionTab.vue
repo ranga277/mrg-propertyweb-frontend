@@ -1,132 +1,84 @@
 <template>
-  <v-form
-    ref="formPromotion"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
-  >
+  <v-form ref="formPromotion" style="display: flex; flex-direction: column; flex: 1 0 auto">
     <v-row class="mx-0 mb-0">
       <v-col class="pa-0" style="display: flex; flex-direction: column">
-        <v-row
-          class="rowContainerWrapper py-2 mt-1"
-          style="
+        <v-row class="rowContainerWrapper py-2 mt-1" style="
             display: flex;
             flex: 0;
             justify-content: end;
             align-items: center;
-          "
-          v-if="!isSTAFF"
-        >
-          <v-btn
-            @click="cancel"
-            class="main-txt-color-class"
-            variant="outlined"
-            style="
+          " v-if="!isSTAFF">
+          <v-btn @click="cancel" class="main-txt-color-class" variant="outlined" style="
               font-weight: 600;
               display: flex;
               background-color: white;
               border-color: #e6e8eb;
-            "
-            :disabled="!isPromotionChanged"
-          >
+            " :disabled="!isPromotionChanged">
             <v-icon class="mr-3">mdi-window-close</v-icon>
             Cancel
           </v-btn>
-          <v-btn
-            v-if="
-              item.promotionId != 1 &&
-              !(
-                promotionObj.checklist.readyToPublish ||
-                promotionObj.checklist.readyToPost
-              ) &&
-              canUpdate
-            "
-            @click="deletePromotion"
-            class="main-txt-color-class"
-            variant="outlined"
-            style="
+          <v-btn v-if="
+            item.promotionId != 1 &&
+            !(
+              promotionObj.checklist.readyToPublish ||
+              promotionObj.checklist.readyToPost
+            ) &&
+            canUpdate
+          " @click="deletePromotion" class="main-txt-color-class" variant="outlined" style="
               font-weight: 600;
               display: flex;
               background-color: white;
               border-color: #e6e8eb;
-            "
-          >
+            ">
             <v-icon class="mr-3">mdi-delete</v-icon>
             Delete
           </v-btn>
-          <v-btn
-            @click="actionButtonClicked"
-            variant="outlined"
-            style="
+          <v-btn @click="actionButtonClicked" variant="outlined" style="
               font-weight: 600;
               display: flex;
               background-color: white;
               border-color: #e6e8eb;
               color: #556b78;
-            "
-            :disabled="!isPromotionChanged"
-          >
+            " :disabled="!isPromotionChanged">
             <v-icon class="mr-3">mdi-content-save</v-icon>
             {{ item.promotionId != 1 ? "Update" : "Save" }}
           </v-btn>
         </v-row>
-        <v-row
-          class="rowContainerWrapper py-0 mt-1"
-          style="
+        <v-row class="rowContainerWrapper py-0 mt-1" style="
             display: flex;
             flex: 0;
             justify-content: end;
             align-items: center;
-          "
-          v-if="!isSTAFF && isLatest && item.promotionId != 1"
-        >
-          <v-btn
-            @click="
-              (showAddToCommunicationTrailDrawer =
-                !showAddToCommunicationTrailDrawer),
-                initializeGapi()
-            "
-            class="main-txt-color-class"
-            variant="outlined"
-            style="
+          " v-if="!isSTAFF && isLatest && item.promotionId != 1">
+          <v-btn @click="
+          (showAddToCommunicationTrailDrawer =
+            !showAddToCommunicationTrailDrawer),
+            initializeGapi()
+            " class="main-txt-color-class" variant="outlined" style="
               font-weight: 600;
               display: flex;
               background-color: white;
               border-color: #e6e8eb;
               color: #556b78;
-            "
-          >
+            ">
             Communication Trail
-          </v-btn></v-row
-        >
+          </v-btn></v-row>
         <div style="display: flex; flex: 1 0 auto; height: 100px">
-          <v-row
-            class="rowContainerWrapper"
-            style="overflow-y: auto; height: 100%"
-          >
-            <v-col
-              cols="7"
-              style="
+          <v-row class="rowContainerWrapper" style="overflow-y: auto; height: 100%">
+            <v-col cols="7" style="
                 border-right: 2px solid #e6e8eb;
                 flex-direction: column;
                 gap: 20px;
                 flex: 1 0 auto;
-              "
-            >
+              ">
               <div style="font-weight: bold" class="py-0">
                 Promotion Item Details
               </div>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Promotion Type </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-select
-                    :readonly="item.promotionId != 1 || !canUpdate"
-                    density="compact"
-                    variant="outlined"
-                    hide-details
-                    v-model="promotionObj.promotionType"
-                    :items="[
+                  <v-select :readonly="item.promotionId != 1 || !canUpdate" density="compact" variant="outlined"
+                    hide-details v-model="promotionObj.promotionType" :items="[
                       'Paper Advertisement',
                       'Website Advertisement',
                       'Website Advertisement Promotions',
@@ -135,47 +87,23 @@
                       'Brochure',
                       'E-flyer',
                       'Google Ads',
-                    ]"
-                    class="multi-line-select"
-                  >
+                    ]" class="multi-line-select">
                   </v-select>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Paper Advertisement'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Paper Advertisement'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4">Paper Name</v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-row
-                    class="rowContainerWrapper py-1"
-                    align="center"
-                    no-gutters
-                  >
+                  <v-row class="rowContainerWrapper py-1" align="center" no-gutters>
                     <v-col>
-                      <v-select
-                        v-model="promotionObj.paperName"
-                        :readonly="!canUpdate"
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="paperNamesList"
-                        placeholder="Select paper name"
-                        :rules="[([v]) => !!v || 'This field is required']"
-                        :error="isSubmitted"
-                        :error-messages="
-                          isSubmitted ? 'This field is required' : ''
-                        "
-                      ></v-select>
+                      <v-select v-model="promotionObj.paperName" :readonly="!canUpdate" hide-details density="compact"
+                        variant="outlined" :items="paperNamesList" placeholder="Select paper name"
+                        :rules="[([v]) => !!v || 'This field is required']" :error="isSubmitted" :error-messages="isSubmitted ? 'This field is required' : ''
+                          "></v-select>
                     </v-col>
                     <v-col cols="auto">
-                      <v-icon
-                        :color="primaryColor"
-                        :disabled="!canUpdate"
-                        size="40"
-                        @click="addNewItem('Paper Names')"
-                      >
+                      <v-icon :color="primaryColor" :disabled="!canUpdate" size="40" @click="addNewItem('Paper Names')">
                         mdi-plus
                       </v-icon>
                     </v-col>
@@ -205,173 +133,92 @@
                   </v-select>
                 </v-col> -->
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Website Advertisement'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Website Advertisement'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Site Name </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-select
-                      v-model="promotionObj.siteName"
-                      :readonly="!canUpdate"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                      :items="siteNamesList"
-                      placeholder="Select site name"
-                      :rules="[([v]) => !!v || 'This field is required']"
-                      :error="isSubmitted"
-                      :error-messages="
-                        isSubmitted ? 'This field is required' : ''
-                      "
-                    ></v-select>
-                    <v-icon
-                      :color="primaryColor"
-                      :disabled="!canUpdate"
-                      size="40"
-                      @click="addNewItem('Site Names')"
-                      >mdi-plus</v-icon
-                    >
+                    <v-select v-model="promotionObj.siteName" :readonly="!canUpdate" hide-details density="compact"
+                      variant="outlined" :items="siteNamesList" placeholder="Select site name"
+                      :rules="[([v]) => !!v || 'This field is required']" :error="isSubmitted" :error-messages="isSubmitted ? 'This field is required' : ''
+                        "></v-select>
+                    <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                      @click="addNewItem('Site Names')">mdi-plus</v-icon>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="
-                  promotionObj.promotionType ==
-                  'Website Advertisement Promotions'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="
+                promotionObj.promotionType ==
+                'Website Advertisement Promotions'
+              " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Site Name </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-select
-                      v-model="promotionObj.siteName"
-                      :readonly="!canUpdate"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                      :items="webPromotionsSiteNamesList"
-                      placeholder="Select site name"
-                      :rules="[([v]) => !!v || 'This field is required']"
-                      :error="isSubmitted"
-                      :error-messages="
-                        isSubmitted ? 'This field is required' : ''
-                      "
-                    ></v-select>
-                    <v-icon
-                      :color="primaryColor"
-                      :disabled="!canUpdate"
-                      size="40"
-                      @click="addNewItem('Site Names')"
-                      >mdi-plus</v-icon
-                    >
+                    <v-select v-model="promotionObj.siteName" :readonly="!canUpdate" hide-details density="compact"
+                      variant="outlined" :items="webPromotionsSiteNamesList" placeholder="Select site name"
+                      :rules="[([v]) => !!v || 'This field is required']" :error="isSubmitted" :error-messages="isSubmitted ? 'This field is required' : ''
+                        "></v-select>
+                    <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                      @click="addNewItem('Site Names')">mdi-plus</v-icon>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Social Media'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Platform Name </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <div
-                      style="
+                    <div style="
                         display: flex;
                         justify-content: space-between;
                         align-items: center;
                         width: 100%;
-                      "
-                    >
-                      <v-autocomplete
-                        v-model="promotionObj.platformName"
-                        :readonly="!canUpdate"
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="platformNamesList"
-                        placeholder="Select platform"
-                        :rules="[(v) => !!v || 'This field is required']"
-                        :error="isSubmitted"
-                        :error-messages="
-                          isSubmitted ? 'This field is required' : ''
-                        "
-                      >
+                      ">
+                      <v-autocomplete v-model="promotionObj.platformName" :readonly="!canUpdate" hide-details
+                        density="compact" variant="outlined" :items="platformNamesList" placeholder="Select platform"
+                        :rules="[(v) => !!v || 'This field is required']" :error="isSubmitted" :error-messages="isSubmitted ? 'This field is required' : ''
+                          ">
                       </v-autocomplete>
-                      <v-icon
-                        :color="primaryColor"
-                        :disabled="!canUpdate"
-                        size="40"
-                        @click="addNewItem('Platform Names')"
-                        >mdi-plus</v-icon
-                      >
+                      <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                        @click="addNewItem('Platform Names')">mdi-plus</v-icon>
                     </div>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Paper Advertisement'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Paper Advertisement'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Duration in weeks </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model.number="promotionObj.durationWeeks"
-                    type="number"
-                    density="compact"
-                    @keypress="onKeyPress"
-                    @input="onInput"
-                    :rules="[numbersAndCommasRule]"
-                  >
+                  <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
+                    v-model.number="promotionObj.durationWeeks" type="number" density="compact" @keypress="onKeyPress"
+                    @input="onInput" :rules="[numbersAndCommasRule]">
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'E-flyer'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'E-flyer'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2 text-wrap" cols="12">
                   Schedule Dates
                 </v-col>
                 <v-col class="pa-0 pl-2 pt-1" cols="12">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-table
-                      density="compact"
-                      style="
+                    <v-table density="compact" style="
                         width: 100%;
                         table-layout: auto;
                         border-radius: 10px;
                         flex: 1 0 auto;
                         overflow-y: auto;
                         border: 1px solid #dcdcdc;
-                      "
-                    >
+                      ">
                       <thead>
                         <tr>
-                          <th
-                            class="text-left text-center"
-                            style="width: 100%; table-layout: auto"
-                          >
+                          <th class="text-left text-center" style="width: 100%; table-layout: auto">
                             Date
                           </th>
                           <th class="text-left">Time</th>
                           <th class="text-left text-center">
-                            <v-icon
-                              :color="primaryColor"
-                              :disabled="!canUpdate"
-                              size="40"
-                              @click="viewAddDateTimeDialog = true"
-                            >
+                            <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                              @click="viewAddDateTimeDialog = true">
                               mdi-plus
                             </v-icon>
                           </th>
@@ -379,32 +226,15 @@
                       </thead>
 
                       <tbody>
-                        <tr
-                          v-if="dateTimes.length == 0"
-                          class="justify-center align-center"
-                        >
+                        <tr v-if="dateTimes.length == 0" class="justify-center align-center">
                           <td></td>
                           <td>No data available</td>
                         </tr>
-                        <tr
-                          v-for="(row, index) in dateTimes"
-                          :key="index"
-                          class="justify-center align-center"
-                        >
-                          <td
-                            style="white-space: nowrap; align-content: start"
-                            class="ma-0 py-0 px-1 text-center align-center justify-center"
-                          >
-                            <input
-                              type="date"
-                              id="date"
-                              name="date"
-                              v-model="row.date"
-                              :color="primaryColor"
-                              class="mr-1 rounded-lg pa-2"
-                              style="width: 100%; height: 40px"
-                              :readonly="!canUpdate"
-                            />
+                        <tr v-for="(row, index) in dateTimes" :key="index" class="justify-center align-center">
+                          <td style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center">
+                            <input type="date" id="date" name="date" v-model="row.date" :color="primaryColor"
+                              class="mr-1 rounded-lg pa-2" style="width: 100%; height: 40px" :readonly="!canUpdate" />
                             <!-- <v-date-input
                               density="compact"
                               placeholder="Set a date"
@@ -421,34 +251,19 @@
                             ></v-date-input> -->
                           </td>
 
-                          <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-0 text-center"
-                          >
-                            <input
-                              type="time"
-                              id="time"
-                              name="time"
-                              v-model="row.time"
-                              class="mr-1 rounded-lg pa-2"
-                              style="width: 100%; height: 40px"
-                              :readonly="!canUpdate"
-                            />
+                          <td style="white-space: nowrap" class="ma-0 pa-0 text-center">
+                            <input type="time" id="time" name="time" v-model="row.time" class="mr-1 rounded-lg pa-2"
+                              style="width: 100%; height: 40px" :readonly="!canUpdate" />
                           </td>
 
                           <td>
-                            <v-btn
-                              v-if="canUpdate"
-                              @click="deleteRow('dateTimes', index)"
-                              class="main-txt-color-class"
-                              flat
-                              style="
+                            <v-btn v-if="canUpdate" @click="deleteRow('dateTimes', index)" class="main-txt-color-class"
+                              flat style="
                                 font-weight: 600;
                                 display: flex;
                                 background-color: white;
                                 border-color: #e6e8eb;
-                              "
-                            >
+                              ">
                               <v-icon>mdi-delete</v-icon>
                             </v-btn>
                           </td>
@@ -488,38 +303,15 @@
                 </v-col> -->
               </v-row>
 
-              <v-row
-                v-if="promotionObj.promotionType == 'Paper Advertisement'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Paper Advertisement'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Ad Schedule </v-col>
                 <v-col class="pa-0 pl-2 pt-1" cols="8">
-                  <v-date-input
-                    v-model="dates"
-                    label="Select Dates"
-                    multiple
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    :readonly="!canUpdate"
-                    class="multi-line-dates mb-1"
-                    prepend-icon=""
-                    append-inner-icon="mdi-calendar"
-                    @update:modelValue="checkIsScheduleChanged"
-                  ></v-date-input>
-                  <v-combobox
-                    v-if="formattedDates.length != 0"
-                    v-model="formattedDates"
-                    multiple
-                    chips
-                    small-chips
-                    readonly
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    v-on="on"
-                  ></v-combobox>
+                  <v-date-input v-model="dates" label="Select Dates" multiple variant="outlined" density="compact"
+                    hide-details :readonly="!canUpdate" class="multi-line-dates mb-1" prepend-icon=""
+                    append-inner-icon="mdi-calendar" @update:modelValue="checkIsScheduleChanged"></v-date-input>
+                  <v-combobox v-if="formattedDates.length != 0" v-model="formattedDates" multiple chips small-chips
+                    readonly variant="outlined" density="compact" hide-details v-on="on"></v-combobox>
                   <!-- <v-menu
                     ref="menu"
                     v-model="menu"
@@ -545,16 +337,10 @@
                         v-on="on"
                       ></v-combobox>
                     </template>
-                  </v-menu>
-                  <div class="width:50px;">
-                    <v-date-picker
-                      v-model="dates"
-                      multiple
-                      :readonly="!canUpdate" 
-                      :disabled="!canUpdate"
-                      width="300px"
-                    ></v-date-picker>
-                  </div> -->
+</v-menu>
+<div class="width:50px;">
+  <v-date-picker v-model="dates" multiple :readonly="!canUpdate" :disabled="!canUpdate" width="300px"></v-date-picker>
+</div> -->
                 </v-col>
               </v-row>
               <!-- <v-row
@@ -600,44 +386,24 @@
                   ></v-date-input> 
                 </v-col>
               </v-row> -->
-              <v-row
-                v-if="promotionObj.promotionType == 'Onsite-Sign Board'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Onsite-Sign Board'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Number of Boards </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    hide-details
-                    variant="outlined"
-                    v-model.number="promotionObj.boardNumber"
-                    :readonly="!canUpdate"
-                    type="number"
-                    density="compact"
-                    @keypress="onKeyPress"
-                    @input="onInput"
-                    :rules="[numbersAndCommasRule]"
-                  >
+                  <v-text-field hide-details variant="outlined" v-model.number="promotionObj.boardNumber"
+                    :readonly="!canUpdate" type="number" density="compact" @keypress="onKeyPress" @input="onInput"
+                    :rules="[numbersAndCommasRule]">
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Social Media'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Duration </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
                     <v-col class="pa-0 ma-0">
-                      <v-autocomplete
-                        hide-details
-                        v-model="promotionObj.duration.type"
-                        density="compact"
-                        variant="outlined"
-                        :items="['Days', 'Weeks']"
-                        :readonly="!canUpdate"
-                      >
+                      <v-autocomplete hide-details v-model="promotionObj.duration.type" density="compact"
+                        variant="outlined" :items="['Days', 'Weeks']" :readonly="!canUpdate">
                       </v-autocomplete>
                     </v-col>
                     <v-col v-col class="pa-0 ma-0">
@@ -647,43 +413,24 @@
                       @click="addNewItem('Platform Names')"
                       >mdi-plus</v-icon
                     > -->
-                      <v-text-field
-                        hide-details
-                        v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate"
-                        variant="outlined"
-                        type="number"
-                        density="compact"
-                        class="pl-2"
-                        @keypress="onKeyPress"
-                        @input="onInput"
-                        :rules="[numbersAndCommasRule]"
-                      >
+                      <v-text-field hide-details v-model.number="promotionObj.duration.times" :readonly="!canUpdate"
+                        variant="outlined" type="number" density="compact" class="pl-2" @keypress="onKeyPress"
+                        @input="onInput" :rules="[numbersAndCommasRule]">
                       </v-text-field>
                     </v-col>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="
-                  promotionObj.promotionType ==
-                  'Website Advertisement Promotions'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="
+                promotionObj.promotionType ==
+                'Website Advertisement Promotions'
+              " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Duration </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
                     <v-col class="pa-0 ma-0">
-                      <v-autocomplete
-                        hide-details
-                        v-model="promotionObj.duration.type"
-                        :readonly="!canUpdate"
-                        density="compact"
-                        variant="outlined"
-                        :items="['Days', 'Weeks']"
-                      >
+                      <v-autocomplete hide-details v-model="promotionObj.duration.type" :readonly="!canUpdate"
+                        density="compact" variant="outlined" :items="['Days', 'Weeks']">
                       </v-autocomplete>
                       <!-- <v-icon
                       :color="primaryColor"
@@ -693,59 +440,37 @@
                     > -->
                     </v-col>
                     <v-col class="pa-0 ma-0">
-                      <v-text-field
-                        hide-details
-                        v-model.number="promotionObj.duration.times"
-                        :readonly="!canUpdate"
-                        variant="outlined"
-                        type="number"
-                        density="compact"
-                        class="pl-2"
-                        @keypress="onKeyPress"
-                        @input="onInput"
-                        :rules="[numbersAndCommasRule]"
-                      >
+                      <v-text-field hide-details v-model.number="promotionObj.duration.times" :readonly="!canUpdate"
+                        variant="outlined" type="number" density="compact" class="pl-2" @keypress="onKeyPress"
+                        @input="onInput" :rules="[numbersAndCommasRule]">
                       </v-text-field>
                     </v-col>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Social Media'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="12"> Frequency </v-col>
                 <v-col class="pa-0 pl-2" cols="12">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-table
-                      density="compact"
-                      style="
+                    <v-table density="compact" style="
                         width: 100%;
                         table-layout: auto;
                         border-radius: 10px;
                         flex: 1 0 auto;
                         overflow-y: auto;
                         border: 1px solid #dcdcdc;
-                      "
-                    >
+                      ">
                       <thead>
                         <tr>
-                          <th
-                            class="text-left text-center"
-                            style="width: 100%; table-layout: auto"
-                          >
+                          <th class="text-left text-center" style="width: 100%; table-layout: auto">
                             Start Date
                           </th>
                           <th class="text-left">Number of Days</th>
                           <th class="text-left">Amount (USD)</th>
                           <th class="text-left text-center">
-                            <v-icon
-                              :color="primaryColor"
-                              :disabled="!canUpdate"
-                              size="40"
-                              @click="viewAddFrequencyDialog = true"
-                            >
+                            <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                              @click="viewAddFrequencyDialog = true">
                               mdi-plus
                             </v-icon>
                           </th>
@@ -753,80 +478,37 @@
                       </thead>
 
                       <tbody>
-                        <tr
-                          v-if="frequencyList.length == 0"
-                          class="justify-center align-center"
-                        >
+                        <tr v-if="frequencyList.length == 0" class="justify-center align-center">
                           <td></td>
                           <td>No data available</td>
                         </tr>
-                        <tr
-                          v-for="(row, index) in frequencyList"
-                          :key="index"
-                          class="justify-center align-center"
-                        >
-                          <td
-                            style="white-space: nowrap; align-content: start"
-                            class="ma-0 py-0 px-1 text-center align-center justify-center"
-                          >
-                            <v-date-input
-                              density="compact"
-                              placeholder="Set a date"
-                              bg-color="white"
-                              :color="primaryColor"
-                              v-model="row.startDate"
-                              prepend-icon=""
-                              :hide-actions="true"
-                              hide-details
-                              required
-                              variant="plain"
-                              style="width: 100%"
-                              readonly
-                              :rules="[(v) => !!v || '*Required']"
-                            ></v-date-input>
+                        <tr v-for="(row, index) in frequencyList" :key="index" class="justify-center align-center">
+                          <td style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center">
+                            <v-date-input density="compact" placeholder="Set a date" bg-color="white"
+                              :color="primaryColor" v-model="row.startDate" prepend-icon="" :hide-actions="true"
+                              hide-details required variant="plain" style="width: 100%" readonly
+                              :rules="[(v) => !!v || '*Required']"></v-date-input>
                           </td>
 
-                          <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-0 text-center"
-                          >
-                            <v-text-field
-                              v-model="row.days"
-                              type="number"
-                              density="compact"
-                              variant="plain"
-                              placeholder="Number"
-                              readonly
-                            ></v-text-field>
+                          <td style="white-space: nowrap" class="ma-0 pa-0 text-center">
+                            <v-text-field v-model="row.days" type="number" density="compact" variant="plain"
+                              placeholder="Number" readonly></v-text-field>
                           </td>
 
-                          <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-0 text-center"
-                          >
-                            <v-text-field
-                              v-model="row.amount"
-                              type="number"
-                              density="compact"
-                              variant="plain"
-                              placeholder="Amount (USD)"
-                              readonly
-                            ></v-text-field>
+                          <td style="white-space: nowrap" class="ma-0 pa-0 text-center">
+                            <v-text-field v-model="row.amount" type="number" density="compact" variant="plain"
+                              placeholder="Amount (USD)" readonly></v-text-field>
                           </td>
 
                           <td>
-                            <v-btn
-                              @click="deleteRow('frequencyList', index)"
-                              v-if="canUpdate"
-                              class="main-txt-color-class"
-                              flat
-                              style="
+                            <v-btn @click="deleteRow('frequencyList', index)" v-if="canUpdate"
+                              class="main-txt-color-class" flat style="
                                 font-weight: 600;
                                 display: flex;
                                 background-color: white;
                                 border-color: #e6e8eb;
-                              "
-                            >
+                              ">
                               <v-icon>mdi-delete</v-icon>
                             </v-btn>
                           </td>
@@ -851,25 +533,15 @@
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="
-                  promotionObj.promotionType ==
-                  'Website Advertisement Promotions'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="
+                promotionObj.promotionType ==
+                'Website Advertisement Promotions'
+              " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Frequency </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      hide-details
-                      :readonly="!canUpdate"
-                      v-model="promotionObj.frequency"
-                      density="compact"
-                      variant="outlined"
-                      :items="['Daily', 'Weekly']"
-                    >
+                    <v-autocomplete hide-details :readonly="!canUpdate" v-model="promotionObj.frequency"
+                      density="compact" variant="outlined" :items="['Daily', 'Weekly']">
                     </v-autocomplete>
                     <!-- <v-icon
                       :color="primaryColor"
@@ -880,46 +552,30 @@
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Social Media'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="12"> Demographics </v-col>
                 <v-col class="pa-0 pl-2" cols="12">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-table
-                      density="compact"
-                      style="
+                    <v-table density="compact" style="
                         width: 100%;
                         table-layout: auto;
                         border-radius: 10px;
                         flex: 1 0 auto;
                         overflow-y: auto;
                         border: 1px solid #dcdcdc;
-                      "
-                    >
+                      ">
                       <thead>
                         <tr>
-                          <th
-                            class="text-left text-center"
-                            style="table-layout: auto"
-                          >
+                          <th class="text-left text-center" style="table-layout: auto">
                             Demographic
                           </th>
-                          <th
-                            class="text-left"
-                            style="width: 100%; table-layout: auto"
-                          >
+                          <th class="text-left" style="width: 100%; table-layout: auto">
                             Description
                           </th>
                           <th class="text-left text-center">
-                            <v-icon
-                              :color="primaryColor"
-                              :disabled="!canUpdate"
-                              size="40"
-                              @click="viewAddDemographicDialog = true"
-                            >
+                            <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                              @click="viewAddDemographicDialog = true">
                               mdi-plus
                             </v-icon>
                           </th>
@@ -927,62 +583,32 @@
                       </thead>
 
                       <tbody>
-                        <tr
-                          v-if="DemographicsEntryList.length == 0"
-                          class="justify-center align-center"
-                        >
+                        <tr v-if="DemographicsEntryList.length == 0" class="justify-center align-center">
                           <td></td>
                           <td>No data available</td>
                         </tr>
-                        <tr
-                          v-for="(row, index) in DemographicsEntryList"
-                          :key="index"
-                        >
-                          <td
-                            style="white-space: nowrap; align-content: start"
-                            class="ma-0 py-0 px-1 text-center align-center justify-center"
-                          >
-                            <v-select
-                              v-model="row.demographic"
-                              :readonly="!canUpdate"
-                              hide-details
-                              density="compact"
-                              variant="plain"
-                              :items="demographicsList"
-                            >
+                        <tr v-for="(row, index) in DemographicsEntryList" :key="index">
+                          <td style="white-space: nowrap; align-content: start"
+                            class="ma-0 py-0 px-1 text-center align-center justify-center">
+                            <v-select v-model="row.demographic" :readonly="!canUpdate" hide-details density="compact"
+                              variant="plain" :items="demographicsList">
                             </v-select>
                           </td>
 
-                          <td
-                            style="white-space: nowrap"
-                            class="ma-0 pa-0 text-center justify-center"
-                          >
-                            <v-textarea
-                              :readonly="!canUpdate"
-                              type="text"
-                              v-model="row.description"
-                              placeholder="Description"
-                              density="compact"
-                              rows="2"
-                              variant="plain"
-                              bg-color="white"
-                              hide-details
-                            ></v-textarea>
+                          <td style="white-space: nowrap" class="ma-0 pa-0 text-center justify-center">
+                            <v-textarea :readonly="!canUpdate" type="text" v-model="row.description"
+                              placeholder="Description" density="compact" rows="2" variant="plain" bg-color="white"
+                              hide-details></v-textarea>
                           </td>
 
                           <td>
-                            <v-btn
-                              v-if="canUpdate"
-                              @click="deleteRow('DemographicsEntryList', index)"
-                              class="main-txt-color-class"
-                              flat
-                              style="
+                            <v-btn v-if="canUpdate" @click="deleteRow('DemographicsEntryList', index)"
+                              class="main-txt-color-class" flat style="
                                 font-weight: 600;
                                 display: flex;
                                 background-color: white;
                                 border-color: #e6e8eb;
-                              "
-                            >
+                              ">
                               <v-icon>mdi-delete</v-icon>
                             </v-btn>
                           </td>
@@ -1067,100 +693,53 @@
                   
                 </v-col>
               </v-row> -->
-              <v-row
-                v-if="promotionObj.promotionType == 'E-flyer'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'E-flyer'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Carrier </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-row
-                    class="rowContainerWrapper py-1"
-                    align="center"
-                    no-gutters
-                  >
+                  <v-row class="rowContainerWrapper py-1" align="center" no-gutters>
                     <v-col>
-                      <v-select
-                        multiple
-                        :readonly="!canUpdate"
-                        chips
-                        v-model="selectedCarrier"
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="CarrierList"
-                        @update:modelValue="checkCarriersEqual"
-                      >
+                      <v-select multiple :readonly="!canUpdate" chips v-model="selectedCarrier" hide-details
+                        density="compact" variant="outlined" :items="CarrierList"
+                        @update:modelValue="checkCarriersEqual">
                         <template v-slot:selection="{ item, index }">
                           <v-chip v-if="index < 1" :text="item.title"></v-chip>
 
-                          <span
-                            v-if="index === 1"
-                            class="text-grey text-caption align-self-center"
-                          >
+                          <span v-if="index === 1" class="text-grey text-caption align-self-center">
                             (+{{ selectedCarrier.length - 1 }} others)
                           </span>
                         </template>
                       </v-select>
                     </v-col>
                     <v-col cols="auto">
-                      <v-icon
-                        :color="primaryColor"
-                        :disabled="!canUpdate"
-                        size="40"
-                        @click="addNewItem('Carrier')"
-                      >
+                      <v-icon :color="primaryColor" :disabled="!canUpdate" size="40" @click="addNewItem('Carrier')">
                         mdi-plus
                       </v-icon>
                     </v-col>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="
-                  promotionObj.promotionType != 'E-flyer' &&
-                  promotionObj.promotionType != 'Website Advertisement' &&
-                  promotionObj.promotionType !=
-                    'Website Advertisement Promotions' &&
-                  promotionObj.promotionType != 'Social Media' &&
-                  promotionObj.promotionType != 'Google Ads'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
-                <v-col
-                  class="pa-0 pr-2"
-                  cols="4"
-                  v-if="promotionObj.promotionType == 'Paper Advertisement'"
-                >
+              <v-row v-if="
+                promotionObj.promotionType != 'E-flyer' &&
+                promotionObj.promotionType != 'Website Advertisement' &&
+                promotionObj.promotionType !=
+                'Website Advertisement Promotions' &&
+                promotionObj.promotionType != 'Social Media' &&
+                promotionObj.promotionType != 'Google Ads'
+              " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
+                <v-col class="pa-0 pr-2" cols="4" v-if="promotionObj.promotionType == 'Paper Advertisement'">
                   Ad Format
                 </v-col>
-                <v-col
-                  class="pa-0 pr-2"
-                  cols="4"
-                  v-if="promotionObj.promotionType != 'Paper Advertisement'"
-                >
+                <v-col class="pa-0 pr-2" cols="4" v-if="promotionObj.promotionType != 'Paper Advertisement'">
                   Ad Size
                 </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      v-model="promotionObj.adSize"
-                      :readonly="!canUpdate"
-                      hide-details
-                      density="compact"
-                      variant="outlined"
-                      :items="adSizeList"
-                      placeholder="Select ad size"
-                    >
+                    <v-autocomplete v-model="promotionObj.adSize" :readonly="!canUpdate" hide-details density="compact"
+                      variant="outlined" :items="adSizeList" placeholder="Select ad size">
                     </v-autocomplete>
-                    <v-icon
-                      :color="primaryColor"
-                      :disabled="!canUpdate"
-                      size="40"
-                      @click="addNewItem('Ad Size')"
-                      >mdi-plus</v-icon
-                    >
+                    <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                      @click="addNewItem('Ad Size')">mdi-plus</v-icon>
                   </v-row>
                 </v-col>
                 <!-- <v-col class="pa-0 pl-2" cols="7">
@@ -1179,22 +758,13 @@
                   </v-select>
                 </v-col> -->
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Brochure'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Brochure'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Distribution Method </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-row class="rowContainerWrapper py-1">
-                    <v-autocomplete
-                      hide-details
-                      :readonly="!canUpdate"
-                      v-model="promotionObj.destributionMethod"
-                      density="compact"
-                      variant="outlined"
-                      :items="['Handouts at Events', 'Local Distribution']"
-                    >
+                    <v-autocomplete hide-details :readonly="!canUpdate" v-model="promotionObj.destributionMethod"
+                      density="compact" variant="outlined" :items="['Handouts at Events', 'Local Distribution']">
                     </v-autocomplete>
                     <!-- <v-icon
                       :color="primaryColor"
@@ -1205,145 +775,75 @@
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Brochure'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Brochure'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Target Audience </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-row
-                    class="rowContainerWrapper py-1"
-                    align="center"
-                    no-gutters
-                  >
+                  <v-row class="rowContainerWrapper py-1" align="center" no-gutters>
                     <v-col>
-                      <v-select
-                        chips
-                        v-model="selectedTargetAudience"
-                        :readonly="!canUpdate"
-                        hide-details
-                        density="compact"
-                        variant="outlined"
-                        :items="targetAudienceList"
-                      >
+                      <v-select chips v-model="selectedTargetAudience" :readonly="!canUpdate" hide-details
+                        density="compact" variant="outlined" :items="targetAudienceList">
                         <template v-slot:selection="{ item, index }">
                           <v-chip v-if="index < 1" :text="item.title"></v-chip>
 
-                          <span
-                            v-if="index === 1"
-                            class="text-grey text-caption align-self-center"
-                          >
+                          <span v-if="index === 1" class="text-grey text-caption align-self-center">
                             (+{{ selectedTargetAudience.length - 1 }} others)
                           </span>
                         </template>
                       </v-select>
                     </v-col>
                     <v-col cols="auto">
-                      <v-icon
-                        :color="primaryColor"
-                        :disabled="!canUpdate"
-                        size="40"
-                        @click="addNewItem('Target Audience')"
-                      >
+                      <v-icon :color="primaryColor" :disabled="!canUpdate" size="40"
+                        @click="addNewItem('Target Audience')">
                         mdi-plus
                       </v-icon>
                     </v-col>
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="promotionObj.promotionType == 'Brochure'"
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="promotionObj.promotionType == 'Brochure'" class="rowContainerWrapper py-1"
+                style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Quantity </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model.number="promotionObj.quantity"
-                    type="number"
-                    density="compact"
-                    @keypress="onKeyPress"
-                    @input="onInput"
-                    :rules="[numbersAndCommasRule]"
-                  >
+                  <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
+                    v-model.number="promotionObj.quantity" type="number" density="compact" @keypress="onKeyPress"
+                    @input="onInput" :rules="[numbersAndCommasRule]">
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Design Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model="formattedTempDesignCost"
-                    type="text"
-                    density="compact"
-                    @keypress="onKeyPress"
-                    @input="onInput"
-                    :rules="[numbersAndCommasRule]"
-                  >
+                  <v-text-field :readonly="!canUpdate" hide-details variant="outlined" v-model="formattedTempDesignCost"
+                    type="text" density="compact" @keypress="onKeyPress" @input="onInput"
+                    :rules="[numbersAndCommasRule]">
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Publishing Cost </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model="formattedTempPublishingCost"
-                    type="text"
-                    density="compact"
-                    @keypress="onKeyPress"
-                    @input="onInput"
-                    :rules="[numbersAndCommasRule]"
-                  >
+                  <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
+                    v-model="formattedTempPublishingCost" type="text" density="compact" @keypress="onKeyPress"
+                    @input="onInput" :rules="[numbersAndCommasRule]">
                   </v-text-field>
                 </v-col>
               </v-row>
-              <v-col
-                class="pa-2 ma-0 my-1"
-                style="border-radius: 10px; border: 2px solid #e6e8eb"
-              >
+              <v-col class="pa-2 ma-0 my-1" style="border-radius: 10px; border: 2px solid #e6e8eb">
                 <div style="font-weight: bold" class="pt-3">Ad Content</div>
-                <v-row
-                  v-if="
-                    promotionObj.promotionType == 'Website Advertisement' ||
-                    promotionObj.promotionType ==
-                      'Website Advertisement Promotions'
-                  "
-                  class="rowContainerWrapper py-1"
-                  style="display: flex; align-items: center"
-                >
+                <v-row v-if="
+                  promotionObj.promotionType == 'Website Advertisement' ||
+                  promotionObj.promotionType ==
+                  'Website Advertisement Promotions'
+                " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="4"> Heading </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
-                    <v-text-field
-                      :readonly="!canUpdate"
-                      hide-details
-                      variant="outlined"
-                      v-model="promotionObj.adContent.heading"
-                      type="text"
-                      density="compact"
-                    >
+                    <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
+                      v-model="promotionObj.adContent.heading" type="text" density="compact">
                     </v-text-field>
                   </v-col>
                 </v-row>
-                <v-row
-                  class="rowContainerWrapper py-1"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="4"> Text </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
                     <!-- <v-textarea
@@ -1357,16 +857,11 @@
                     bg-color="white"
                     hide-details
                   ></v-textarea> -->
-                    <v-btn
-                      @click="adTemplateDialog = true"
-                      class="main-btn-theme-class mb-1"
-                      variant="outlined"
-                      style="
+                    <v-btn @click="adTemplateDialog = true" class="main-btn-theme-class mb-1" variant="outlined" style="
                         font-weight: 600;
                         display: flex;
                         background-color: white;
-                      "
-                    >
+                      ">
                       View
                     </v-btn>
                     <!-- <v-row no-gutters align="center" justify="center">
@@ -1379,10 +874,7 @@
                   </v-row> -->
                   </v-col>
                 </v-row>
-                <v-row
-                  class="rowContainerWrapper py-1"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="12">
                     Attachments
                     <!-- <v-icon
@@ -1393,67 +885,44 @@
                   > -->
                   </v-col>
                   <v-col class="pa-0 pl-0" cols="12">
-                    <v-row
-                      class="rowContainerWrapper mb-2"
-                      style="display: flex; justify-content: flex-end; flex: 0"
-                    >
-                      <v-btn
-                        @click="OpenViewAttachmentsDialog"
-                        class="main-btn-theme-class mb-1"
-                        variant="outlined"
+                    <v-row class="rowContainerWrapper mb-2" style="display: flex; justify-content: flex-end; flex: 0">
+                      <v-btn @click="OpenViewAttachmentsDialog" class="main-btn-theme-class mb-1" variant="outlined"
                         style="
                           font-weight: 600;
                           display: flex;
                           background-color: white;
-                        "
-                      >
+                        ">
                         View
                       </v-btn>
-                      <v-btn
-                        @click="ViewPropertyImages"
-                        :readonly="!canUpdate"
-                        class="main-btn-theme-class mb-1"
-                        variant="outlined"
-                        style="
+                      <v-btn @click="ViewPropertyImages" :readonly="!canUpdate" class="main-btn-theme-class mb-1"
+                        variant="outlined" style="
                           font-weight: 600;
                           display: flex;
                           background-color: white;
-                        "
-                      >
+                        ">
                         <v-icon class="mr-3">mdi-upload</v-icon>
                         Property Images
                       </v-btn>
-                      <v-btn
-                        @click="selectFiles"
-                        :readonly="!canUpdate"
-                        class="main-btn-theme-class mb-1"
-                        variant="outlined"
-                        style="
+                      <v-btn @click="selectFiles" :readonly="!canUpdate" class="main-btn-theme-class mb-1"
+                        variant="outlined" style="
                           font-weight: 600;
                           display: flex;
                           background-color: white;
-                        "
-                      >
+                        ">
                         <v-icon class="mr-3">mdi-upload</v-icon>
                         Upload Images
                       </v-btn>
-                      <v-btn
-                        @click="downloadDocuments('adContent')"
-                        class="main-btn-theme-class mb-1"
-                        variant="outlined"
-                        style="
+                      <v-btn @click="downloadDocuments('adContent')" class="main-btn-theme-class mb-1"
+                        variant="outlined" style="
                           font-weight: 600;
                           display: flex;
                           background-color: white;
-                        "
-                        :readonly="
-                          isSTAFF &&
+                        " :readonly="isSTAFF &&
                           !(
                             promotionObj.checklist.readyToPublish ||
                             promotionObj.checklist.readyToPost
                           )
-                        "
-                      >
+                          ">
                         <v-icon class="mr-3">mdi-download</v-icon>
                         Download Images
                       </v-btn>
@@ -1466,225 +935,137 @@
                     style="display: none"
                     @change="(event) => handleFileUpload(event)"
                   /> -->
-                    <input
-                      ref="fileInputAddDocument"
-                      type="file"
-                      style="display: none"
-                      @change="onFileChange"
-                    />
+                    <input ref="fileInputAddDocument" type="file" style="display: none" @change="onFileChange" />
                   </v-col>
                 </v-row>
-                <v-row
-                  v-if="promotionObj.promotionType == 'Social Media'"
-                  class="rowContainerWrapper py-1"
-                  style="display: flex; align-items: center"
-                >
+                <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
+                  style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="4"> Link </v-col>
                   <v-col class="pa-0 pl-2" cols="8">
-                    <v-text-field
-                      :readonly="!canUpdate"
-                      hide-details
-                      variant="outlined"
-                      v-model="promotionObj.adContent.link"
-                      type="text"
-                      label="Social Media Link"
-                      density="compact"
-                    >
+                    <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
+                      v-model="promotionObj.adContent.link" type="text" label="Social Media Link" density="compact">
                     </v-text-field>
                   </v-col>
                 </v-row>
               </v-col>
-              <v-row
-                v-if="this.checkIsFilled()"
-                class="rowContainerWrapper pa-2 ma-0 my-1"
-                style="
+              <v-row v-if="this.checkIsFilled()" class="rowContainerWrapper pa-2 ma-0 my-1" style="
                   display: flex;
                   align-items: center;
                   border-radius: 10px;
                   border: 2px solid #e6e8eb;
-                "
-              >
-                <v-col
-                  class="pa-0 pr-2 pt-3"
-                  cols="12"
-                  style="font-weight: bold"
-                  >Final Advertisement Image</v-col
-                >
+                ">
+                <v-col class="pa-0 pr-2 pt-3" cols="12" style="font-weight: bold">Final Advertisement Image</v-col>
                 <v-col class="pa-0 pl-0" cols="12">
-                  <v-row
-                    class="rowContainerWrapper mb-0"
-                    style="display: flex; justify-content: flex-end; flex: 0"
-                  >
-                    <v-btn
-                      @click="viewFinalImagesDialog = true"
-                      class="main-btn-theme-class mb-0"
-                      variant="outlined"
+                  <v-row class="rowContainerWrapper mb-0" style="display: flex; justify-content: flex-end; flex: 0">
+                    <v-btn @click="viewFinalImagesDialog = true" class="main-btn-theme-class mb-0" variant="outlined"
                       style="
                         font-weight: 600;
                         display: flex;
                         background-color: white;
-                      "
-                    >
+                      ">
                       View
                     </v-btn>
-                    <v-btn
-                      :disabled="!canUpdate"
-                      variant="outlined"
-                      :color="btnColor"
-                      width="200px"
-                      class="main-btn-theme-class mb-1"
-                      style="
+                    <v-btn :disabled="!canUpdate" variant="outlined" :color="btnColor" width="200px"
+                      class="main-btn-theme-class mb-1" style="
                         font-weight: 600;
                         display: flex;
                         background-color: white;
-                      "
-                      @click="selectFinalImage"
-                      >upload Advertisement
+                      " @click="selectFinalImage">upload Advertisement
                     </v-btn>
-                    <v-btn
-                      @click="downloadDocuments('finalImages')"
-                      class="main-btn-theme-class"
-                      variant="outlined"
+                    <v-btn @click="downloadDocuments('finalImages')" class="main-btn-theme-class" variant="outlined"
                       style="
                         font-weight: 600;
                         display: flex;
                         background-color: white;
-                      "
-                      :readonly="
-                        isSTAFF &&
+                      " :readonly="isSTAFF &&
                         !(
                           promotionObj.checklist.readyToPublish ||
                           promotionObj.checklist.readyToPost
                         )
-                      "
-                    >
+                        ">
                       <v-icon class="mr-3">mdi-download</v-icon>
                       Download Images
                     </v-btn>
 
-                    <input
-                      ref="fileInputAddFinalImage"
-                      type="file"
-                      style="display: none"
-                      @change="onFinalImageChange"
-                    />
+                    <input ref="fileInputAddFinalImage" type="file" style="display: none"
+                      @change="onFinalImageChange" />
                   </v-row>
                 </v-col>
               </v-row>
-              <v-row
-                v-if="
-                  promotionObj.promotionType == 'Website Advertisement' ||
-                  promotionObj.promotionType == 'Social Media' ||
-                  promotionObj.promotionType == 'E-flyer' ||
-                  promotionObj.promotionType == 'Google Ads'
-                "
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row v-if="
+                promotionObj.promotionType == 'Website Advertisement' ||
+                promotionObj.promotionType == 'Social Media' ||
+                promotionObj.promotionType == 'E-flyer' ||
+                promotionObj.promotionType == 'Google Ads'
+              " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Ad Link </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-textarea
-                    hide-details
-                    variant="outlined"
-                    v-model="promotionObj.adLink"
-                    type="text"
-                    density="compact"
-                    :readonly="
-                      !isLatest || item.promotionId == 1 || isCompletedPlan
-                    "
-                    :aria-disabled="item.promotionId == 1"
-                  >
+                  <v-textarea hide-details variant="outlined" v-model="promotionObj.adLink" type="text"
+                    density="compact" :readonly="!isLatest || item.promotionId == 1 || isCompletedPlan ||
+                      !(promotionObj.checklist.readyToPublish === true ||
+                        promotionObj.checklist.readyToPost === true)
+                      " :aria-disabled="item.promotionId == 1">
                   </v-textarea>
                 </v-col>
               </v-row>
-              <v-row
-                class="rowContainerWrapper py-1"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper py-1" style="display: flex; align-items: center">
                 <v-col class="pa-0 pr-2" cols="4"> Comment </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
-                  <v-text-field
-                    :readonly="!canUpdate"
-                    hide-details
-                    variant="outlined"
-                    v-model="promotionObj.comment"
-                    type="text"
-                    density="compact"
-                  >
+                  <v-text-field :readonly="!canUpdate" hide-details variant="outlined" v-model="promotionObj.comment"
+                    type="text" density="compact">
                   </v-text-field>
                 </v-col>
               </v-row>
             </v-col>
 
             <!-- Checklists -->
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Paper Advertisement'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Paper Advertisement'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
                 </div>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.artworkPrepared ||
+                      " :readonly="promotionObj.checklist.artworkPrepared ||
                       isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.artworkPrepared"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.artworkPrepared" @update:modelValue="
                       checkboxValueChanged(
                         'artworkPrepared',
                         promotionObj.checklist.artworkPrepared,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.emailed ||
                       promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.advertisedWeeks.some(Boolean) ||
@@ -1693,37 +1074,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Prepared and Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.artworkPrepared ||
                       promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.advertisedWeeks.some(Boolean) ||
@@ -1732,37 +1103,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Plan Emailed to Owners
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.artworkPrepared ||
                       !promotionObj.checklist.emailed ||
                       promotionObj.checklist.advertisedWeeks.some(Boolean) ||
@@ -1771,44 +1132,29 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-container v-if="promotionObj.checklist">
-                <v-col
-                  v-for="(item, index) in promotionObj.checklist
-                    .advertisedWeeks"
-                  :key="index"
-                  cols="12"
-                  class="pb-0"
-                >
-                  <div
-                    style="
+                <v-col v-for="(item, index) in promotionObj.checklist
+                  .advertisedWeeks" :key="index" cols="12" class="pb-0">
+                  <div style="
                       display: flex;
                       align-items: center;
                       gap: 2%;
                       width: 100%;
-                    "
-                  >
-                    <v-checkbox
-                      :color="primaryColor"
-                      hide-details
-                      density="compact"
-                      v-model="promotionObj.checklist.advertisedWeeks[index]"
-                      @update:modelValue="
+                    ">
+                    <v-checkbox :color="primaryColor" hide-details density="compact"
+                      v-model="promotionObj.checklist.advertisedWeeks[index]" @update:modelValue="
                         checkboxValueChanged(
                           'advertisedWeeks',
                           promotionObj.checklist.advertisedWeeks[index],
                           index + 1
                         )
-                      "
-                      :readonly="
-                        !promotionObj.checklist.contentApproved ||
+                        " :readonly="!promotionObj.checklist.contentApproved ||
                         !promotionObj.checklist.artworkPrepared ||
                         !promotionObj.checklist.emailed ||
                         !promotionObj.checklist.readyToPublish ||
@@ -1821,41 +1167,28 @@
                         !isLatest ||
                         item.promotionId == 1 ||
                         isCompletedPlan
-                      "
-                      :disabled="item.promotionId == 1"
-                    ></v-checkbox>
-                    <div
-                      class="label-text-style"
-                      style="display: flex; gap: 5px"
-                    >
+                        " :disabled="item.promotionId == 1"></v-checkbox>
+                    <div class="label-text-style" style="display: flex; gap: 5px">
                       Week {{ index + 1 }} Advertised
                     </div>
                   </div>
                 </v-col>
               </v-container>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.completed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.completed" @update:modelValue="
                       checkboxValueChanged(
                         'completed',
                         promotionObj.checklist.completed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.artworkPrepared ||
                       !promotionObj.checklist.emailed ||
                       !promotionObj.checklist.readyToPublish ||
@@ -1864,81 +1197,58 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Website Advertisement'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Website Advertisement'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.headingApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.headingApproved" @update:modelValue="
                       checkboxValueChanged(
                         'headingApproved',
                         promotionObj.checklist.headingApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.contentApproved ||
+                      " :readonly="promotionObj.checklist.contentApproved ||
                       isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Headings Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.published ||
@@ -1949,37 +1259,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.readyToPublish ||
                       promotionObj.checklist.published ||
@@ -1990,37 +1290,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.published ||
@@ -2031,37 +1321,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.published"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.published" @update:modelValue="
                       checkboxValueChanged(
                         'published',
                         promotionObj.checklist.published,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.readyToPublish ||
@@ -2072,37 +1352,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.readyToPublish ||
@@ -2113,37 +1383,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Links Emailed to Owners
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.removeRequired"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.removeRequired" @update:modelValue="
                       checkboxValueChanged(
                         'removeRequired',
                         promotionObj.checklist.removeRequired,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.readyToPublish ||
@@ -2154,37 +1414,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Remove Advertisement
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.adRemoved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.adRemoved" @update:modelValue="
                       checkboxValueChanged(
                         'adRemoved',
                         promotionObj.checklist.adRemoved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.readyToPublish ||
@@ -2195,48 +1445,34 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Removed
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="
-                promotionObj.promotionType == 'Website Advertisement Promotions'
-              "
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="
+              promotionObj.promotionType == 'Website Advertisement Promotions'
+            " :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.headingApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.headingApproved" @update:modelValue="
                       checkboxValueChanged(
                         'headingApproved',
                         promotionObj.checklist.headingApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.contentApproved ||
+                      " :readonly="promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.durationFrequencySet ||
                       promotionObj.checklist.readyToPublish ||
@@ -2249,37 +1485,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Heading Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.durationFrequencySet ||
                       promotionObj.checklist.readyToPublish ||
@@ -2292,37 +1518,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.durationFrequencySet ||
                       promotionObj.checklist.readyToPublish ||
@@ -2335,37 +1551,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.durationFrequencySet"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.durationFrequencySet" @update:modelValue="
                       checkboxValueChanged(
                         'durationFrequencySet',
                         promotionObj.checklist.durationFrequencySet,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.readyToPublish ||
@@ -2378,37 +1584,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Duration and Frequency Set
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2421,37 +1617,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.published"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.published" @update:modelValue="
                       checkboxValueChanged(
                         'published',
                         promotionObj.checklist.published,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2464,37 +1650,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignStarted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignStarted" @update:modelValue="
                       checkboxValueChanged(
                         'campaignStarted',
                         promotionObj.checklist.campaignStarted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2507,37 +1683,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignBoosted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignBoosted" @update:modelValue="
                       checkboxValueChanged(
                         'campaignBoosted',
                         promotionObj.checklist.campaignBoosted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2550,37 +1716,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Boosted
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2593,37 +1749,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Emailed Final Updates to the Owner
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.completed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.completed" @update:modelValue="
                       checkboxValueChanged(
                         'completed',
                         promotionObj.checklist.completed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.headingApproved ||
+                      " :readonly="!promotionObj.checklist.headingApproved ||
                       !promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.durationFrequencySet ||
@@ -2636,46 +1782,33 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Social Media'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Social Media'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <span>Promotion Checklist</span>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.budgetChecked"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.budgetChecked" @update:modelValue="
                       checkboxValueChanged(
                         'budgetChecked',
                         promotionObj.checklist.budgetChecked,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.duratinDefined ||
+                      " :readonly="promotionObj.checklist.duratinDefined ||
                       promotionObj.checklist.FrequencySet ||
                       promotionObj.checklist.demographicsDecided ||
                       promotionObj.checklist.contentApproved ||
@@ -2690,37 +1823,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Budget Checked
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.duratinDefined"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.duratinDefined" @update:modelValue="
                       checkboxValueChanged(
                         'duratinDefined',
                         promotionObj.checklist.duratinDefined,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       promotionObj.checklist.FrequencySet ||
                       promotionObj.checklist.demographicsDecided ||
                       promotionObj.checklist.contentApproved ||
@@ -2735,37 +1858,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Duration Defined
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.FrequencySet"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.FrequencySet" @update:modelValue="
                       checkboxValueChanged(
                         'FrequencySet',
                         promotionObj.checklist.FrequencySet,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       promotionObj.checklist.demographicsDecided ||
                       promotionObj.checklist.contentApproved ||
@@ -2780,37 +1893,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Frequency Set
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.demographicsDecided"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.demographicsDecided" @update:modelValue="
                       checkboxValueChanged(
                         'demographicsDecided',
                         promotionObj.checklist.demographicsDecided,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       promotionObj.checklist.contentApproved ||
@@ -2825,37 +1928,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Demographics Decided
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -2870,37 +1963,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -2915,37 +1998,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.artworkApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.artworkApproved" @update:modelValue="
                       checkboxValueChanged(
                         'artworkApproved',
                         promotionObj.checklist.artworkApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -2960,37 +2033,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPost"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPost" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPost',
                         promotionObj.checklist.readyToPost,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -3005,37 +2068,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Ready to Post
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.Posted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.Posted" @update:modelValue="
                       checkboxValueChanged(
                         'Posted',
                         promotionObj.checklist.Posted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -3050,37 +2103,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Posted
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignStarted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignStarted" @update:modelValue="
                       checkboxValueChanged(
                         'campaignStarted',
                         promotionObj.checklist.campaignStarted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -3095,37 +2138,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Paid Campaign Started
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -3140,37 +2173,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.adRemoved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.adRemoved" @update:modelValue="
                       checkboxValueChanged(
                         'adRemoved',
                         promotionObj.checklist.adRemoved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.budgetChecked ||
+                      " :readonly="!promotionObj.checklist.budgetChecked ||
                       !promotionObj.checklist.duratinDefined ||
                       !promotionObj.checklist.FrequencySet ||
                       !promotionObj.checklist.demographicsDecided ||
@@ -3185,48 +2208,35 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Onsite-Sign Board'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Onsite-Sign Board'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
                 </div>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.siteInspected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.siteInspected" @update:modelValue="
                       checkboxValueChanged(
                         'siteInspected',
                         promotionObj.checklist.siteInspected,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.measurementsTaken ||
+                      " :readonly="promotionObj.checklist.measurementsTaken ||
                       promotionObj.checklist.numberAndSizeDecided ||
                       promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.artworkApproved ||
@@ -3241,37 +2251,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Site Inspected and Placement Decided
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.measurementsTaken"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.measurementsTaken" @update:modelValue="
                       checkboxValueChanged(
                         'measurementsTaken',
                         promotionObj.checklist.measurementsTaken,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       promotionObj.checklist.numberAndSizeDecided ||
                       promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.artworkApproved ||
@@ -3286,37 +2286,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Measurements Taken
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.numberAndSizeDecided"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.numberAndSizeDecided" @update:modelValue="
                       checkboxValueChanged(
                         'numberAndSizeDecided',
                         promotionObj.checklist.numberAndSizeDecided,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.artworkApproved ||
@@ -3331,37 +2321,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Number of Boards and Size Decided
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.wordingApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.wordingApproved" @update:modelValue="
                       checkboxValueChanged(
                         'wordingApproved',
                         promotionObj.checklist.wordingApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       promotionObj.checklist.artworkApproved ||
@@ -3376,37 +2356,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.artworkApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.artworkApproved" @update:modelValue="
                       checkboxValueChanged(
                         'artworkApproved',
                         promotionObj.checklist.artworkApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3421,9 +2391,7 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
                   </div>
@@ -3431,28 +2399,20 @@
               </v-col>
 
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.quotationApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.quotationApproved" @update:modelValue="
                       checkboxValueChanged(
                         'quotationApproved',
                         promotionObj.checklist.quotationApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3467,37 +2427,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3512,37 +2462,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.orderGiven"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.orderGiven" @update:modelValue="
                       checkboxValueChanged(
                         'orderGiven',
                         promotionObj.checklist.orderGiven,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3557,37 +2497,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.installed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.installed" @update:modelValue="
                       checkboxValueChanged(
                         'installed',
                         promotionObj.checklist.installed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3602,37 +2532,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Installed
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3647,37 +2567,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Informed Owners by Email
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.boardsRemoved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.boardsRemoved" @update:modelValue="
                       checkboxValueChanged(
                         'boardsRemoved',
                         promotionObj.checklist.boardsRemoved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3692,37 +2602,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Boards Removed
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.completed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.completed" @update:modelValue="
                       checkboxValueChanged(
                         'completed',
                         promotionObj.checklist.completed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.siteInspected ||
+                      " :readonly="!promotionObj.checklist.siteInspected ||
                       !promotionObj.checklist.measurementsTaken ||
                       !promotionObj.checklist.numberAndSizeDecided ||
                       !promotionObj.checklist.wordingApproved ||
@@ -3737,9 +2637,7 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
                   </div>
@@ -3749,144 +2647,101 @@
                 Optional Checklist
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="
-                      promotionObj.checklist.weatherResistantMaterialConsidered
-                    "
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact" v-model="promotionObj.checklist.weatherResistantMaterialConsidered
+                    " @update:modelValue="
                       checkboxValueChanged(
                         'weatherResistantMaterialConsidered',
                         promotionObj.checklist
                           .weatherResistantMaterialConsidered,
                         0
                       )
-                    "
-                    :readonly="
-                      isSTAFF ||
+                      " :readonly="isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Weather Resistant Material Considered
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.StandardsComplied"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.StandardsComplied" @update:modelValue="
                       checkboxValueChanged(
                         'StandardsComplied',
                         promotionObj.checklist.StandardsComplied,
                         0
                       )
-                    "
-                    :readonly="
-                      isSTAFF ||
+                      " :readonly="isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Signage Complies with Local Regulatory Standards
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.linesEvaluated"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.linesEvaluated" @update:modelValue="
                       checkboxValueChanged(
                         'linesEvaluated',
                         promotionObj.checklist.linesEvaluated,
                         0
                       )
-                    "
-                    :readonly="
-                      isSTAFF ||
+                      " :readonly="isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Sight Lines Evaluated for Maximum Efficiency
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Brochure'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Brochure'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
                 </div>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.targetedAudienceDecided"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.targetedAudienceDecided" @update:modelValue="
                       checkboxValueChanged(
                         'targetedAudienceDecided',
                         promotionObj.checklist.targetedAudienceDecided,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.quantityDecided ||
+                      " :readonly="promotionObj.checklist.quantityDecided ||
                       promotionObj.checklist.quotationCalled ||
                       promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.photographsSelected ||
@@ -3901,37 +2756,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Method of Distribution and Targeted Audience Decided
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.quantityDecided"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.quantityDecided" @update:modelValue="
                       checkboxValueChanged(
                         'quantityDecided',
                         promotionObj.checklist.quantityDecided,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       promotionObj.checklist.quotationCalled ||
                       promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.photographsSelected ||
@@ -3946,37 +2791,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quantity Decided
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.quotationCalled"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.quotationCalled" @update:modelValue="
                       checkboxValueChanged(
                         'quotationCalled',
                         promotionObj.checklist.quotationCalled,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.photographsSelected ||
@@ -3991,37 +2826,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       promotionObj.checklist.photographsSelected ||
@@ -4036,37 +2861,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4081,37 +2896,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.artworkApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.artworkApproved" @update:modelValue="
                       checkboxValueChanged(
                         'artworkApproved',
                         promotionObj.checklist.artworkApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4126,37 +2931,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4171,37 +2966,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.orderGiven"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.orderGiven" @update:modelValue="
                       checkboxValueChanged(
                         'orderGiven',
                         promotionObj.checklist.orderGiven,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4216,37 +3001,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Print Order Given
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.distributionPlanFinished"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.distributionPlanFinished" @update:modelValue="
                       checkboxValueChanged(
                         'distributionPlanFinished',
                         promotionObj.checklist.distributionPlanFinished,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4261,37 +3036,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Plan Finalised
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.distributionStarted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.distributionStarted" @update:modelValue="
                       checkboxValueChanged(
                         'distributionStarted',
                         promotionObj.checklist.distributionStarted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4306,37 +3071,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Distribution Started
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.ownersInformed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.ownersInformed" @update:modelValue="
                       checkboxValueChanged(
                         'ownersInformed',
                         promotionObj.checklist.ownersInformed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4351,37 +3106,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Owners Informed
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.completed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.completed" @update:modelValue="
                       checkboxValueChanged(
                         'completed',
                         promotionObj.checklist.completed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.targetedAudienceDecided ||
+                      " :readonly="!promotionObj.checklist.targetedAudienceDecided ||
                       !promotionObj.checklist.quantityDecided ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.contentApproved ||
@@ -4396,83 +3141,60 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Completed
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'E-flyer'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'E-flyer'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
                 </div>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.adScheduled"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.adScheduled" @update:modelValue="
                       checkboxValueChanged(
                         'adScheduled',
                         promotionObj.checklist.adScheduled,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.quotationCalled ||
+                      " :readonly="promotionObj.checklist.quotationCalled ||
                       isSTAFF ||
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ads Scheduled
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.quotationCalled"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.quotationCalled" @update:modelValue="
                       checkboxValueChanged(
                         'quotationCalled',
                         promotionObj.checklist.quotationCalled,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.artworkApproved ||
@@ -4485,9 +3207,7 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Quotation Called
                   </div>
@@ -4561,28 +3281,20 @@
                 </v-col>
               </v-container> -->
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.wordingApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.wordingApproved" @update:modelValue="
                       checkboxValueChanged(
                         'wordingApproved',
                         promotionObj.checklist.wordingApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.artworkApproved ||
@@ -4595,37 +3307,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Wording Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       promotionObj.checklist.artworkApproved ||
@@ -4638,37 +3340,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.artworkApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.artworkApproved" @update:modelValue="
                       checkboxValueChanged(
                         'artworkApproved',
                         promotionObj.checklist.artworkApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4681,37 +3373,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Artwork Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4724,37 +3406,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.published"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.published" @update:modelValue="
                       checkboxValueChanged(
                         'published',
                         promotionObj.checklist.published,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4767,37 +3439,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.paidAndConfirmed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.paidAndConfirmed" @update:modelValue="
                       checkboxValueChanged(
                         'paidAndConfirmed',
                         promotionObj.checklist.paidAndConfirmed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4810,37 +3472,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Fees Paid and Schedule Confirmed
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4853,37 +3505,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link/Flyer Emailed to Owners
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignEnded"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignEnded" @update:modelValue="
                       checkboxValueChanged(
                         'campaignEnded',
                         promotionObj.checklist.campaignEnded,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.adScheduled ||
+                      " :readonly="!promotionObj.checklist.adScheduled ||
                       !promotionObj.checklist.quotationCalled ||
                       !promotionObj.checklist.wordingApproved ||
                       !promotionObj.checklist.photographsSelected ||
@@ -4896,48 +3538,35 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
                   </div>
                 </div>
               </v-col>
             </v-col>
-            <v-col
-              cols="5"
-              v-if="promotionObj.promotionType == 'Google Ads'"
-              :class="{ 'disabled-text': item.promotionId == 1 }"
-            >
+            <v-col cols="5" v-if="promotionObj.promotionType == 'Google Ads'"
+              :class="{ 'disabled-text': item.promotionId == 1 }">
               <div style="font-weight: bold" class="pa-0 my-3">
                 <div class="d-flex align-center justify-space-between">
                   <span>Promotion Checklist</span>
                 </div>
               </div>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.contentApproved"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.contentApproved" @update:modelValue="
                       checkboxValueChanged(
                         'contentApproved',
                         promotionObj.checklist.contentApproved,
                         0
                       )
-                    "
-                    :readonly="
-                      promotionObj.checklist.photographsSelected ||
+                      " :readonly="promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.conversionTrackingSet ||
                       promotionObj.checklist.keywordTargetingSet ||
                       promotionObj.checklist.readyToPublish ||
@@ -4951,37 +3580,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Content Approved
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.photographsSelected"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.photographsSelected" @update:modelValue="
                       checkboxValueChanged(
                         'photographsSelected',
                         promotionObj.checklist.photographsSelected,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       promotionObj.checklist.conversionTrackingSet ||
                       promotionObj.checklist.keywordTargetingSet ||
                       promotionObj.checklist.readyToPublish ||
@@ -4995,37 +3614,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Photographs Selected
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.conversionTrackingSet"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.conversionTrackingSet" @update:modelValue="
                       checkboxValueChanged(
                         'conversionTrackingSet',
                         promotionObj.checklist.conversionTrackingSet,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       promotionObj.checklist.keywordTargetingSet ||
                       promotionObj.checklist.readyToPublish ||
@@ -5039,37 +3648,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Ads Conversion Tracking Set
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.keywordTargetingSet"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.keywordTargetingSet" @update:modelValue="
                       checkboxValueChanged(
                         'keywordTargetingSet',
                         promotionObj.checklist.keywordTargetingSet,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       promotionObj.checklist.readyToPublish ||
@@ -5083,37 +3682,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Relevant Keyword and Location Targeting Set
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.readyToPublish"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.readyToPublish" @update:modelValue="
                       checkboxValueChanged(
                         'readyToPublish',
                         promotionObj.checklist.readyToPublish,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5127,37 +3716,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ready to Publish
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.published"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.published" @update:modelValue="
                       checkboxValueChanged(
                         'published',
                         promotionObj.checklist.published,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5171,37 +3750,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Published
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignStarted"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignStarted" @update:modelValue="
                       checkboxValueChanged(
                         'campaignStarted',
                         promotionObj.checklist.campaignStarted,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5215,37 +3784,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Advertising Campaign Started
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.emailed"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.emailed" @update:modelValue="
                       checkboxValueChanged(
                         'emailed',
                         promotionObj.checklist.emailed,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5259,37 +3818,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Ad Link Emailed to Owners
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.soldStatusUpdated"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.soldStatusUpdated" @update:modelValue="
                       checkboxValueChanged(
                         'soldStatusUpdated',
                         promotionObj.checklist.soldStatusUpdated,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5303,37 +3852,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Product Updated as ‘Sold’
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.googleReviewIncluded"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.googleReviewIncluded" @update:modelValue="
                       checkboxValueChanged(
                         'googleReviewIncluded',
                         promotionObj.checklist.googleReviewIncluded,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5347,37 +3886,27 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Google Review Included in Product Description
                   </div>
                 </div>
               </v-col>
               <v-col cols="12" class="pb-0">
-                <div
-                  style="
+                <div style="
                     display: flex;
                     align-items: center;
                     gap: 2%;
                     width: 100%;
-                  "
-                >
-                  <v-checkbox
-                    :color="primaryColor"
-                    hide-details
-                    density="compact"
-                    v-model="promotionObj.checklist.campaignEnded"
-                    @update:modelValue="
+                  ">
+                  <v-checkbox :color="primaryColor" hide-details density="compact"
+                    v-model="promotionObj.checklist.campaignEnded" @update:modelValue="
                       checkboxValueChanged(
                         'campaignEnded',
                         promotionObj.checklist.campaignEnded,
                         0
                       )
-                    "
-                    :readonly="
-                      !promotionObj.checklist.contentApproved ||
+                      " :readonly="!promotionObj.checklist.contentApproved ||
                       !promotionObj.checklist.photographsSelected ||
                       !promotionObj.checklist.conversionTrackingSet ||
                       !promotionObj.checklist.keywordTargetingSet ||
@@ -5391,9 +3920,7 @@
                       !isLatest ||
                       item.promotionId == 1 ||
                       isCompletedPlan
-                    "
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                      " :disabled="item.promotionId == 1"></v-checkbox>
                   <div class="label-text-style" style="display: flex; gap: 5px">
                     Campaign Ended
                   </div>
@@ -5592,196 +4119,115 @@
         </div>
       </v-col>
     </v-row>
-    <v-dialog
-    :retain-focus="false"
-    v-model="viewPropertyImagesDialog"
-    persistent
-    max-width="1000"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Select Images</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closePropertyImagesDialog"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <div
-          style="
+    <v-dialog :retain-focus="false" v-model="viewPropertyImagesDialog" persistent max-width="1000">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Select Images</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closePropertyImagesDialog"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             border-radius: 10px;
-          "
-          class="main-v-card-border-color-class mt-2"
-        >
-          <v-container fluid style="overflow-y: auto; height: 500px">
-            <v-row dense>
-              <v-col
-                v-for="item in propertyImages"
-                :key="item.documentId"
-                cols="6"
-                class="d-flex flex-column align-center"
-              >
-                <div style="position: relative; width: 100%">
-                  <!-- Checkbox in top-left -->
-                  <v-checkbox
-                    v-model="selectedPropertyImages"
-                    :value="item"
-                    class="pa-0 ma-0"
-                    style="
+          " class="main-v-card-border-color-class mt-2">
+            <v-container fluid style="overflow-y: auto; height: 500px">
+              <v-row dense>
+                <v-col v-for="(item, index) in propertyImages" :key="item.documentId" cols="6"
+                  class="d-flex flex-column align-center">
+                  <div style="position: relative; width: 100%">
+                    <!-- Checkbox in top-left -->
+                    <v-checkbox v-model="selectedPropertyImages" :value="item" class="pa-0 ma-0" style="
                       position: absolute;
                       top: 8px;
                       left: 8px;
                       z-index: 2;
                       background-color: white;
                       border-radius: 4px;
-                    "
-                    hide-details
-                    multiple
-                    :disabled="item.promotionId == 1"
-                  ></v-checkbox>
+                    " hide-details multiple :disabled="item.promotionId == 1"></v-checkbox>
 
-                  <!-- Media rendering -->
-                  <div
-                    v-if="item.mediaType === 'image'"
-                    @click.stop="viewDocument(item)"
-                    style="cursor: pointer"
-                  >
-                    <v-img
-                      :src="getMedia(item.documentId, true)"
-                      aspect-ratio="1.5"
-                      class="rounded-lg"
-                      width="100%"
-                    ></v-img>
-                  </div>
+                    <!-- Media rendering -->
+                    <div v-if="item.mediaType === 'image'" @click.stop="viewDocument(item)"
+                      style="cursor: pointer;display: flex; flex-direction: column" class="align-center justify-center">
+                      <v-img :src="getMedia(item.documentId, true)" aspect-ratio="1.5" class="rounded-lg"
+                        width="100%"></v-img>
+                      <div>{{ index + 1 }}</div>
+                    </div>
 
-                  <div v-else-if="item.mediaType === 'pdf'">
-                    <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
-                    <p class="text-center">PDF</p>
-                  </div>
+                    <div v-else-if="item.mediaType === 'pdf'">
+                      <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
+                      <p class="text-center">PDF</p>
+                    </div>
 
-                  <div v-else>
-                    <v-img
-                      src="@/assets/img/emptyDocIcon.svg"
-                      width="100%"
-                    ></v-img>
-                    <p class="text-center">Doc</p>
+                    <div v-else>
+                      <v-img src="@/assets/img/emptyDocIcon.svg" width="100%"></v-img>
+                      <p class="text-center">Doc</p>
+                    </div>
                   </div>
-                </div>
-              </v-col>
-            </v-row>
-          </v-container>
-        </div>
-      </v-card-text>
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="closePropertyImagesDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="addPropertyImageToAttchments"
-        >
-          Confirm
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewAttachmentsDialog"
-    persistent
-    max-width="1000"
-    max-height="600"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Attachments</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="viewAttachmentsDialog = false"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0 flex-grow-1" style="overflow-y: auto">
-        <div
-          style="
+                </v-col>
+              </v-row>
+            </v-container>
+          </div>
+        </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded
+            @click="closePropertyImagesDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded
+            @click="addPropertyImageToAttchments">
+            Confirm
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewAttachmentsDialog" persistent max-width="1000" max-height="600">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Attachments</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="viewAttachmentsDialog = false"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0 flex-grow-1" style="overflow-y: auto">
+          <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             border-radius: 10px;
-          "
-          class="main-v-card-border-color-class my-2"
-        >
-          <v-row
-            class="rowContainerWrapper"
-            style="display: flex; flex-direction: column; flex: 1 0 auto"
-          >
-            <v-col
-              style="display: flex; flex-direction: column; flex: 1 0 auto"
-            >
-              <div class="image-uploader">
-                <VueDraggable
-                  v-if="OrderedAttachments.length > 0"
-                  chosenClass="dragClass"
-                  :bubbleScroll="true"
-                  :scrollSensitivity="3000"
-                  :animation="150"
-                  v-model="OrderedAttachments"
-                  item-key="id"
-                  class="draggable-list"
-                  @start="onStart"
-                  @end="onEnd"
-                  style="display: flex; flex-wrap: wrap; gap: 16px"
-                  :disabled="!canUpdate"
-                >
-                  <div
-                    class="image-container"
-                    v-for="item in OrderedAttachments"
-                    :key="item.sortIndex"
-                    style="
+          " class="main-v-card-border-color-class my-2">
+            <v-row class="rowContainerWrapper" style="display: flex; flex-direction: column; flex: 1 0 auto">
+              <v-col style="display: flex; flex-direction: column; flex: 1 0 auto">
+                <div class="image-uploader">
+                  <VueDraggable v-if="OrderedAttachments.length > 0" chosenClass="dragClass" :bubbleScroll="true"
+                    :scrollSensitivity="3000" :animation="150" v-model="OrderedAttachments" item-key="id"
+                    class="draggable-list" @start="onStart" @end="onEnd"
+                    style="display: flex; flex-wrap: wrap; gap: 16px" :disabled="!canUpdate">
+                    <div class="image-container" v-for="item in OrderedAttachments" :key="item.sortIndex" style="
                       flex: 0 1 calc(33.333% - 16px);
                       box-sizing: border-box;
-                    "
-                  >
-                    <div class="position-relative">
-                      <v-btn
-                        v-if="canUpdate"
-                        icon
-                        size="small"
-                        class="position-absolute top-1 right-0"
-                        @click="deleteAttachmentTemp(item)"
-                        style="z-index: 1; width: 25px; height: 25px"
-                      >
-                        <v-icon>mdi-close</v-icon>
-                      </v-btn>
-                      <v-img
-                        :src="item.documentUrl"
-                        alt="Uploaded image"
-                        class="image-preview rounded-lg mr-1 mt-1"
-                        lazy-src="@/assets/placeholder.png"
-                        @click.stop="viewDocument(item)"
-                      />
+                    ">
+                      <div class="position-relative">
+                        <v-btn v-if="canUpdate" icon size="small" class="position-absolute top-1 right-0"
+                          @click="deleteAttachmentTemp(item)" style="z-index: 1; width: 25px; height: 25px">
+                          <v-icon>mdi-close</v-icon>
+                        </v-btn>
+                        <v-img :src="item.documentUrl" alt="Uploaded image" class="image-preview rounded-lg mr-1 mt-1"
+                          lazy-src="@/assets/placeholder.png" @click.stop="viewDocument(item)" />
+                      </div>
                     </div>
-                  </div>
-                </VueDraggable>
+                  </VueDraggable>
 
-                <!-- {{ images }} -->
-              </div>
-            </v-col>
-          </v-row>
+                  <!-- {{ images }} -->
+                </div>
+              </v-col>
+            </v-row>
 
-          <!-- <div
+            <!-- <div
             class="d-flex align-center"
             style="margin-top: 10px; margin-bottom: 10px"
           >
@@ -5837,7 +4283,7 @@
             </div>
           </div> -->
 
-          <!-- <v-data-table
+            <!-- <v-data-table
                       style="flex: 1 0 auto; overflow-y: auto; height: 200px"
                       :headers="attachmentsTableHeaders"
                       :loading="loading"
@@ -5896,71 +4342,39 @@
                         </div>
                       </template>
                     </v-data-table> -->
-        </div>
-      </v-card-text>
-      <v-card-actions class="px-9 pb-4 mt-5 justify-center">
-        <v-btn
-          variant="outlined"
-          :color="btnColor"
-          width="200px"
-          style="background-color: white; font-weight: bold"
-          @click="saveImageOrder"
-          :disabled="!canUpdate"
-          >Save Image Order</v-btn
-        >
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewFinalImagesDialog"
-    persistent
-    max-width="1000"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Final Ad Image</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="viewFinalImagesDialog = false"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <div
-          style="
+          </div>
+        </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5 justify-center">
+          <v-btn variant="outlined" :color="btnColor" width="200px" style="background-color: white; font-weight: bold"
+            @click="saveImageOrder" :disabled="!canUpdate">Save Image Order</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewFinalImagesDialog" persistent max-width="1000">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Final Ad Image</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="viewFinalImagesDialog = false"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             border-radius: 10px;
-          "
-          class="main-v-card-border-color-class mt-2"
-        >
-          <div
-            class="d-flex align-center"
-            style="margin-top: 10px; margin-bottom: 10px"
-          >
-            <div
-              class="pa-2 rounded-lg mt-2 ml-0"
-              style="min-height: 500px; width: 100%; font-size: 12px"
-            >
-              <div>
-                <v-row>
-                  <v-col
-                    v-for="(document, index) in finalImage"
-                    :key="index"
-                    cols="6"
-                    class="position-relative"
-                  >
-                    <v-btn
-                      v-if="canUpdate"
-                      icon
-                      size="small"
-                      class="position-absolute top-1 right-0"
-                      @click="deleteFinalImageTemp(document)"
-                      style="z-index: 1; width: 25px; height: 25px"
-                    >
-                      <v-icon>mdi-close</v-icon>
-                    </v-btn>
-                    <!-- <div
+          " class="main-v-card-border-color-class mt-2">
+            <div class="d-flex align-center" style="margin-top: 10px; margin-bottom: 10px">
+              <div class="pa-2 rounded-lg mt-2 ml-0" style="min-height: 500px; width: 100%; font-size: 12px">
+                <div>
+                  <v-row>
+                    <v-col v-for="(document, index) in finalImage" :key="index" cols="6" class="position-relative">
+                      <v-btn v-if="canUpdate" icon size="small" class="position-absolute top-1 right-0"
+                        @click="deleteFinalImageTemp(document)" style="z-index: 1; width: 25px; height: 25px">
+                        <v-icon>mdi-close</v-icon>
+                      </v-btn>
+                      <!-- <div
                         v-if="document.mediaType === 'audio'"
                         class="audio-thumbnail"
                         @click="handleMediaPreview(document.documentId, 'audio')"
@@ -5972,142 +4386,88 @@
                           <p>{{ document.name }}</p>
                         </div>
                       </div> -->
-                    <div v-if="document.mediaType === 'image'">
-                      <v-img
-                        :src="getMedia(document.documentId, true)"
-                        aspect-ratio="1.5"
-                        class="rounded-lg"
-                        width="100%"
-                        @click.stop="viewDocument(document)"
-                      >
-                      </v-img>
-                      <p>Final Image {{ index + 1 }}</p>
-                    </div>
-                    <div v-else-if="document.mediaType === 'pdf'">
-                      <v-img
-                        src="@/assets/img/pdfIcon.svg"
-                        width="100%"
-                      ></v-img>
-                      <p>Image {{ index + 1 }}</p>
-                    </div>
-                    <div v-else>
-                      <v-img
-                        width="100%"
-                        src="@/assets/img/emptyDocIcon.svg"
-                      ></v-img>
-                      <p>Image {{ index + 1 }}</p>
-                    </div>
-                  </v-col>
-                </v-row>
+                      <div v-if="document.mediaType === 'image'">
+                        <v-img :src="getMedia(document.documentId, true)" aspect-ratio="1.5" class="rounded-lg"
+                          width="100%" @click.stop="viewDocument(document)">
+                        </v-img>
+                        <p>Final Image {{ index + 1 }}</p>
+                      </div>
+                      <div v-else-if="document.mediaType === 'pdf'">
+                        <v-img src="@/assets/img/pdfIcon.svg" width="100%"></v-img>
+                        <p>Image {{ index + 1 }}</p>
+                      </div>
+                      <div v-else>
+                        <v-img width="100%" src="@/assets/img/emptyDocIcon.svg"></v-img>
+                        <p>Image {{ index + 1 }}</p>
+                      </div>
+                    </v-col>
+                  </v-row>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </v-card-text>
-    </v-card>
-  </v-dialog>
-  <ImageViewerDialog
-    :title="'View Image'"
-    :viewItem="viewItem"
-    :showDialog="showImageDialog"
-    @close-dialog="closeImageDialog"
-  />
-  <PdfViewerDialog
-    :title="'View PDF'"
-    :viewItem="viewItem"
-    :showDialog="showPdfDialog"
-    @close-dialog="closePdfDialog"
-  />
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewAddListItemDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title
-          >Add {{ addItemObj.title ? addItemObj.title : "" }}</v-toolbar-title
-        >
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closeAddItem"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-          <v-container>
-            <div>Name</div>
-            <v-text-field
-              class="custom-error-field"
-              hide-details
-              variant="outlined"
-              density="compact"
-              v-model="inputMsg"
-              placeholder="Enter name"
-              required
-              :rules="[(v) => !!v || '*Required']"
-            >
-            </v-text-field>
-          </v-container>
-        </v-form>
-      </v-card-text>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
+    <ImageViewerDialog :title="'View Image'" :viewItem="viewItem" :showDialog="showImageDialog"
+      @close-dialog="closeImageDialog" />
+    <PdfViewerDialog :title="'View PDF'" :viewItem="viewItem" :showDialog="showPdfDialog"
+      @close-dialog="closePdfDialog" />
+    <v-dialog :retain-focus="false" v-model="viewAddListItemDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Add {{ addItemObj.title ? addItemObj.title : "" }}</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeAddItem"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Name</div>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
+                v-model="inputMsg" placeholder="Enter name" required :rules="[(v) => !!v || '*Required']">
+              </v-text-field>
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelAddItem"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="pushAddItem"
-        >
-          Add
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog v-model="adTemplateDialog" persistent max-width="1200px" scrollable>
-    <v-card class="d-flex flex-column" style="max-height: 90vh">
-      <!-- Toolbar -->
-      <v-toolbar color="primaryColor" density="compact" flat>
-        <v-toolbar-title>Ad Content</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="cancelAdTemplateDialog"></v-btn>
-      </v-toolbar>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="cancelAddItem">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="pushAddItem">
+            Add
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog v-model="adTemplateDialog" persistent max-width="1200px" scrollable>
+      <v-card class="d-flex flex-column" style="max-height: 90vh">
+        <!-- Toolbar -->
+        <v-toolbar color="primaryColor" density="compact" flat>
+          <v-toolbar-title>Ad Content</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="cancelAdTemplateDialog"></v-btn>
+        </v-toolbar>
 
-      <!-- Main content area (flex-grow container) -->
-      <v-card-text class="flex-grow-1 pa-0" style="overflow: hidden">
-        <v-form ref="adTemplateRef" class="h-100">
-          <div class="d-flex flex-row" style="height: 100%">
-            <!-- Left Scrollable Column -->
-            <div
-              class="pa-2"
-              style="
+        <!-- Main content area (flex-grow container) -->
+        <v-card-text class="flex-grow-1 pa-0" style="overflow: hidden">
+          <v-form ref="adTemplateRef" class="h-100">
+            <div class="d-flex flex-row" style="height: 100%">
+              <!-- Left Scrollable Column -->
+              <div class="pa-2" style="
                 width: 40%;
                 overflow-y: auto;
                 border-right: 2px solid #e6e8eb;
                 max-height: calc(90vh - 130px);
-              "
-            >
-              <div style="font-weight: bold" class="mb-2">Property Info</div>
-              <v-card>
-                <AdContentPopup
-                  :propertyDetailObj="newPropertyDetailObj"
-                  :canUpdate="canUpdate"
-                  @property-data-edited="getProperty"
-                />
-                <!-- <PropertyInfoComponent
+              ">
+                <div style="font-weight: bold" class="mb-2">Property Info</div>
+                <v-card>
+                  <AdContentPopup :propertyDetailObj="newPropertyDetailObj" :canUpdate="canUpdate"
+                    @property-data-edited="getProperty" />
+                  <!-- <PropertyInfoComponent
                   :activeTab="tabType.INFO"
                   :tabType="tabType"
                   :isPublic="false"
@@ -6117,41 +4477,31 @@
                   :propertyProjectDetailObj="propertyProjectDetailObj"
                   :hideContactInfo="false"
                 /> -->
-              </v-card>
-            </div>
+                </v-card>
+              </div>
 
-            <!-- Right Scrollable Column -->
-            <div
-              class="pa-2"
-              style="
+              <!-- Right Scrollable Column -->
+              <div class="pa-2" style="
                 width: 60%;
                 overflow-y: auto;
                 max-height: calc(90vh - 130px);
-              "
-            >
-              <div
-                style="
+              ">
+                <div style="
                   display: flex;
                   flex-direction: row;
                   justify-content: space-between;
-                "
-              >
-                <div>
-                  <div style="font-weight: bold" class="mb-2">Ad Content</div>
-                  <div class="mb-2">Type/Paste ad text here</div>
+                ">
+                  <div>
+                    <div style="font-weight: bold" class="mb-2">Ad Content</div>
+                    <div class="mb-2">Type/Paste ad text here</div>
+                  </div>
+                  <v-btn icon color="#B12721" @click="copyAdContentToClipboard" title="Copy Content">
+                    <v-icon>mdi-content-copy</v-icon>
+                  </v-btn>
+                  <!-- <v-btn color="#B12721" @click="copyAdContentToClipboard">Copy Ad Content</v-btn> -->
                 </div>
-                <v-btn
-                  icon
-                  color="#B12721"
-                  @click="copyAdContentToClipboard"
-                  title="Copy Content"
-                >
-                  <v-icon>mdi-content-copy</v-icon>
-                </v-btn>
-                <!-- <v-btn color="#B12721" @click="copyAdContentToClipboard">Copy Ad Content</v-btn> -->
-              </div>
 
-              <!-- <quill-editor
+                <!-- <quill-editor
                 v-model:content="editor"
                 ref="qeditor"
                 :content-type="'html'"
@@ -6159,209 +4509,112 @@
                 style="min-height: 200px"
                 :read-only="!canUpdate"
               /> -->
-              <TipTap
-                v-model="editorHtml"
-                :readOnlyEditor="!canUpdate"
-                @update:text="editorText = $event"
-              />
+                <TipTap v-model="editorHtml" :readOnlyEditor="!canUpdate" @update:text="editorText = $event" />
+              </div>
             </div>
-          </div>
-        </v-form>
-      </v-card-text>
+          </v-form>
+        </v-card-text>
 
-      <!-- Footer -->
-      <v-card-actions class="px-9 pb-4 mt-2 justify-center">
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          :disabled="!canUpdate"
-          @click="saveAdTemplateDialog"
-        >
-          Save
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="NotifyAgentDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Notify Agent</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-          <v-container>
-            <div>Agent’s Email</div>
-            <v-text-field
-              class="custom-error-field"
-              hide-details
-              variant="outlined"
-              density="compact"
-              v-model="agentEmail"
-              placeholder="Enter name"
-              required
-              :rules="[(v) => !!v || '*Required', emailRule]"
-            >
-            </v-text-field>
-          </v-container>
-        </v-form>
-      </v-card-text>
+        <!-- Footer -->
+        <v-card-actions class="px-9 pb-4 mt-2 justify-center">
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded :disabled="!canUpdate"
+            @click="saveAdTemplateDialog">
+            Save
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="NotifyAgentDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Notify Agent</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Agent’s Email</div>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
+                v-model="agentEmail" placeholder="Enter name" required :rules="[(v) => !!v || '*Required', emailRule]">
+              </v-text-field>
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelNotifyAgentDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="saveChangesEmail"
-          :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn"
-        >
-          Send
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewAddFrequencyDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Add New Entry</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closeAddFrequencyDialog"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-          <v-container>
-            <div>Start Date</div>
-            <v-date-input
-              density="compact"
-              variant="outlined"
-              placeholder="Set a date"
-              bg-color="white"
-              :color="primaryColor"
-              v-model="newFrequency.startDate"
-              prepend-icon=""
-              :hide-actions="true"
-              append-inner-icon="$calendar"
-              hide-details
-              required
-              :rules="[(v) => !!v || '*Required']"
-            ></v-date-input>
-          </v-container>
-          <v-container>
-            <div>Number of Days</div>
-            <v-text-field
-              class="custom-error-field"
-              hide-details
-              variant="outlined"
-              density="compact"
-              type="number"
-              v-model.number="newFrequency.days"
-              placeholder="Enter the number"
-              required
-              :rules="[(v) => !!v || '*Required']"
-            >
-            </v-text-field>
-          </v-container>
-          <v-container>
-            <div>Amount (USD)</div>
-            <v-text-field
-              class="custom-error-field"
-              hide-details
-              variant="outlined"
-              type="text"
-              density="compact"
-              @keypress="onKeyPress"
-              @input="onInput"
-              :rules="[numbersAndCommasRule] && [(v) => !!v || '*Required']"
-              v-model="newFrequency.amount"
-              placeholder="Enter amount"
-              required
-            >
-            </v-text-field>
-          </v-container>
-        </v-form>
-      </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="cancelNotifyAgentDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveChangesEmail"
+            :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn">
+            Send
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewAddFrequencyDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Add New Entry</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeAddFrequencyDialog"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Start Date</div>
+              <v-date-input density="compact" variant="outlined" placeholder="Set a date" bg-color="white"
+                :color="primaryColor" v-model="newFrequency.startDate" prepend-icon="" :hide-actions="true"
+                append-inner-icon="$calendar" hide-details required :rules="[(v) => !!v || '*Required']"></v-date-input>
+            </v-container>
+            <v-container>
+              <div>Number of Days</div>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact" type="number"
+                v-model.number="newFrequency.days" placeholder="Enter the number" required
+                :rules="[(v) => !!v || '*Required']">
+              </v-text-field>
+            </v-container>
+            <v-container>
+              <div>Amount (USD)</div>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" type="text" density="compact"
+                @keypress="onKeyPress" @input="onInput" :rules="[numbersAndCommasRule] && [(v) => !!v || '*Required']"
+                v-model="newFrequency.amount" placeholder="Enter amount" required>
+              </v-text-field>
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelAddFrequencyDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="addFrequency"
-        >
-          Add
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewAddDateTimeDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Add New Entry</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closeDateTimeDialog"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-          <v-container>
-            <div>Date</div>
-            <input
-              type="date"
-              id="date"
-              name="date"
-              v-model="newDateTime.date"
-              :color="primaryColor"
-              class="mr-3 rounded-lg pa-2"
-              style="width: 100%; height: 40px; border: 1px solid #556b78"
-            />
-            <!-- <v-date-input
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded
+            @click="cancelAddFrequencyDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="addFrequency">
+            Add
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewAddDateTimeDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Add New Entry</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeDateTimeDialog"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Date</div>
+              <input type="date" id="date" name="date" v-model="newDateTime.date" :color="primaryColor"
+                class="mr-3 rounded-lg pa-2" style="width: 100%; height: 40px; border: 1px solid #556b78" />
+              <!-- <v-date-input
               density="compact"
               variant="outlined"
               placeholder="Set a date"
@@ -6375,184 +4628,102 @@
               required
               :rules="[(v) => !!v || '*Required']"
             ></v-date-input> -->
-          </v-container>
-          <v-container>
-            <div>Time</div>
-            <input
-              type="time"
-              id="time"
-              name="time"
-              v-model="newDateTime.time"
-              class="mr-3 rounded-lg pa-2"
-              style="width: 100%; height: 40px; border: 1px solid #556b78"
-            />
-          </v-container>
-        </v-form>
-      </v-card-text>
+            </v-container>
+            <v-container>
+              <div>Time</div>
+              <input type="time" id="time" name="time" v-model="newDateTime.time" class="mr-3 rounded-lg pa-2"
+                style="width: 100%; height: 40px; border: 1px solid #556b78" />
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelAddDateTimeDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="addDateTime"
-        >
-          Add
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewAddDemographicDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Add New Entry</v-toolbar-title>
-        <v-spacer></v-spacer>
-        <v-btn icon="mdi-close" @click="closeAddDemographicDialog"></v-btn>
-        <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <v-form ref="addItemRef">
-          <v-container>
-            <div>Demographic</div>
-            <v-row>
-              <v-select
-                v-model="newDemographic.demographic"
-                :readonly="!canUpdate"
-                hide-details
-                density="compact"
-                variant="outlined"
-                :items="demographicsList"
-                class="ma-2"
-              >
-              </v-select>
-              <v-icon
-                :color="primaryColor"
-                :disabled="!canUpdate"
-                size="40"
-                @click="addNewItem('Demographics')"
-              >
-                mdi-plus
-              </v-icon>
-            </v-row>
-          </v-container>
-          <v-container>
-            <div>Description</div>
-            <v-textarea
-              :readonly="!canUpdate"
-              type="text"
-              v-model="newDemographic.description"
-              placeholder="Description"
-              density="compact"
-              rows="2"
-              variant="outlined"
-              bg-color="white"
-              hide-details
-            ></v-textarea>
-          </v-container>
-        </v-form>
-      </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="cancelAddDateTimeDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="addDateTime">
+            Add
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewAddDemographicDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Add New Entry</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeAddDemographicDialog"></v-btn>
+          <!-- <v-icon size="25"  @click="cancel">mdi-close</v-icon> -->
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Demographic</div>
+              <v-row>
+                <v-select v-model="newDemographic.demographic" :readonly="!canUpdate" hide-details density="compact"
+                  variant="outlined" :items="demographicsList" class="ma-2">
+                </v-select>
+                <v-icon :color="primaryColor" :disabled="!canUpdate" size="40" @click="addNewItem('Demographics')">
+                  mdi-plus
+                </v-icon>
+              </v-row>
+            </v-container>
+            <v-container>
+              <div>Description</div>
+              <v-textarea :readonly="!canUpdate" type="text" v-model="newDemographic.description"
+                placeholder="Description" density="compact" rows="2" variant="outlined" bg-color="white"
+                hide-details></v-textarea>
+            </v-container>
+          </v-form>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="cancelAddDemographicDialog"
-        >
-          Cancel
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="addDemographic"
-        >
-          Add
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-  <v-dialog
-    :retain-focus="false"
-    v-model="viewUnsavedPromotionAlertDialog"
-    persistent
-    max-width="500"
-  >
-    <v-card>
-      <v-toolbar color="primaryColor" density="compact" :flat="true">
-        <v-toolbar-title>Save Changes</v-toolbar-title>
-        <v-spacer></v-spacer>
-      </v-toolbar>
-      <v-card-text class="mt-4 pb-0">
-        <div>Do you want to save changes before leaving?</div>
-      </v-card-text>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded
+            @click="cancelAddDemographicDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="addDemographic">
+            Add
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+    <v-dialog :retain-focus="false" v-model="viewUnsavedPromotionAlertDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Save Changes</v-toolbar-title>
+          <v-spacer></v-spacer>
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <div>Do you want to save changes before leaving?</div>
+        </v-card-text>
 
-      <v-card-actions class="px-9 pb-4 mt-5">
-        <v-btn
-          color="#B12721"
-          width="200px"
-          class="px-4"
-          variant="outlined"
-          rounded
-          @click="discardUnsavedPromotion"
-        >
-          Discard
-        </v-btn>
-        <v-spacer></v-spacer>
-        <v-btn
-          color="#B12721"
-          class="px-4"
-          width="200px"
-          variant="flat"
-          rounded
-          @click="saveUnsavedPromotion"
-        >
-          Save Changes
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="discardUnsavedPromotion">
+            Discard
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveUnsavedPromotion">
+            Save Changes
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
-  <AddToCommunicationTrailDrawer
-    :promotionObj="promotionObj"
-    :propertyId="propertyDetailObj.propertyId"
-    :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer"
-    :promotionsList="promotionsList"
-    :promotionPlanIndex="promotionPlanIndex"
-    @close-navigation-drawer-emitted="closeNavigation"
-  />
-  <!-- <RichTextEditorPopup
+    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId"
+      :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer" :promotionsList="promotionsList"
+      :promotionPlanIndex="promotionPlanIndex" @close-navigation-drawer-emitted="closeNavigation" />
+    <!-- <RichTextEditorPopup
     v-model="showRichTextEditorPopup"
     :documentType="RichTextEditorEnums.DOCUMENT_VIEW"
     :readOnlyEditor="true"
     :items="selectedItem"
   /> -->
-  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
+    <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
   </v-form>
-  
+
 </template>
 
 <script>
@@ -6871,27 +5042,27 @@ export default {
             this.promotionObj.frequency != this.item.frequency) ||
           (this.promotionObj.promotionType == "Social Media" &&
             this.frequencyList.length !=
-              this.item.socialMediaFrequency.length) ||
+            this.item.socialMediaFrequency.length) ||
           (this.promotionObj.promotionType == "Social Media" &&
             this.DemographicsEntryList.length !=
-              this.item.demographics.length) ||
+            this.item.demographics.length) ||
           (this.promotionObj.promotionType == "Onsite-Sign Board" &&
             this.promotionObj.boardNumber != this.item.boardNumber) ||
           (this.promotionObj.promotionType == "Brochure" &&
             this.promotionObj.destributionMethod !=
-              this.item.destributionMethod) ||
+            this.item.destributionMethod) ||
           (this.promotionObj.promotionType == "Brochure" &&
             this.selectedTargetAudience != this.item.targetAudience) ||
           this.promotionObj.designCost !=
-            (typeof this.tempDesignCost === "string"
-              ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
-              : Math.round(parseFloat(this.tempDesignCost))) ||
+          (typeof this.tempDesignCost === "string"
+            ? Math.round(parseFloat(this.tempDesignCost.replace(/,/g, "")))
+            : Math.round(parseFloat(this.tempDesignCost))) ||
           this.promotionObj.publisingCost !=
-            (typeof this.tempPublishingCost === "string"
-              ? Math.round(
-                  parseFloat(this.tempPublishingCost.replace(/,/g, ""))
-                )
-              : Math.round(this.tempPublishingCost)) ||
+          (typeof this.tempPublishingCost === "string"
+            ? Math.round(
+              parseFloat(this.tempPublishingCost.replace(/,/g, ""))
+            )
+            : Math.round(this.tempPublishingCost)) ||
           this.promotionObj.quantity != this.item.quantity ||
           (this.promotionObj.adContent.heading &&
             this.prevHeading != this.promotionObj.adContent.heading) ||
@@ -7603,17 +5774,22 @@ export default {
         const currentValue = this.promotionObj.checklist[key];
 
         console.log(`Original: ${originalValue}, Current: ${currentValue}`);
+        this.tempChecklistValues.push({
+          key: key,
+          value: value,
+          index: index,
+        });
 
-        if (originalValue !== currentValue) {
-          this.tempChecklistValues.push({
-            key: key,
-            value: value,
-            index: index,
-          });
-          console.log("Value changed, added to tempChecklistValues");
-        } else {
-          console.log("No change detected, not adding");
-        }
+        // if (originalValue !== currentValue) {
+        //   this.tempChecklistValues.push({
+        //     key: key,
+        //     value: value,
+        //     index: index,
+        //   });
+        //   console.log("Value changed, added to tempChecklistValues");
+        // } else {
+        //   console.log("No change detected, not adding");
+        // }
 
         console.log("tempChecklistValues", this.tempChecklistValues);
       }
@@ -8352,8 +6528,8 @@ export default {
           this.promotionObj.publishTime =
             this.promotionObj.publishTime != 0
               ? this.getReadablePublishTime(
-                  this.promotionObj.publishTime * 1000
-                )
+                this.promotionObj.publishTime * 1000
+              )
               : 0;
           //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
           if (this.promotionObj.adContent) {
@@ -10116,11 +8292,9 @@ export default {
           ownerId: this.getUser.id,
           ownerName: alert,
           action: type,
-          comment: `${this.promotionObj.promotionType}: ${
-            this.promotionObj.paperName ? this.promotionObj.paperName : ""
-          } ${this.promotionObj.siteName ? this.promotionObj.siteName : ""} ${
-            this.promotionObj.platformName ? this.promotionObj.platformName : ""
-          }`,
+          comment: `${this.promotionObj.promotionType}: ${this.promotionObj.paperName ? this.promotionObj.paperName : ""
+            } ${this.promotionObj.siteName ? this.promotionObj.siteName : ""} ${this.promotionObj.platformName ? this.promotionObj.platformName : ""
+            }`,
           actionAt: time,
           attachments: [],
         },
@@ -10269,89 +8443,89 @@ export default {
     },
     getApartmentDetails(id) {
       this.setProcessing(true);
-      return new Promise((resolve, reject)=>{
+      return new Promise((resolve, reject) => {
         const options = {
-        id: id,
-        data: {},
-      };
-      Service.getApartment(
-        options,
-        (res) => {
+          id: id,
+          data: {},
+        };
+        Service.getApartment(
+          options,
+          (res) => {
 
-          console.log(res.data);
-          this.newPropertyDetailObj = res.data;
-          resolve(res.data);
-           this.setProcessing(false);
-        },
-        (err) => {
-          console.log(err);
-          reject(err);
-           this.setProcessing(false);
-        }
-      );
+            console.log(res.data);
+            this.newPropertyDetailObj = res.data;
+            resolve(res.data);
+            this.setProcessing(false);
+          },
+          (err) => {
+            console.log(err);
+            reject(err);
+            this.setProcessing(false);
+          }
+        );
 
       });
-      
+
     },
     getHouseDetails(id) {
       this.setProcessing(true);
-        return new Promise((resolve, reject)=>{
-      const options = {
-        id: id,
-        data: {},
-      };
-      Service.getHouse(
-        options,
-        (res) => {
-          console.log("Got House", res.data);
-          this.newPropertyDetailObj = res.data;
-          this.setProcessing(false);
-             resolve(res.data);
-        },
-        (err) => {
-          console.log(err);
-           reject(err);
-          this.setProcessing(false);
-        }
-      );
-       });
+      return new Promise((resolve, reject) => {
+        const options = {
+          id: id,
+          data: {},
+        };
+        Service.getHouse(
+          options,
+          (res) => {
+            console.log("Got House", res.data);
+            this.newPropertyDetailObj = res.data;
+            this.setProcessing(false);
+            resolve(res.data);
+          },
+          (err) => {
+            console.log(err);
+            reject(err);
+            this.setProcessing(false);
+          }
+        );
+      });
     },
     getLandDetails(id) {
       this.setProcessing(true);
-     return new Promise((resolve, reject)=>{      
-      const options = {
-        id: id,
-        data: {},
-      };
-      Service.getLand(
-        options,
-        (res) => {
-          console.log(res.data);
-          this.newPropertyDetailObj = res.data;
-          this.setProcessing(false);
-             resolve(res.data);
-        },
-        (err) => {
-          console.log(err);
-          this.setProcessing(false);
-           reject(err);
-        }
-      );
-       }); 
+      return new Promise((resolve, reject) => {
+        const options = {
+          id: id,
+          data: {},
+        };
+        Service.getLand(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.newPropertyDetailObj = res.data;
+            this.setProcessing(false);
+            resolve(res.data);
+          },
+          (err) => {
+            console.log(err);
+            this.setProcessing(false);
+            reject(err);
+          }
+        );
+      });
     },
     async updateProperty() {
-      try{
-          await this.getProperty();
+      try {
+        await this.getProperty();
 
-      }catch(error){
+      } catch (error) {
         console.error(error);
       }
-      
+
       const platform = this.promotionObj.siteName
         ? this.promotionObj.siteName
         : this.promotionObj.platformName
-        ? this.promotionObj.platformName
-        : "";
+          ? this.promotionObj.platformName
+          : "";
       const linkReferenceNo =
         this.propertyDetailObj.propertyId +
         "-Promo_Plan_" +
@@ -10362,31 +8536,37 @@ export default {
         this.promotionObj.promotionId +
         ")";
 
-      if (this.item.adLink == "") {
-        //Ad Link first time adding
-        this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
+      // if (this.item.adLink == "") {
+      //   //Ad Link first time adding
+      //   this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
+      //   this.newPropertyDetailObj.data.promotionItems =
+      //     this.newPropertyDetailObj.data.promotionItems || [];
+      //   this.newPropertyDetailObj.data.promotionItems.push({
+      //     name: linkReferenceNo,
+      //     description: this.promotionObj.adLink,
+      //   });
+      // } else
+        // {
+        //Ad link updating
+            this.newPropertyDetailObj.data = this.newPropertyDetailObj.data || {};
         this.newPropertyDetailObj.data.promotionItems =
           this.newPropertyDetailObj.data.promotionItems || [];
-        this.newPropertyDetailObj.data.promotionItems.push({
-          name: linkReferenceNo,
-          description: this.promotionObj.adLink,
-        });
-      } else {
-        //Ad link updating
-        const existingItem = this.newPropertyDetailObj.data.promotionItems.find(
+   
+        const existingItem =  this.newPropertyDetailObj.data.promotionItems.find(
           (item) => item.name === linkReferenceNo
-        );
-
+        ) ;
         if (existingItem) {
           existingItem.description = this.promotionObj.adLink;
         } else {
           // If somehow item not found, add as new (optional fallback)
+        
+    
           this.newPropertyDetailObj.data.promotionItems.push({
             name: linkReferenceNo,
-            description: this.promotionObj.adLink,
+            description: this.promotionObj.adLink, 
           });
-        }
-      }
+        
+      } 
 
       if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
@@ -10697,17 +8877,22 @@ export default {
   background-color: rgb(252, 200, 69);
   padding: 5px;
 }
+
 .multi-line-select .v-select__selection {
   white-space: normal !important;
   overflow: visible !important;
   display: block !important;
   word-break: break-word !important;
 }
+
 th {
-  background-color: #ede0d4; /* light beige background */
+  background-color: #ede0d4;
+  /* light beige background */
 }
+
 .disabled-text {
-  color: rgba(0, 0, 0, 0.38); /* Vuetify's disabled text color */
+  color: rgba(0, 0, 0, 0.38);
+  /* Vuetify's disabled text color */
   pointer-events: none;
 }
 </style>
