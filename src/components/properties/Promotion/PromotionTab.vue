@@ -10256,36 +10256,46 @@ export default {
       if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.APARTMENT
       ) {
-        this.getApartmentDetails(this.propertyDetailObj.pid);
+        return this.getApartmentDetails(this.propertyDetailObj.pid);
       } else if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.HOUSE
       ) {
-        this.getHouseDetails(this.propertyDetailObj.pid);
+        return this.getHouseDetails(this.propertyDetailObj.pid);
       } else if (
         this.newPropertyDetailObj.propertyClass == PropertyTypeEnums.LAND
       ) {
-        this.getLandDetails(this.propertyDetailObj.pid);
+        return this.getLandDetails(this.propertyDetailObj.pid);
       }
     },
     getApartmentDetails(id) {
       this.setProcessing(true);
-      const options = {
+      return new Promise((resolve, reject)=>{
+        const options = {
         id: id,
         data: {},
       };
       Service.getApartment(
         options,
         (res) => {
+
           console.log(res.data);
           this.newPropertyDetailObj = res.data;
+          resolve(res.data);
+           this.setProcessing(false);
         },
         (err) => {
           console.log(err);
+          reject(err);
+           this.setProcessing(false);
         }
       );
+
+      });
+      
     },
     getHouseDetails(id) {
       this.setProcessing(true);
+        return new Promise((resolve, reject)=>{
       const options = {
         id: id,
         data: {},
@@ -10296,15 +10306,19 @@ export default {
           console.log("Got House", res.data);
           this.newPropertyDetailObj = res.data;
           this.setProcessing(false);
+             resolve(res.data);
         },
         (err) => {
           console.log(err);
+           reject(err);
           this.setProcessing(false);
         }
       );
+       });
     },
     getLandDetails(id) {
       this.setProcessing(true);
+     return new Promise((resolve, reject)=>{      
       const options = {
         id: id,
         data: {},
@@ -10315,15 +10329,24 @@ export default {
           console.log(res.data);
           this.newPropertyDetailObj = res.data;
           this.setProcessing(false);
+             resolve(res.data);
         },
         (err) => {
           console.log(err);
           this.setProcessing(false);
+           reject(err);
         }
       );
+       }); 
     },
     async updateProperty() {
-      await this.getProperty();
+      try{
+          await this.getProperty();
+
+      }catch(error){
+        console.error(error);
+      }
+      
       const platform = this.promotionObj.siteName
         ? this.promotionObj.siteName
         : this.promotionObj.platformName
