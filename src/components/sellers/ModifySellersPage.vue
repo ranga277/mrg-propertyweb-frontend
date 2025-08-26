@@ -333,7 +333,7 @@
                             size="small"
                             @click="validatePhoneNumberClicked"
                             outlined
-                            :disabled="primaryContact === ''"
+                            :disabled="primaryContact === '' || validateButtonDisabled"
                           >
                             Validate
                           </v-btn>
@@ -1388,6 +1388,7 @@ export default {
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
         newSellerValidated: false,
+      validateButtonDisabled: true,
     };
   },
   created() {
@@ -1396,6 +1397,7 @@ export default {
       this.newSellerValidated = true;
     }
     this.getCommon();
+    this.validateButtonDisabled = true;
   },
   mounted() {
     EventBus.on("other-document-upload-data-emitted", this.otherDocumentsAdded);
@@ -1791,6 +1793,7 @@ export default {
       if (this.sameAsMobile) {
         this.whatsAppNumber = this.primaryContact;
       }
+      this.validateButtonDisabled = false;
     },
     sameAsMobileChanged() {
       if (this.sameAsMobile && this.primaryContact) {
