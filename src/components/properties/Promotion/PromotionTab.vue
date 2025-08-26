@@ -998,14 +998,14 @@
                 promotionObj.promotionType == 'E-flyer' ||
                 promotionObj.promotionType == 'Google Ads'
               " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
-                <v-col class="pa-0 pr-2" cols="4" :class="{ 'disabled-text': !(checklistAfterGetPromotion && checklistAfterGetPromotion.published === true ||
-                        checklistAfterGetPromotion && checklistAfterGetPromotion.Posted === true) }"> Ad Link </v-col>
+                <v-col class="pa-0 pr-2" cols="4" :class="{ 'disabled-text': !(promotionObj.checklist && promotionObj.checklist.published === true ||
+                        promotionObj.checklist && promotionObj.checklist.Posted === true) }"> Ad Link </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-textarea hide-details variant="outlined" v-model="promotionObj.adLink" type="text"
                     density="compact" :readonly="!isLatest || item.promotionId == 1 || isCompletedPlan
                       " :disabled="item.promotionId == 1 ||
-                      !(checklistAfterGetPromotion && checklistAfterGetPromotion.published === true ||
-                        checklistAfterGetPromotion && checklistAfterGetPromotion.Posted === true)">
+                      !(promotionObj.checklist && promotionObj.checklist.published === true ||
+                        promotionObj.checklist && promotionObj.checklist.Posted === true)">
                   </v-textarea>
                 </v-col>
               </v-row>
@@ -4944,7 +4944,6 @@ export default {
       adLinkChanged: false,
       atUpdatedPromotionObj: {},
       signature: "",
-      checklistAfterGetPromotion: {},
     };
   },
   props: {
@@ -5715,7 +5714,7 @@ export default {
             this.getProperty();
             await this.getPromotion();
             this.atUpdatedPromotionObj = response.data;
-            this.checklistAfterGetPromotion = response.data.checklist;
+            //this.checklistAfterGetPromotion = response.data.checklist;
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
@@ -6509,7 +6508,7 @@ export default {
           this.promotionObj = res.data;
           this.prePromotionObj = res.data;
           
-          this.checklistAfterGetPromotion = this.promotionObj.checklist;
+          //this.checklistAfterGetPromotion = this.promotionObj.checklist;
           resolve(res.data);
           console.log("prePromotionObj", this.prePromotionObj);
           // this.promotionObj.publishDate =
