@@ -35,6 +35,7 @@
                     <v-col class="pa-0" cols="12" md="2">
                       <div>
                         <v-radio-group
+                          class="custom-error-field"
                           v-model="requestObj.rentOrSell"
                           inline
                           hide-details
@@ -46,7 +47,7 @@
                             setRentAndSell(requestObj.rentOrSell)
                           "
                           required
-                          :rules="requiredRule"
+                          :rules="requiredRadioRule"
                           ref="customValidationRefone"
                         >
                           <div style="display: flex; gap: 10px">
@@ -180,6 +181,7 @@
                           style="justify-content: flex-end"
                         >
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             class="mr-2 custom-error-field-rounded"
                             label="Rent Franchisee"
                             :model-value="
@@ -224,6 +226,7 @@
                           style="justify-content: flex-end"
                         >
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             class="mr-2 custom-error-field-rounded"
                             label="Sell Franchisee"
                             :model-value="
@@ -271,6 +274,7 @@
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             :prefix="idCode"
                             active
                             placeholder="Enter ID (Optional)"
@@ -327,6 +331,7 @@
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
                           <v-date-input
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.availableAt"
                             label="Select a date"
                             prepend-icon=""
@@ -359,6 +364,7 @@
                       style="display: flex; align-items: center; gap: 10px"
                     >
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         class="custom-error-field text-body-2"
                         v-model="requestObj.sourceType"
                         :items="sourceList"
@@ -372,6 +378,7 @@
                       ></v-select>
                     </v-col>
                     <v-icon
+                      :disabled="!requestObj.rentOrSell"
                       v-if="checkUserPermissions([UserRoleEnums.CEO])"
                       :color="primaryColor"
                       size="30"
@@ -391,6 +398,7 @@
                         </v-col>
                         <v-col cols="12" md="1" class="pa-0 label-text-style">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             class="custom-error-field"
                             :items="salutationList"
                             v-model="requestObj.sourceData.salutation"
@@ -405,6 +413,7 @@
                         </v-col>
                         <v-col cols="12" md="6" class="pa-0 label-text-style">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             placeholder="Name"
                             density="compact"
                             variant="outlined"
@@ -415,6 +424,7 @@
                         </v-col>
                         <v-col cols="12" md="3" class="pa-0 label-text-style">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             placeholder="Phone Number"
                             density="compact"
                             variant="outlined"
@@ -459,6 +469,7 @@
                       md="10"
                     >
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         variant="solo"
@@ -471,6 +482,7 @@
                       >
                       </v-text-field>
                       <v-btn
+                        :disabled="!requestObj.rentOrSell"
                         class="pa-3 main-txt-color-class"
                         variant="outlined"
                         style="
@@ -527,6 +539,7 @@
                       md="3"
                     >
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         variant="solo"
@@ -549,6 +562,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         class="custom-error-field"
                         hide-details
                         placeholder="Select Seller Status"
@@ -599,6 +613,7 @@
                         >mdi-plus</v-icon
                       > -->
                         <v-icon
+                          :disabled="!requestObj.rentOrSell"
                           :color="primaryColor"
                           style="cursor: pointer"
                           @click="addOwners"
@@ -625,6 +640,7 @@
                         style="display: flex; align-items: center; gap: 10px"
                       >
                         <v-select
+                          :disabled="!requestObj.rentOrSell"
                           class="mb-2"
                           :items="salutationList"
                           v-model="item.salutation"
@@ -636,6 +652,7 @@
                           style="max-width: 100px"
                         ></v-select>
                         <v-text-field
+                          :disabled="!requestObj.rentOrSell"
                           class="mb-2"
                           placeholder="Owner Name"
                           density="compact"
@@ -648,6 +665,7 @@
                           @click="checkPrimarySellerDetails(item.primarySeller)"
                         ></v-text-field>
                         <v-text-field
+                          :disabled="!requestObj.rentOrSell"
                           class="mb-2"
                           :placeholder="'Contact Number'"
                           density="compact"
@@ -668,6 +686,7 @@
                           "
                         ></v-text-field>
                         <v-text-field
+                          :disabled="!requestObj.rentOrSell"
                           class="mb-2"
                           type="Email"
                           placeholder="Owner Email"
@@ -684,7 +703,7 @@
                           class="mb-2"
                           :color="primaryColor"
                           @click="clearOwner(index)"
-                          :disabled="owners.length < 2"
+                          :disabled="owners.length < 2 || !requestObj.rentOrSell"
                           >mdi-close</v-icon
                         >
                       </div>
@@ -720,6 +739,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         v-model="requestObj.note"
                         inline
                         hide-details
@@ -746,6 +766,7 @@
                         style="display: flex; justify-content: flex-end"
                       >
                         <v-select
+                          :disabled="!requestObj.rentOrSell"
                           class="custom-error-field"
                           hide-details
                           placeholder="Select Exclusive Status"
@@ -807,6 +828,7 @@
                           "
                         >
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             :color="primaryColor"
                             v-model="requestObj.categories"
                             :value="item.value"
@@ -859,6 +881,7 @@
                     <v-col class="pa-0" cols="12" md="3">
                       <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox
+                          :disabled="!requestObj.rentOrSell"
                           hide-details
                           :color="primaryColor"
                           v-model="requestObj.recommended"
@@ -902,6 +925,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-autocomplete
+                        :disabled="!requestObj.rentOrSell"
                         class="custom-error-field"
                         hide-details
                         variant="outlined"
@@ -944,6 +968,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         v-if="
                           Object.keys(selectedProject).length > 0 &&
                           towerList.length > 0
@@ -965,6 +990,7 @@
                     <v-col class="pa-0" cols="12" md="4">
                       <div style="display: flex; gap: 10px">
                         <v-checkbox
+                          :disabled="!requestObj.rentOrSell"
                           v-if="requestObj.towerNoOrName"
                           hide-details
                           :color="primaryColor"
@@ -973,6 +999,7 @@
                           label="Can share Location"
                         ></v-checkbox>
                         <v-checkbox
+                          :disabled="!requestObj.rentOrSell"
                           hide-details
                           :color="primaryColor"
                           v-model="requestObj.locationVerified"
@@ -983,6 +1010,7 @@
                     </v-col>
                   </v-row>
                   <v-row
+                    :disabled="!requestObj.rentOrSell"
                     v-if="
                       selectedProject &&
                       Object.keys(selectedProject).length > 0 &&
@@ -1092,6 +1120,7 @@
                   <v-col class="pa-0" cols="12" md="3">
                     <v-row class="rowContainerWrapper" style="display: flex">
                       <v-checkbox
+                        :disabled="!requestObj.rentOrSell"
                         hide-details
                         :color="primaryColor"
                         v-model="requestObj.caRequired"
@@ -1136,7 +1165,8 @@
                             v-model="isCommissionAgreementSent"
                             :disabled="
                               isCommissionAgreementInformed ||
-                              isCommissionAgreementSigned
+                              isCommissionAgreementSigned || 
+                              !requestObj.rentOrSell
                             "
                             label="Sent"
                             hide-details
@@ -1153,7 +1183,8 @@
                             v-model="isCommissionAgreementInformed"
                             :disabled="
                               !isCommissionAgreementSent ||
-                              isCommissionAgreementSigned
+                              isCommissionAgreementSigned ||
+                              !requestObj.rentOrSell
                             "
                             label="Informed"
                             hide-details
@@ -1171,7 +1202,8 @@
                             :disabled="
                               !isCommissionAgreementSent ||
                               !isCommissionAgreementInformed ||
-                              !requestObj.commissionAgreementInformedMethod
+                              !requestObj.commissionAgreementInformedMethod ||
+                              !requestObj.rentOrSell
                             "
                             label="Signed"
                             hide-details
@@ -1201,7 +1233,7 @@
                         density="compact"
                         variant="outlined"
                         hide-details
-                        :disabled="isCommissionAgreementSigned"
+                        :disabled="isCommissionAgreementSigned || !requestObj.rentOrSell"
                         v-model="requestObj.commissionAgreementInformedMethod"
                         :items="['Mobile Call', 'Whatsapp']"
                         placeholder="Select Commission Agreement Informed Method"
@@ -1223,6 +1255,7 @@
                   </v-col>
                   <v-col class="pa-0" cols="12" md="3">
                     <v-select
+                      :disabled="!requestObj.rentOrSell"
                       density="compact"
                       variant="outlined"
                       hide-details
@@ -1254,6 +1287,7 @@
                     md="3"
                   >
                     <v-select
+                      :disabled="!requestObj.rentOrSell"
                       v-model="inspectionUser"
                       :items="staffList"
                       item-value="fullName"
@@ -1280,6 +1314,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -1375,7 +1410,7 @@
                         density="compact"
                         hide-details
                         variant="outlined"
-                        :disabled="Object.keys(selectedProject).length == 0"
+                        :disabled="Object.keys(selectedProject).length == 0 || !requestObj.rentOrSell"
                         :readonly="
                           Object.keys(selectedProject).length > 0 &&
                           towerList.length > 0
@@ -1415,6 +1450,7 @@
                     <v-col class="pa-0" cols="12" md="2"> Unit Number </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         v-model="requestObj.unitNo"
                         density="compact"
                         hide-details
@@ -1444,7 +1480,7 @@
                         hide-details
                         variant="outlined"
                         :items="floorList"
-                        :disabled="Object.keys(selectedProject).length == 0"
+                        :disabled="Object.keys(selectedProject).length == 0 || !requestObj.rentOrSell"
                         required
                         :rules="requiredRule"
                         placeholder="Enter Floor Number"
@@ -1459,7 +1495,7 @@
                         hide-details
                         variant="outlined"
                         placeholder="Enter Floor Number"
-                        :disabled="Object.keys(selectedProject).length == 0"
+                        :disabled="Object.keys(selectedProject).length == 0 || !requestObj.rentOrSell"
                         v-on:keypress="isNumberPositive($event)"
                         @blur="setDefaultZero('floorNo')"
                       >
@@ -1475,6 +1511,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfUnitsOnFloor"
                         density="compact"
                         type="number"
@@ -1496,6 +1533,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfRooms"
                         density="compact"
                         type="number"
@@ -1515,6 +1553,7 @@
                     <v-col class="pa-0" cols="12" md="2"> Number of A/C </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfACs"
                         density="compact"
                         type="number"
@@ -1536,6 +1575,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfAttachedBathrooms"
                         density="compact"
                         type="number"
@@ -1557,6 +1597,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfCommonBathrooms"
                         density="compact"
                         type="number"
@@ -1578,6 +1619,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         hide-details
                         variant="outlined"
                         v-model.number="requestObj.unitAreaSqft"
@@ -1599,6 +1641,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfBalconies"
                         density="compact"
                         type="number"
@@ -1620,6 +1663,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled = "!requestObj.rentOrSell"
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -1647,6 +1691,7 @@
                     <v-col class="pa-0" cols="12" md="2"> Condition </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled = "!requestObj.rentOrSell"
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -1665,6 +1710,7 @@
                     <v-col class="pa-0" cols="12" md="2"> Views </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-combobox
+                        :disabled = "!requestObj.rentOrSell"
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -1691,6 +1737,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled = "!requestObj.rentOrSell"
                         density="compact"
                         variant="outlined"
                         hide-details
@@ -1714,6 +1761,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled = "!requestObj.rentOrSell"
                         class="custom-error-field"
                         hide-details
                         placeholder="Select Furniture Type"
@@ -1751,6 +1799,7 @@
                   >
                     <v-col class="pa-0" cols="12" md="2">
                       <v-checkbox
+                        :disabled = "!requestObj.rentOrSell"
                         v-model="requestObj.maidRoom"
                         hide-details
                         density="compact"
@@ -1761,6 +1810,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="2">
                       <v-checkbox
+                        :disabled = "!requestObj.rentOrSell"
                         v-model="requestObj.maidToiletAndBathroom"
                         hide-details
                         density="compact"
@@ -1779,6 +1829,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="1">
                       <v-text-field
+                        :disabled = "!requestObj.rentOrSell"
                         v-model.number="requestObj.noOfParkings"
                         density="compact"
                         @update:model-value="
@@ -1806,6 +1857,7 @@
                     >
                       <v-col class="pa-0" cols="12" md="3">
                         <v-radio-group
+                          :disabled = "!requestObj.rentOrSell"
                           v-model="item.covered"
                           inline
                           hide-details
@@ -1828,6 +1880,7 @@
                         >
                           Slot Identification
                           <v-text-field
+                            :disabled = "!requestObj.rentOrSell"
                             v-model="item.identification"
                             variant="outlined"
                             hide-details
@@ -2708,7 +2761,6 @@
                       >
                         <div style="display: flex; gap: 10px">
                           <v-checkbox
-                            :disabled="!requestObj.sellerId"
                             v-model="requestObj.sameAsOwner"
                             hide-details
                             density="compact"
@@ -2993,6 +3045,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="10">
                         <v-textarea
+                          :disabled = "!requestObj.rentOrSell"
                           v-model.trim="requestObj.description"
                           placeholder="Comments"
                           density="compact"
