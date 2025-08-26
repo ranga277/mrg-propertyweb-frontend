@@ -998,13 +998,14 @@
                 promotionObj.promotionType == 'E-flyer' ||
                 promotionObj.promotionType == 'Google Ads'
               " class="rowContainerWrapper py-1" style="display: flex; align-items: center">
-                <v-col class="pa-0 pr-2" cols="4"> Ad Link </v-col>
+                <v-col class="pa-0 pr-2" cols="4" :class="{ 'disabled-text': !(promotionObj.checklist && promotionObj.checklist.published === true ||
+                        promotionObj.checklist && promotionObj.checklist.Posted === true) }"> Ad Link </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-textarea hide-details variant="outlined" v-model="promotionObj.adLink" type="text"
-                    density="compact" :readonly="!isLatest || item.promotionId == 1 || isCompletedPlan ||
-                      !(promotionObj.checklist.readyToPublish === true ||
-                        promotionObj.checklist.readyToPost === true)
-                      " :aria-disabled="item.promotionId == 1">
+                    density="compact" :readonly="!isLatest || item.promotionId == 1 || isCompletedPlan
+                      " :disabled="item.promotionId == 1 ||
+                      !(promotionObj.checklist && promotionObj.checklist.published === true ||
+                        promotionObj.checklist && promotionObj.checklist.Posted === true)">
                   </v-textarea>
                 </v-col>
               </v-row>
@@ -4941,7 +4942,7 @@ export default {
       onloadDatetimes: [],
       referenceNo: "",
       adLinkChanged: false,
-      atCreatedPromotionObj: {},
+      atUpdatedPromotionObj: {},
       signature: "",
     };
   },
@@ -5149,7 +5150,6 @@ export default {
     selectedTab: async function (val) {
       if (val && val == this.item.promotionId) {
         if (this.item.promotionId != 1) {
-          await this.getPromotion();
           this.$emit("Unsaved-changes", false);
           EventBus.emit("Unsaved-changes", false);
           EventBus.emit("Unsaved-changes-promo", false);
@@ -5157,11 +5157,6 @@ export default {
         }
       }
     },
-    // item() {
-    //   if (this.item.promotionId != 1) {
-    //   this.getPromotion();
-    // }
-    // },
     promotionObj: function (val) {
       if (val && val == this.item.promotionId) {
         //this.promotionObj = this.item;
@@ -5169,7 +5164,6 @@ export default {
         // this.promotionObj.publishDate =
         //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
         console.log("promotionObj:", this.promotionObj);
-        //this.getPromotion();
         console.log("propertyProjectDetailObj:", this.propertyProjectDetailObj);
         // this.getBuyerRequirement();
         // this.getBuyerRequirementShareList();
@@ -5241,6 +5235,12 @@ export default {
   async created() {
     this.canUpdate = this.isLatest && !this.isCompletedPlan;
     this.newPropertyDetailObj = { ...this.propertyDetailObj }; //This is only used for adContentPopup
+    if (this.item.promotionId != 1) {
+      console.log("CREATED:", this.item);
+      await this.getPromotion();
+      
+      this.atUpdatedPromotionObj = this.promotionObj;
+    }
     this.getProperty();
     console.log("PropertyDetailObj:", this.propertyDetailObj);
     // this.isSTAFF =
@@ -5257,11 +5257,7 @@ export default {
     //this.promotionObj = this.item;
     // this.promotionObj.publishDate =
     //   this.item.publishDate != 0 ? new Date(this.item.publishDate) : null;
-    if (this.item.promotionId != 1) {
-      console.log("CREATED:", this.item);
-      await this.getPromotion();
-      this.atCreatedPromotionObj = this.promotionObj;
-    }
+    
     if (this.promotionObj.promotionType == "Paper Advertisement") {
       await this.getCommon(CommonEnums.PROMOTION_PAPER_NAMES);
       await this.getCommon(CommonEnums.PROMOTION_PAPER_ADSIZES);
@@ -5547,7 +5543,7 @@ export default {
             //   this.deleteDocument(element);
             // });
             //this.getPromotion();
-            this.atCreatedPromotionObj = res.data;
+            this.atUpdatedPromotionObj = res.data;
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;
             (this.isFrequencyChanged = false),
@@ -5699,7 +5695,7 @@ export default {
 
         Service.updatePromotion(
           options,
-          (response) => {
+          async (response) => {
             console.log(response.data);
             this.Alert.success("Promotion updated!", true);
             this.$emit("updatePromotionsList", this.promotionObj.promotionId);
@@ -5716,8 +5712,9 @@ export default {
             this.frequencyList = [];
             //this.getPromotion();
             this.getProperty();
-            this.getPromotion();
-            this.atCreatedPromotionObj = response.data;
+            await this.getPromotion();
+            this.atUpdatedPromotionObj = response.data;
+            //this.checklistAfterGetPromotion = response.data.checklist;
             this.finalImage = [];
             this.tempChecklistValues = [];
             this.isAdContentTextChanged = false;
@@ -5757,7 +5754,7 @@ export default {
     //   },
     checkboxValueChanged(key, value, index) {
       console.log("checkboxValueChanged", key, value, index);
-      console.log("atCreatedPromotionObj", this.atCreatedPromotionObj);
+      console.log("atUpdatedPromotionObj", this.atUpdatedPromotionObj);
 
       if (
         (key == "readyToPublish" || key == "readyToPost") &&
@@ -5770,7 +5767,7 @@ export default {
         this.promotionObj.checklist[key] = false;
       } else {
         // Check the original value
-        const originalValue = this.atCreatedPromotionObj.checklist[key];
+        const originalValue = this.atUpdatedPromotionObj.checklist[key];
         const currentValue = this.promotionObj.checklist[key];
 
         console.log(`Original: ${originalValue}, Current: ${currentValue}`);
@@ -6399,7 +6396,7 @@ export default {
       }
     },
 
-    cancel() {
+    async cancel() {
       this.setProcessing(true);
       EventBus.emit("Unsaved-changes", false);
       EventBus.emit("Unsaved-changes-promo", false);
@@ -6407,7 +6404,7 @@ export default {
       this.$emit("Unsaved-changes", false);
       this.$emit("addButtonDisable");
       if (this.item.promotionId != "1") {
-        this.getPromotion();
+        await this.getPromotion();
       }
 
       this.$emit("updatePromotionsList", this.item.promotionId);
@@ -6493,6 +6490,7 @@ export default {
       this.selectedTargetAudience = [];
       this.frequencyList = [];
       this.DemographicsEntryList = [];
+      return new Promise((resolve, reject) => {
       const options = {
         data: this.item,
         id: this.pid,
@@ -6509,6 +6507,9 @@ export default {
           console.log("Get Promotion:", res.data);
           this.promotionObj = res.data;
           this.prePromotionObj = res.data;
+          
+          //this.checklistAfterGetPromotion = this.promotionObj.checklist;
+          resolve(res.data);
           console.log("prePromotionObj", this.prePromotionObj);
           // this.promotionObj.publishDate =
           //   this.promotionObj.publishDate != 0
@@ -6729,6 +6730,7 @@ export default {
         },
         (error) => {
           console.log(error);
+          reject(error);
           this.Alert.error(
             error.response
               ? error.response.data.fault.description
@@ -6738,6 +6740,7 @@ export default {
           this.setProcessing(false);
         }
       );
+      });
     },
     checkIsPropertyImage() {
       this.propertyImages.forEach((proImage) => {
