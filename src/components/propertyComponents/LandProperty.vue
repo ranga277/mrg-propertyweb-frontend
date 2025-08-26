@@ -48,7 +48,7 @@
                             setRentAndSell(requestObj.rentOrSell)
                           "
                           required
-                          :rules="requiredRule"
+                          :rules="requiredRadioRule"
                           ref="customValidationRefone"
                         >
                           <div style="display: flex; gap: 10px">
@@ -271,6 +271,7 @@
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             :prefix="idCode"
                             active
                             placeholder="Enter ID (Optional)"
@@ -328,6 +329,7 @@
                       <v-row class="rowContainerWrapper">
                         <v-col class="pa-0" cols="12">
                           <v-date-input
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.availableAt"
                             label="Select a date"
                             prepend-icon=""
@@ -360,6 +362,7 @@
                       style="display: flex; align-items: center; gap: 10px"
                     >
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         class="custom-error-field text-body-2"
                         v-model="requestObj.sourceType"
                         :items="sourceList"
@@ -373,6 +376,7 @@
                       ></v-select>
                     </v-col>
                     <v-icon
+                      :disabled="!requestObj.rentOrSell"
                       v-if="checkUserPermissions([UserRoleEnums.CEO])"
                       :color="primaryColor"
                       size="30"
@@ -460,6 +464,7 @@
                       md="10"
                     >
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         variant="solo"
@@ -472,6 +477,7 @@
                       >
                       </v-text-field>
                       <v-btn
+                        :disabled="!requestObj.rentOrSell"
                         class="pa-3 main-txt-color-class"
                         variant="outlined"
                         style="
@@ -528,6 +534,7 @@
                       md="3"
                     >
                       <v-text-field
+                        :disabled="!requestObj.rentOrSell"
                         class="main-txt-color-class custom-error-field"
                         hide-details
                         variant="solo"
@@ -550,6 +557,7 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select
+                        :disabled="!requestObj.rentOrSell"
                         class="custom-error-field"
                         hide-details
                         placeholder="Select Seller Status"
@@ -776,6 +784,7 @@
                         style="display: flex; justify-content: flex-end"
                       >
                         <v-select
+                          :disabled="!requestObj.rentOrSell"
                           class="custom-error-field"
                           hide-details
                           placeholder="Select Exclusive Status"
@@ -837,6 +846,7 @@
                           "
                         >
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             :color="primaryColor"
                             v-model="requestObj.categories"
                             :value="item.value"
@@ -889,6 +899,7 @@
                     <v-col class="pa-0" cols="12" md="3">
                       <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox
+                          :disabled="!requestObj.rentOrSell"
                           hide-details
                           :color="primaryColor"
                           v-model="requestObj.recommended"
@@ -905,6 +916,7 @@
                     <v-col class="pa-0" cols="12" md="3">
                       <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox
+                          :disabled="!requestObj.rentOrSell"
                           hide-details
                           :color="primaryColor"
                           v-model="requestObj.caRequired"
@@ -1037,6 +1049,7 @@
                   </v-col>
                   <v-col class="pa-0" cols="12" md="3">
                     <v-select
+                      :disabled="!requestObj.rentOrSell"
                       density="compact"
                       variant="outlined"
                       hide-details
@@ -1250,6 +1263,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
+                          :disabled="!requestObj.rentOrSell"
                           v-model.trim="requestObj.addressAssessmentNo"
                           placeholder="Enter Assessment Number"
                           density="compact"
@@ -1265,6 +1279,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-textarea
+                          :disabled="!requestObj.rentOrSell"
                           v-model.trim="requestObj.addressStreetName"
                           placeholder="Enter Street Name"
                           density="compact"
@@ -1281,6 +1296,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-autocomplete
+                          :disabled="!requestObj.rentOrSell"
                           v-model="requestObj.addressTown"
                           hide-details
                           density="compact"
@@ -1297,6 +1313,7 @@
                         style="align-self: center"
                       >
                         <v-icon
+                          :disabled="!requestObj.rentOrSell"
                           :color="primaryColor"
                           size="40"
                           @click="addNewItem('Towns')"
@@ -1335,6 +1352,7 @@
                           <v-col class="pa-0" cols="12" md="3">
                             <v-row class="rowContainerWrapper">
                               <v-textarea
+                                :disabled="!requestObj.rentOrSell"
                                 class="custom-error-field"
                                 hide-details
                                 v-model="locationPinValue"
@@ -1355,6 +1373,7 @@
                             style="display: flex; align-items: center"
                           >
                             <v-icon
+                              :disabled="!requestObj.rentOrSell"
                               :color="primaryColor"
                               size="40"
                               style="cursor: pointer"
@@ -1362,6 +1381,7 @@
                               >mdi-map-marker-outline</v-icon
                             >
                             <v-checkbox
+                              :disabled="!requestObj.rentOrSell"
                               v-if="locationPinValue"
                               class="ml-4"
                               hide-details
@@ -1371,6 +1391,7 @@
                               label="Can Share Location"
                             ></v-checkbox>
                             <v-checkbox
+                              :disabled="!requestObj.rentOrSell"
                               class="ml-4"
                               hide-details
                               :color="primaryColor"
@@ -1388,6 +1409,7 @@
                       </v-col>
                       <v-col class="pa-0" cols="12" md="3">
                         <v-text-field
+                          :disabled="!requestObj.rentOrSell"
                           :value="requestObj.localAuthorityArea"
                           placeholder="Local Authority Area"
                           density="compact"
@@ -1527,6 +1549,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             density="compact"
                             hide-details
                             v-model="requestObj.approvedSurveyPlan"
@@ -1545,6 +1568,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-date-input
+                            :disabled="!requestObj.rentOrSell"
                             placeholder="Date of Survey"
                             density="compact"
                             variant="outlined"
@@ -1581,6 +1605,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.permittedUse"
                             hide-details
                             density="compact"
@@ -1597,6 +1622,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             v-model.number="requestObj.landAreaPerch"
                             label=""
                             variant="outlined"
@@ -1617,6 +1643,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.landShape"
                             hide-details
                             density="compact"
@@ -1653,6 +1680,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.direction"
                             hide-details
                             density="compact"
@@ -1670,6 +1698,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.soilCondition"
                             hide-details
                             density="compact"
@@ -1686,6 +1715,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.roadFrontage"
                             label=""
                             variant="outlined"
@@ -1705,6 +1735,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.accessRoad"
                             hide-details
                             density="compact"
@@ -1721,6 +1752,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="1">
                           <v-text-field
+                            :disabled="!requestObj.rentOrSell"
                             type="number"
                             label=""
                             v-model.number="requestObj.roadWidth"
@@ -1764,6 +1796,7 @@
                               "
                             >
                               <v-checkbox
+                                :disabled="!requestObj.rentOrSell"
                                 :color="primaryColor"
                                 v-model="requestObj.application"
                                 :value="item.value"
@@ -1819,6 +1852,7 @@
 
                         <v-col class="pa-0" cols="12" md="10">
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             :color="primaryColor"
                             v-model="requestObj.houseAvailable"
                             hide-details
@@ -1846,6 +1880,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             :readonly="
                               onGetHouseAtLandValue &&
                               requestObj.houseAtLandValue
@@ -1895,6 +1930,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-combobox
+                            :disabled="!requestObj.rentOrSell"
                             density="compact"
                             variant="outlined"
                             hide-details
@@ -1913,6 +1949,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.neighbourhood"
                             hide-details
                             density="compact"
@@ -1929,6 +1966,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.noiseAndPopulation"
                             hide-details
                             density="compact"
@@ -1948,6 +1986,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-select
+                            :disabled="!requestObj.rentOrSell"
                             hide-details
                             placeholder="Select Land Level"
                             variant="outlined"
@@ -1971,6 +2010,7 @@
                           </v-col>
                           <v-col class="pa-0" cols="12" md="1">
                             <v-text-field
+                              :disabled="!requestObj.rentOrSell"
                               v-model.number="requestObj.levelDifference"
                               min="0"
                               type="number"
@@ -2008,6 +2048,7 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox
+                            :disabled="!requestObj.rentOrSell"
                             v-model="requestObj.floodRisk"
                             hide-details
                             density="compact"
