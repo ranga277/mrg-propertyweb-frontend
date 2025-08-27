@@ -26,6 +26,8 @@ class Globals {
 
   PROPERTY_WEB_APP_SCRIPT_API=process.env.VUE_APP_PROPERTY_WEB_APP_SCRIPT_API;
 
+  TASK_CREATER=process.env.VUE_APP_TASK_CREATER
+
 
   }
 
