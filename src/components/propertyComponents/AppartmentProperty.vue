@@ -4156,9 +4156,9 @@ export default {
 
           this.getProjectDetails(this.requestObj.projectId);
           this.setRentAndSell("Get", this.requestObj.rentOrSell);
-          if (this.requestObj.sameAsOwner) {
-            this.setContactPerson(true);
-          }
+          // if (this.requestObj.sameAsOwner) {
+          //   this.setContactPerson(true);
+          // }
           if (this.requestObj.propertyId) {
             this.splitId(this.requestObj.propertyId);
           }
