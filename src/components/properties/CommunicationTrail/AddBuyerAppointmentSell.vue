@@ -2265,6 +2265,7 @@
             :buyerId="selectedBuyer.buyerId"
             :sellerId="propertyDetailObj.sellerId"
             :pClass="propertyDetailObj.propertyClass"
+            :documents="propertyDetailObj.documents"
             @close-panel="closeConfirmation"
             ref="docementsRef"
             @data-loaded="setTempEntryObject"
