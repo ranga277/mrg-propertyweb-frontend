@@ -130,6 +130,9 @@
     "
     @close-dialog-property-list="closePropertyList"
   />
+    <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
@@ -142,7 +145,7 @@ import { mapActions } from "vuex";
 import RequirementTab from "@/components/buyers/RequirementTab.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
-
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 export default {
   data() {
     return {
@@ -206,6 +209,8 @@ export default {
       refreshKey: Math.random(),
       buyerRequirementObj: {},
       requirementMode: "NEW",
+      loading:false,
+      
     };
   },
   props: {
@@ -218,6 +223,7 @@ export default {
     SetAcceptableLocation,
     BuyerRequirementDialog,
     RequirementTab,
+    LoadingComponent,
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
@@ -290,7 +296,7 @@ export default {
       }
     },
     getBuyerRequirementList() {
-      this.setProcessing(true);
+    this.loading=true;
       const options = {
         data: {
           descending: false,
@@ -310,7 +316,7 @@ export default {
                 tempArr = this.setInitRequirementTab(this.requirementList);
                 if (tempArr.length > 0) {
                   this.buyerRequirementObj = tempArr[0];
-                  this.selectedTab = tempArr[0].buyerRequirementId;
+                  this.selectedTab = tempArr[tempArr.length-1].buyerRequirementId;
                 } else {
                   this.buyerRequirementObj = {};
                   this.selectedTab = "";
@@ -325,8 +331,8 @@ export default {
                   let tempArr = [];
                   tempArr = this.setInitRequirementTab(this.requirementList);
                   if (tempArr.length > 0) {
-                    this.buyerRequirementObj = tempArr[0];
-                    this.selectedTab = tempArr[0].buyerRequirementId;
+                    this.buyerRequirementObj = tempArr[tempArr.length-1];
+                    this.selectedTab = tempArr[tempArr.length-1].buyerRequirementId;
                   } else {
                     this.buyerRequirementObj = {};
                     this.selectedTab = "";
@@ -337,8 +343,10 @@ export default {
               this.buyerRequirementObj = {};
               this.selectedTab = "";
             }
-            this.setProcessing(false);
+           this.setProcessing(false);
           }
+           this.loading=false;
+           this.setProcessing(false);
         },
         (error) => {
           this.Alert.error(
@@ -347,7 +355,8 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+           this.loading=false;
+           this.setProcessing(false);
         }
       );
     },
