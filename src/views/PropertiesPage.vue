@@ -738,31 +738,22 @@ rentOrSell<template>
                         </div>
 
                         <div v-if="isLoadingSellerDetails == false">
+                                                 
                           <div v-if="
                             sellerObj.otherContactNumbers &&
-                            sellerObj.otherContactNumbers.length != 0
+                            sellerObj.otherContactNumbers.length > 0
                           ">
-                            <div v-if="
-                              sellerObj.otherContactNumbers[0].contactNumber
-                            ">
+                            <div v-for="otherContactNumber , index in sellerObj.otherContactNumbers" :key="index"                        
+                            >
                               {{
-                                sellerObj.otherContactNumbers[0].salutation
+                                otherContactNumber.salutation
                               }} {{
-                                sellerObj.otherContactNumbers[0].name
+                                otherContactNumber.name
                               }}- {{
-                                sellerObj.otherContactNumbers[0].contactNumber
+                                otherContactNumber.contactNumber
                               }}
                             </div>
-                            <div v-if="sellerObj.otherContactNumbers.length > 1 && sellerObj.otherContactNumbers[1].contactNumber
-                            ">
-                              {{
-                                sellerObj.otherContactNumbers[1].salutation
-                              }} {{
-                                sellerObj.otherContactNumbers[1].name
-                              }}- {{
-                                sellerObj.otherContactNumbers[1].contactNumber
-                              }}
-                            </div>
+                            
                           </div>
                           <div v-else>No other contact numbers</div>
                         </div>

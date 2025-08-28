@@ -164,7 +164,7 @@
                 >
                   <v-icon style="color: #0b2f74" class="pr-2"
                     >mdi-filter-outline</v-icon
-                  >Filter by
+                  >Filter by 
                 </div>
               </div>
               <div class="px-2" style="border-right: 1px solid #cbcbcb">
@@ -742,6 +742,13 @@ export default {
             },
             {
               property: "primaryContactNumber",
+              value: this.searchStr,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+              {
+              property: "otherContactNumbers",
               value: this.searchStr,
               operator: this.FilteringOperators.CONTAINS,
               groupingOperator: "OR",
