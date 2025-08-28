@@ -1387,7 +1387,7 @@ export default {
         !value ||
         /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value) ||
         "Please enter a valid email",
-        newSellerValidated: false,
+        newSellerValidated: true, 
       validateButtonDisabled: true,
     };
   },
@@ -2431,6 +2431,14 @@ export default {
               groupingOperator: "AND",
               group: "search",
             },
+               {
+              property:"otherContactNumbers",
+              value: this.primaryContact,
+              operator: this.FilteringOperators.CONTAINS,
+              groupingOperator: "OR",
+              group: "search",
+            },
+            
           ],
         },
       };
