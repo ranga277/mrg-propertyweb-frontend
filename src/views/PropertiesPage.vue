@@ -268,7 +268,7 @@ rentOrSell<template>
                 <v-btn @click="isAccordionOpen = !isAccordionOpen" class="d-flex align-center font-weight-bold"
                   variant="outlined">
                   <v-icon left style="color: #0b2f74">mdi-filter-outline</v-icon>
-                  Filter by
+                  Filter by 
                 </v-btn>
               </div>
 
@@ -1967,6 +1967,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "au.addressTown",
         "au.description",
@@ -2216,6 +2217,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "au.addressTown",
         "au.description",
@@ -2467,6 +2469,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
@@ -2688,6 +2691,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "h.addressTown",
         "h.addressStreetName",
@@ -2914,6 +2918,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
@@ -3134,6 +3139,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "l.addressTown",
         "l.addressStreetName",
@@ -3693,6 +3699,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "h.addressTown",
       ];
@@ -3863,6 +3870,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "h.addressTown",
       ];
@@ -4034,6 +4042,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "l.addressTown",
       ];
@@ -4204,6 +4213,7 @@ export default {
       const searchFields = [
         "s.fullName",
         "s.primaryContactNumber",
+        "s.otherContactNumbers",
         "p.locationCity",
         "l.addressTown",
       ];
@@ -4352,6 +4362,20 @@ export default {
         : null;
 
       let aFilters = [
+         {
+          property: "s.primaryContactNumber",
+          value: this.filters.sellerNo,
+          operator: this.FilteringOperators.CONTAINS,
+          group: "sellerNo",
+          groupingOperator: "AND",
+        },
+         {
+          property: "s.otherContactNumbers",
+          value: this.filters.sellerNo,
+          operator: this.FilteringOperators.CONTAINS,
+          group: "sellerNo",
+          groupingOperator: "OR",
+        },
         {
           property: "p.propertyId",
           value: this.filters.refNo,
@@ -4364,12 +4388,7 @@ export default {
           operator: this.FilteringOperators.CONTAINS,
           groupingOperator: "AND",
         },
-        {
-          property: "s.primaryContactNumber",
-          value: this.filters.sellerNo,
-          operator: this.FilteringOperators.CONTAINS,
-          groupingOperator: "AND",
-        },
+       
         {
           property:
             this.tabValue == PropertyTypeEnums.HOUSE
