@@ -465,7 +465,7 @@ export default {
   // task.subTasks.push(newSubTask);
 
   // last index is task.subTasks.length - 1
-  const newIndex = task.subTasks.length - 1;
+  const newIndex = task.subTasks.length ;
 
   this.openSubTaskDialog(task, newSubTask, newIndex);
     },
