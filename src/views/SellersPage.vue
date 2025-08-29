@@ -762,7 +762,8 @@ export default {
             //   group: "search",
             // },
           ],
-          orderFields: ["fullName asc"],
+          orderFields: ["fullName desc"],
+          // orderFields:["noOfProperties"] 
         },
       };
 
