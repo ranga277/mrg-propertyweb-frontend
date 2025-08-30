@@ -5211,6 +5211,21 @@ export default {
         EventBus.emit("promotion-unsaved-changes-to-complete-button", false);
       }
     },
+   
+  item: {
+    async handler() {
+    if (this.item.promotionId != 1) {
+      console.log("watch:", this.item);
+      await this.getPromotion();
+      
+      this.atUpdatedPromotionObj = this.promotionObj;
+    }
+    },
+    deep: true, // optional: if you want to watch nested changes inside item
+    immediate: true // optional: call handler immediately on component mount
+  }
+
+  
     //@change:modelValue="promotionTypeChanged(promotionObj.promotionType)"
     // pid: function (val) {
     //   if (Object.keys(val).length > 0) {
@@ -5235,12 +5250,12 @@ export default {
   async created() {
     this.canUpdate = this.isLatest && !this.isCompletedPlan;
     this.newPropertyDetailObj = { ...this.propertyDetailObj }; //This is only used for adContentPopup
-    if (this.item.promotionId != 1) {
-      console.log("CREATED:", this.item);
-      await this.getPromotion();
+    // if (this.item.promotionId != 1) {
+    //   console.log("CREATED:", this.item);
+    //   await this.getPromotion();
       
-      this.atUpdatedPromotionObj = this.promotionObj;
-    }
+    //   this.atUpdatedPromotionObj = this.promotionObj;
+    // }
     this.getProperty();
     console.log("PropertyDetailObj:", this.propertyDetailObj);
     // this.isSTAFF =
@@ -5542,7 +5557,7 @@ export default {
             // this.deletedAttachments.forEach((element) => {
             //   this.deleteDocument(element);
             // });
-            //this.getPromotion();
+            // this.getPromotion();
             this.atUpdatedPromotionObj = res.data;
             this.isAdContentTextChanged = false;
             this.isScheduleChanged = false;

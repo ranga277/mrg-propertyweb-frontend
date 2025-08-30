@@ -2892,13 +2892,16 @@ export default {
     },
 
     save(item, n) {
+      var promotionDeadline = null;
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
         if (item.promotionDeadline == null || item.promotionDeadline == 0) {
-          item.promotionDeadline = 0;
+          // item.promotionDeadline = 0;
+          promotionDeadline = 0;
         } else {
           const dateEpoch = new Date(item.promotionDeadline).getTime() / 1000;
-          item.promotionDeadline = dateEpoch;
+          // item.promotionDeadline = dateEpoch;
+          promotionDeadline = dateEpoch;
         }
         item.promotionBudget = Math.round(this.tempBudget);
         item.totalCost = Math.round(this.tempTotalCost);
@@ -2933,8 +2936,13 @@ export default {
         // this.promotionObj.carrier = this.selectedCarrier;
         // this.promotionObj.promotionPlanId = this.promotionPlanId;
 
+        const data = {
+  ...item
+};
+data.promotionDeadline= promotionDeadline;
+
         const options = {
-          data: item,
+          data: data,
           id: this.pid,
         };
 
@@ -2985,9 +2993,12 @@ export default {
       }
     },
 
-    async update(item, n) {
+    async update(item1, n) {
       console.log("Update plan:::::::::");
-
+        var item = {
+        ...item1
+      }
+ 
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
         // if (this.promotionObj.adContent) {
@@ -3130,7 +3141,11 @@ export default {
         );
       }
     },
-    deletePromotionPlan(item, n) {
+    deletePromotionPlan(item1, n) {
+        var item = {
+        ...item1
+      }
+ 
       if (this.$refs.formPromotionPlan.validate()) {
         this.setProcessing(true);
         // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
@@ -3202,6 +3217,8 @@ export default {
       }
     },
     updateStatus(item, n) {
+    
+
       console.log("Update plan status:::::::::");
       this.setProcessing(true);
       var isCompleted = item.status == "DONE" ? false : true;

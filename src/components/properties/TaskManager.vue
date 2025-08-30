@@ -22,7 +22,7 @@
               </v-icon>
 
               <!-- Task Name -->
-              <div style="display: flex; align-items: center; width: 400px">
+              <div style="display: flex; align-items: center; width: 600px">
                 <!-- Display mode -->
                 <div v-if="!task.isEditing" style="
                     flex: 1;
@@ -30,12 +30,38 @@
                     overflow: hidden;
                     text-overflow: ellipsis;
                   ">
-                  {{ task.taskName || "New Task" }}
+                  <div v-if="task.taskName && task.taskName.length > 80">
+                    <v-tooltip location="top" class="custom-tooltip">
+                      <template v-slot:activator="{ props }">
+                        <span v-bind="props">
+                          <div>
+                            {{ task.taskName.substring(0, 80) + '...' }}
+                          </div>
+                        </span>
+                      </template>
+                      <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: 200px;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                        <v-card-text>
+                          <span>{{ task.taskName }}</span>
+                        </v-card-text>
+                      </v-card>
+                    </v-tooltip>
+                  </div>
+                  <div v-else>
+                    {{ task.taskName || "New Task" }}
+                  </div>
+
                 </div>
 
                 <!-- Edit mode -->
-                <v-text-field v-else v-model="task.taskName" hide-details variant="plain" density="compact" dense placeholder="Task name"
-                  style="flex: 1" />
+                <v-text-field v-else v-model="task.taskName" hide-details variant="plain" density="compact" dense
+                  placeholder="Task name" style="flex: 1" />
               </div>
             </div>
             <div>
@@ -70,7 +96,7 @@
                     </div>
                     <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
                     density="compact" /> -->
-                    <v-select v-else v-model="task.taskUser" :items="staffList" label="Task User"  hide-details
+                    <v-select v-else v-model="task.taskUser" :items="staffList" label="Task User" hide-details
                       variant="outlined" density="compact" item-title="displayText" item-value="staffId"
                       :rules="[(v) => !!v || 'User is required']" />
                   </v-col>
@@ -83,7 +109,8 @@
                     <v-menu v-else v-model="task.assignDateMenu" transition="scale-transition" offset-y>
                       <template #activator="{ props }">
                         <v-text-field v-bind="props" :model-value="formatUnix(task.taskAssignDate)" label="Assign Date"
-                          readonly hide-details variant="outlined" density="compact" :rules="[(v) => !!v || 'Assign Date is required']" />
+                          readonly hide-details variant="outlined" density="compact"
+                          :rules="[(v) => !!v || 'Assign Date is required']" />
                       </template>
                       <v-date-picker :model-value="toDate(task.taskAssignDate)" :max="toDate(task.taskEndDate)"
                         @update:model-value="
@@ -99,7 +126,8 @@
                     <v-menu v-else v-model="task.endDateMenu" transition="scale-transition" offset-y>
                       <template #activator="{ props }">
                         <v-text-field v-bind="props" :model-value="formatUnix(task.taskEndDate)" label="End Date"
-                          readonly hide-details variant="outlined" density="compact" :rules="[(v) => !!v || 'End Date is required']" /> 
+                          readonly hide-details variant="outlined" density="compact"
+                          :rules="[(v) => !!v || 'End Date is required']" />
                       </template>
 
                       <v-date-picker :model-value="toDate(task.taskEndDate)" :min="toDate(task.taskAssignDate)"
@@ -115,7 +143,8 @@
                     </div>
                     <v-select v-else v-model="task.taskAction" :items="['Pending', 'In Progress', 'Done']"
                       label="Action" A hide-details variant="outlined" density="compact"
-                      @update:model-value="onTaskActionChange(task, $event)" :rules="[(v) => !!v || 'Action is required']" />
+                      @update:model-value="onTaskActionChange(task, $event)"
+                      :rules="[(v) => !!v || 'Action is required']" />
                   </v-col>
                   <v-col cols="12" class="mt-n3">
                     <div v-if="!task.isEditing">
@@ -148,16 +177,16 @@
                     <tr v-for="(sub, subIndex) in task.subTasks" :key="subIndex">
                       <!-- Name -->
                       <td>
-                        <div v-if="sub.subTaskName && sub.subTaskName.length > 18 ">
-                         <v-tooltip  location="top" class="custom-tooltip">
-                  <template v-slot:activator="{ props }">
-                    <span v-bind="props" >
-                      <div>
-                         {{ sub.subTaskName.substring(0, 15) + '...'}}
-                      </div>
-                    </span>
-                  </template>
-                  <v-card class="pa-2" elevation="3" style="
+                        <div v-if="sub.subTaskName && sub.subTaskName.length > 18">
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ sub.subTaskName.substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
                       background-color: #faefce;
                       color: #e74b02;
                       width: 100%;
@@ -165,13 +194,13 @@
                       min-width: 200px;
                       min-height: 100%;
                     ">
-                    <v-card-text>
-            <span>{{sub.subTaskName }}</span>
-                    </v-card-text>
-                  </v-card>
-                </v-tooltip>
-                </div>
-                <div v-else style="max-width: 150px; white-space: pre-line;">
+                              <v-card-text>
+                                <span>{{ sub.subTaskName }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
+                        <div v-else style="max-width: 150px; white-space: pre-line;">
                           {{ sub.subTaskName || "New Task" }}
                         </div>
 
@@ -179,16 +208,16 @@
 
                       <!-- User -->
                       <td>
-                                    <div v-if="getStaffName(sub.subTaskUser)&& getStaffName(sub.subTaskUser).length > 18 ">
-                         <v-tooltip  location="top" class="custom-tooltip">
-                  <template v-slot:activator="{ props }">
-                    <span v-bind="props" >
-                      <div>
-                         {{ getStaffName(sub.subTaskUser).substring(0, 15) + '...'}}
-                      </div>
-                    </span>
-                  </template>
-                  <v-card class="pa-2" elevation="3" style="
+                        <div v-if="getStaffName(sub.subTaskUser) && getStaffName(sub.subTaskUser).length > 18">
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ getStaffName(sub.subTaskUser).substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
                       background-color: #faefce;
                       color: #e74b02;
                       width: 100%;
@@ -196,13 +225,14 @@
                       min-width: 200px;
                       min-height: 100%;
                     ">
-                    <v-card-text>
-            <span>{{getStaffName(sub.subTaskUser)}}</span>
-                    </v-card-text>
-                  </v-card>
-                </v-tooltip>
-                </div>
-                        <div  v-else style="max-width: 150px; white-space: pre-line;">{{ getStaffName(sub.subTaskUser) }}</div>
+                              <v-card-text>
+                                <span>{{ getStaffName(sub.subTaskUser) }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
+                        <div v-else style="max-width: 150px; white-space: pre-line;">{{ getStaffName(sub.subTaskUser) }}
+                        </div>
 
                       </td>
 
@@ -226,21 +256,21 @@
 
                       <!-- Comment -->
                       <td>
-                       
 
-   <div v-if="sub.subTaskComment && sub.subTaskComment.length > 18" >
 
-  
+                        <div v-if="sub.subTaskComment && sub.subTaskComment.length > 18">
 
-  <v-tooltip  location="top" class="custom-tooltip">
-                  <template v-slot:activator="{ props }">
-                    <span v-bind="props" >
-                      <div>
-                         {{ sub.subTaskComment.substring(0, 15) + '...'}}
-                      </div>
-                    </span>
-                  </template>
-                  <v-card class="pa-2" elevation="3" style="
+
+
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ sub.subTaskComment.substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
                       background-color: #faefce;
                       color: #e74b02;
                       width: 100%;
@@ -248,39 +278,30 @@
                       min-width: 200px;
                       min-height: 100%;
                     ">
-                    <v-card-text>
-            <span>{{ sub.subTaskComment }}</span>
-                    </v-card-text>
-                  </v-card>
-                </v-tooltip>
-                 </div>
+                              <v-card-text>
+                                <span>{{ sub.subTaskComment }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
 
-  <div v-else style="max-width: 150px; white-space: pre-line;">
-    {{ sub.subTaskComment }}
-  </div>
+                        <div v-else style="max-width: 150px; white-space: pre-line;">
+                          {{ sub.subTaskComment }}
+                        </div>
 
                       </td>
 
                       <!-- Action Buttons -->
                       <td>
-                         <v-btn
-              small
-              color="blue"
-              class="px-3 ma-1"
-              variant="outlined"
-              @click.stop="openSubTaskDialog(task, sub, subIndex)"
-              
-              
-:disabled="task.isEditing ||
+                        <v-btn small color="blue" class="px-3 ma-1" variant="outlined"
+                          @click.stop="openSubTaskDialog(task, sub, subIndex)" :disabled="task.isEditing ||
                             task.taskAction == 'Done' ||
-                            isAnySubtaskWithoustThisEditing(task, sub)"
-              
-            >
-              Edit
-            </v-btn>
-          </td>
-                     
-                     
+                            isAnySubtaskWithoustThisEditing(task, sub)">
+                          Edit
+                        </v-btn>
+                      </td>
+
+
                     </tr>
                   </tbody>
                 </v-table>
@@ -299,15 +320,16 @@
             <v-container>
               <v-row>
                 <v-col cols="12" sm="12">
-                  <v-text-field v-model="dialogSubTask.subTaskName" label="Task Name" 
-                    :rules="[(v) => !!v || 'Name is required']"   variant="outlined" density="compact" />
+                  <v-text-field v-model="dialogSubTask.subTaskName" label="Task Name"
+                    :rules="[(v) => !!v || 'Name is required']" variant="outlined" density="compact" />
                 </v-col>
-              
+
                 <v-col cols="12" sm="6">
                   <v-menu v-model="dialogSubTask.assignDateMenu" transition="scale-transition" offset-y>
                     <template #activator="{ props }">
                       <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.subTaskAssignDate)"
-                        label="Assign Date" readonly :rules="[(v) => !!v || 'Assign Date is required']"   variant="outlined" density="compact"/>
+                        label="Assign Date" readonly :rules="[(v) => !!v || 'Assign Date is required']"
+                        variant="outlined" density="compact" />
                     </template>
                     <v-date-picker :model-value="toDate(dialogSubTask.subTaskAssignDate)" @update:model-value="
                       dialogSubTask.subTaskAssignDate = toTimestamp($event);
@@ -319,7 +341,8 @@
                   <v-menu v-model="dialogSubTask.endDateMenu" transition="scale-transition" offset-y>
                     <template #activator="{ props }">
                       <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.subTaskEndDate)"
-                        label="End Date" readonly :rules="[(v) => !!v || 'End Date is required']"  variant="outlined" density="compact" />
+                        label="End Date" readonly :rules="[(v) => !!v || 'End Date is required']" variant="outlined"
+                        density="compact" />
                     </template>
                     <v-date-picker :model-value="toDate(dialogSubTask.subTaskEndDate)"
                       :min="toDate(dialogSubTask.subTaskAssignDate)" @update:model-value="
@@ -328,16 +351,19 @@
                       " />
                   </v-menu>
                 </v-col>
-                  <v-col cols="12" sm="6">
+                <v-col cols="12" sm="6">
                   <v-select v-model="dialogSubTask.subTaskUser" :items="staffList" item-title="displayText"
-                    item-value="staffId" label="User" :rules="[(v) => !!v || 'User is required']"   variant="outlined" density="compact"/>
+                    item-value="staffId" label="User" :rules="[(v) => !!v || 'User is required']" variant="outlined"
+                    density="compact" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                  <v-select v-model="dialogSubTask.subTaskAction" :items="['Pending', 'In Progress', 'Done']"  :rules="[(v) => !!v || 'Action is required']" hide-details  variant="outlined" density="compact"
+                  <v-select v-model="dialogSubTask.subTaskAction" :items="['Pending', 'In Progress', 'Done']"
+                    :rules="[(v) => !!v || 'Action is required']" hide-details variant="outlined" density="compact"
                     label="Action" />
                 </v-col>
                 <v-col cols="12">
-                  <v-textarea v-model="dialogSubTask.subTaskComment" rows="2" label="Comment"   variant="outlined" density="compact" :rules="[(v) => !!v || 'Comment is required']" />
+                  <v-textarea v-model="dialogSubTask.subTaskComment" rows="2" label="Comment" variant="outlined"
+                    density="compact" :rules="[(v) => !!v || 'Comment is required']" />
                 </v-col>
               </v-row>
             </v-container>
@@ -373,14 +399,14 @@ export default {
       taskPreviousAction: {},
       taskFormValidity: [],
       staffList: [],
-      loading:false,
+      loading: false,
       showSubTaskDialog: false,
       dialogSubTask: {},
       currentSubTaskTaskIndex: null,
       currentSubTaskIndex: null
     };
   },
-   components: {  
+  components: {
     LoadingComponent
   },
   mounted() {
@@ -451,23 +477,23 @@ export default {
       task.isEditing = !task.isEditing;
     },
     addSubTask(task) {
-  const newSubTask = {
-    id: task.subTasks.length + 1,
-    subTaskName: "",
-    subTaskUser: "",
-    subTaskAction: "Pending",
-    subTaskAssignDate: null,
-    subTaskEndDate: null,
-    subTaskComment: "",
-    isEditing: true,
-  };
+      const newSubTask = {
+        id: task.subTasks.length + 1,
+        subTaskName: "",
+        subTaskUser: "",
+        subTaskAction: "Pending",
+        subTaskAssignDate: null,
+        subTaskEndDate: null,
+        subTaskComment: "",
+        isEditing: true,
+      };
 
-  // task.subTasks.push(newSubTask);
+      // task.subTasks.push(newSubTask);
 
-  // last index is task.subTasks.length - 1
-  const newIndex = task.subTasks.length ;
+      // last index is task.subTasks.length - 1
+      const newIndex = task.subTasks.length;
 
-  this.openSubTaskDialog(task, newSubTask, newIndex);
+      this.openSubTaskDialog(task, newSubTask, newIndex);
     },
     toggleEditSubTask(sub, task) {
       if (sub.isEditing) {
@@ -753,16 +779,18 @@ export default {
   height: 400px;
   overflow-y: auto;
 }
+
 .custom-tooltip {
   --v-theme-surface-variant: #f5e6b8 !important;
 }
+
 .tooltip-card {
   background-color: #faefce !important;
   color: #e74b02 !important;
   min-width: 200px;
   box-shadow: none !important;
   border: none !important;
-   max-width: 600px;
+  max-width: 600px;
   white-space: normal;
 }
 </style>
