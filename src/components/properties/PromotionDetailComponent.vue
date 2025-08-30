@@ -611,6 +611,7 @@
               ref="childRef"
               @Unsaved-changes="unsavedPromotion"
               @logged-in="handleGoogleLogin"
+              :Key="promotiontabKey"
             />
           </v-tabs-window-item>
           <div
@@ -777,6 +778,7 @@ export default {
       expandTabs: false,
       expandedTab: "",
       isUnsavedPromotion: false,
+      promotiontabKey:0
     };
   },
   components: {
@@ -907,6 +909,7 @@ export default {
       });
       this.selectedTab =
         this.promotionsList[this.promotionsList.length - 1].promotionId;
+      
     },
     // getPromotionsList(emittedSelectedTab) {
     //   if (emittedSelectedTab == "DELETE OCCURED") {
@@ -1062,6 +1065,8 @@ export default {
     //   );
     // },
     updatePromotionsList(emittedSelectedTab) {
+      
+      
       console.log("Emitted", emittedSelectedTab);
       this.emittedSelectedTab = emittedSelectedTab;
       this.$emit("updatePromotionsList");

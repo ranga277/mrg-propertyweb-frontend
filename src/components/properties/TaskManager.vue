@@ -1,95 +1,84 @@
 <template>
-  <div
-    v-if="activeTab === tabType.TASKS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
-    class="scrollable-div"
-  >
+  <div v-if="activeTab === tabType.TASKS" style="display: flex; flex-direction: column; flex: 1 0 auto"
+    class="scrollable-div">
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
       <v-container>
         <!-- Add Main Task Button -->
-        <v-btn color="primary" class="mb-4" @click="addTask"
-          >Add Main Task</v-btn
-        >
+        <v-btn color="primary" class="mb-4" @click="addTask">Add Main Task</v-btn>
 
         <!-- Task List -->
         <v-card v-for="(task, index) in tasks" :key="index" class="mb-2 pa-2">
           <!-- Task Header -->
           <v-card-title class="d-flex justify-space-between align-center">
-            <div
-              style="
+            <div style="
                 cursor: pointer;
                 font-weight: bold;
                 display: flex;
                 align-items: center;
-              "
-              @click="toggleTaskDetails(index)"
-            >
+              " @click="toggleTaskDetails(index)">
               <!-- Arrow changes based on expanded state -->
               <v-icon small style="margin-right: 4px">
                 {{ isTaskExpanded(index) ? "mdi-menu-down" : "mdi-menu-right" }}
               </v-icon>
 
               <!-- Task Name -->
-              <div style="display: flex; align-items: center; width: 400px">
+              <div style="display: flex; align-items: center; width: 600px">
                 <!-- Display mode -->
-                <div
-                  v-if="!task.isEditing"
-                  style="
+                <div v-if="!task.isEditing" style="
                     flex: 1;
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                  "
-                >
-                  {{ task.taskName || "New Task" }}
+                  ">
+                  <div v-if="task.taskName && task.taskName.length > 80">
+                    <v-tooltip location="top" class="custom-tooltip">
+                      <template v-slot:activator="{ props }">
+                        <span v-bind="props">
+                          <div>
+                            {{ task.taskName.substring(0, 80) + '...' }}
+                          </div>
+                        </span>
+                      </template>
+                      <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: 200px;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                        <v-card-text>
+                          <span>{{ task.taskName }}</span>
+                        </v-card-text>
+                      </v-card>
+                    </v-tooltip>
+                  </div>
+                  <div v-else>
+                    {{ task.taskName || "New Task" }}
+                  </div>
+
                 </div>
 
                 <!-- Edit mode -->
-                <v-text-field
-                  v-else
-                  v-model="task.taskName"
-                  hide-details
-                  variant="plain"
-                  density="compact"
-                  dense
-                  style="flex: 1"
-                />
+                <v-text-field v-else v-model="task.taskName" hide-details variant="plain" density="compact" dense
+                  placeholder="Task name" style="flex: 1" />
               </div>
             </div>
             <div>
-              <v-btn
-                v-if="task.isEditing"
-                small
-                @click.stop="cancelEditTask(task, index)"
-                color="#B12721"
-                class="px-4 ma-1"
-                variant="outlined"
-              >
+              <v-btn v-if="task.isEditing" small @click.stop="cancelEditTask(task, index)" color="#B12721"
+                class="px-4 ma-1" variant="outlined">
                 Cancel
               </v-btn>
 
-              <v-btn
-                small
-                :color="task.isEditing ? 'primary' : 'blue'"
-                @click.stop="toggleEditTask(task), toggleTaskEditDetails(index)"
-                :disabled="isAnySubtaskEditing(task)"
-                class="px-4 ma-1"
-                variant="outlined"
-              >
+              <v-btn small :color="task.isEditing ? 'primary' : 'blue'"
+                @click.stop="toggleEditTask(task), toggleTaskEditDetails(index)" :disabled="isAnySubtaskEditing(task)"
+                class="px-4 ma-1" variant="outlined">
                 {{ task.isEditing ? "Save" : "Edit" }}
               </v-btn>
-              <v-btn
-                small
-                color="secondary"
-                @click.stop="addSubTask(task), toggleTaskEditDetails(index)"
-                :disabled="
-                  task.isEditing ||
-                  isAnySubtaskEditing(task) ||
-                  task.taskAction == 'Done'
-                "
-                class="px-4 ma-1"
-                variant="outlined"
-              >
+              <v-btn small color="secondary" @click.stop="addSubTask(task), toggleTaskEditDetails(index)" :disabled="task.isEditing ||
+                isAnySubtaskEditing(task) ||
+                task.taskAction == 'Done'
+                " class="px-4 ma-1" variant="outlined">
                 Add Subtask
               </v-btn>
             </div>
@@ -99,10 +88,7 @@
           <v-expand-transition>
             <v-card-text v-if="isTaskExpanded(index)" class="pl-4">
               <!-- Main Task Details -->
-              <v-form
-                :ref="'taskForm-' + index"
-                v-model="taskFormValidity[index]"
-              >
+              <v-form :ref="'taskForm-' + index" v-model="taskFormValidity[index]">
                 <v-row>
                   <v-col cols="12" sm="4">
                     <div v-if="!task.isEditing">
@@ -110,19 +96,9 @@
                     </div>
                     <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
                     density="compact" /> -->
-                    <v-select
-                      v-else
-                      v-model="task.taskUser"
-                      :items="staffList"
-                      label="Task User"
-                      A
-                      hide-details
-                      variant="outlined"
-                      density="compact"
-                      item-title="displayText"
-                      item-value="staffId"
-                      :rules="[(v) => !!v || 'User is required']"
-                    />
+                    <v-select v-else v-model="task.taskUser" :items="staffList" label="Task User" hide-details
+                      variant="outlined" density="compact" item-title="displayText" item-value="staffId"
+                      :rules="[(v) => !!v || 'User is required']" />
                   </v-col>
 
                   <v-col cols="12" sm="2">
@@ -130,288 +106,279 @@
                       <strong>Assign:</strong>
                       {{ formatUnix(task.taskAssignDate) }}
                     </div>
-                    <v-menu
-                      v-else
-                      v-model="task.assignDateMenu"
-                      transition="scale-transition"
-                      offset-y
-                    >
+                    <v-menu v-else v-model="task.assignDateMenu" transition="scale-transition" offset-y>
                       <template #activator="{ props }">
-                        <v-text-field
-                          v-bind="props"
-                          :model-value="formatUnix(task.taskAssignDate)"
-                          label="Assign Date"
-                          readonly
-                          hide-details
-                          variant="outlined"
-                          density="compact"
-                        />
+                        <v-text-field v-bind="props" :model-value="formatUnix(task.taskAssignDate)" label="Assign Date"
+                          readonly hide-details variant="outlined" density="compact"
+                          :rules="[(v) => !!v || 'Assign Date is required']" />
                       </template>
-                      <v-date-picker
-                        :model-value="toDate(task.taskAssignDate)"
-                        :max="toDate(task.taskEndDate)"
+                      <v-date-picker :model-value="toDate(task.taskAssignDate)" :max="toDate(task.taskEndDate)"
                         @update:model-value="
                           task.taskAssignDate = toTimestamp($event);
-                          task.assignDateMenu = false;
-                        "
-                      />
+                        task.assignDateMenu = false;
+                        " />
                     </v-menu>
                   </v-col>
                   <v-col cols="12" sm="2">
                     <div v-if="!task.isEditing">
                       <strong>Done:</strong> {{ formatUnix(task.taskEndDate) }}
                     </div>
-                    <v-menu
-                      v-else
-                      v-model="task.endDateMenu"
-                      transition="scale-transition"
-                      offset-y
-                    >
+                    <v-menu v-else v-model="task.endDateMenu" transition="scale-transition" offset-y>
                       <template #activator="{ props }">
-                        <v-text-field
-                          v-bind="props"
-                          :model-value="formatUnix(task.taskEndDate)"
-                          label="End Date"
-                          readonly
-                          hide-details
-                          variant="outlined"
-                          density="compact"
-                        />
+                        <v-text-field v-bind="props" :model-value="formatUnix(task.taskEndDate)" label="End Date"
+                          readonly hide-details variant="outlined" density="compact"
+                          :rules="[(v) => !!v || 'End Date is required']" />
                       </template>
 
-                      <v-date-picker
-                        :model-value="toDate(task.taskEndDate)"
-                        :min="toDate(task.taskAssignDate)"
+                      <v-date-picker :model-value="toDate(task.taskEndDate)" :min="toDate(task.taskAssignDate)"
                         @update:model-value="
                           task.taskEndDate = toTimestamp($event);
-                          task.endDateMenu = false;
-                        "
-                      />
+                        task.endDateMenu = false;
+                        " />
                     </v-menu>
                   </v-col>
                   <v-col cols="12" sm="3">
                     <div v-if="!task.isEditing">
                       <strong>Action:</strong> {{ task.taskAction }}
                     </div>
-                    <v-select
-                      v-else
-                      v-model="task.taskAction"
-                      :items="['Pending', 'In Progress', 'Done']"
-                      label="Action"
-                      A
-                      hide-details
-                      variant="outlined"
-                      density="compact"
+                    <v-select v-else v-model="task.taskAction" :items="['Pending', 'In Progress', 'Done']"
+                      label="Action" A hide-details variant="outlined" density="compact"
                       @update:model-value="onTaskActionChange(task, $event)"
-                    />
+                      :rules="[(v) => !!v || 'Action is required']" />
                   </v-col>
                   <v-col cols="12" class="mt-n3">
                     <div v-if="!task.isEditing">
                       <strong>Comment:</strong> {{ task.taskComment }}
                     </div>
-                    <v-textarea
-                      v-else
-                      v-model="task.taskComment"
-                      label="Comment"
-                      rows="1"
-                      hide-details
-                      variant="outlined"
-                      density="compact"
-                    />
+                    <v-textarea v-else v-model="task.taskComment" label="Comment" rows="1" hide-details
+                      variant="outlined" density="compact" :rules="[(v) => !!v || 'Comment is required']" />
                   </v-col>
                 </v-row>
               </v-form>
 
               <!-- Subtasks -->
-              <div v-if="task.subTasks && task.subTasks.length" class="mt-3">
+
+              <div v-if="task.subTasks && task.subTasks.length > 0" class="mt-3">
                 <strong>Subtasks:</strong>
-                <v-card
-                  v-for="(sub, subIndex) in task.subTasks"
-                  :key="subIndex"
-                  class="mb-2 pa-2 ml-4"
-                >
-                  <v-card-title
-                    class="d-flex justify-space-between align-center"
-                  >
-                    <div
-                      style="display: flex; align-items: center; width: 400px"
-                    >
-                      <!-- Display mode -->
-                      <div
-                        v-if="!sub.isEditing"
-                        style="
-                          flex: 1;
-                          white-space: nowrap;
-                          overflow: hidden;
-                          text-overflow: ellipsis;
-                        "
-                      >
-                        {{ sub.subTaskName || "New Task" }}
-                      </div>
 
-                      <!-- Edit mode -->
-                      <v-text-field
-                        v-else
-                        v-model="sub.subTaskName"
-                        hide-details
-                        variant="plain"
-                        density="compact"
-                        dense
-                        style="flex: 1"
-                      />
-                    </div>
+                <v-table density="compact" class="mt-2">
+                  <thead>
+                    <tr>
+                      <th>Task</th>
+                      <th>User</th>
+                      <th>Assign Date</th>
+                      <th>End Date</th>
+                      <th>Action</th>
+                      <th>Comment</th>
+                      <th style="width: 50px">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(sub, subIndex) in task.subTasks" :key="subIndex">
+                      <!-- Name -->
+                      <td>
+                        <div v-if="sub.subTaskName && sub.subTaskName.length > 18">
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ sub.subTaskName.substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: 300px;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                              <v-card-text>
+                                <span>{{ sub.subTaskName }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
+                        <div v-else style="max-width: 150px; white-space: pre-line;">
+                          {{ sub.subTaskName || "New Task" }}
+                        </div>
 
-                    <div>
-                      <v-btn
-                        v-if="sub.isEditing"
-                        small
-                        color="#B12721"
-                        class="px-4 ma-1"
-                        variant="outlined"
-                        @click.stop="cancelEditSubTask(task, index, subIndex)"
-                      >
-                        Cancel
-                      </v-btn>
-                      <v-btn
-                        small
-                        :color="sub.isEditing ? 'primary' : 'blue'"
-                        @click.stop="toggleEditSubTask(sub, task)"
-                        :disabled="
-                          task.isEditing ||
-                          task.taskAction == 'Done' ||
-                          isAnySubtaskWithoustThisEditing(task, sub)
-                        "
-                        class="px-4 ma-1"
-                        variant="outlined"
-                      >
-                        {{ sub.isEditing ? "Save" : "Edit" }}
-                      </v-btn>
-                    </div>
-                  </v-card-title>
-                  <v-card-text v-if="sub.isEditing" class="pl-4">
-                    <v-row>
-                      <v-col cols="12" sm="4">
-                        <!-- <v-text-field v-model="sub.subTaskUser" label="Subtask User" hide-details variant="outlined"
-                          density="compact" /> -->
-                        <v-select
-                          v-model="sub.subTaskUser"
-                          :items="staffList"
-                          label="Subtask User"
-                          A
-                          hide-details
-                          variant="outlined"
-                          density="compact"
-                          item-title="displayText"
-                          item-value="staffId"
-                          :rules="[(v) => !!v || 'User is required']"
-                        />
-                      </v-col>
+                      </td>
 
-                      <v-col cols="12" sm="2">
-                        <v-menu
-                          v-model="sub.assignDateMenu"
-                          transition="scale-transition"
-                          offset-y
-                        >
-                          <template #activator="{ props }">
-                            <v-text-field
-                              v-bind="props"
-                              :model-value="formatUnix(sub.subTaskAssignDate)"
-                              label="Assign Date"
-                              readonly
-                              hide-details
-                              variant="outlined"
-                              density="compact"
-                            />
-                          </template>
-                          <v-date-picker
-                            :model-value="toDate(sub.subTaskAssignDate)"
-                            :max="toDate(sub.subTaskEndDate)"
-                            @update:model-value="
-                              sub.subTaskAssignDate = toTimestamp($event);
-                              sub.assignDateMenu = false;
-                            "
-                          />
-                        </v-menu>
-                      </v-col>
-                      <v-col cols="12" sm="2">
-                        <v-menu
-                          v-model="sub.endDateMenu"
-                          transition="scale-transition"
-                          offset-y
-                        >
-                          <template #activator="{ props }">
-                            <v-text-field
-                              v-bind="props"
-                              :model-value="formatUnix(sub.subTaskEndDate)"
-                              label="End Date"
-                              readonly
-                              hide-details
-                              variant="outlined"
-                              density="compact"
-                            />
-                          </template>
-                          <v-date-picker
-                            :model-value="toDate(sub.subTaskEndDate)"
-                            :min="toDate(sub.subTaskAssignDate)"
-                            @update:model-value="
-                              sub.subTaskEndDate = toTimestamp($event);
-                              sub.endDateMenu = false;
-                            "
-                          />
-                        </v-menu>
-                      </v-col>
-                      <v-col cols="12" sm="3">
-                        <v-select
-                          v-model="sub.subTaskAction"
-                          :items="['Pending', 'In Progress', 'Done']"
-                          label="Action:"
-                          hide-details
-                          variant="outlined"
-                          density="compact"
-                        />
-                      </v-col>
-                      <v-col cols="12">
-                        <v-textarea
-                          v-model="sub.subTaskComment"
-                          label="Comment"
-                          rows="1"
-                          hide-details
-                          variant="outlined"
-                          density="compact"
-                        />
-                      </v-col>
-                    </v-row>
-                  </v-card-text>
+                      <!-- User -->
+                      <td>
+                        <div v-if="getStaffName(sub.subTaskUser) && getStaffName(sub.subTaskUser).length > 18">
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ getStaffName(sub.subTaskUser).substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: 300px;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                              <v-card-text>
+                                <span>{{ getStaffName(sub.subTaskUser) }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
+                        <div v-else style="max-width: 150px; white-space: pre-line;">{{ getStaffName(sub.subTaskUser) }}
+                        </div>
 
-                  <v-card-text v-else class="pl-4">
-                    <div class="d-flex">
-                      <div class="mr-3">
-                        <strong>User:</strong>
-                        {{ getStaffName(sub.subTaskUser) }}
-                      </div>
-                      <div class="mr-3">
-                        <strong>Assign:</strong>
-                        {{ formatUnix(sub.subTaskAssignDate) }}
-                      </div>
-                      <div class="mr-3">
-                        <strong>End:</strong>
-                        {{ formatUnix(sub.subTaskEndDate) }}
-                      </div>
-                      <div class="mr-3">
-                        <strong>Action::</strong> {{ sub.subTaskAction }}
-                      </div>
-                    </div>
-                    <div class="mr-3" style="max-width: 80vw">
-                      <strong>Comment:</strong> {{ sub.subTaskComment }}
-                    </div>
-                  </v-card-text>
-                </v-card>
+                      </td>
+
+                      <!-- Assign Date -->
+                      <td>
+                        <div>{{ formatUnix(sub.subTaskAssignDate) }}</div>
+
+                      </td>
+
+                      <!-- End Date -->
+                      <td>
+                        <div>{{ formatUnix(sub.subTaskEndDate) }}</div>
+
+                      </td>
+
+                      <!-- Action -->
+                      <td>
+                        <div>{{ sub.subTaskAction }}</div>
+
+                      </td>
+
+                      <!-- Comment -->
+                      <td>
+
+
+                        <div v-if="sub.subTaskComment && sub.subTaskComment.length > 18">
+
+
+
+                          <v-tooltip location="top" class="custom-tooltip">
+                            <template v-slot:activator="{ props }">
+                              <span v-bind="props">
+                                <div>
+                                  {{ sub.subTaskComment.substring(0, 15) + '...' }}
+                                </div>
+                              </span>
+                            </template>
+                            <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: 300px;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                              <v-card-text>
+                                <span>{{ sub.subTaskComment }}</span>
+                              </v-card-text>
+                            </v-card>
+                          </v-tooltip>
+                        </div>
+
+                        <div v-else style="max-width: 150px; white-space: pre-line;">
+                          {{ sub.subTaskComment }}
+                        </div>
+
+                      </td>
+
+                      <!-- Action Buttons -->
+                      <td>
+                        <v-btn small color="blue" class="px-3 ma-1" variant="outlined"
+                          @click.stop="openSubTaskDialog(task, sub, subIndex)" :disabled="task.isEditing ||
+                            task.taskAction == 'Done' ||
+                            isAnySubtaskWithoustThisEditing(task, sub)">
+                          Edit
+                        </v-btn>
+                      </td>
+
+
+                    </tr>
+                  </tbody>
+                </v-table>
               </div>
+
             </v-card-text>
           </v-expand-transition>
         </v-card>
       </v-container>
+      <v-dialog v-model="showSubTaskDialog" persistent max-width="600px">
+        <v-card>
+          <v-card-title>
+            <span class="text-h5">Edit Subtask</span>
+          </v-card-title>
+          <v-card-text>
+            <v-container>
+              <v-row>
+                <v-col cols="12" sm="12">
+                  <v-text-field v-model="dialogSubTask.subTaskName" label="Task Name"
+                    :rules="[(v) => !!v || 'Name is required']" variant="outlined" density="compact" />
+                </v-col>
+
+                <v-col cols="12" sm="6">
+                  <v-menu v-model="dialogSubTask.assignDateMenu" transition="scale-transition" offset-y>
+                    <template #activator="{ props }">
+                      <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.subTaskAssignDate)"
+                        label="Assign Date" readonly :rules="[(v) => !!v || 'Assign Date is required']"
+                        variant="outlined" density="compact" />
+                    </template>
+                    <v-date-picker :model-value="toDate(dialogSubTask.subTaskAssignDate)" @update:model-value="
+                      dialogSubTask.subTaskAssignDate = toTimestamp($event);
+                    dialogSubTask.assignDateMenu = false;
+                    " />
+                  </v-menu>
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-menu v-model="dialogSubTask.endDateMenu" transition="scale-transition" offset-y>
+                    <template #activator="{ props }">
+                      <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.subTaskEndDate)"
+                        label="End Date" readonly :rules="[(v) => !!v || 'End Date is required']" variant="outlined"
+                        density="compact" />
+                    </template>
+                    <v-date-picker :model-value="toDate(dialogSubTask.subTaskEndDate)"
+                      :min="toDate(dialogSubTask.subTaskAssignDate)" @update:model-value="
+                        dialogSubTask.subTaskEndDate = toTimestamp($event);
+                      dialogSubTask.endDateMenu = false;
+                      " />
+                  </v-menu>
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-select v-model="dialogSubTask.subTaskUser" :items="staffList" item-title="displayText"
+                    item-value="staffId" label="User" :rules="[(v) => !!v || 'User is required']" variant="outlined"
+                    density="compact" />
+                </v-col>
+                <v-col cols="12" sm="6">
+                  <v-select v-model="dialogSubTask.subTaskAction" :items="['Pending', 'In Progress', 'Done']"
+                    :rules="[(v) => !!v || 'Action is required']" hide-details variant="outlined" density="compact"
+                    label="Action" />
+                </v-col>
+                <v-col cols="12">
+                  <v-textarea v-model="dialogSubTask.subTaskComment" rows="2" label="Comment" variant="outlined"
+                    density="compact" :rules="[(v) => !!v || 'Comment is required']" />
+                </v-col>
+              </v-row>
+            </v-container>
+          </v-card-text>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="blue darken-1" text @click="showSubTaskDialog = false">
+              Cancel
+            </v-btn>
+            <v-btn color="blue darken-1" text @click="saveSubTaskDialog">
+              Save
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </v-row>
     <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
   </div>
@@ -421,6 +388,7 @@
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import globals from "@/globals";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 export default {
   props: { activeTab: String, tabType: Object, propertyDetailObj: Object },
   data() {
@@ -432,7 +400,14 @@ export default {
       taskFormValidity: [],
       staffList: [],
       loading: false,
+      showSubTaskDialog: false,
+      dialogSubTask: {},
+      currentSubTaskTaskIndex: null,
+      currentSubTaskIndex: null
     };
+  },
+  components: {
+    LoadingComponent
   },
   mounted() {
     this.getStaffList();
@@ -452,7 +427,7 @@ export default {
     addTask() {
       this.tasks.push({
         id: this.tasks.length + 1,
-        taskName: "Task" + (this.tasks.length + 1),
+        taskName: "",
         taskUser: "",
         taskAssignDate: null,
         taskEndDate: null,
@@ -502,18 +477,23 @@ export default {
       task.isEditing = !task.isEditing;
     },
     addSubTask(task) {
-      task.subTasks.push({
+      const newSubTask = {
         id: task.subTasks.length + 1,
-        subTaskName: "Sub Task " + (task.subTasks.length + 1),
+        subTaskName: "",
         subTaskUser: "",
         subTaskAction: "Pending",
         subTaskAssignDate: null,
         subTaskEndDate: null,
         subTaskComment: "",
         isEditing: true,
-        // assignDateMenu: false,
-        // endDateMenu: false
-      });
+      };
+
+      // task.subTasks.push(newSubTask);
+
+      // last index is task.subTasks.length - 1
+      const newIndex = task.subTasks.length;
+
+      this.openSubTaskDialog(task, newSubTask, newIndex);
     },
     toggleEditSubTask(sub, task) {
       if (sub.isEditing) {
@@ -540,7 +520,7 @@ export default {
       sub.isEditing = !sub.isEditing;
     },
     formatUnix(ts) {
-      if (!ts) return "-";
+      if (!ts) return "";
       return new Date(ts * 1000).toLocaleDateString();
     },
     isAnySubtaskEditing(task) {
@@ -750,6 +730,44 @@ export default {
       const staff = this.staffList.find((s) => s.staffId === staffId);
       return staff ? staff.displayText : "";
     },
+    // New method to open the dialog
+    openSubTaskDialog(task, sub, subIndex) {
+      this.dialogSubTask = JSON.parse(JSON.stringify(sub));
+      this.currentSubTaskTaskIndex = this.tasks.indexOf(task);
+      this.currentSubTaskIndex = subIndex;
+      this.showSubTaskDialog = true;
+    },
+    saveSubTaskDialog() {
+      // Basic validation
+      if (
+        !this.dialogSubTask.subTaskName ||
+        !this.dialogSubTask.subTaskUser ||
+        !this.dialogSubTask.subTaskAssignDate ||
+        !this.dialogSubTask.subTaskEndDate
+      ) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "Please fill in all required fields.",
+          toastId: "00003",
+        });
+        return;
+      }
+
+      const mainTask = this.tasks[this.currentSubTaskTaskIndex];
+      if (mainTask) {
+        // Update the original subtask with the new data
+        mainTask.subTasks[this.currentSubTaskIndex] = JSON.parse(JSON.stringify(this.dialogSubTask));
+
+        // Save the main task which contains the updated subtask
+        this.saveTask(mainTask);
+
+        // Close the dialog and reset data
+        this.showSubTaskDialog = false;
+        this.dialogSubTask = {};
+        this.currentSubTaskTaskIndex = null;
+        this.currentSubTaskIndex = null;
+      }
+    },
   },
 };
 </script>
@@ -760,5 +778,19 @@ export default {
   margin-bottom: 0px;
   height: 400px;
   overflow-y: auto;
+}
+
+.custom-tooltip {
+  --v-theme-surface-variant: #f5e6b8 !important;
+}
+
+.tooltip-card {
+  background-color: #faefce !important;
+  color: #e74b02 !important;
+  min-width: 200px;
+  box-shadow: none !important;
+  border: none !important;
+  max-width: 600px;
+  white-space: normal;
 }
 </style>
