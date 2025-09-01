@@ -191,7 +191,7 @@
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
                     v-model.number="promotionObj.durationWeeks" type="number" density="compact" @keypress="onKeyPress"
-                    @input="onInput" :rules="[numbersAndCommasRule]">
+                    @input="onInputInteger" :rules="[numbersAndCommasRule]" min="0">
                   </v-text-field>
                 </v-col>
               </v-row>
@@ -391,8 +391,8 @@
                 <v-col class="pa-0 pr-2" cols="4"> Number of Boards </v-col>
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field hide-details variant="outlined" v-model.number="promotionObj.boardNumber"
-                    :readonly="!canUpdate" type="number" density="compact" @keypress="onKeyPress" @input="onInput"
-                    :rules="[numbersAndCommasRule]">
+                    :readonly="!canUpdate" type="number" density="compact" @keypress="onKeyPress" @input="onInputInteger"
+                    :rules="[numbersAndCommasRule]" min="0">
                   </v-text-field>
                 </v-col>
               </v-row>
@@ -415,7 +415,7 @@
                     > -->
                       <v-text-field hide-details v-model.number="promotionObj.duration.times" :readonly="!canUpdate"
                         variant="outlined" type="number" density="compact" class="pl-2" @keypress="onKeyPress"
-                        @input="onInput" :rules="[numbersAndCommasRule]">
+                        @input="onInputInteger" :rules="[numbersAndCommasRule]" min="0">
                       </v-text-field>
                     </v-col>
                   </v-row>
@@ -442,7 +442,7 @@
                     <v-col class="pa-0 ma-0">
                       <v-text-field hide-details v-model.number="promotionObj.duration.times" :readonly="!canUpdate"
                         variant="outlined" type="number" density="compact" class="pl-2" @keypress="onKeyPress"
-                        @input="onInput" :rules="[numbersAndCommasRule]">
+                        @input="onInputInteger" :rules="[numbersAndCommasRule]" min="0">
                       </v-text-field>
                     </v-col>
                   </v-row>
@@ -493,12 +493,12 @@
 
                           <td style="white-space: nowrap" class="ma-0 pa-0 text-center">
                             <v-text-field v-model="row.days" type="number" density="compact" variant="plain"
-                              placeholder="Number" readonly></v-text-field>
+                              placeholder="Number" min="0" readonly></v-text-field>
                           </td>
 
                           <td style="white-space: nowrap" class="ma-0 pa-0 text-center">
                             <v-text-field v-model="row.amount" type="number" density="compact" variant="plain"
-                              placeholder="Amount (USD)" readonly></v-text-field>
+                              placeholder="Amount (USD)" min="0" readonly></v-text-field>
                           </td>
 
                           <td>
@@ -807,7 +807,7 @@
                 <v-col class="pa-0 pl-2" cols="8">
                   <v-text-field :readonly="!canUpdate" hide-details variant="outlined"
                     v-model.number="promotionObj.quantity" type="number" density="compact" @keypress="onKeyPress"
-                    @input="onInput" :rules="[numbersAndCommasRule]">
+                    @input="onInputInteger" :rules="[numbersAndCommasRule]" min="0">
                   </v-text-field>
                 </v-col>
               </v-row>
@@ -4576,7 +4576,7 @@
               <div>Number of Days</div>
               <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact" type="number"
                 v-model.number="newFrequency.days" placeholder="Enter the number" required
-                :rules="[(v) => !!v || '*Required']">
+                :rules="[(v) => !!v || '*Required']" min="0">
               </v-text-field>
             </v-container>
             <v-container>
@@ -5129,8 +5129,10 @@ export default {
     },
     numbersAndCommasRule() {
       return (v) =>
-        /^([0-9]{1,3}(,[0-9]{3})*|[0-9]+)?$/.test(v) ||
-        "Only positive numbers and commas allowed";
+        /^(0|[1-9][0-9]{0,2}(,[0-9]{3})*)?$/.test(v) || "Only 0 or positive numbers allowed";
+      // return (v) =>
+      //   /^([0-9]{1,3}(,[0-9]{3})*|[0-9]+)?$/.test(v) ||
+      //   "Only positive numbers and commas allowed";
     },
     formattedTempRepublishingCost: {
       get() {
@@ -7251,6 +7253,12 @@ export default {
       this.error = isNaN(parsedValue) && value !== "";
       //this.promotionObj.publisingCost = parsedValue || null;
     },
+    onInputInteger(e) {
+    if (e.target.value < 0) {
+      e.target.value = 0;
+      this.promotionObj.durationWeeks = 0;
+    }
+  },
     addNewItem(value) {
       this.addItemObj.title = value;
       this.viewAddListItemDialog = true;
