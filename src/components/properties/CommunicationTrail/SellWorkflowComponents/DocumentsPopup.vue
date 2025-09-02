@@ -90,11 +90,15 @@
       </ul>
     </v-alert>
   </div>
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 export default {
   data() {
     return {
@@ -107,6 +111,8 @@ export default {
       showMissingDocs: true,
       showRemovedDocs: true,
       showUrlChangedDocs: true,
+      documents: [],
+      loading: false,
     };
   },
   props: {
@@ -114,10 +120,13 @@ export default {
     buyerId: String,
     sellerId: String,
     pClass: String,
-    documents: Array,
+    // documents: Array,
   },
   created() {
-    this.getDetailLists();
+    this.getProperty(this.pid);
+  },
+  components: {
+    LoadingComponent
   },
   watch: {
     buyerId: {
@@ -137,7 +146,33 @@ export default {
         this.saveDetails();
       }
     },
+    getProperty(id) {
+      this.loading = true;
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getProperty(
+        options,
+        (response) => {
+          this.documents = response.data.documents;
+          this.loading = false;
+          this.getDetailLists();
+        },
+        (error) => {
+          this.loading = false;
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
     getDetailLists() {
+      this.loading = true;
       const options = {
         data: {
           pid: this.pid,
@@ -172,10 +207,7 @@ export default {
               for (const doc of sourceDocs) {
                 const existing = existingMap.get(doc.name);
 
-                const newValue =
-                  doc.documentUrl && doc.documentUrl.trim() !== ""
-                    ? true
-                    : false;
+                const newValue = doc.received;
 
                 if (!existing) {
                   // missing → add
@@ -186,10 +218,7 @@ export default {
                   });
                   missingNames.push(doc.name);
                 } else {
-                  const oldValue =
-                    existing.documentUrl && existing.documentUrl.trim() !== ""
-                      ? true
-                      : false;
+                  const oldValue = existing.value;
                   if (oldValue !== newValue) {
                     urlChangedNames.push(doc.name);
                   }
@@ -236,9 +265,11 @@ export default {
           }
 
           this.$emit("data-loaded", this.dataObj);
+          this.loading = false;
         },
         (error) => {
           console.log(error);
+          this.loading = false;
         }
       );
     },

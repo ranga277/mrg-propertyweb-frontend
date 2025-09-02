@@ -1129,6 +1129,23 @@
                       ></v-checkbox>
                     </v-row>
                   </v-col>
+                  <v-col class="pa-0" cols="12" md="3" >
+                    
+                      <v-select v-show="requestObj.caRequired"
+                        v-model="requestObj.caType"
+                       class="custom-error-field"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        :items="caTypes"
+                        placeholder="Select Commission Agreement Type"
+                        required
+                        :rules="requiredRule"
+                      >
+
+                      </v-select>
+
+                  </v-col>
                 </v-row>
                 <div
                   v-if="
@@ -1217,6 +1234,26 @@
                           ></v-checkbox>
                         </div>
                       </div>
+                    </v-col>
+                     <v-col class="pa-0" cols="12" md="3">
+                          <v-select v-show="isCommissionAgreementSigned"
+                          v-model="requestObj.caStatusType"
+                       class="custom-error-field"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        :items="caTypes"
+                        placeholder="Select Commission Agreement Type"
+                        required
+                       :rules="requiredRule"
+
+                      
+
+                      >
+                    
+                      </v-select>
+                      
+
                     </v-col>
                   </v-row>
                   <v-row
@@ -3517,6 +3554,8 @@ export default {
         // promotionDeadline: null,
         addressTown: null,
         data: {},
+        caType:[],
+        caStatusType:[],
       },
       sourceList: [],
       salutationList: CommonFunctions.getSalutationsList(),
@@ -3607,6 +3646,7 @@ export default {
       owners: [],
       staffList: [],
       inspectionUser: "",
+      caTypes:[],
     };
   },
   mounted() {
@@ -3694,7 +3734,9 @@ export default {
   created() {
     this.setType();
     this.getApartmentProjectCount();
-    this.getCommon();
+    this.getCommon(CommonEnums.SELLER_CONTACT_SOURCE);
+    this.getCommon(CommonEnums.CA_TYPE_LIST);
+   
     this.getStaffList();
     // this.getSellersCount();
     this.getAgentsCount();
@@ -3785,7 +3827,7 @@ export default {
         (res) => {
           if (res) {
             this.Alert.success("Source added successfully!", false);
-            this.getCommon();
+            this.getCommon(CommonEnums.SELLER_CONTACT_SOURCE);
             this.setProcessing(false);
           }
         },
@@ -3801,11 +3843,11 @@ export default {
         }
       );
     },
-    getCommon() {
+    getCommon(type) {
       this.setProcessing(true);
       const options = {
         data: {
-          type: CommonEnums.SELLER_CONTACT_SOURCE,
+          type: type,
         },
       };
 
@@ -3814,6 +3856,11 @@ export default {
         (res) => {
           this.sourceList = [];
           if (res.data.length > 0) {
+            if (type == CommonEnums.CA_TYPE_LIST) {
+            console.log("this.caTypes",res.data);
+            this.caTypes=res.data;
+
+          } else{
             var directContact = res.data.find((x) => x == "Direct");
             if (directContact && !this.sourceList.includes(directContact)) {
               this.sourceList.push(directContact);
@@ -3831,6 +3878,7 @@ export default {
                   this.sourceList.push(element);
               });
             }
+          }
           } else this.sourceList = [];
           this.setProcessing(false);
         },
@@ -4020,6 +4068,16 @@ export default {
             return;
           }
         }
+        if(!this.requestObj.caRequired){
+          this.requestObj.caType=""
+          console.log("this.requestObj.commissionAgreementStatus",this.requestObj.commissionAgreementStatus );
+           console.log("this.requestObj.commissionAgreementStatus",this.requestObj.caStatusType );
+
+        }
+        if(this.requestObj.commissionAgreementStatus != "Signed"){
+                this.requestObj.caStatusType=""
+
+        }
         if (this.id != "x") {
           this.update();
         } else {
@@ -4056,6 +4114,16 @@ export default {
     save() {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
+      let caTypeValaidate = true;
+
+if (this.requestObj.caRequired && !this.requestObj.caType) {
+ caTypeValaidate = false;
+
+} 
+if (this.requestObj.commissionAgreementStatus == "Signed" && !this.requestObj.caStatusType) {
+      caTypeValaidate = false;
+ 
+}
       if (
         (!this.idValue || /^\d+(?:-\d+)?$/.test(this.idValue)) &&
         this.requestObj.projectId &&
@@ -4074,7 +4142,8 @@ export default {
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&
-        !this.commissionAgreementInformedMethodError
+        !this.commissionAgreementInformedMethodError && 
+        caTypeValaidate
       ) {
         this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");
@@ -4250,6 +4319,16 @@ export default {
     update() {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
+            let caTypeValaidate = true;
+
+if (this.requestObj.caRequired && !this.requestObj.caType) {
+ caTypeValaidate = false;
+
+} 
+if (this.requestObj.commissionAgreementStatus == "Signed" && !this.requestObj.caStatusType) {
+      caTypeValaidate = false;
+ 
+}
       if (
         /^\d+(?:-\d+)?$/.test(this.idValue) &&
         this.requestObj.projectId &&
@@ -4268,7 +4347,8 @@ export default {
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&
-        !this.commissionAgreementInformedMethodError
+        !this.commissionAgreementInformedMethodError &&
+        caTypeValaidate
       ) {
         this.circularLoading = true;
         EventBus.emit("property-create-valid-action-clicked");

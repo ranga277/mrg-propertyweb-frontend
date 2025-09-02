@@ -225,6 +225,73 @@
       </v-col>
     </v-card>
   </v-dialog>
+  <v-dialog v-model="getInactiveReasonDialog" max-width="568px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col class="colContainerWrapper d-flex pt-2" style="flex: 0">
+        <div
+          class="mb-0"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Reason to Inactive
+        </div>
+        <v-card-text class="mt-0 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
+                v-model="inactiveReason" placeholder="Enter reason" required :rules="[(v) => !!v || '*Required']">
+              </v-text-field>
+            </v-container>
+          </v-form>
+        </v-card-text>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+          :disabled="inactiveReason === ''"
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="saveInactiveReason"
+          >
+            Save
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
+  <!-- <v-dialog :retain-focus="false" v-model="getInactiveReasonDialog" persistent max-width="500">
+      <v-card>
+        <v-toolbar color="primaryColor" density="compact" :flat="true">
+          <v-toolbar-title>Notify Agent</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
+        </v-toolbar>
+        <v-card-text class="mt-4 pb-0">
+          <v-form ref="addItemRef">
+            <v-container>
+              <div>Agent’s Email</div>
+              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
+                v-model="agentEmail" placeholder="Enter name" required :rules="[(v) => !!v || '*Required', emailRule]">
+              </v-text-field>
+            </v-container>
+          </v-form>
+        </v-card-text>
+
+        <v-card-actions class="px-9 pb-4 mt-5">
+          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="cancelNotifyAgentDialog">
+            Cancel
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveChangesEmail"
+            :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn">
+            Send
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+  </v-dialog> -->
+  <LoadingComponent
+        :loadingText="'Please Wait...'"
+        :loading="loading" />
 </template>
 
 <script>
@@ -238,6 +305,7 @@ import {
   PropertyTypeEnums,
   UserRoleEnums,
 } from "@/commons/enums";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 
 export default {
   data() {
@@ -251,6 +319,9 @@ export default {
       showDialogNoAddressAssessmentNo: false,
       showDialogPropertyStatus: false,
       propertyStatusFaultMsg: null,
+      getInactiveReasonDialog: false,
+      inactiveReason: "",
+      loading: false,
     };
   },
   props: {
@@ -259,6 +330,9 @@ export default {
     propertyDetailObj: Object,
     isPublic: Boolean,
     isBuyerRequirementMode: Boolean,
+  },
+  components: {
+    LoadingComponent
   },
   watch: {
     propertyDetailObj: function (val) {
@@ -349,6 +423,10 @@ export default {
         } else {
           this.setPropertyStatus();
         }
+      } else if (this.selectedStatus.value === PropertyStatusEnums.INACTIVE) {
+          
+          this.setPropertyStatus();
+          this.getInactiveReasonDialog = true;
       } else {
         this.setPropertyStatus();
       }
@@ -507,6 +585,44 @@ export default {
       this.showDialogPropertyStatus = false;
       this.propertyStatusFaultMsg = null;
     },
+    saveInactiveReason() {
+      this.getInactiveReasonDialog = false;
+      this.createCommunicationTrail();
+    },
+    async createCommunicationTrail() {
+      this.loading = true;
+      const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Inactive Reason",
+          ownerName: this.inactiveReason,
+          action: "Time",
+          actionAt: Math.floor(new Date().getTime() / 1000),
+          attachments: [],
+        },
+      };
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          console.log(response);
+          this.Alert.success("Entry added to Communication trail!", true);
+          this.showDialog = false;
+          EventBus.emit("promotion-entry-added");
+          this.loading = false;
+          this.inactiveReason = "";
+        },
+        (error) => {
+          console.log(error);
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+          this.loading = false;
+        }
+      );
+    }
   },
 };
 </script>
