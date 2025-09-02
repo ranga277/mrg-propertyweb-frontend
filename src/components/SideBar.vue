@@ -14,6 +14,7 @@
     <div
       style="display: flex; justify-content: center; padding: 20px 50px"
       class="flash-container"
+      v-if="!globals.API_URL.includes('propertyweb-api-s')"
     >
       <v-img src="@/assets/bimsaraLogo.svg" class="image-flash"></v-img>
       <div class="flash-overlay"></div>
@@ -149,10 +150,12 @@ import { mapGetters, mapActions } from "vuex";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
+import globals from "@/globals";
 
 export default {
   data() {
     return {
+      globals,
       primaryBtnColor: ColorVariables.mainTxtColor,
       secondaryBtnColor: ColorVariables.sidebarColor,
       drawer: true,
