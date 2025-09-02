@@ -281,6 +281,7 @@
                   </v-row>
                 </v-col>
               </v-row>
+
               <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
@@ -395,6 +396,7 @@
                   </v-row>
                 </v-col>
               </v-row>
+
               <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 <v-col class="pa-0" cols="12" md="5">
                   <v-row class="rowContainerWrapper">
@@ -531,9 +533,9 @@
             activeTab != tabType.STATE_CHANGE &&
             activeTab != tabType.PROMOTIONS &&
             activeTab != tabType.SALES_AGREEMENT &&
-             activeTab != tabType.TASKS &&
+            activeTab != tabType.TASKS &&
 
-            propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED 
+            propertyDetailObj.status != PropertyStatusEnums.INCOMPLETED
 
           ">
           <div>
@@ -681,7 +683,7 @@ export default {
         STATE_CHANGE: "STATE_CHANGE",
         PROMOTIONS: "PROMOTIONS",
         SALES_AGREEMENT: "SALES_AGREEMENT",
-        TASKS:"TASKS"
+        TASKS: "TASKS"
       },
       tabs: [
         // {
@@ -1379,7 +1381,7 @@ export default {
           this.subTabs = [];
           this.activeSubTab = "";
           break;
-           case "TASKS":
+        case "TASKS":
           this.subTabs = [];
           this.activeSubTab = "";
           break;

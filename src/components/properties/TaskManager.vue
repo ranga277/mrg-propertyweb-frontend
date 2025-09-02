@@ -389,6 +389,7 @@ import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import globals from "@/globals";
 import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+
 export default {
   props: { activeTab: String, tabType: Object, propertyDetailObj: Object },
   data() {
@@ -416,7 +417,7 @@ export default {
     propertyDetailObj: {
       immediate: true,
       handler(newVal) {
-        if (newVal) {
+        if (newVal && newVal.pid) {
           this.getWorkFlows("TaskManager");
         }
       },
@@ -660,10 +661,11 @@ export default {
     },
     getWorkFlows(workFlowType) {
       this.loading = true;
+      console.log("this.propertyDetailObj", this.propertyDetailObj);
 
       const options = {
         data: {
-          pid: this.propertyDetailObj.pid,
+          pid: this.propertyDetailObj.pid ?? null,
           buyerId: globals.TASK_CREATER,
           sellerId: this.propertyDetailObj.sellerId,
           name: workFlowType,

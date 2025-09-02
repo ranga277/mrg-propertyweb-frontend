@@ -88,6 +88,7 @@ export const CommonEnums = {
   SELL_CA_OUTSTATION: "SELL_CA_OUTSTATION",
   SELL_CA_WITHIN_THE_AREA: "SELL_CA_WITHIN_THE_AREA",
   ADDITIONAL_DOCUMENTS: "ADDITIONAL_DOCUMENTS",
+  CA_TYPE_LIST:"CA_TYPE_LIST",
 };
 
 export const CommunicationTrailStateEnums = {

@@ -1,21 +1,12 @@
 <template>
-  <v-col
-    style="display: flex; flex-direction: column; gap: 4px"
-    :style="{
-      height: isBuyerRequirementMode ? 'none' : '100px',
-      flex: isBuyerRequirementMode ? 'none' : '1 0 auto',
-    }"
-  >
+  <v-col style="display: flex; flex-direction: column; gap: 4px" :style="{
+    height: isBuyerRequirementMode ? 'none' : '100px',
+    flex: isBuyerRequirementMode ? 'none' : '1 0 auto',
+  }">
     <div style="display: flex; flex-direction: column; gap: 4px">
-      <v-row
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center; flex: 0"
-      >
+      <v-row class="rowContainerWrapper" style="display: flex; align-items: center; flex: 0">
         <v-col class="pa-0" cols="12" md="2">
-          <v-row
-            class="rowContainerWrapper"
-            style="display: flex; align-items: center; gap: 10px"
-          >
+          <v-row class="rowContainerWrapper" style="display: flex; align-items: center; gap: 10px">
             <div style="display: flex; gap: 5px" class="text-label-style">
               Sales Division
             </div>
@@ -29,10 +20,10 @@
                 ? dataObj.rentOrSell == "BOTH"
                   ? "Rent or Sell"
                   : dataObj.rentOrSell == "RENT"
-                  ? "Rent"
-                  : dataObj.rentOrSell == "SELL"
-                  ? "Sell"
-                  : "Undefined"
+                    ? "Rent"
+                    : dataObj.rentOrSell == "SELL"
+                      ? "Sell"
+                      : "Undefined"
                 : "---"
             }}
             <!-- <div style="display: flex; align-items: center">
@@ -59,18 +50,11 @@
           </div>
         </v-col>
         <v-col class="pa-0" cols="8" md="8" style="display: flex">
-          <v-row
-            class="rowContainerWrapper d-flex align-center"
-            style="gap: 20px; align-items: center"
-          >
-            <v-row
-              v-if="
-                dataObj.rentAgentId &&
-                (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')
-              "
-              class="rowContainerWrapper d-flex align-center"
-              style="justify-content: flex-end; gap: 10px"
-            >
+          <v-row class="rowContainerWrapper d-flex align-center" style="gap: 20px; align-items: center">
+            <v-row v-if="
+              dataObj.rentAgentId &&
+              (dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH')
+            " class="rowContainerWrapper d-flex align-center" style="justify-content: flex-end; gap: 10px">
               <div class="mr-2 text-label-style">Rent Franchisee :</div>
               <div class="text-value-style">
                 {{
@@ -80,14 +64,10 @@
                 }}
               </div>
             </v-row>
-            <v-row
-              v-if="
-                dataObj.sellAgentId &&
-                (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')
-              "
-              class="rowContainerWrapper d-flex align-center"
-              style="justify-content: flex-end; gap: 10px"
-            >
+            <v-row v-if="
+              dataObj.sellAgentId &&
+              (dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH')
+            " class="rowContainerWrapper d-flex align-center" style="justify-content: flex-end; gap: 10px">
               <div class="mr-2 text-label-style">Sell Franchisee :</div>
               <div class="text-value-style">
                 {{
@@ -133,10 +113,7 @@
           </div>
         </v-col>
       </v-row>
-      <v-row
-        v-if="dataObj.propertyId?.includes('-')"
-        class="rowContainerWrapper"
-      >
+      <v-row v-if="dataObj.propertyId?.includes('-')" class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Available At</div>
         </v-col>
@@ -151,10 +128,7 @@
           </div>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.sourceType == 'Referral'"
-      >
+      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Name</div>
         </v-col>
@@ -175,10 +149,7 @@
           </div>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.sourceType == 'Referral'"
-      >
+      <v-row class="rowContainerWrapper" v-if="dataObj.sourceType == 'Referral'">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Referral Mobile</div>
         </v-col>
@@ -207,13 +178,10 @@
           >
             : {{ setSeller(dataObj) }}
           </div> -->
-          <div
-            class="text-value-style"
-            :style="{
-              color: this.sellerVal == 'Private Seller' ? '#B12721' : '',
-              fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
-            }"
-          >
+          <div class="text-value-style" :style="{
+            color: this.sellerVal == 'Private Seller' ? '#B12721' : '',
+            fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
+          }">
             : {{ this.sellerVal }}
           </div>
         </v-col>
@@ -229,31 +197,24 @@
           </div>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-if="
-          sellerObj.otherContactNumbers &&
-          sellerObj.otherContactNumbers.length >= 1
-        "
-      >
+      <v-row class="rowContainerWrapper" v-if="
+        sellerObj.otherContactNumbers &&
+        sellerObj.otherContactNumbers.length >= 1
+      ">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Other Contact Numbers</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
           <div class="text-value-style">
-            <span
-              v-if="
-                sellerObj.otherContactNumbers &&
-                sellerObj.otherContactNumbers.length >= 1 &&
-                sellerObj.otherContactNumbers[0].contactNumber
-              "
-            >
-              <template
-                v-if="
-                  sellerObj.otherContactNumbers[0].salutation ||
-                  sellerObj.otherContactNumbers[0].name
-                "
-                ><span>
+            <span v-if="
+              sellerObj.otherContactNumbers &&
+              sellerObj.otherContactNumbers.length >= 1 &&
+              sellerObj.otherContactNumbers[0].contactNumber
+            ">
+              <template v-if="
+                sellerObj.otherContactNumbers[0].salutation ||
+                sellerObj.otherContactNumbers[0].name
+              "><span>
                   :
                   {{
                     [
@@ -267,19 +228,15 @@
               </template>
               <span>{{ sellerObj.otherContactNumbers[0].contactNumber }}</span>
             </span>
-            <span
-              v-if="
-                sellerObj.otherContactNumbers &&
-                sellerObj.otherContactNumbers.length >= 2 &&
-                sellerObj.otherContactNumbers[0].contactNumber
-              "
-            >
-              <template
-                v-if="
-                  sellerObj.otherContactNumbers[1].salutation ||
-                  sellerObj.otherContactNumbers[1].name
-                "
-              >
+            <span v-if="
+              sellerObj.otherContactNumbers &&
+              sellerObj.otherContactNumbers.length >= 2 &&
+              sellerObj.otherContactNumbers[0].contactNumber
+            ">
+              <template v-if="
+                sellerObj.otherContactNumbers[1].salutation ||
+                sellerObj.otherContactNumbers[1].name
+              ">
                 ,
                 {{
                   [
@@ -312,42 +269,30 @@
       </v-row>
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
-          <div
-            class="text-label-style"
-            v-if="
-              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
-            "
-          >
+          <div class="text-label-style" v-if="
+            sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+          ">
             Seller Overseas Phone No
           </div>
         </v-col>
         <v-col class="pa-0" cols="12" md="2">
-          <div
-            class="text-value-style"
-            v-if="
-              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
-            "
-          >
+          <div class="text-value-style" v-if="
+            sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+          ">
             : +{{ sellerObj.overseasNumber.countryCode
             }}{{ sellerObj.overseasNumber.contactNumber }}
           </div>
         </v-col>
         <v-col class="pa-0 d-flex" cols="12" md="8">
-          <div
-            class="text-value-style"
-            v-if="
-              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
-            "
-          >
+          <div class="text-value-style" v-if="
+            sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+          ">
             Overseas Current Time
           </div>
 
-          <div
-            class="text-value-style"
-            v-if="
-              sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
-            "
-          >
+          <div class="text-value-style" v-if="
+            sellerObj.overseasNumber && sellerObj.overseasNumber.contactNumber
+          ">
             : <strong>{{ getOverseasCurrentTime() }}</strong>
           </div>
         </v-col>
@@ -364,26 +309,19 @@
         </v-col>
       </v-row>
       <v-row class="rowContainerWrapper" v-if="(dataObj.ownership == 'Joint Owners' || dataObj.ownership == 'Power of Attorney') &&
-                dataObj.owners &&
-                dataObj.owners.length >= 1
-              ">
+        dataObj.owners &&
+        dataObj.owners.length >= 1
+      ">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Owners</div>
         </v-col>
         <v-col class="pa-0" cols="12" md="10">
-          <div
-            class="text-value-style"
-            v-if="
-              dataObj.owners &&
-              dataObj.owners.length >= 1 &&
-              dataObj.owners[0].name
-            "
-          >
-            <div
-              v-for="(item, index) in dataObj.owners"
-              :key="index"
-              style="margin-bottom: 4px;"
-            >
+          <div class="text-value-style" v-if="
+            dataObj.owners &&
+            dataObj.owners.length >= 1 &&
+            dataObj.owners[0].name
+          ">
+            <div v-for="(item, index) in dataObj.owners" :key="index" style="margin-bottom: 4px;">
               <template v-if="item.salutation || item.name">
                 <span v-if="index === 0">:</span>
                 <span v-if="index != 0">&nbsp;</span>
@@ -410,10 +348,7 @@
           </div>
         </v-col>
       </v-row> -->
-      <v-row
-        v-if="dataObj.ownership == 'Power of Attorney'"
-        class="rowContainerWrapper"
-      >
+      <v-row v-if="dataObj.ownership == 'Power of Attorney'" class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">notes</div>
         </v-col>
@@ -427,26 +362,21 @@
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style"> Address </v-row>
         </v-col>
-        <v-col
-          class="pa-0"
-          cols="12"
-          md="10"
-          style="display: flex; gap: 10px; align-items: center"
-        >
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
           <div class="text-value-style">
             :
 
             {{
               dataObj.addressAssessmentNo ||
-              dataObj.addressStreetName ||
-              dataObj.addressTown
+                dataObj.addressStreetName ||
+                dataObj.addressTown
                 ? (dataObj.addressAssessmentNo
-                    ? "No." + dataObj.addressAssessmentNo + ", "
-                    : "") +
-                  (dataObj.addressStreetName
-                    ? dataObj.addressStreetName + ", "
-                    : "") +
-                  (dataObj.addressTown ? dataObj.addressTown + ". " : "")
+                  ? "No." + dataObj.addressAssessmentNo + ", "
+                  : "") +
+                (dataObj.addressStreetName
+                  ? dataObj.addressStreetName + ", "
+                  : "") +
+                (dataObj.addressTown ? dataObj.addressTown + ". " : "")
                 : "---"
             }}
           </div>
@@ -456,53 +386,36 @@
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style"> Location </v-row>
         </v-col>
-        <v-col
-          class="pa-0"
-          cols="12"
-          md="10"
-          style="display: flex; gap: 10px; align-items: center"
-        >
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
           <div class="text-value-style">
             :
             {{
               dataObj.province &&
-              dataObj.district &&
-              dataObj.locationCity &&
-              dataObj.dsDivision
+                dataObj.district &&
+                dataObj.locationCity &&
+                dataObj.dsDivision
                 ? dataObj.province +
-                  ", " +
-                  dataObj.district +
-                  " District, " +
-                  dataObj.locationCity +
-                  " City, " +
-                  dataObj.dsDivision +
-                  " District Secretory Division"
+                ", " +
+                dataObj.district +
+                " District, " +
+                dataObj.locationCity +
+                " City, " +
+                dataObj.dsDivision +
+                " District Secretory Division"
                 : "---"
             }}
           </div>
-          <v-btn
-            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" size="small" @click="
               copyLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-            "
-            outlined
-          >
+              " outlined>
             <v-icon left>mdi-content-copy</v-icon>
             {{ buttonText }}
           </v-btn>
-          <v-btn
-            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" size="small" @click="
               goToLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-            "
-            outlined
-          >
+              " outlined>
             <v-icon left>mdi-map-marker</v-icon>
             Open in Maps
           </v-btn>
@@ -557,26 +470,16 @@
             }}
           </div>
         </v-col>
-        <v-col
-          class="pa-0"
-          cols="12"
-          md="1"
-          v-if="
-            dataObj.propertyInspectionStatus &&
-            dataObj.propertyInspectionStatus != 'Dispensed With'
-          "
-        >
+        <v-col class="pa-0" cols="12" md="1" v-if="
+          dataObj.propertyInspectionStatus &&
+          dataObj.propertyInspectionStatus != 'Dispensed With'
+        ">
           <div class="text-label-style">Inspection User</div>
         </v-col>
-        <v-col
-          class="pa-0 ml-3"
-          cols="12"
-          md="2"
-          v-if="
-            dataObj.propertyInspectionStatus &&
-            dataObj.propertyInspectionStatus != 'Dispensed With'
-          "
-        >
+        <v-col class="pa-0 ml-3" cols="12" md="2" v-if="
+          dataObj.propertyInspectionStatus &&
+          dataObj.propertyInspectionStatus != 'Dispensed With'
+        ">
           <div class="text-value-style">
             :
             {{
@@ -594,28 +497,15 @@
         <v-col class="pa-0" cols="12" md="10">
           <div style="display: flex; align-items: center">
             :
-            <div
-              style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px"
-            >
-              <div
-                v-for="(item, idx) in filterCategoryList(categoryList)"
-                :key="idx"
-                style="
+            <div style="display: flex; gap: 5px; flex-wrap: wrap; font-size: 15px">
+              <div v-for="(item, idx) in filterCategoryList(categoryList)" :key="idx" style="
                   display: flex;
                   gap: 10px;
                   align-items: center;
                   width: fit-content;
-                "
-              >
-                <v-checkbox
-                  :color="primaryColor"
-                  v-model="dataObj.categories"
-                  :value="item.value"
-                  :label="item.name"
-                  hide-details
-                  density="compact"
-                  readonly
-                ></v-checkbox>
+                ">
+                <v-checkbox :color="primaryColor" v-model="dataObj.categories" :value="item.value" :label="item.name"
+                  hide-details density="compact" readonly></v-checkbox>
                 <!-- <div style="width: 100%">
                           {{ item.name }}
                         </div> -->
@@ -638,24 +528,39 @@
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Commission Agreement Required</div>
         </v-col>
-        <v-col class="pa-0" cols="12" md="10">
+        <v-col class="pa-0" cols="12" md="1">
           <div class="text-value-style">
             : {{ dataObj.caRequired ? "Yes" : "No" }}
           </div>
         </v-col>
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style" v-show="dataObj.caType">Commission Agreement Type</div>
+        </v-col>
+        <v-col class="pa-0" cols="12" md="7">
+          <div class="text-value-style" v-show="dataObj.caType">
+            : {{ dataObj.caType }}
+          </div>
+        </v-col>
+      </v-row>
+      <v-row class="rowContainerWrapper">
+        <v-col class="pa-0" cols="12" md="2">
+          <div class="text-label-style" v-show="dataObj.caStatusType">Commission Agreement Signed</div>
+        </v-col>
+
+        <v-col class="pa-0" cols="12" md="7">
+          <div class="text-value-style" v-show="dataObj.caStatusType">
+            : {{ dataObj.caStatusType }}
+          </div>
+        </v-col>
       </v-row>
     </div>
-    <v-row
-      class="rowContainerWrapper"
-      style="
+    <v-row class="rowContainerWrapper" style="
         font-weight: bold;
         font-size: 16px;
         display: flex;
         align-items: center;
         justify-content: flex-end;
-      "
-      ref="unitDetailsSection"
-    >
+      " ref="unitDetailsSection">
       {{ expandAll ? "Collapse All" : "Expand All" }}
       <v-icon v-if="expandAll" @click.stop="toggleSections('COLLAPSE_ALL')">
         mdi-chevron-up
@@ -664,9 +569,7 @@
         mdi-chevron-down
       </v-icon>
     </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      style="
+    <v-row class="rowContainerWrapper" style="
         font-size: 20px;
         border-bottom: 1px solid black;
         font-weight: bold;
@@ -674,18 +577,12 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="locationDetailsSection"
-      @click="toggleSections('LOCATION_DETAILS')"
-    >
+      " ref="locationDetailsSection" @click="toggleSections('LOCATION_DETAILS')">
       House Location Details
       <v-icon v-if="showLocationDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
-    <div
-      v-if="showLocationDetails"
-      style="display: flex; flex-direction: column; gap: 4px"
-    >
+    <div v-if="showLocationDetails" style="display: flex; flex-direction: column; gap: 4px">
       <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div>Name</div>
@@ -738,52 +635,36 @@
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style"> Location </v-row>
         </v-col>
-        <v-col
-          class="pa-0"
-          cols="12"
-          md="10"
-          style="display: flex; gap: 10px; align-items: center"
-        >
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
           <div class="text-value-style">
             :
             {{
               dataObj.province &&
-              dataObj.district &&
-              dataObj.locationCity &&
-              dataObj.dsDivision
+                dataObj.district &&
+                dataObj.locationCity &&
+                dataObj.dsDivision
                 ? dataObj.province +
-                  ", " +
-                  dataObj.district +
-                  " District, " +
-                  dataObj.locationCity +
-                  " City, " +
-                  dataObj.dsDivision +
-                  " District Secretory Division"
+                ", " +
+                dataObj.district +
+                " District, " +
+                dataObj.locationCity +
+                " City, " +
+                dataObj.dsDivision +
+                " District Secretory Division"
                 : "---"
             }}
           </div>
-          <v-btn
-            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
-            :color="primaryColor"
-            style="color: white"
-            @click="
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" @click="
               copyLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-            "
-            outlined
-          >
+              " outlined>
             <v-icon left>mdi-content-copy</v-icon>
             {{ buttonText }}
           </v-btn>
-          <v-btn
-            v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)"
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="
+          <v-btn v-if="isPublic == false || (isPublic && dataObj.isLocationCanShare)" :color="primaryColor"
+            style="color: white" size="small" @click="
               goToLocation(dataObj.locationLatitude, dataObj.locationLongitude)
-            "
-            outlined
-          >
+              " outlined>
             <v-icon left>mdi-map-marker</v-icon>
             Open in Maps
           </v-btn>
@@ -795,23 +676,13 @@
             Obsolete URL
           </v-row>
         </v-col>
-        <v-col
-          class="pa-0"
-          cols="12"
-          md="10"
-          style="display: flex; gap: 10px; align-items: center"
-        >
+        <v-col class="pa-0" cols="12" md="10" style="display: flex; gap: 10px; align-items: center">
           <div class="text-value-style">
             :
             {{ dataObj.obsoleteURL ? dataObj.obsoleteURL : "---" }}
           </div>
-          <v-btn
-            :color="primaryColor"
-            style="color: white"
-            size="small"
-            @click="copyObsoleteURL(dataObj.obsoleteURL)"
-            outlined
-          >
+          <v-btn :color="primaryColor" style="color: white" size="small" @click="copyObsoleteURL(dataObj.obsoleteURL)"
+            outlined>
             <v-icon left>mdi-content-copy</v-icon>
             {{ urlButtonText }}
           </v-btn>
@@ -853,9 +724,7 @@
         </v-col>
       </v-row>
     </div>
-    <v-row
-      class="rowContainerWrapper"
-      style="
+    <v-row class="rowContainerWrapper" style="
         font-size: 20px;
         border-bottom: 1px solid black;
         font-weight: bold;
@@ -863,19 +732,13 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="houseDetailsSection"
-      @click="toggleSections('HOUSE_DETAILS')"
-    >
+      " ref="houseDetailsSection" @click="toggleSections('HOUSE_DETAILS')">
       House Details
       <v-icon v-if="showHouseDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
     <div v-if="showHouseDetails">
-      <v-row
-        class="rowContainerWrapper mt-2 mb-2"
-        style="font-size: 18px; border-bottom: 1px solid gray"
-      >
+      <v-row class="rowContainerWrapper mt-2 mb-2" style="font-size: 18px; border-bottom: 1px solid gray">
         Room/Bathroom Breakdown
       </v-row>
 
@@ -886,22 +749,15 @@
 
       <div style="display: flex; flex-direction: column; gap: 4px">
         <div v-if="dataObj.floors.length > 0" style="border-radius: 10px">
-          <v-col
-            v-for="(item, idx) in dataObj.floors"
-            :key="idx"
-            class="pa-0 main-v-card-border-color-class pa-3 list-wrapper-background-color"
-            style="border-radius: 10px"
-            :class="idx == dataObj.floors.length - 1 ? '' : 'mb-4'"
-          >
-            <v-row
-              class="rowContainerWrapper pb-2"
-              style="
+          <v-col v-for="(item, idx) in dataObj.floors" :key="idx"
+            class="pa-0 main-v-card-border-color-class pa-3 list-wrapper-background-color" style="border-radius: 10px"
+            :class="idx == dataObj.floors.length - 1 ? '' : 'mb-4'">
+            <v-row class="rowContainerWrapper pb-2" style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 border-bottom: 1px solid black;
-              "
-            >
+              ">
               <div style="font-weight: bold">
                 {{ item.name && item.name != "null" ? item.name : "---" }}
               </div>
@@ -914,19 +770,13 @@
                 </div>
               </div>
             </v-row>
-            <v-row
-              class="rowContainerWrapper"
-              style="
+            <v-row class="rowContainerWrapper" style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-              "
-            >
+              ">
               <v-col class="pa-0 pr-3">
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="10"> No. of Bedrooms </v-col>
                   <v-col class="pa-0 pl-2" cols="2">
                     : {{ item.noOfBedRooms ? item.noOfBedRooms : "---" }}
@@ -934,10 +784,7 @@
                 </v-row>
               </v-col>
               <v-col class="pa-0 px-3">
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="10">
                     Attached Bathrooms
                   </v-col>
@@ -952,10 +799,7 @@
                 </v-row>
               </v-col>
               <v-col class="pa-0 pl-3">
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="10"> No. of A/Cs</v-col>
                   <v-col class="pa-0 pl-2" cols="2">
                     : {{ item.noOfACs ? item.noOfACs : "---" }}
@@ -963,10 +807,7 @@
                 </v-row>
               </v-col>
               <v-col class="pa-0 pl-3">
-                <v-row
-                  class="rowContainerWrapper"
-                  style="display: flex; align-items: center"
-                >
+                <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                   <v-col class="pa-0 pr-2" cols="10"> Common Bathrooms </v-col>
                   <v-col class="pa-0 pl-2" cols="2">
                     :
@@ -979,14 +820,11 @@
                 </v-row>
               </v-col>
             </v-row>
-            <v-row
-              class="rowContainerWrapper mt-5"
-              style="
+            <v-row class="rowContainerWrapper mt-5" style="
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-              "
-            >
+              ">
               <v-col class="pa-0 pr-2" cols="1"> Other </v-col>
               <v-col class="pa-0 pl-2" cols="11">
                 : {{ item.others ? item.others : "---" }}
@@ -995,10 +833,7 @@
           </v-col>
         </div>
       </div>
-      <v-row
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center"
-      >
+      <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
         <v-col class="pa-0 text-label-style" cols="12" md="2">
           <div>Total Bedrooms</div>
         </v-col>
@@ -1064,10 +899,7 @@
           </v-row>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        style="font-size: 18px; border-bottom: 1px solid gray"
-      >
+      <v-row class="rowContainerWrapper" style="font-size: 18px; border-bottom: 1px solid gray">
       </v-row>
 
       <div style="display: flex; flex-direction: row" class="pt-2">
@@ -1143,25 +975,14 @@
               <div style="display: flex; align-items: center">
                 :
                 <div style="display: flex; flex-wrap: wrap; font-size: 15px">
-                  <div
-                    v-for="(item, idx) in applicationList"
-                    :key="idx"
-                    style="
+                  <div v-for="(item, idx) in applicationList" :key="idx" style="
                       display: flex;
                       gap: 5px;
                       align-items: center;
                       width: fit-content;
-                    "
-                  >
-                    <v-checkbox
-                      :color="primaryColor"
-                      v-model="dataObj.application"
-                      :value="item.value"
-                      :label="item.name"
-                      hide-details
-                      density="compact"
-                      readonly
-                    ></v-checkbox>
+                    ">
+                    <v-checkbox :color="primaryColor" v-model="dataObj.application" :value="item.value"
+                      :label="item.name" hide-details density="compact" readonly></v-checkbox>
                     <!-- <div style="width: 100%">
                           {{ item.name }}
                         </div> -->
@@ -1198,41 +1019,25 @@
               </v-row>
             </v-col>
           </v-row> -->
-          <v-row
-            class="rowContainerWrapper"
-            style="display: flex; align-items: center"
-            v-if="dataObj.rentOrSell == 'SELL'"
-          >
+          <v-row class="rowContainerWrapper" style="display: flex; align-items: center"
+            v-if="dataObj.rentOrSell == 'SELL'">
             <v-col class="pa-0" cols="12" md="5">
               <v-row class="rowContainerWrapper text-label-style">
                 House @ Land value
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
-              <v-row
-                class="rowContainerWrapper"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 :
-                <v-checkbox
-                  v-model="dataObj.houseAtLandValue"
-                  dense
-                  hide-details
-                  density="compact"
-                  :color="primaryColor"
-                  readonly
-                >
+                <v-checkbox v-model="dataObj.houseAtLandValue" dense hide-details density="compact"
+                  :color="primaryColor" readonly>
                 </v-checkbox>
               </v-row>
             </v-col>
           </v-row>
-          <v-row
-            class="rowContainerWrapper"
-            v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId"
-          >
+          <v-row class="rowContainerWrapper" v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId">
             <v-col class="pa-0" cols="12" md="5">
-              <v-row class="rowContainerWrapper text-label-style"
-                >Related Land Property ID
+              <v-row class="rowContainerWrapper text-label-style">Related Land Property ID
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
@@ -1307,37 +1112,22 @@
               </v-row>
             </v-col>
           </v-row>
-          <v-row
-            class="rowContainerWrapper"
-            v-if="dataObj.rentOrSell == 'RENT'"
-            style="display: flex; align-items: center"
-          >
+          <v-row class="rowContainerWrapper" v-if="dataObj.rentOrSell == 'RENT'"
+            style="display: flex; align-items: center">
             <v-col class="pa-0" cols="12" md="5">
               <v-row class="rowContainerWrapper text-label-style">
                 Pets Allowed
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
-              <v-row
-                class="rowContainerWrapper"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 :
-                <v-checkbox
-                  v-model="dataObj.petsAllowed"
-                  hide-details
-                  density="compact"
-                  :color="primaryColor"
-                  readonly
-                >
+                <v-checkbox v-model="dataObj.petsAllowed" hide-details density="compact" :color="primaryColor" readonly>
                 </v-checkbox>
               </v-row>
             </v-col>
           </v-row>
-          <v-row
-            class="rowContainerWrapper pt-2"
-            v-if="dataObj.rentOrSell == 'RENT' && dataObj.petsAllowed"
-          >
+          <v-row class="rowContainerWrapper pt-2" v-if="dataObj.rentOrSell == 'RENT' && dataObj.petsAllowed">
             <v-col class="pa-0" cols="12" md="5">
               <div class="pb-2 text-label-style">
                 Conditions
@@ -1367,55 +1157,30 @@
               </v-row>
             </v-col>
           </v-row>
-          <v-row
-            class="rowContainerWrapper"
-            style="display: flex; align-items: center"
-          >
+          <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
             <v-col class="pa-0" cols="12" md="5">
               <v-row class="rowContainerWrapper text-label-style">
                 3-Phase Electricity
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
-              <v-row
-                class="rowContainerWrapper"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 :
-                <v-checkbox
-                  v-model="dataObj.electricity"
-                  value="3-Phase"
-                  hide-details
-                  density="compact"
-                  :color="primaryColor"
-                  readonly
-                >
+                <v-checkbox v-model="dataObj.electricity" value="3-Phase" hide-details density="compact"
+                  :color="primaryColor" readonly>
                 </v-checkbox>
               </v-row>
             </v-col>
           </v-row>
-          <v-row
-            class="rowContainerWrapper"
-            style="display: flex; align-items: center"
-          >
+          <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
             <v-col class="pa-0" cols="12" md="5">
               <v-row class="rowContainerWrapper text-label-style">
-                Solar Electricity</v-row
-              >
+                Solar Electricity</v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
-              <v-row
-                class="rowContainerWrapper"
-                style="display: flex; align-items: center"
-              >
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                 :
-                <v-checkbox
-                  v-model="dataObj.solar"
-                  hide-details
-                  density="compact"
-                  :color="primaryColor"
-                  readonly
-                >
+                <v-checkbox v-model="dataObj.solar" hide-details density="compact" :color="primaryColor" readonly>
                 </v-checkbox>
               </v-row>
             </v-col>
@@ -1497,9 +1262,7 @@
     </v-row> -->
 
     <v-col class="pa-0">
-      <v-row
-        class="rowContainerWrapper my-2"
-        style="
+      <v-row class="rowContainerWrapper my-2" style="
           font-size: 20px;
           font-weight: bold;
           border-bottom: 1px solid black;
@@ -1507,10 +1270,7 @@
           align-items: center;
           justify-content: space-between;
           cursor: pointer;
-        "
-        ref="individualDetailsSection"
-        @click="toggleSections('INDIVIDUAL_DETAILS')"
-      >
+        " ref="individualDetailsSection" @click="toggleSections('INDIVIDUAL_DETAILS')">
         Individual House Features
         <v-icon v-if="showIndividualDetails"> mdi-chevron-up </v-icon>
         <v-icon v-else> mdi-chevron-down </v-icon>
@@ -1518,580 +1278,371 @@
     </v-col>
     <div v-if="showIndividualDetails">
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Living And Common Areas
         </div>
-        <div
-          v-if="
-            dataObj.livingAndCommonAreas &&
-            dataObj.livingAndCommonAreas.filter((item) => item.selected)
-              .length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.livingAndCommonAreas &&
+          dataObj.livingAndCommonAreas.filter((item) => item.selected)
+            .length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.livingAndCommonAreas.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.livingAndCommonAreas.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Bedrooms And Bathrooms
         </div>
-        <div
-          v-if="
-            dataObj.bedroomsAndBathrooms &&
-            dataObj.bedroomsAndBathrooms.filter((item) => item.selected)
-              .length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.bedroomsAndBathrooms &&
+          dataObj.bedroomsAndBathrooms.filter((item) => item.selected)
+            .length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.bedroomsAndBathrooms.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.bedroomsAndBathrooms.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Kitchen And Dining
         </div>
-        <div
-          v-if="
-            dataObj.kitchenAndDining &&
-            dataObj.kitchenAndDining.filter((item) => item.selected).length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.kitchenAndDining &&
+          dataObj.kitchenAndDining.filter((item) => item.selected).length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.kitchenAndDining.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.kitchenAndDining.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Laundry And Storage
         </div>
-        <div
-          v-if="
-            dataObj.laundryAndStorage &&
-            dataObj.laundryAndStorage.filter((item) => item.selected).length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.laundryAndStorage &&
+          dataObj.laundryAndStorage.filter((item) => item.selected).length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.laundryAndStorage.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.laundryAndStorage.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Staff And Service Quarters
         </div>
-        <div
-          v-if="
-            dataObj.staffAndServiceQuarters &&
-            dataObj.staffAndServiceQuarters.filter((item) => item.selected)
-              .length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.staffAndServiceQuarters &&
+          dataObj.staffAndServiceQuarters.filter((item) => item.selected)
+            .length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.staffAndServiceQuarters.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.staffAndServiceQuarters.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Security And Safety
         </div>
-        <div
-          v-if="
-            dataObj.securityAndSafety &&
-            dataObj.securityAndSafety.filter((item) => item.selected).length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.securityAndSafety &&
+          dataObj.securityAndSafety.filter((item) => item.selected).length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.securityAndSafety.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.securityAndSafety.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Utility And Technology
         </div>
-        <div
-          v-if="
-            dataObj.utilityAndTechnology &&
-            dataObj.utilityAndTechnology.filter((item) => item.selected)
-              .length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.utilityAndTechnology &&
+          dataObj.utilityAndTechnology.filter((item) => item.selected)
+            .length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.utilityAndTechnology.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.utilityAndTechnology.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
-      <v-col
-        class="pa-0"
-        v-if="
-          !isPublic ||
-          (isPublic &&
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ) &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ).selected == false)
-        "
-      >
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+      <v-col class="pa-0" v-if="
+        !isPublic ||
+        (isPublic &&
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ) &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ).selected == false)
+      ">
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Outdoor And Infrastructure
         </div>
-        <div
-          v-if="
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.filter((item) => item.selected)
-              .length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter((item) => item.selected)
+            .length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
             <v-icon v-if="!isPublic && item.gated" class="pl-2">
               mdi-alpha-g-circle
             </v-icon>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
-      <v-col
-        class="pa-0"
-        v-if="
-          isPublic &&
-          dataObj.outdoorAndInfrastructure &&
-          dataObj.outdoorAndInfrastructure.find(
-            (e) => e.name == 'Gated Community'
-          ) &&
-          dataObj.outdoorAndInfrastructure.find(
-            (e) => e.name == 'Gated Community'
-          ).selected
-        "
-      >
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+      <v-col class="pa-0" v-if="
+        isPublic &&
+        dataObj.outdoorAndInfrastructure &&
+        dataObj.outdoorAndInfrastructure.find(
+          (e) => e.name == 'Gated Community'
+        ) &&
+        dataObj.outdoorAndInfrastructure.find(
+          (e) => e.name == 'Gated Community'
+        ).selected
+      ">
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Outdoor And Infrastructure
         </div>
-        <div
-          v-if="
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.filter(
-              (item) => item.selected && item.gated == false
-            ).length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated == false
+          ).length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
-              (item) => item.selected && item.gated == false
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated == false
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
-      <v-col
-        class="pa-0"
-        v-if="
-          isPublic &&
-          dataObj.outdoorAndInfrastructure &&
-          dataObj.outdoorAndInfrastructure.find(
-            (e) => e.name == 'Gated Community'
-          ) &&
-          dataObj.outdoorAndInfrastructure.find(
-            (e) => e.name == 'Gated Community'
-          ).selected &&
-          dataObj.outdoorAndInfrastructure.filter((e) => e.selected && e.gated)
-            .length > 0
-        "
-      >
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+      <v-col class="pa-0" v-if="
+        isPublic &&
+        dataObj.outdoorAndInfrastructure &&
+        dataObj.outdoorAndInfrastructure.find(
+          (e) => e.name == 'Gated Community'
+        ) &&
+        dataObj.outdoorAndInfrastructure.find(
+          (e) => e.name == 'Gated Community'
+        ).selected &&
+        dataObj.outdoorAndInfrastructure.filter((e) => e.selected && e.gated)
+          .length > 0
+      ">
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Gated Community Features
         </div>
-        <div
-          v-if="
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.filter(
-              (item) => item.selected && item.gated
-            ).length > 0
-          "
-          style="
+        <div v-if="
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated
+          ).length > 0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
-              (item) => item.selected && item.gated
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.outdoorAndInfrastructure.filter(
+            (item) => item.selected && item.gated
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
       <v-col class="pa-0">
-        <div
-          style="display: flex; border-bottom: 1px solid black; font-size: 18px"
-        >
+        <div style="display: flex; border-bottom: 1px solid black; font-size: 18px">
           Additional Features
         </div>
-        <div
-          v-if="
-            dataObj.additionalFeatures &&
-            dataObj.additionalFeatures.filter((item) => item.selected).length >
-              0
-          "
-          style="
+        <div v-if="
+          dataObj.additionalFeatures &&
+          dataObj.additionalFeatures.filter((item) => item.selected).length >
+          0
+        " style="
             display: grid;
             grid-template-columns: 1fr 1fr 1fr 1fr;
             row-gap: 5px;
             column-gap: 5px;
-          "
-        >
-          <div
-            v-for="(item, idx) in dataObj.additionalFeatures.filter(
-              (item) => item.selected
-            )"
-            :key="idx"
-            class="d-flex align-center"
-          >
-            <v-checkbox
-              v-model="item.selected"
-              hide-details
-              :color="primaryColor"
-              density="compact"
-              readonly
-            ></v-checkbox>
+          ">
+          <div v-for="(item, idx) in dataObj.additionalFeatures.filter(
+            (item) => item.selected
+          )" :key="idx" class="d-flex align-center">
+            <v-checkbox v-model="item.selected" hide-details :color="primaryColor" density="compact"
+              readonly></v-checkbox>
             <div>{{ item.name }}</div>
           </div>
         </div>
-        <div
-          v-else
-          style="
+        <div v-else style="
             text-align: center;
             border-radius: 10px;
             border: 1px solid #d3d3d3;
-          "
-          class="mt-2"
-        >
+          " class="mt-2">
           No data available
         </div>
       </v-col>
     </div>
 
     <div v-if="dataObj.rentOrSell == 'RENT' || dataObj.rentOrSell == 'BOTH'">
-      <v-row
-        class="rowContainerWrapper my-2"
-        style="
+      <v-row class="rowContainerWrapper my-2" style="
           font-weight: bold;
           font-size: 20px;
           border-bottom: 1px solid black;
@@ -2099,18 +1650,12 @@
           align-items: center;
           justify-content: space-between;
           cursor: pointer;
-        "
-        ref="rentDetailsSection"
-        @click="toggleSections('RENT_DETAILS')"
-      >
+        " ref="rentDetailsSection" @click="toggleSections('RENT_DETAILS')">
         For Rent
         <v-icon v-if="showRentDetails"> mdi-chevron-up </v-icon>
         <v-icon v-else> mdi-chevron-down </v-icon>
       </v-row>
-      <div
-        v-if="showRentDetails"
-        style="display: flex; flex-direction: column; gap: 4px"
-      >
+      <div v-if="showRentDetails" style="display: flex; flex-direction: column; gap: 4px">
         <!-- <v-row
           class="rowContainerWrapper"
           style="display: flex; align-items: center"
@@ -2147,33 +1692,19 @@
             </v-radio-group>
           </v-col>
         </v-row> -->
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Foreigners only</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="10">
-            <v-row
-              class="rowContainerWrapper"
-              style="display: flex; align-items: center"
-            >
+            <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
               :
-              <v-checkbox
-                readonly
-                hide-details
-                v-model="dataObj.rentInformation.onlyForeigners"
-                density="compact"
-                :color="primaryColor"
-              ></v-checkbox>
+              <v-checkbox readonly hide-details v-model="dataObj.rentInformation.onlyForeigners" density="compact"
+                :color="primaryColor"></v-checkbox>
             </v-row>
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Minimum term</div>
           </v-col>
@@ -2181,10 +1712,7 @@
             : {{ dataObj.rentInformation.minimumTermMonths + " months" }}
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Rent in advance</div>
           </v-col>
@@ -2197,10 +1725,7 @@
             }}
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Security Deposit</div>
           </v-col>
@@ -2213,10 +1738,7 @@
             }}
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Security Deposit Duration</div>
           </v-col>
@@ -2229,54 +1751,32 @@
             }}
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Monthly Rent</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="10">
-            <v-row
-              class="rowContainerWrapper"
-              style="display: flex; align-items: center; gap: 20px"
-            >
+            <v-row class="rowContainerWrapper" style="display: flex; align-items: center; gap: 20px">
               <span class="text-value-style">
                 : {{ getWithCommas(dataObj.rentInformation.rentFee) }}
               </span>
-              <v-checkbox
-                readonly
-                v-model="dataObj.rentInformation.includeManagementFee"
-                density="compact"
-                hide-details
-                label="Including management fee"
-                :color="primaryColor"
-              ></v-checkbox>
-              <v-checkbox
-                readonly
-                v-model="dataObj.rentInformation.negotiable"
-                density="compact"
-                hide-details
-                label="Negotiable"
-                :color="primaryColor"
-              ></v-checkbox>
+              <v-checkbox readonly v-model="dataObj.rentInformation.includeManagementFee" density="compact" hide-details
+                label="Including management fee" :color="primaryColor"></v-checkbox>
+              <v-checkbox readonly v-model="dataObj.rentInformation.negotiable" density="compact" hide-details
+                label="Negotiable" :color="primaryColor"></v-checkbox>
             </v-row>
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-          v-if="
-            !dataObj.rentInformation.includeManagementFee &&
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ) &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ).selected
-          "
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center" v-if="
+          !dataObj.rentInformation.includeManagementFee &&
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ) &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ).selected
+        ">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Management Fee :</div>
           </v-col>
@@ -2285,8 +1785,8 @@
             {{
               dataObj.rentInformation.managementFee
                 ? getWithCommas(dataObj.rentInformation.managementFee) +
-                  " / " +
-                  dataObj.rentInformation.managementFeeType.toLowerCase()
+                " / " +
+                dataObj.rentInformation.managementFeeType.toLowerCase()
                 : "---"
             }}
           </v-col>
@@ -2307,9 +1807,7 @@
       </div>
     </div>
     <div v-if="dataObj.rentOrSell == 'SELL' || dataObj.rentOrSell == 'BOTH'">
-      <v-row
-        class="rowContainerWrapper my-2"
-        style="
+      <v-row class="rowContainerWrapper my-2" style="
           font-weight: bold;
           font-size: 20px;
           border-bottom: 1px solid black;
@@ -2317,32 +1815,22 @@
           align-items: center;
           justify-content: space-between;
           cursor: pointer;
-        "
-        ref="sellDetailsSection"
-        @click="toggleSections('SELL_DETAILS')"
-      >
+        " ref="sellDetailsSection" @click="toggleSections('SELL_DETAILS')">
         Price To Be Quoted
         <v-icon v-if="showSellDetails"> mdi-chevron-up </v-icon>
         <v-icon v-else> mdi-chevron-down </v-icon>
       </v-row>
-      <div
-        v-if="showSellDetails"
-        style="display: flex; flex-direction: column; gap: 4px"
-      >
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-          v-if="
-            !dataObj.sellInformation.includeManagementFee &&
-            dataObj.outdoorAndInfrastructure &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ) &&
-            dataObj.outdoorAndInfrastructure.find(
-              (e) => e.name == 'Gated Community'
-            ).selected
-          "
-        >
+      <div v-if="showSellDetails" style="display: flex; flex-direction: column; gap: 4px">
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center" v-if="
+          !dataObj.sellInformation.includeManagementFee &&
+          dataObj.outdoorAndInfrastructure &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ) &&
+          dataObj.outdoorAndInfrastructure.find(
+            (e) => e.name == 'Gated Community'
+          ).selected
+        ">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Management Fee</div>
           </v-col>
@@ -2351,24 +1839,18 @@
             {{
               dataObj.sellInformation.managementFee
                 ? getWithCommas(dataObj.sellInformation.managementFee) +
-                  " / " +
-                  dataObj.sellInformation.managementFeeType.toLowerCase()
+                " / " +
+                dataObj.sellInformation.managementFeeType.toLowerCase()
                 : "---"
             }}
           </v-col>
         </v-row>
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Price</div>
           </v-col>
           <v-col class="pa-0" cols="12" md="10">
-            <v-row
-              class="rowContainerWrapper"
-              style="display: flex; align-items: center; gap: 20px"
-            >
+            <v-row class="rowContainerWrapper" style="display: flex; align-items: center; gap: 20px">
               <span class="text-value-style">
                 :
                 {{
@@ -2377,22 +1859,13 @@
                     : "---"
                 }}
               </span>
-              <v-checkbox
-                v-model="dataObj.sellInformation.negotiable"
-                density="compact"
-                hide-details
-                :color="primaryColor"
-                readonly
-                label="Negotiable"
-              ></v-checkbox>
+              <v-checkbox v-model="dataObj.sellInformation.negotiable" density="compact" hide-details
+                :color="primaryColor" readonly label="Negotiable"></v-checkbox>
             </v-row>
           </v-col>
         </v-row>
 
-        <v-row
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
+        <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
           <v-col class="pa-0 text-label-style" cols="12" md="2">
             <div>Price in Foreign Currency</div>
           </v-col>
@@ -2401,19 +1874,16 @@
             {{
               dataObj.sellInformation.currencyValue > 0
                 ? getWithCommas(
-                    dataObj.sellInformation.currencyValue,
-                    dataObj.sellInformation.currencyType
-                  )
+                  dataObj.sellInformation.currencyValue,
+                  dataObj.sellInformation.currencyType
+                )
                 : "---"
             }}
           </v-col>
         </v-row>
       </div>
     </div>
-    <v-row
-      v-if="hideContactInfo"
-      class="rowContainerWrapper my-2"
-      style="
+    <v-row v-if="hideContactInfo" class="rowContainerWrapper my-2" style="
         font-weight: bold;
         font-size: 20px;
         border-bottom: 1px solid black;
@@ -2421,18 +1891,12 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="contactDetailsSection"
-      @click="toggleSections('CONTACT_DETAILS')"
-    >
+      " ref="contactDetailsSection" @click="toggleSections('CONTACT_DETAILS')">
       Contact person details for inspection
       <v-icon v-if="showContactDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
-    <div
-      v-if="hideContactInfo && showContactDetails"
-      style="display: flex; flex-direction: column; gap: 4px"
-    >
+    <div v-if="hideContactInfo && showContactDetails" style="display: flex; flex-direction: column; gap: 4px">
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="3">
           <div class="text-label-style">Unaccompanied Viewing Permitted</div>
@@ -2443,10 +1907,7 @@
           </div>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center"
-      >
+      <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
         <v-col class="pa-0 text-label-style" cols="12" md="3">
           Inspection person name
         </v-col>
@@ -2457,10 +1918,7 @@
           }}
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center"
-      >
+      <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
         <v-col class="pa-0 text-label-style" cols="12" md="3">
           Inspection person contact
         </v-col>
@@ -2473,11 +1931,7 @@
           }}
         </v-col>
       </v-row>
-      <v-row
-        v-if="hideContactInfo"
-        class="rowContainerWrapper"
-        style="display: flex; align-items: center"
-      >
+      <v-row v-if="hideContactInfo" class="rowContainerWrapper" style="display: flex; align-items: center">
         <v-col class="pa-0 text-label-style" cols="12" md="3">
           Inspection person instruction
         </v-col>
@@ -2505,9 +1959,7 @@
       </v-row> -->
     </div>
 
-    <v-row
-      class="rowContainerWrapper my-2 text-label-style"
-      style="
+    <v-row class="rowContainerWrapper my-2 text-label-style" style="
         font-weight: bold;
         font-size: 20px;
         border-bottom: 1px solid black;
@@ -2515,10 +1967,7 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="landmarkDetailsSection"
-      @click="toggleSections('LANDMARK_DETAILS')"
-    >
+      " ref="landmarkDetailsSection" @click="toggleSections('LANDMARK_DETAILS')">
       Landmarks and Other Details
       <v-icon v-if="showLandmarkDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
@@ -2527,14 +1976,8 @@
       <v-row class="rowContainerWrapper" v-if="dataObj.landmarks.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="landmarksHeaders"
-              :items="dataObj.landmarks"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
+            <v-data-table density="compact" :headers="landmarksHeaders" :items="dataObj.landmarks" :fixed-header="true"
+              class="custom-table" hide-default-footer>
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -2549,14 +1992,8 @@
       <v-row class="rowContainerWrapper" v-if="dataObj.towns.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="townsHeaders"
-              :items="dataObj.towns"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
+            <v-data-table density="compact" :headers="townsHeaders" :items="dataObj.towns" :fixed-header="true"
+              class="custom-table" hide-default-footer>
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -2571,14 +2008,8 @@
       <v-row class="rowContainerWrapper" v-if="dataObj.busStops.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="busStopsHeaders"
-              :items="dataObj.busStops"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
+            <v-data-table density="compact" :headers="busStopsHeaders" :items="dataObj.busStops" :fixed-header="true"
+              class="custom-table" hide-default-footer>
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -2590,20 +2021,11 @@
         </v-col>
       </v-row>
 
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.railwayStations.length > 0"
-      >
+      <v-row class="rowContainerWrapper" v-if="dataObj.railwayStations.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="railwayStationsHeaders"
-              :items="dataObj.railwayStations"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
+            <v-data-table density="compact" :headers="railwayStationsHeaders" :items="dataObj.railwayStations"
+              :fixed-header="true" class="custom-table" hide-default-footer>
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -2614,20 +2036,11 @@
           </v-card>
         </v-col>
       </v-row>
-      <v-row
-        class="rowContainerWrapper"
-        v-if="dataObj.metroStations.length > 0"
-      >
+      <v-row class="rowContainerWrapper" v-if="dataObj.metroStations.length > 0">
         <v-col class="pa-0" cols="12" md="5">
           <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-            <v-data-table
-              density="compact"
-              :headers="metroStationsHeaders"
-              :items="dataObj.metroStations"
-              :fixed-header="true"
-              class="custom-table"
-              hide-default-footer
-            >
+            <v-data-table density="compact" :headers="metroStationsHeaders" :items="dataObj.metroStations"
+              :fixed-header="true" class="custom-table" hide-default-footer>
               <template v-slot:[`item.name`]="{ item }">
                 {{ item.name }}
               </template>
@@ -2640,9 +2053,7 @@
       </v-row>
     </div>
 
-    <v-row
-      class="rowContainerWrapper my-2 text-label-style"
-      style="
+    <v-row class="rowContainerWrapper my-2 text-label-style" style="
         font-weight: bold;
         font-size: 20px;
         border-bottom: 1px solid black;
@@ -2650,10 +2061,7 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="promotionDetailsSection"
-      @click.stop="toggleSections('PROMOTION_DETAILS')"
-    >
+      " ref="promotionDetailsSection" @click.stop="toggleSections('PROMOTION_DETAILS')">
       Promotional and Advertising Data
       <v-icon v-if="showPromotionDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
@@ -2733,9 +2141,7 @@
       </v-row>
     </div>
 
-    <v-row
-      class="rowContainerWrapper my-2 text-label-style"
-      style="
+    <v-row class="rowContainerWrapper my-2 text-label-style" style="
         font-weight: bold;
         font-size: 20px;
         border-bottom: 1px solid black;
@@ -2743,39 +2149,25 @@
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-      "
-      ref="otherDetailsSection"
-      @click="toggleSections('OTHER_DETAILS')"
-    >
+      " ref="otherDetailsSection" @click="toggleSections('OTHER_DETAILS')">
       Other Data
       <v-icon v-if="showOtherDetails"> mdi-chevron-up </v-icon>
       <v-icon v-else> mdi-chevron-down </v-icon>
     </v-row>
-    <v-row
-      class="rowContainerWrapper"
-      v-if="
-        dataObj.data.promotionItems &&
-        dataObj.data.promotionItems.length > 0 &&
-        showOtherDetails
-      "
-    >
+    <v-row class="rowContainerWrapper" v-if="
+      dataObj.data.promotionItems &&
+      dataObj.data.promotionItems.length > 0 &&
+      showOtherDetails
+    ">
       <v-col class="pa-0" cols="12" md="12">
         <v-card class="mb-3" variant="outlined" color="#cbcbcb" rounded="lg">
-          <v-data-table
-            density="compact"
-            :headers="promotionHeaders"
-            :items="dataObj.data.promotionItems"
-            :fixed-header="true"
-            class="custom-table"
-            hide-default-footer
-          >
+          <v-data-table density="compact" :headers="promotionHeaders" :items="dataObj.data.promotionItems"
+            :fixed-header="true" class="custom-table" hide-default-footer>
             <template v-slot:[`item.name`]="{ item }">
               {{ item.name }}
             </template>
             <template v-slot:[`item.description`]="{ item }">
-              <div
-                v-html="CommonFunctions.getOtherDataLinks(item.description)"
-              ></div>
+              <div v-html="CommonFunctions.getOtherDataLinks(item.description)"></div>
               <!-- {{ item.description }} -->
             </template>
           </v-data-table>
@@ -2789,16 +2181,8 @@
       <v-col class="pa-0" cols="12" md="10">
         <v-row class="rowContainerWrapper text-value-style">
           <!-- : {{ dataObj.description ? dataObj.description : "---" }} -->
-          <v-textarea
-            v-model.trim="dataObj.description"
-            placeholder="Comments"
-            density="compact"
-            bg-color="white"
-            hide-details
-            rows="6"
-            readonly
-            variant="outlined"
-          />
+          <v-textarea v-model.trim="dataObj.description" placeholder="Comments" density="compact" bg-color="white"
+            hide-details rows="6" readonly variant="outlined" />
         </v-row>
       </v-col>
     </v-row>
