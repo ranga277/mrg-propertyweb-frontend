@@ -248,6 +248,7 @@
           style="flex: 0"
         >
           <v-btn
+          :disabled="inactiveReason === ''"
             color="white"
             class="warning-button pl-8 pr-8 mx-2"
             @click="saveInactiveReason"
@@ -423,8 +424,9 @@ export default {
           this.setPropertyStatus();
         }
       } else if (this.selectedStatus.value === PropertyStatusEnums.INACTIVE) {
-          this.getInactiveReasonDialog = true;
+          
           this.setPropertyStatus();
+          this.getInactiveReasonDialog = true;
       } else {
         this.setPropertyStatus();
       }
