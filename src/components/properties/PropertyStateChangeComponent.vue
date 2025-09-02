@@ -225,7 +225,7 @@
       </v-col>
     </v-card>
   </v-dialog>
-  <v-dialog v-model="getInactiveReasonDialog" max-width="568px">
+  <v-dialog v-model="getInactiveReasonDialog" max-width="568px" persistent>
     <v-card class="pa-2" style="border-radius: 5px">
       <v-col class="colContainerWrapper d-flex pt-2" style="flex: 0">
         <div
@@ -424,9 +424,7 @@ export default {
           this.setPropertyStatus();
         }
       } else if (this.selectedStatus.value === PropertyStatusEnums.INACTIVE) {
-          
-          this.setPropertyStatus();
-          this.getInactiveReasonDialog = true;
+         this.getInactiveReasonDialog = true;
       } else {
         this.setPropertyStatus();
       }
@@ -587,6 +585,7 @@ export default {
     },
     saveInactiveReason() {
       this.getInactiveReasonDialog = false;
+      this.setPropertyStatus();
       this.createCommunicationTrail();
     },
     async createCommunicationTrail() {
