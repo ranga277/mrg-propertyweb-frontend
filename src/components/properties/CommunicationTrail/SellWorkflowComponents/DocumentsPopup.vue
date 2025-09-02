@@ -107,6 +107,7 @@ export default {
       showMissingDocs: true,
       showRemovedDocs: true,
       showUrlChangedDocs: true,
+      documents: [],
     };
   },
   props: {
@@ -114,9 +115,10 @@ export default {
     buyerId: String,
     sellerId: String,
     pClass: String,
-    documents: Array,
+    // documents: Array,
   },
   created() {
+    this.getProperty(this.pid);
     this.getDetailLists();
   },
   watch: {
@@ -136,6 +138,30 @@ export default {
       } else {
         this.saveDetails();
       }
+    },
+    getProperty(id) {
+      this.setProcessing(true);
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getProperty(
+        options,
+        (response) => {
+          this.documents = response.data.documents;
+          this.setProcessing(false);
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.setProcessing(false);
+        }
+      );
     },
     getDetailLists() {
       const options = {
