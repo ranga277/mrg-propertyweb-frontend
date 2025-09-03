@@ -2109,6 +2109,33 @@
       </v-card-text>
     </v-card>
   </v-dialog>
+  <v-dialog v-model="showNewPlanDisableDialog" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Cannot create promotions!
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="showNewPlanDisableDialog = false"
+          >
+            OK
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 
   <!-- </div> -->
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
@@ -2252,6 +2279,7 @@ export default {
       staffList: [],
       selectedPromotionUser: {},
       newPropertyDetailObj: {},
+      showNewPlanDisableDialog: false,
     };
   },
   components: {
@@ -3339,10 +3367,7 @@ data.promotionDeadline= promotionDeadline;
           true
         );
       } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Outside - Private NE" || this.caStatusType.caStatusType === "Outside - Private NEWithin - Private NE")) {
-        this.Alert.error(
-          "Cannot create a new plan!",
-          true
-        );
+        this.showNewPlanDisableDialog = true;
       }
        else {
         this.tempBudget = 0.0;
