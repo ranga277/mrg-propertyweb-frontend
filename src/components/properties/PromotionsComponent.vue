@@ -2322,6 +2322,7 @@ export default {
     this.tempBudget = this.promotionPlanObj.promotionBudget;
     this.tempTotalCost = this.promotionPlanObj.totalCost;
     this.getStaffList();
+    this.getProperty();
 
     //this.getPromotionPlansList();
   },
@@ -3337,7 +3338,13 @@ data.promotionDeadline= promotionDeadline;
           "Cannot create a new plan until the current plan is inprogress !",
           true
         );
-      } else {
+      } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Outside - Private NE" || this.caStatusType.caStatusType === "Outside - Private NEWithin - Private NE")) {
+        this.Alert.error(
+          "Cannot create a new plan!",
+          true
+        );
+      }
+       else {
         this.tempBudget = 0.0;
         this.tempTotalCost = 0.0;
         this.promotionPlansList.push({
