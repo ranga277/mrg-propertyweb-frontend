@@ -498,6 +498,11 @@ export default {
   mounted() {
     console.log("active Tab", this.activeTab);
   },
+  created() {
+    if(globals.API_URL.includes('propertyweb-api-s')){
+      this.IccTo = [];
+    }
+  },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
     //     isEmailValid (){

@@ -225,15 +225,20 @@
       </v-col>
     </v-card>
   </v-dialog>
-  <v-dialog v-model="getInactiveReasonDialog" max-width="568px">
+  <v-dialog v-model="getInactiveReasonDialog" max-width="568px" persistent>
     <v-card class="pa-2" style="border-radius: 5px">
+      
       <v-col class="colContainerWrapper d-flex pt-2" style="flex: 0">
+        <v-row>
         <div
-          class="mb-0"
+          class="mb-0 mt-2 ml-2"
           style="font-size: 18px; display: flex; font-weight: bold"
         >
           Reason to Inactive
         </div>
+        <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" @click="closeDialogInactiveReason" flat></v-btn>
+        </v-row>
         <v-card-text class="mt-0 pb-0">
           <v-form ref="addItemRef">
             <v-container>
@@ -259,36 +264,6 @@
       </v-col>
     </v-card>
   </v-dialog>
-  <!-- <v-dialog :retain-focus="false" v-model="getInactiveReasonDialog" persistent max-width="500">
-      <v-card>
-        <v-toolbar color="primaryColor" density="compact" :flat="true">
-          <v-toolbar-title>Notify Agent</v-toolbar-title>
-          <v-spacer></v-spacer>
-          <v-btn icon="mdi-close" @click="closeNotifyAgentDialog"></v-btn>
-        </v-toolbar>
-        <v-card-text class="mt-4 pb-0">
-          <v-form ref="addItemRef">
-            <v-container>
-              <div>Agent’s Email</div>
-              <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
-                v-model="agentEmail" placeholder="Enter name" required :rules="[(v) => !!v || '*Required', emailRule]">
-              </v-text-field>
-            </v-container>
-          </v-form>
-        </v-card-text>
-
-        <v-card-actions class="px-9 pb-4 mt-5">
-          <v-btn color="#B12721" width="200px" class="px-4" variant="outlined" rounded @click="cancelNotifyAgentDialog">
-            Cancel
-          </v-btn>
-          <v-spacer></v-spacer>
-          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveChangesEmail"
-            :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn">
-            Send
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-  </v-dialog> -->
   <LoadingComponent
         :loadingText="'Please Wait...'"
         :loading="loading" />
@@ -424,9 +399,7 @@ export default {
           this.setPropertyStatus();
         }
       } else if (this.selectedStatus.value === PropertyStatusEnums.INACTIVE) {
-          
-          this.setPropertyStatus();
-          this.getInactiveReasonDialog = true;
+         this.getInactiveReasonDialog = true;
       } else {
         this.setPropertyStatus();
       }
@@ -587,7 +560,12 @@ export default {
     },
     saveInactiveReason() {
       this.getInactiveReasonDialog = false;
+      this.setPropertyStatus();
       this.createCommunicationTrail();
+    },
+    closeDialogInactiveReason() {
+      this.getInactiveReasonDialog = false;
+      this.inactiveReason = "";
     },
     async createCommunicationTrail() {
       this.loading = true;
