@@ -3366,7 +3366,7 @@ data.promotionDeadline= promotionDeadline;
           "Cannot create a new plan until the current plan is inprogress !",
           true
         );
-      } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Outside - Private NE" || this.caStatusType.caStatusType === "Outside - Private NEWithin - Private NE")) {
+      } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Outside - Private NE" || this.newPropertyDetailObj.caStatusType === "Within - Private NE")) {
         this.showNewPlanDisableDialog = true;
       }
        else {
