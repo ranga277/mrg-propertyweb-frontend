@@ -2119,7 +2119,13 @@
           class="mb-5"
           style="font-size: 18px; display: flex; font-weight: bold"
         >
-          Cannot create promotions!
+          Cannot create promotions! 
+        </div>
+        <div
+          class="mb-4"
+          style="display: flex;text-align: center"
+        >
+          Please check the signed commission agreement type.
         </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
