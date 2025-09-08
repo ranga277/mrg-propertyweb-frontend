@@ -14,10 +14,13 @@
 
             <v-spacer></v-spacer>
             <!-- Pushes the cross icon to the right -->
-
-            <v-icon @click="
+            <v-btn @click="
               isActive.value = false;
-            clearDoc();">mdi-close</v-icon>
+            clearDoc();">
+              <v-icon>mdi-close</v-icon>
+
+            </v-btn>
+
           </v-card-title>
 
           <v-card-text style="max-height: 60vh; overflow-y: auto">
@@ -109,7 +112,8 @@
 
             <v-row justify="center" no-gutters class="ma-2">
               <v-col cols="12" class="d-flex justify-center align-center">
-                <v-btn @click="manageGoogleForm" :disabled="!enableShare || isShareOfferSheetOn"> Share Offer Sheet
+                <v-btn @click="NotiConfirmation = true" :disabled="!enableShare || isShareOfferSheetOn"> Share Offer
+                  Sheet
                 </v-btn>
               </v-col>
             </v-row>
@@ -123,6 +127,36 @@
         </v-card>
       </v-container>
     </template>
+  </v-dialog>
+  <v-dialog v-model="NotiConfirmation" persistent max-width="1000">
+    <v-card width="500">
+      <v-card-title class="headline ma-2 d-flex">
+        Notification Setting Confirmation
+
+        <v-spacer></v-spacer>
+        <v-btn @click="NotiConfirmation = false, notifyOn = false, setCEOmail = false, SetNotifi1 = false">
+          <v-icon>mdi-close</v-icon>
+
+        </v-btn>
+
+
+      </v-card-title>
+      <v-card-text>
+        <v-checkbox color="red-darken-3" hide-details density="compact" v-model="notifyOn"
+          label="Notify on form responses"></v-checkbox>
+        <v-checkbox color="red-darken-3" hide-details density="compact" v-model="setCEOmail"
+          label="Set CEO's Mail "></v-checkbox>
+        <v-checkbox color="red-darken-3" hide-details density="compact" v-model="SetNotifi1"
+          label="Set Send notificatiion after every 1 response"></v-checkbox>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn @click="manageGoogleForm" :disabled="!SetNotifi1 || !setCEOmail || !notifyOn" class="ma-2 border"
+          color="blue">Confirm</v-btn>
+      </v-card-actions>
+    </v-card>
+
+
   </v-dialog>
   <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
 </template>
@@ -160,6 +194,10 @@ export default {
       isShareOfferSheetOn: false,
       loading: false,
       enableShare: false,
+      NotiConfirmation: false,
+      notifyOn: false,
+      setCEOmail: false,
+      SetNotifi1: false,
     };
   },
   components: {
@@ -233,7 +271,7 @@ export default {
         }
       } else {
         // this.Alert.error("No offer sheet template found",
-        
+
         //   true
         // );
         console.log("No offer sheet template found");
@@ -768,6 +806,10 @@ export default {
       );
     },
     manageGoogleForm() {
+      this.notifyOn = false,
+        this.setCEOmail = false,
+        this.SetNotifi1 = false,
+        this.NotiConfirmation = false;
       this.loading = true;
       this.isShareOfferSheetOn = true;
       let ExistingForm = null;
@@ -781,14 +823,14 @@ export default {
 
         ExistingForm = this.currentGoogleForms.length > 0 ? (this.currentGoogleForms.find(form => form.name === fileName) || {}).id : null;
         // console.log("ExistingForm ", ExistingForm);
-        if(ExistingForm ){
-          this.loading=false;
+        if (ExistingForm) {
+          this.loading = false;
           this.isShareOfferSheetOn = false;
           this.Alert.info(
-          "This offer sheet has already been created",
-          false
-        );
-        return
+            "This offer sheet has already been created",
+            false
+          );
+          return
 
         }
 
