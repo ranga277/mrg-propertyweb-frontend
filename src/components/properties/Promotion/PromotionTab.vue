@@ -4525,7 +4525,7 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
-    <v-dialog :retain-focus="false" v-model="NotifyAgentDialog" persistent max-width="500">
+    <v-dialog :retain-focus="false" v-model="NotifyAgentDialog" persistent max-width="800">
       <v-card>
         <v-toolbar color="primaryColor" density="compact" :flat="true">
           <v-toolbar-title>Notify Agent</v-toolbar-title>
@@ -4536,10 +4536,50 @@
         <v-card-text class="mt-4 pb-0">
           <v-form ref="addItemRef">
             <v-container>
-              <div>Agent’s Email</div>
+              <!-- <div>Agent’s Email</div>
               <v-text-field class="custom-error-field" hide-details variant="outlined" density="compact"
                 v-model="agentEmail" placeholder="Enter name" required :rules="[(v) => !!v || '*Required', emailRule]">
-              </v-text-field>
+              </v-text-field> -->
+              <v-row no-gutters>
+              <v-col md="2">
+                <div class="ma-1">
+                  <span class="label-text-style"> Advertising Agent’s Email</span>
+                </div>
+              </v-col>
+
+              <v-col class="d-flex" md="10">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px">
+                  <v-combobox v-model="agentEmail" variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact" placeholder="Enter email" required :rules="[(v) => !!v || '*Required', emailRule]">
+                  </v-combobox>
+                </div>
+              </v-col>
+            </v-row>
+            <v-checkbox
+                            v-model="ccRequired"
+                            label="CC is Required"
+                            density="compact"
+                            class="ma-0 pa-0 pr-1 checkbox-label-small"
+                          ></v-checkbox>
+              <v-row no-gutters>
+              <v-col md="2">
+                <div class="ma-1">
+                  <span class="label-text-style"> CC</span>
+                </div>
+              </v-col>
+
+              <v-col class="d-flex" md="10">
+                <span class="text-label-style ma-1">:</span>
+
+                <div style="width: 100%; min-width: 300px">
+                  <v-combobox v-model="ccTo" multiple variant="underlined" chips closable-chips hide-selected
+                    hide-details density="compact">
+                  </v-combobox>
+                </div>
+              </v-col>
+            </v-row>
             </v-container>
           </v-form>
         </v-card-text>
@@ -4549,8 +4589,8 @@
             Cancel
           </v-btn>
           <v-spacer></v-spacer>
-          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveChangesEmail"
-            :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn">
+          <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded @click="saveChangesEmail(agentEmail)"
+            :disabled="!isValidEmail(agentEmail) || !isGoogleLoggedIn || (ccRequired && ccTo.length === 0)">
             Send
           </v-btn>
         </v-card-actions>
@@ -4902,7 +4942,9 @@ export default {
       editorText: null,
       hideContactInfo: false,
       NotifyAgentDialog: false,
-      agentEmail: "",
+      agentEmail: null,
+      ccRequired: true,
+      ccTo: [],
       primaryTo: [],
       emailSubject: "- Ready to Publish",
       emailTempalteDetailBody: "The promotion item is ready to publish.",
@@ -7975,7 +8017,7 @@ export default {
         const email = [
           "To: " + this.primaryTo.join(", "),
           "From:" + this.userEmail,
-          //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
+          "Cc:" + this.ccTo.join(","),
           "Subject:" + this.emailSubject,
           "MIME-Version: 1.0",
           // "Content-Type: text/html; charset=UTF-8",
@@ -8101,7 +8143,8 @@ export default {
             this.primaryTo = [];
             this.ccTo = [];
             this.IccTo = null;
-            this.agentEmail = "";
+            this.agentEmail = null;
+            this.ccRequired = true;
             this.loading = false;
           },
           (error) => {
@@ -8146,11 +8189,11 @@ export default {
     closeNotifyAgentDialog() {
       this.NotifyAgentDialog = false;
       //this.addItemObj = {};
-      this.agentEmail = "";
+      this.agentEmail = null;
     },
     cancelNotifyAgentDialog() {
       this.NotifyAgentDialog = false;
-      this.agentEmail = "";
+      this.agentEmail = null;
     },
     closeNavigation() {
       this.showAddToCommunicationTrailDrawer = false;
@@ -8293,15 +8336,16 @@ export default {
         // document.body.removeChild(link);
       });
     },
-    async saveChangesEmail() {
+    async saveChangesEmail(agentEmail) {
       this.NotifyAgentDialog = false;
       this.loading = true;
-      console.log("Inside save changes");
+      console.log("Inside save changes",agentEmail);
 
       const time = Math.floor(new Date().getTime() / 1000);
       await this.createCommunicationTrail(
-        this.agentEmail,
-        this.promotionObj.pid,
+        agentEmail,
+        this.pid,
+        "Email sent to agent",
         time
       );
       await this.sendEmail();
