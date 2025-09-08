@@ -2312,7 +2312,7 @@ export default {
         (response) => {
           console.log("Event created:", response);
           this.createCommunicationTrailAppointment(
-            dbresponse.appoinmentId,
+            dbresponse.appointmentId,
             dbresponse.appointmentType,
             dbresponse.startDateTime
           );

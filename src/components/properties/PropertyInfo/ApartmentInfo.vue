@@ -537,7 +537,7 @@
           </v-btn>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper">
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Recommended</div>
         </v-col>
@@ -546,7 +546,7 @@
             : {{ dataObj.recommended ? "Yes" : "No" }}
           </div>
         </v-col>
-      </v-row>
+      </v-row> -->
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Commission Agreement Required</div>

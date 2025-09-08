@@ -571,14 +571,14 @@
                       </div>
                     </v-radio-group> -->
                   </v-row>
-                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                  <!-- <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="3">
                       <v-row class="rowContainerWrapper" style="display: flex">
                         <v-checkbox :disabled="!requestObj.rentOrSell" hide-details :color="primaryColor"
                           v-model="requestObj.recommended" density="compact" label="Recommended"></v-checkbox>
                       </v-row>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="3">
                       <v-row class="rowContainerWrapper" style="display: flex">

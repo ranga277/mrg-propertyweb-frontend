@@ -179,15 +179,15 @@ rentOrSell<template>
           backgroundColor: '#4CAF50',
         }" class="mx-2"></div>
         <div style="font-size: 14px" class="mr-4">Signed</div>
-        <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
-          Recommended
+        <!-- <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
+          Recommended 
         </div>
         <div :style="{
           width: '16px',
           height: '16px',
           borderRadius: '4px',
           backgroundColor: '#2196F3',
-        }" class="mx-2"></div>
+        }" class="mx-2"></div> -->
         <div style="font-size: 14px; font-weight: bold" class="ml-4 mr-2">
           INCOMPLETED
         </div>
