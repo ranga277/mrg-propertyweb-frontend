@@ -874,7 +874,7 @@
                       </div>
                     </v-radio-group> -->
                   </v-row>
-                  <v-row
+                  <!-- <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center"
                   >
@@ -890,7 +890,7 @@
                         ></v-checkbox>
                       </v-row>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row
                     class="rowContainerWrapper"
                     style="display: flex; align-items: center; flex: 0"
