@@ -138,7 +138,7 @@
                               View Summary
                             </v-btn>
                             <v-spacer></v-spacer>
-                            <v-btn
+                            <!-- <v-btn
                               v-if="
                                 item.promotionPlanId != 1 &&
                                 promotionsList &&
@@ -154,9 +154,9 @@
                               style="font-weight: bold"
                               class="mt-0 pa-0"
                               >{{
-                                item.status == "DONE" ? "Completed" : "Complete"
+                                item.status == "DONE" ? "Plan Completed" : "Complete"
                               }}</v-btn
-                            >
+                            > -->
                             <!-- <div>
                             <v-overlay
                               persistent
@@ -1235,6 +1235,7 @@
                           ></v-checkbox>
                         </v-col>
                         <v-spacer></v-spacer>
+                        <div style="display: flex; flex-direction: row; flex: 1 0 auto;  align-items: center;">
                         <div class="mx-1">Promotion User</div>
                         <v-combobox
                           v-model="selectedPromotionUser"
@@ -1246,18 +1247,35 @@
                           item-title="displayText"
                           hide-details
                           class="my-1"
-                        ></v-combobox>
+                        ></v-combobox></div>
                         <v-spacer></v-spacer>
-                      </v-row>
-                    </v-col>
+                        <v-btn
+                      v-if="
+                        item.promotionPlanId != 1 &&
+                        promotionsList &&
+                        promotionsList.length != 0
+                      "
+                      @click="updateStatus(item, n)"
+                      :disabled="
+                        !(n == promotionPlansList.length - 1) ||
+                        isCompletedButtonDisabled
+                      "
+                      :color="primaryColor"
+                      variant="outlined"
+                      style="font-weight: bold"
+                      class="mt-0 pa-0"
+                      >{{
+                        item.status == "DONE" ? "Plan Completed" : "Complete Plan"
+                      }}</v-btn
+                    >
                     <v-btn
                       @click="actionButtonClicked(item, n)"
                       :disabled="!(n == promotionPlansList.length - 1)"
                       :color="primaryColor"
                       variant="outlined"
                       style="font-weight: bold"
-                      class="mt-0 pa-0"
-                      >Save</v-btn
+                      class="mt-0 pa-0 ml-1"
+                      >Save Plan</v-btn
                     >
                     <v-btn
                       v-if="promotionsList && promotionsList.length == 0"
@@ -1266,8 +1284,12 @@
                       variant="outlined"
                       style="font-weight: bold"
                       class="mt-0 pa-0 ml-1"
-                      >Delete</v-btn
+                      >Delete Plan</v-btn
                     >
+                      </v-row>
+                    </v-col>
+                    
+                    
                   </v-row>
                 </v-card-text>
               </v-card>
