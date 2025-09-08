@@ -62,7 +62,8 @@
               color: #556b78;
             ">
             Communication Trail
-          </v-btn></v-row>
+          </v-btn>
+        </v-row>
         <div style="display: flex; flex: 1 0 auto; height: 100px">
           <v-row class="rowContainerWrapper" style="overflow-y: auto; height: 100%">
             <v-col cols="7" style="
@@ -7799,6 +7800,7 @@ export default {
       // this.promotionObj.adContent.text = this.editor;
       this.promotionObj.adContent.text = this.editorHtml;
       this.adTemplateDialog = false;
+      this.actionButtonClicked();
     },
     async sendEmail() {
       this.primaryTo.push(this.agentEmail);
