@@ -1525,14 +1525,16 @@ export default {
     },
     dataObj: {
       handler: function (val) {
-        if (Object.keys(val).length > 0) {
-          this.promotionUser = val.promotionUser
-            ? this.getStaff(val.promotionUser, "promotionUser")
-            : "";
-          this.inspectionUser = val.inspectionUser
-            ? this.getStaff(val.inspectionUser, "inspectionUser")
-            : "";
-        }
+          if(val.promotionUser){
+          // console.log("promotionUser", val.promotionUser)
+          this.getStaff(val.promotionUser, "promotionUser"); 
+            
+
+         }
+          // this.inspectionUser = val.inspectionUser
+          //   ? this.getStaff(val.inspectionUser, "inspectionUser")
+          //   : "";
+        // }
       },
       deep: true,
     },
@@ -1976,6 +1978,7 @@ export default {
         (response) => {
           console.log("STAFF List", response);
           this.staffList = response.data.map((staff) => ({
+            id:staff.id, 
             fullName: staff.fullName,
             displayText: `${staff.fullName} - ${staff.mobileNumber}`,
           }));
@@ -1987,7 +1990,7 @@ export default {
     },
     getInspactionUser(inspectionUser) {
       return (
-        this.staffList.find((staff) => staff.fullName == inspectionUser)
+        this.staffList.find((staff) => staff.id == inspectionUser)
           ?.displayText || ""
       );
     },
