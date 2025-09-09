@@ -1219,25 +1219,10 @@
                           ></v-checkbox>
                         </v-col> -->
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
-                        v-if="requestObj.rentOrSell == 'SELL'">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">Livable House Available</div>
-                        </v-col>
-
-                        <v-col class="pa-0" cols="12" md="10">
-                          <v-checkbox :disabled="!requestObj.rentOrSell" :color="primaryColor"
-                            v-model="requestObj.houseAvailable" hide-details density="compact" @update:model-value="
-                              requestObj.houseAvailable == true &&
-                                !onGetHouseAtLandValue
-                                ? (showApplicationConfirmDialog = true)
-                                : null
-                              "></v-checkbox>
-                        </v-col>
-                      </v-row>
+                      
                       <v-row class="rowContainerWrapper pt-0" v-if="requestObj.rentOrSell == 'SELL'">
                         <v-col class="pa-0" cols="12" md="2" style="align-self: center">
-                          <div>House @ Land Value</div>
+                          <div>To be marketed as House as well</div>
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox :disabled="!requestObj.rentOrSell" :readonly="onGetHouseAtLandValue &&
@@ -1250,7 +1235,13 @@
                                 ? true
                                 : false
                             " density="compact" hide-details v-model="requestObj.houseAtLandValue"
-                            :color="primaryColor"></v-checkbox>
+                            :color="primaryColor"
+                            @update:model-value="
+                              requestObj.houseAtLandValue== true &&
+                                !onGetHouseAtLandValue
+                                ? (showApplicationConfirmDialog = true)
+                                : null"
+                            ></v-checkbox>
                         </v-col>
                         <v-col class="pa-0 pl-4" cols="12" md="4" style="align-self: center" v-if="
                           $route.query.id != 'x' &&
@@ -1265,6 +1256,17 @@
                                 : "---"
                             }}
                           </li>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
+                        v-if="requestObj.rentOrSell == 'SELL'">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">House @ Land Value</div>
+                        </v-col>
+
+                        <v-col class="pa-0" cols="12" md="10">
+                          <v-checkbox :disabled="!requestObj.rentOrSell" :color="primaryColor"
+                            v-model="requestObj.houseAvailable" hide-details density="compact" ></v-checkbox>
                         </v-col>
                       </v-row>
 

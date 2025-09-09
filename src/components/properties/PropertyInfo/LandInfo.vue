@@ -984,25 +984,14 @@
         </v-row> -->
         <v-row class="rowContainerWrapper" style="display: flex; align-items: center"
           v-if="dataObj.rentOrSell == 'SELL'">
-          <v-col class="pa-0" cols="12" md="4">
-            <v-row class="rowContainerWrapper text-label-style">
-              Livable House Available
-            </v-row>
-          </v-col>
-          <v-col class="pa-0" cols="12" md="8">
-            <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
-              :
-              <v-checkbox v-model="dataObj.houseAvailable" dense hide-details density="compact" :color="primaryColor"
-                readonly>
-              </v-checkbox>
-            </v-row>
-          </v-col>
+          
+      
         </v-row>
         <v-row class="rowContainerWrapper" style="display: flex; align-items: center"
           v-if="dataObj.rentOrSell == 'SELL'">
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style">
-              House @ Land value
+              To be marketed as House as well
             </v-row>
           </v-col>
           <v-col class="pa-0" cols="12" md="8">
@@ -1029,7 +1018,24 @@
               }}
             </v-row>
           </v-col>
+       
         </v-row>
+        <v-row class="rowContainerWrapper">
+             <v-col class="pa-0" cols="12" md="4">
+            <v-row class="rowContainerWrapper text-label-style">
+              House @ Land value
+            </v-row>
+          </v-col>
+              <v-col class="pa-0" cols="12" md="8">
+            <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+              :
+              <v-checkbox v-model="dataObj.houseAvailable" dense hide-details density="compact" :color="primaryColor"
+                readonly>
+              </v-checkbox>
+            </v-row>
+          </v-col>
+        </v-row>
+
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style"> Views </v-row>
