@@ -1219,17 +1219,7 @@
                           ></v-checkbox>
                         </v-col> -->
                       </v-row>
-                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
-                        v-if="requestObj.rentOrSell == 'SELL'">
-                        <v-col class="pa-0" cols="12" md="2">
-                          <div class="pb-2">House @ Land Value</div>
-                        </v-col>
-
-                        <v-col class="pa-0" cols="12" md="10">
-                          <v-checkbox :disabled="!requestObj.rentOrSell" :color="primaryColor"
-                            v-model="requestObj.houseAvailable" hide-details density="compact" ></v-checkbox>
-                        </v-col>
-                      </v-row>
+                      
                       <v-row class="rowContainerWrapper pt-0" v-if="requestObj.rentOrSell == 'SELL'">
                         <v-col class="pa-0" cols="12" md="2" style="align-self: center">
                           <div>To be marketed as House as well</div>
@@ -1266,6 +1256,17 @@
                                 : "---"
                             }}
                           </li>
+                        </v-col>
+                      </v-row>
+                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
+                        v-if="requestObj.rentOrSell == 'SELL'">
+                        <v-col class="pa-0" cols="12" md="2">
+                          <div class="pb-2">House @ Land Value</div>
+                        </v-col>
+
+                        <v-col class="pa-0" cols="12" md="10">
+                          <v-checkbox :disabled="!requestObj.rentOrSell" :color="primaryColor"
+                            v-model="requestObj.houseAvailable" hide-details density="compact" ></v-checkbox>
                         </v-col>
                       </v-row>
 
