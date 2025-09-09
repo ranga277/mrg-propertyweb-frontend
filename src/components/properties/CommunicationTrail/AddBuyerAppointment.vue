@@ -900,6 +900,8 @@
                               hide-details></v-radio>
                             <v-radio label="Disagreed" value="Disagreed" class="ma-0 pa-0" density="compact"
                               hide-details></v-radio>
+                            <v-radio label="Negotiable" value="Negotiable" class="ma-0 pa-0" density="compact"
+                              hide-details></v-radio>
                           </v-radio-group>
                         </v-col>
                       </v-row>
@@ -913,6 +915,35 @@
                               Based on the Landlord’s feedback, please check the
                               items that require nogotiation.
                             </p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="18" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Monthly Rent"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isRentCheckedLR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+
+                                <div>
+                                  <v-text-field
+                                    v-model="offer.data.rentLRFormatted"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                    v-on:keypress="
+                                      blockFirstZero($event, 'rentLR', offer)
+                                    "
+                                    @input="onInput($event, 'rentLR', offer)"
+                                  ></v-text-field>
+                                </div>
+                              </v-col>
+                            </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="18" class="d-flex">
                                 <div>
@@ -1042,6 +1073,29 @@
                               </v-textarea>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox :readonly="buyerOffers.length > index + 1" label="Refundable Deposit"
+                                    color="red-darken-3" type="number" hide-details density="compact" class="ma-0 pa-0"
+                                    v-model="offer.data.IsRefundableDepositLR"></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="mt-1 "> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field :readonly="buyerOffers.length > index + 1" variant="solo" auto-grow
+                                    density="compact" hide-details style="width: 80px" class="ml-2 mr-1"
+                                    v-model="offer.data.refundableDepositLR" type="number" @input="
+                                      offer.data.refundableDepositLR =
+                                      offer.data.refundableDepositLR
+                                        .replace(/\D/g, '')
+                                        .slice(0, 3)
+                                      ">
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
                                 <div>
                                   <v-checkbox :readonly="buyerOffers.length > index + 1" label="Security Deposit Rs."
@@ -1110,6 +1164,35 @@
                               Based on the Tenant’s feedback, please check the
                               items that require nogotiation.
                             </p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="18" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Monthly Rent"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isRentCheckedTR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+
+                                <div>
+                                  <v-text-field
+                                    v-model="offer.data.rentTRFormatted"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                    v-on:keypress="
+                                      blockFirstZero($event, 'rentTR', offer)
+                                    "
+                                    @input="onInput($event, 'rentTR', offer)"
+                                  ></v-text-field>
+                                </div>
+                              </v-col>
+                            </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="18" class="d-flex">
                                 <div>
@@ -1212,6 +1295,29 @@
                                 density="compact" placeholder="Comment" hide-details class="ml-2"
                                 v-model="offer.data.rentInAdvanceCommentTR" type="text">
                               </v-textarea>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="12" class="d-flex">
+                                <div>
+                                  <v-checkbox :readonly="buyerOffers.length > index + 1" label="Refundable Deposit"
+                                    color="red-darken-3" type="number" hide-details density="compact" class="ma-0 pa-0"
+                                    v-model="offer.data.IsRefundableDepositTR"></v-checkbox>
+                                  <!-- </v-col>
+                                  <v-col cols="12" md="6" class="mt-1 "> -->
+                                </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field :readonly="buyerOffers.length > index + 1" variant="solo" auto-grow
+                                    density="compact" hide-details style="width: 80px" class="ml-2 mr-1"
+                                    v-model="offer.data.refundableDepositTR" type="number" @input="
+                                      offer.data.refundableDepositTR =
+                                      offer.data.refundableDepositTR
+                                        .replace(/\D/g, '')
+                                        .slice(0, 3)
+                                      ">
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
+                              </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
@@ -3469,6 +3575,13 @@ export default {
           )}`;
           const landlordChecklist = `
 Landlord's Remarks:
+- Monthly Rent: ${
+            offer.data.isRentCheckedLR
+              ? offer.data.rentLRFormatted
+                ? offer.data.rentLRFormatted
+                : "Not specified"
+              : "Not specified"
+          }
 - Payment Frequency: ${offer.data.IsPaymentFrequencyLR
               ? offer.data.paymentFrequencyLR
                 ? offer.data.paymentFrequencyLR
@@ -3495,6 +3608,12 @@ Landlord's Remarks:
                 : "Not specified"
               : "Not specified"
             }
+- Refundable Deposit: ${offer.data.IsRefundableDepositLR
+              ? offer.data.refundableDepositLR
+                ? `${offer.data.refundableDepositLR} Month(s)`
+                : "Not specified"
+              : "Not specified"
+            }
 - Security Deposit: ${offer.data.IsSecurityDepositLR
               ? offer.data.securityDepositLRFormatted
                 ? offer.data.securityDepositLRFormatted
@@ -3513,6 +3632,13 @@ Landlord's Remarks:
           // Format tenant remarks
           const tenantChecklist = `
 Tenant's Remarks:
+- Monthly Rent: ${
+            offer.data.isRentCheckedTR
+              ? offer.data.rentTRFormatted
+                ? offer.data.rentTRFormatted
+                : "Not specified"
+              : "Not specified"
+          }
 - Payment Frequency: ${offer.data.IsPaymentFrequencyTR
               ? offer.data.paymentFrequencyTR
                 ? offer.data.paymentFrequencyTR
@@ -3536,6 +3662,12 @@ Tenant's Remarks:
               ? offer.data.rentInAdvanceMethodTR
                 ? `${offer.data.rentInAdvanceMethodTR} Month(s), Comment: ${offer.data.rentInAdvanceCommentTR || "None"
                 }`
+                : "Not specified"
+              : "Not specified"
+            }
+- Refundable Deposit: ${offer.data.IsRefundableDepositTR
+              ? offer.data.refundableDepositTR
+                ? `${offer.data.refundableDepositTR} Month(s)`
                 : "Not specified"
               : "Not specified"
             }
