@@ -92,7 +92,7 @@
               </v-card-text>
             </v-card>
           </div>
-          <div>
+          <div v-if="isgetUserCEO()" >
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
               density="compact"
@@ -101,7 +101,21 @@
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">{{ propertyStatusSummary.inspectionRequiredCount }}</p>
-                  <p>Inspection Required</p>
+                  <p>All Inspection</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+            <div>
+            <v-card width="120px" height="100px"
+              style="margin: 0; padding: 0;"
+              density="compact"
+              @click="currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED_OWN; currentPage = 1; setFilters()"
+              :color="currentSelectedFilter === propertySummeryType.INSPECTION_REQUIRED_OWN ? '#B12721' : '#fcbd8e'">
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.inspectionRequiredOwnCount }}</p>
+                  <p>Inspection Required </p>
                 </div>
               </v-card-text>
             </v-card>
@@ -312,6 +326,7 @@ export default {
         caSentCount: 0,
         caInformCount: 0,
         inspectionRequiredCount: 0,
+        inspectionRequiredOwnCount: 0,
         promotionPendingCount: 0,
         promotionInProgressCount: 0,
         promotionDoneCount: 0,
@@ -323,6 +338,7 @@ export default {
         CA_SENT: "caSent",
         CA_INFORM: "caInform",
         INSPECTION_REQUIRED: "inspectionRequired",
+        INSPECTION_REQUIRED_OWN: "inspectionRequiredOwn",
         PROMOTION_PENDING: "promotionPending",
         PROMOTION_INPROGRESS: "promotionInProgress",
         PROMOTION_DONE: "promotionDone",
@@ -336,6 +352,7 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.CA_SENT);
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
     this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED);
+    this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED_OWN);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_PENDING);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
@@ -526,6 +543,30 @@ export default {
           
           this.getPropertiesCount(inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
           this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED);
+          break;
+        }
+        
+        case this.propertySummeryType.INSPECTION_REQUIRED_OWN: {
+          let inspectionRequiredFilter = [];
+         
+            inspectionRequiredFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "inspectionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+         
+          
+          this.getPropertiesCount(inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED_OWN);
+          this.getPropertiesList(this.currentPage, this.itemsPerPage, inspectionRequiredFilter, this.propertySummeryType.INSPECTION_REQUIRED_OWN);
           break;
         }
 
@@ -720,7 +761,31 @@ export default {
                         groupingOperator: "AND",
                       },
                     ]
-                    : type === this.propertySummeryType.INSPECTION_REQUIRED
+                    // : type === this.propertySummeryType.INSPECTION_REQUIRED
+                    //   ? (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) 
+                    //     ? [
+                    //         {
+                    //           "property": "propertyInspectionStatus",
+                    //           "value": "Required",
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND"
+                    //         },
+                    //       ]
+                    //     : [
+                    //         {
+                    //           "property": "propertyInspectionStatus",
+                    //           "value": "Required",
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND"
+                    //         },
+                    //         {
+                    //           "property": "inspectionUser",
+                    //           "value": this.getUser.id,
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND",
+                    //         },
+                    //       ]
+                        : type === this.propertySummeryType.INSPECTION_REQUIRED
                       ? (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) 
                         ? [
                             {
@@ -731,6 +796,21 @@ export default {
                             },
                           ]
                         : [
+                            {
+                              "property": "propertyInspectionStatus",
+                              "value": "Required",
+                              "operator": "STRING_EQUAL",
+                              "groupingOperator": "AND"
+                            },
+                            {
+                              "property": "inspectionUser",
+                              "value": this.getUser.id,
+                              "operator": "STRING_EQUAL",
+                              "groupingOperator": "AND",
+                            },
+                          ]
+                     : type === this.propertySummeryType.INSPECTION_REQUIRED_OWN
+                            ? [
                             {
                               "property": "propertyInspectionStatus",
                               "value": "Required",
@@ -843,6 +923,9 @@ export default {
             case this.propertySummeryType.INSPECTION_REQUIRED:
               this.propertyStatusSummary.inspectionRequiredCount = response.data.count;
               break;
+               case this.propertySummeryType.INSPECTION_REQUIRED_OWN:
+              this.propertyStatusSummary.inspectionRequiredOwnCount = response.data.count;
+              break;
             case this.propertySummeryType.PROMOTION_PENDING:
               this.propertyStatusSummary.promotionPendingCount = response.data.count;
               break;
@@ -869,7 +952,7 @@ export default {
 
     getPropertiesCount(filterArray, propertySummeryType) {
       let  filterData;
-      if(propertySummeryType && (propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
+      if(propertySummeryType && ( propertySummeryType === "inspectionRequiredOwn" || propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
         filterData =  [
             // {
             //   property: "createdBy",
@@ -1010,7 +1093,7 @@ export default {
     getPropertiesList(currentPage, itemsPerPage, filterArray, propertySummeryType) {
       this.loading = true;
       let  filterData;
-      if(propertySummeryType && (propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
+      if(propertySummeryType && (propertySummeryType === "inspectionRequiredOwn" || propertySummeryType === "inspectionRequired" || propertySummeryType === "promotionPending" || propertySummeryType === "promotionInProgress" || propertySummeryType === "promotionDone")) {
         filterData =  [
             // {
             //   property: "createdBy",
@@ -1167,6 +1250,9 @@ export default {
     gotoShoppingCart() {
       // this.$router.push("/client");
     },
+    isgetUserCEO(){
+     return this.getUser?.roles?.some((role) => role === UserRoleEnums.CEO) || false;
+    }
   },
 };
 </script>
