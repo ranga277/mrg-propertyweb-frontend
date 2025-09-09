@@ -1018,7 +1018,10 @@
               }}
             </v-row>
           </v-col>
-          <v-col class="pa-0" cols="12" md="4">
+       
+        </v-row>
+        <v-row class="rowContainerWrapper">
+             <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style">
               House @ Land value
             </v-row>
@@ -1032,6 +1035,7 @@
             </v-row>
           </v-col>
         </v-row>
+
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" cols="12" md="4">
             <v-row class="rowContainerWrapper text-label-style"> Views </v-row>
