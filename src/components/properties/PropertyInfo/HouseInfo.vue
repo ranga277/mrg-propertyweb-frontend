@@ -1023,7 +1023,7 @@
             v-if="dataObj.rentOrSell == 'SELL'">
             <v-col class="pa-0" cols="12" md="5">
               <v-row class="rowContainerWrapper text-label-style">
-                House @ Land value
+                To be marketed as Land as well
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
@@ -1048,6 +1048,22 @@
                     ? dataObj.referencePropertyId
                     : "---"
                 }}
+              </v-row>
+            </v-col>
+          </v-row>
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center"
+            v-if="dataObj.rentOrSell == 'SELL'">
+            <v-col class="pa-0" cols="12" md="5">
+              <v-row class="rowContainerWrapper text-label-style">
+                House @ Land Value
+              </v-row>
+            </v-col>
+            <v-col class="pa-0" cols="12" md="7">
+              <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                :
+                <v-checkbox v-model="dataObj.landAvailable" dense hide-details density="compact"
+                  :color="primaryColor" readonly>
+                </v-checkbox>
               </v-row>
             </v-col>
           </v-row>
