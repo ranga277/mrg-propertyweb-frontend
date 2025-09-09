@@ -1812,6 +1812,13 @@
                               density="compact"
                               hide-details
                             ></v-radio>
+                            <v-radio
+                              label="Negotiable"
+                              value="Negotiable"
+                              class="ma-0 pa-0"
+                              density="compact"
+                              hide-details
+                            ></v-radio>
                           </v-radio-group>
                         </v-col>
                       </v-row>

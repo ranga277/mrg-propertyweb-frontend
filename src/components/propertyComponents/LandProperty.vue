@@ -700,7 +700,7 @@
                     requestObj.propertyInspectionStatus == 'Done' ||
                     requestObj.propertyInspectionStatus == 'Required'
                   " class="pa-0 ml-n8" cols="12" md="3">
-                    <v-select v-model="inspectionUser" :items="staffList" item-value="fullName" item-title="displayText"
+                    <v-select v-model="inspectionUser" :items="staffList" item-value="id" item-title="displayText"
                       density="compact" variant="outlined" hide-details
                       :readonly="requestObj.propertyInspectionStatus == 'Done'"></v-select>
                   </v-col>
@@ -5513,6 +5513,7 @@ export default {
           console.log("STAFF List", response);
           this.staffList = response.data
             .map((staff) => ({
+              id:staff.id, 
               staffEmails: staff.emails,
               displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
               fullName: staff.fullName,

@@ -1327,7 +1327,7 @@
                       :disabled="!requestObj.rentOrSell"
                       v-model="inspectionUser"
                       :items="staffList"
-                      item-value="fullName"
+                      item-value="id"
                       item-title="displayText"
                       density="compact"
                       variant="outlined"
@@ -5946,6 +5946,7 @@ if (this.requestObj.commissionAgreementStatus == "Signed" && !this.requestObj.ca
           console.log("STAFF List", response);
           this.staffList = response.data
             .map((staff) => ({
+              id:staff.id, 
               staffEmails: staff.emails,
               displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
               fullName: staff.fullName,
