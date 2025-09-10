@@ -606,23 +606,12 @@
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
                   this.id != 'x'
                 ">
-                  <v-row class="rowContainerWrapper pt-2">
+                  <v-row class="rowContainerWrapper pt-2 " >
                     <v-col class="pa-0" cols="12" md="2">
                       Commission Agreement Status
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
-                      <div style="
-                          display: flex;
-                          gap: 5px;
-                          flex-wrap: wrap;
-                          font-size: 15px;
-                        ">
-                        <div style="
-                            display: flex;
-                            gap: 10px;
-                            align-items: center;
-                            width: fit-content;
-                          ">
+                    <v-col class="pa-0 d-flex align-center " cols="12" md="4" >
+                 
                           <v-checkbox :color="primaryColor" v-model="isCommissionAgreementSent" :disabled="isCommissionAgreementInformed ||
                             isCommissionAgreementSigned
                             " label="Sent" hide-details density="compact" @update:modelValue="
@@ -648,16 +637,22 @@
                                 'Signed'
                               )
                               "></v-checkbox>
-                        </div>
-                      </div>
+                       
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="7">
+                    <v-col class="pa-0" cols="12" md="3">
                       <v-select v-show="isCommissionAgreementSigned" v-model="requestObj.caStatusType"
-                        class="custom-error-field "  density="compact" variant="outlined" hide-details :items="signedCaType" item-title="name"
+                        class="custom-error-field "  density="compact" variant="outlined" hide-details :items="signedCaTypes" item-title="name"
   item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
-  <template >
-               
+  <template #item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :style="{
+                      backgroundColor: item.raw.color ? item.raw.color : '',
+                    }"
+                  >
+                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                  </v-list-item>
                 </template>
                         
 
