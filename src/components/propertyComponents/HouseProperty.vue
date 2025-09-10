@@ -3612,7 +3612,7 @@ export default {
       inspectionUser: "",
       caTypes: [],
       // signedCaType:[],
-      signedCaType: ["Approved", "Pending", "Rejected"],
+      signedCaTypes: [],
     colorMap : {
               COMBINED_EX_VS_NE: "#ADD8E6", // light blue
               EXCLUSIVE: "#F08080", // light coral
