@@ -480,7 +480,7 @@
                       </v-text-field>
                     </v-col>
                   </v-row>
-                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                  <!-- <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div class="" style="display: flex; gap: 5px">
                         Exclusive Property
@@ -494,16 +494,10 @@
                           :items="exclusiveList" v-model="requestObj.exclusive" item-title="name" item-value="value"
                           required :rules="[isRequired]">
                         </v-select>
-                        <!-- <v-checkbox
-                            v-model="requestObj.exclusive"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                          >
-                          </v-checkbox> -->
+                  
                       </v-row>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row class="rowContainerWrapper" style="
                       display: flex;
                       align-items: center;
@@ -3567,8 +3561,8 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.exclusive !== null &&
-        this.requestObj.exclusive !== "" &&
+        // this.requestObj.exclusive !== null &&
+        // this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&
@@ -3784,8 +3778,8 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.exclusive !== null &&
-        this.requestObj.exclusive !== "" &&
+        // this.requestObj.exclusive !== null &&
+        // this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&

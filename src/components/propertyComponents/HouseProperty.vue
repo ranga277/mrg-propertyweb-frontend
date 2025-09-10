@@ -4195,8 +4195,8 @@ export default {
         this.requestObj.ownership &&
         // this.requestObj.furniture &&
         // this.requestObj.electricity &&
-        this.requestObj.exclusive !== null &&
-        this.requestObj.exclusive !== "" &&
+        // this.requestObj.exclusive !== null &&
+        // this.requestObj.exclusive !== "" &&
         // this.validateYear() &&
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
