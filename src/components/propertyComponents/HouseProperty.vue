@@ -561,7 +561,7 @@
                       </v-row>
                     </v-col>
                   </v-row> -->
-                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                  <v-row  style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="3">
                       <!-- <v-row class="rowContainerWrapper" style="display: flex"> -->
                       <v-checkbox hide-details :disabled="!requestObj.rentOrSell" :color="primaryColor"
@@ -571,9 +571,31 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
 
-                      <v-select v-show="requestObj.caRequired" v-model="requestObj.caType" class="custom-error-field"
-                        density="compact" variant="outlined" hide-details :items="caTypes"
+                      <v-select v-show="requestObj.caRequired" v-model="requestObj.caType" 
+                        density="compact" variant="outlined" hide-details :items="caTypes" 
+                        item-title="name"
+  item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
+                        
+<template #item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :style="{
+                      backgroundColor: item.raw.color ? item.raw.color : '',
+                    }"
+                  >
+                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                  </v-list-item>
+                </template>
+                
+
+  <!-- Selected value -->
+  <!-- <template v-slot:selection="{ item }">
+    <span :style="{ color: getColor(item.raw) }">
+      {{ item.raw }}
+    </span>
+  </template> -->
+
 
                       </v-select>
 
@@ -584,7 +606,7 @@
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
                   this.id != 'x'
                 ">
-                  <v-row class="rowContainerWrapper pt-2" style="display: flex; align-items: center">
+                  <v-row class="rowContainerWrapper pt-2">
                     <v-col class="pa-0" cols="12" md="2">
                       Commission Agreement Status
                     </v-col>
@@ -629,12 +651,22 @@
                         </div>
                       </div>
                     </v-col>
-                    <v-col class="pa-0" cols="12" md="3">
+                    <v-col class="pa-0" cols="12" md="7">
                       <v-select v-show="isCommissionAgreementSigned" v-model="requestObj.caStatusType"
-                        class="custom-error-field" density="compact" variant="outlined" hide-details :items="caTypes"
+                        class="custom-error-field "  density="compact" variant="outlined" hide-details :items="signedCaType" item-title="name"
+  item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
+  <template >
+               
+                </template>
+                        
 
                       </v-select>
+
+                     
+
+                      
+                      
 
 
                     </v-col>
@@ -3579,6 +3611,15 @@ export default {
       staffList: [],
       inspectionUser: "",
       caTypes: [],
+      // signedCaType:[],
+      signedCaType: ["Approved", "Pending", "Rejected"],
+    colorMap : {
+              COMBINED_EX_VS_NE: "#ADD8E6", // light blue
+              EXCLUSIVE: "#F08080", // light coral
+              NON_EXCLUSIVE: "#90EE90", // light green
+              PRIVATE_NE: "#FAFAD2", // light yellow
+            },
+
     };
   },
   computed: {
@@ -3705,6 +3746,7 @@ export default {
     this.getStaffList();
     this.getCommon("BOTH", CommonEnums.HOUSE_ADDRESS_TOWNS);
     this.getCommon("", CommonEnums.CA_TYPE_LIST);
+    this.getCommon("", CommonEnums.SIGNED_CA_TYPE_LIST);
     if (this.id != "x") {
       this.getHouseDetails(this.id);
     } else {
@@ -5817,9 +5859,14 @@ export default {
             }
           } else if (type == CommonEnums.CA_TYPE_LIST) {
             console.log("this.caTypes", res.data);
-            this.caTypes = data;
+            
+            this.caTypes = this.getColor(data);
 
-          } else {
+          }  else if (type == CommonEnums.SIGNED_CA_TYPE_LIST) {
+            console.log("this.signedCaTypes", res.data);
+            this.signedCaTypes = this.getColor(data);
+
+          }else {
             var hType = this.getFeatureKey(type);
             for (let index = 0; index < data.length; index++) {
               const element = data[index];
@@ -6659,7 +6706,57 @@ export default {
           toastId: "00003",
         });
     },
+    getSignedCaTypeColor(type) {
+      switch (type) {
+        case "Approved":
+          return "green";
+        case "Pending":
+          return "orange";
+        case "Rejected":
+          return "red";
+        default:
+          return "white";
+      }
+    },
+     getColor(data) {
+    //  for (let i = 0; i < data.length; i++) {
+    //         let text = data[i];
+    //         text = text.split("_").join(" ");
+    //         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    //         if (data[i] == "COMBINED_EX_VS_NE") {
+    //           text = "Combined EX Vs NE";
+    //         } else if (data[i] == "EXCLUSIVE") {
+    //           text = "Exclusive";
+    //         } else if (data[i] == "NON_EXCLUSIVE") {
+    //           text = "Non Exclusive";
+    //         } else if (data[i] == "PRIVATE_NE") { 
+    //           text = "Private NE";
+    //         }
+    //         this.caTypes.push({
+    //           name: text,
+    //           type: data[i],
+    //         });
+            
+    //  } 
+
+            // this.caTypes.forEach((template) => {
+            //   if (this.colorMap[template.type]) {
+            //     template.color = this.colorMap[template.type];
+            //   }
+            // });
+            const catype = data.map(type => {
+               const parts = type.split("-"); 
+
+ const baseType = parts[parts.length - 1].trim()
+  const key = baseType.replace(/\s+/g, "_").toUpperCase();
+  return {
+    name: type,
+    color: this.colorMap[key] || "#FFFFFF" // fallback: light gray if not found 
+  };
+});
+  return catype; 
   }
+},
 };
 </script>
 
