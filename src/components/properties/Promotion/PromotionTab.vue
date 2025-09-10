@@ -7004,52 +7004,52 @@ export default {
     },
     async onFileChange(e) {
       this.loading = true;
-      var files = e.target.files || e.dataTransfer.files;
+      const files = e.target.files || e.dataTransfer.files;
 
       if (!files.length) return;
 
-      Array.from(files).forEach((element) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
-            const file = element;
-            const url = URL.createObjectURL(element);
-            this.createDocument(file, url);
-          } else {
-            this.Alert.error(
-              "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
-              true
-            );
-          }
-        };
-        reader.readAsDataURL(element);
+      // Wrap FileReader + createDocument in promises
+      const promises = Array.from(files).map((element) => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+
+          reader.onload = async () => {
+            if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
+              try {
+                const file = element;
+                const url = URL.createObjectURL(element);
+                await this.createDocument(file, url);
+                resolve();
+              } catch (err) {
+                reject(err);
+              }
+            } else {
+              this.Alert.error(
+                "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
+                true
+              );
+              resolve(); // still resolve so it doesn’t block other files
+            }
+          };
+
+          reader.onerror = reject;
+          reader.readAsDataURL(element);
+        });
       });
 
+      // Wait for all documents to be created
+      try {
+        await Promise.all(promises);
+        this.actionButtonClicked();
+      } catch (err) {
+        console.error("Error creating documents:", err);
+        this.Alert.error("Some documents failed to process", true);
+      }
+
       this.$refs.fileInputAddDocument.value = null;
-
-
-      //var files = e.target.files || e.dataTransfer.files;
-
-      // if (!files.length) return;
-      // const element = files[0];
-      // const reader = new FileReader();
-      // reader.onload = () => {
-      //   if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
-      //     this.file = element;
-      //     this.url = URL.createObjectURL(element);
-      //     this.createDocument(this.file);
-      //   } else {
-      //     this.Alert.error(
-      //       "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
-      //       true
-      //     );
-      //   }
-
-      //   //this.loading = false;
-      // };
-      // reader.readAsDataURL(element);
-      // this.$refs.fileInputAddDocument.value = null;
+      this.loading = false;
     },
+
     async onFinalImageChange(e) {
       this.loading = true;
       var files = e.target.files || e.dataTransfer.files;
