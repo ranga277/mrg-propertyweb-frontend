@@ -47,10 +47,10 @@
                                   : false
                                 : false)
                             " label="Rent" value="RENT" :readonly="checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                "></v-radio>
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              "></v-radio>
                             <v-radio label="Sell" value="SELL" v-if="
                               checkUserPermissions([
                                 UserRoleEnums.CEO,
@@ -67,10 +67,10 @@
                                   : false
                                 : false)
                             " :readonly="checkUserPermissions([
-                                UserRoleEnums.BDE,
-                                UserRoleEnums.FRANCHISEE,
-                              ])
-                                "></v-radio>
+                              UserRoleEnums.BDE,
+                              UserRoleEnums.FRANCHISEE,
+                            ])
+                              "></v-radio>
                           </div>
                         </v-radio-group>
                         <!-- <div style="display: flex; align-items: center">
@@ -462,7 +462,7 @@
                       </v-text-field>
                     </v-col>
                   </v-row>
-                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                  <!-- <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div class="" style="display: flex; gap: 5px">
                         Exclusive Property
@@ -476,16 +476,10 @@
                           :items="exclusiveList" v-model="requestObj.exclusive" item-title="name" item-value="value"
                           required :rules="[isRequired]">
                         </v-select>
-                        <!-- <v-checkbox
-                            v-model="requestObj.exclusive"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                          >
-                          </v-checkbox> -->
+                   
                       </v-row>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row class="rowContainerWrapper" style="
                       display: flex;
                       align-items: center;
@@ -561,7 +555,7 @@
                       </v-row>
                     </v-col>
                   </v-row> -->
-                  <v-row  style="display: flex; align-items: center">
+                  <v-row style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="3">
                       <!-- <v-row class="rowContainerWrapper" style="display: flex"> -->
                       <v-checkbox hide-details :disabled="!requestObj.rentOrSell" :color="primaryColor"
@@ -571,26 +565,21 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
 
-                      <v-select v-show="requestObj.caRequired" v-model="requestObj.caType" 
-                        density="compact" variant="outlined" hide-details :items="caTypes" 
-                        item-title="name"
-  item-value="name"
+                      <v-select v-show="requestObj.caRequired" v-model="requestObj.caType" density="compact"
+                        variant="outlined" hide-details :items="caTypes" item-title="name" item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
-                        
-<template #item="{ props, item }">
-                  <v-list-item
-                    v-bind="props"
-                    :style="{
-                      backgroundColor: item.raw.color ? item.raw.color : '',
-                    }"
-                  >
-                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
-                  </v-list-item>
-                </template>
-                
 
-  <!-- Selected value -->
-  <!-- <template v-slot:selection="{ item }">
+                        <template #item="{ props, item }">
+                          <v-list-item v-bind="props" :style="{
+                            backgroundColor: item.raw.color ? item.raw.color : '',
+                          }">
+                            <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                          </v-list-item>
+                        </template>
+
+
+                        <!-- Selected value -->
+                        <!-- <template v-slot:selection="{ item }">
     <span :style="{ color: getColor(item.raw) }">
       {{ item.raw }}
     </span>
@@ -606,62 +595,59 @@
                   requestObj.status != PropertyStatusEnums.REGISTERED &&
                   this.id != 'x'
                 ">
-                  <v-row class="rowContainerWrapper pt-2 " >
+                  <v-row class="rowContainerWrapper pt-2 ">
                     <v-col class="pa-0" cols="12" md="2">
                       Commission Agreement Status
                     </v-col>
-                    <v-col class="pa-0 d-flex align-center " cols="12" md="4" >
-                 
-                          <v-checkbox :color="primaryColor" v-model="isCommissionAgreementSent" :disabled="isCommissionAgreementInformed ||
-                            isCommissionAgreementSigned
-                            " label="Sent" hide-details density="compact" @update:modelValue="
+                    <v-col class="pa-0 d-flex align-center " cols="12" md="4">
+
+                      <v-checkbox :color="primaryColor" v-model="isCommissionAgreementSent" :disabled="isCommissionAgreementInformed ||
+                        isCommissionAgreementSigned
+                        " label="Sent" hide-details density="compact" @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementSent,
                                 'Sent'
                               )
                               "></v-checkbox>
-                          <v-checkbox :color="primaryColor" v-model="isCommissionAgreementInformed" :disabled="!isCommissionAgreementSent ||
-                            isCommissionAgreementSigned
-                            " label="Informed" hide-details density="compact" @update:modelValue="
+                      <v-checkbox :color="primaryColor" v-model="isCommissionAgreementInformed" :disabled="!isCommissionAgreementSent ||
+                        isCommissionAgreementSigned
+                        " label="Informed" hide-details density="compact" @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementInformed,
                                 'Informed'
                               )
                               "></v-checkbox>
-                          <v-checkbox :color="primaryColor" v-model="isCommissionAgreementSigned" :disabled="!isCommissionAgreementSent ||
-                            !isCommissionAgreementInformed ||
-                            !requestObj.commissionAgreementInformedMethod
-                            " label="Signed" hide-details density="compact" @update:modelValue="
+                      <v-checkbox :color="primaryColor" v-model="isCommissionAgreementSigned" :disabled="!isCommissionAgreementSent ||
+                        !isCommissionAgreementInformed ||
+                        !requestObj.commissionAgreementInformedMethod
+                        " label="Signed" hide-details density="compact" @update:modelValue="
                               updateCommissionAgreementMethod(
                                 isCommissionAgreementSigned,
                                 'Signed'
                               )
                               "></v-checkbox>
-                       
+
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select v-show="isCommissionAgreementSigned" v-model="requestObj.caStatusType"
-                        class="custom-error-field "  density="compact" variant="outlined" hide-details :items="signedCaTypes" item-title="name"
-  item-value="name"
+                        class="custom-error-field " density="compact" variant="outlined" hide-details
+                        :items="signedCaTypes" item-title="name" item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
-  <template #item="{ props, item }">
-                  <v-list-item
-                    v-bind="props"
-                    :style="{
-                      backgroundColor: item.raw.color ? item.raw.color : '',
-                    }"
-                  >
-                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
-                  </v-list-item>
-                </template>
-                        
+                        <template #item="{ props, item }">
+                          <v-list-item v-bind="props" :style="{
+                            backgroundColor: item.raw.color ? item.raw.color : '',
+                          }">
+                            <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                          </v-list-item>
+                        </template>
+
 
                       </v-select>
 
-                     
 
-                      
-                      
+
+
+
 
 
                     </v-col>
@@ -1292,14 +1278,14 @@
                         </v-col>
                         <v-col class="pa-0" cols="12" md="3">
                           <v-checkbox :disabled="!requestObj.rentOrSell" :readonly="onGetHouseAtLandValue &&
-                              requestObj.houseAtLandValue
+                            requestObj.houseAtLandValue
+                            ? true
+                            : false &&
+                              $route.query.id != 'x' &&
+                              requestObj.houseAtLandValue &&
+                              requestObj.referencePropertyId
                               ? true
-                              : false &&
-                                $route.query.id != 'x' &&
-                                requestObj.houseAtLandValue &&
-                                requestObj.referencePropertyId
-                                ? true
-                                : false
+                              : false
                             " density="compact" hide-details v-model="requestObj.houseAtLandValue"
                             :color="primaryColor" @update:model-value="
                               requestObj.houseAtLandValue == true &&
@@ -1323,7 +1309,7 @@
                           </li>
                         </v-col>
                       </v-row>
-                         <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
+                      <v-row class="rowContainerWrapper pt-4" style="display: flex; align-items: center"
                         v-if="requestObj.rentOrSell == 'SELL'">
                         <v-col class="pa-0" cols="12" md="2">
                           <div class="pb-2">House @ Land Value</div>
@@ -1331,7 +1317,7 @@
 
                         <v-col class="pa-0" cols="12" md="10">
                           <v-checkbox :disabled="!requestObj.rentOrSell" :color="primaryColor"
-                            v-model="requestObj.landAvailable" hide-details density="compact" ></v-checkbox>
+                            v-model="requestObj.landAvailable" hide-details density="compact"></v-checkbox>
                         </v-col>
                       </v-row>
                       <v-row class="rowContainerWrapper pt-2">
@@ -1965,8 +1951,8 @@ item, idx
                             <div v-for="(
 item, idx
                               ) in requestObj.outdoorAndInfrastructure.filter(
-                                  (i) => !i.gated
-                                )" :key="'gated-' + idx" class="d-flex align-center">
+  (i) => !i.gated
+)" :key="'gated-' + idx" class="d-flex align-center">
                               <v-checkbox v-model="item.selected" hide-details :color="primaryColor"
                                 density="compact" />
                               <div>{{ item.name }}</div>
@@ -1990,8 +1976,8 @@ item, idx
                             <div v-for="(
 item, idx
                               ) in requestObj.outdoorAndInfrastructure.filter(
-                                  (i) => i.gated
-                                )" :key="'non-gated-' + idx" class="d-flex align-center">
+  (i) => i.gated
+)" :key="'non-gated-' + idx" class="d-flex align-center">
                               <v-checkbox v-model="item.selected" hide-details :color="primaryColor"
                                 density="compact" />
                               <div>{{ item.name }}</div>
@@ -2068,7 +2054,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-text-field class="custom-error-field" type="number" min="12" v-model.number="requestObj.rentInformation
-                                        .minimumTermMonths
+                                      .minimumTermMonths
                                       " density="compact" placeholder="Enter Minimum Term" hide-details
                                       variant="outlined" :rules="[
                                         (value) =>
@@ -2112,7 +2098,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-text-field v-model="requestObj.rentInformation
-                                        .rentInAdvanceMonth
+                                      .rentInAdvanceMonth
                                       " type="number" min="0" density="compact" placeholder="Enter Rent in Advance"
                                       hide-details variant="outlined" Minimum Term
                                       v-on:keypress="isNumberPositive($event)" @blur="
@@ -2149,7 +2135,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="2">
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-text-field v-model="requestObj.rentInformation
-                                        .securityDepositMonths
+                                      .securityDepositMonths
                                       " type="number" min="0" density="compact"
                                       placeholder="Enter Security Deposit Months" hide-details variant="outlined"
                                       v-on:keypress="isNumberPositive($event)" @blur="
@@ -2174,7 +2160,7 @@ item, idx
                                       justify-content: flex-end;
                                     ">
                                     <v-text-field v-model="requestObj.rentInformation
-                                        .securityDepositFormatted
+                                      .securityDepositFormatted
                                       " density="compact" placeholder="Enter Security Deposit Amount" hide-details
                                       variant="outlined" @input="
                                         onInput(
@@ -2183,12 +2169,12 @@ item, idx
                                           'securityDeposit'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'securityDeposit'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'securityDeposit'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -2213,7 +2199,7 @@ item, idx
                                       justify-content: space-between;
                                     ">
                                     <v-text-field class="custom-error-field" v-model="requestObj.rentInformation
-                                        .rentFeeFormatted
+                                      .rentFeeFormatted
                                       " density="compact" hide-details placeholder="Enter Rent Fee Amount"
                                       variant="outlined" @update:focused="
                                         setPropertyPriceUnfocused
@@ -2224,12 +2210,12 @@ item, idx
                                           'rentFee'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'rentFee'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'rentFee'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -2240,7 +2226,7 @@ item, idx
                                       gap: 3%;
                                     ">
                                     <v-checkbox v-model="requestObj.rentInformation
-                                        .includeManagementFee
+                                      .includeManagementFee
                                       " @click="
                                         requestObj.rentInformation.managementFee = 0;
                                       requestObj.rentInformation.managementFeeFormatted =
@@ -2301,7 +2287,7 @@ item, idx
                                 <v-col class="pa-0" cols="12" md="3">
                                   <v-row class="rowContainerWrapper">
                                     <v-text-field v-model="requestObj.rentInformation
-                                        .managementFeeFormatted
+                                      .managementFeeFormatted
                                       " density="compact" hide-details placeholder="Enter Management Fee Amount"
                                       variant="outlined" @input="
                                         onInput(
@@ -2310,12 +2296,12 @@ item, idx
                                           'managementFee'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'managementFee'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'managementFee'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -2323,7 +2309,7 @@ item, idx
                                   <v-select class="custom-error-field" hide-details
                                     placeholder="Select Annual, Quarterly or Monthly" variant="outlined"
                                     density="compact" :items="['Annual', 'Quarterly', 'Monthly']" v-model="requestObj.rentInformation
-                                        .managementFeeType
+                                      .managementFeeType
                                       " :rules="[managementFeeRentTypeRule]" required>
                                   </v-select>
                                 </v-col>
@@ -2335,7 +2321,7 @@ item, idx
                                 </v-col>
                                 <v-col class="pa-0" cols="12" md="3">
                                   <v-text-field v-model="requestObj.rentInformation
-                                      .invoiceFeeFormatted
+                                    .invoiceFeeFormatted
                                     " density="compact" hide-details variant="outlined"
                                     placeholder="Enter Invoice Fee Amount" @input="
                                       invoiceFeeonInput(
@@ -2344,12 +2330,12 @@ item, idx
                                         'invoiceFee'
                                       )
                                       " v-on:keypress="
-                                      blockFirstZero(
-                                        $event,
-                                        requestObj.rentOrSell,
-                                        'invoiceFee'
-                                      )
-                                      ">
+                                        blockFirstZero(
+                                          $event,
+                                          requestObj.rentOrSell,
+                                          'invoiceFee'
+                                        )
+                                        ">
                                   </v-text-field>
                                 </v-col>
                               </v-row>
@@ -2393,7 +2379,7 @@ item, idx
                                   <v-row class="rowContainerWrapper align-center justify-space-between"
                                     style="gap: 20px">
                                     <v-text-field v-model="requestObj.sellInformation
-                                        .managementFeeFormatted
+                                      .managementFeeFormatted
                                       " density="compact" hide-details variant="outlined"
                                       placeholder="Enter Management Fee Amount" @input="
                                         onInput(
@@ -2402,12 +2388,12 @@ item, idx
                                           'managementFee'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'managementFee'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'managementFee'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -2415,7 +2401,7 @@ item, idx
                                   <v-select class="custom-error-field" hide-details
                                     placeholder="Select Annual, Quarterly or Monthly" variant="outlined"
                                     density="compact" :items="['Annual', 'Quarterly', 'Monthly']" v-model="requestObj.sellInformation
-                                        .managementFeeType
+                                      .managementFeeType
                                       " :rules="[managementFeeSellTypeRule]" required>
                                   </v-select>
                                 </v-col>
@@ -2440,7 +2426,7 @@ item, idx
                                       justify-content: space-between;
                                     ">
                                     <v-text-field class="custom-error-field" v-model="requestObj.sellInformation
-                                        .priceFormatted
+                                      .priceFormatted
                                       " density="compact" hide-details placeholder="Enter Price Amount"
                                       variant="outlined" @update:focused="
                                         setPropertyPriceUnfocused
@@ -2451,12 +2437,12 @@ item, idx
                                           'price'
                                         )
                                         " v-on:keypress="
-                                        blockFirstZero(
-                                          $event,
-                                          requestObj.rentOrSell,
-                                          'price'
-                                        )
-                                        ">
+                                          blockFirstZero(
+                                            $event,
+                                            requestObj.rentOrSell,
+                                            'price'
+                                          )
+                                          ">
                                     </v-text-field>
                                   </v-row>
                                 </v-col>
@@ -2505,14 +2491,14 @@ item, idx
                                   <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                                     <v-col class="py-0 pl-0 pr-2" cols="4">
                                       <v-autocomplete class="custom-error-field" placeholder="Select Currency" v-model="requestObj.sellInformation
-                                          .currencyType
+                                        .currencyType
                                         " :items="currencyList" item-title="code" item-value="code" density="compact"
                                         hide-details variant="outlined" :rules="[currencyValueTypeRule]" required>
                                       </v-autocomplete>
                                     </v-col>
                                     <v-col class="pa-0" cols="8">
                                       <v-text-field class="custom-error-field" v-model="requestObj.sellInformation
-                                          .currencyValueFormatted
+                                        .currencyValueFormatted
                                         " density="compact" hide-details placeholder="Enter Foreign Currency Amount"
                                         variant="outlined" @input="
                                           onInput(
@@ -2521,12 +2507,12 @@ item, idx
                                             'currencyValue'
                                           )
                                           " v-on:keypress="
-                                          blockFirstZero(
-                                            $event,
-                                            requestObj.rentOrSell,
-                                            'currencyValue'
-                                          )
-                                          ">
+                                            blockFirstZero(
+                                              $event,
+                                              requestObj.rentOrSell,
+                                              'currencyValue'
+                                            )
+                                            ">
                                       </v-text-field>
                                     </v-col>
                                   </v-row>
@@ -3108,8 +3094,8 @@ item, idx
                     sellAgent,
                     true
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -3131,8 +3117,8 @@ item, idx
                     rentAgent,
                     true
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -3167,8 +3153,8 @@ item, idx
                     sellAgent,
                     false
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -3190,8 +3176,8 @@ item, idx
                     rentAgent,
                     false
                   )" :key="idx" :class="item.agentId == tempSelectedAgent.agentId
-                      ? 'selectedAgentRow'
-                      : ''
+                    ? 'selectedAgentRow'
+                    : ''
                     " @click="tempSelectAgent(item)">
                   <v-avatar :image="require('@/assets/placeholder.png')" size="40" color="black"></v-avatar>
                   {{ item.fullName }}
@@ -3608,12 +3594,12 @@ export default {
       caTypes: [],
       // signedCaType:[],
       signedCaTypes: [],
-    colorMap : {
-              COMBINED_EX_VS_NE: "#ADD8E6", // light blue
-              EXCLUSIVE: "#F08080", // light coral
-              NON_EXCLUSIVE: "#90EE90", // light green
-              PRIVATE_NE: "#FAFAD2", // light yellow
-            },
+      colorMap: {
+        COMBINED_EX_VS_NE: "#ADD8E6", // light blue
+        EXCLUSIVE: "#F08080", // light coral
+        NON_EXCLUSIVE: "#90EE90", // light green
+        PRIVATE_NE: "#FAFAD2", // light yellow
+      },
 
     };
   },
@@ -5854,14 +5840,14 @@ export default {
             }
           } else if (type == CommonEnums.CA_TYPE_LIST) {
             console.log("this.caTypes", res.data);
-            
+
             this.caTypes = this.getColor(data);
 
-          }  else if (type == CommonEnums.SIGNED_CA_TYPE_LIST) {
+          } else if (type == CommonEnums.SIGNED_CA_TYPE_LIST) {
             console.log("this.signedCaTypes", res.data);
             this.signedCaTypes = this.getColor(data);
 
-          }else {
+          } else {
             var hType = this.getFeatureKey(type);
             for (let index = 0; index < data.length; index++) {
               const element = data[index];
@@ -6676,7 +6662,7 @@ export default {
           console.log("STAFF List", response);
           this.staffList = response.data
             .map((staff) => ({
-              id:staff.id, 
+              id: staff.id,
               staffEmails: staff.emails,
               displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
               fullName: staff.fullName,
@@ -6713,45 +6699,45 @@ export default {
           return "white";
       }
     },
-     getColor(data) {
-    //  for (let i = 0; i < data.length; i++) {
-    //         let text = data[i];
-    //         text = text.split("_").join(" ");
-    //         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-    //         if (data[i] == "COMBINED_EX_VS_NE") {
-    //           text = "Combined EX Vs NE";
-    //         } else if (data[i] == "EXCLUSIVE") {
-    //           text = "Exclusive";
-    //         } else if (data[i] == "NON_EXCLUSIVE") {
-    //           text = "Non Exclusive";
-    //         } else if (data[i] == "PRIVATE_NE") { 
-    //           text = "Private NE";
-    //         }
-    //         this.caTypes.push({
-    //           name: text,
-    //           type: data[i],
-    //         });
-            
-    //  } 
+    getColor(data) {
+      //  for (let i = 0; i < data.length; i++) {
+      //         let text = data[i];
+      //         text = text.split("_").join(" ");
+      //         text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+      //         if (data[i] == "COMBINED_EX_VS_NE") {
+      //           text = "Combined EX Vs NE";
+      //         } else if (data[i] == "EXCLUSIVE") {
+      //           text = "Exclusive";
+      //         } else if (data[i] == "NON_EXCLUSIVE") {
+      //           text = "Non Exclusive";
+      //         } else if (data[i] == "PRIVATE_NE") { 
+      //           text = "Private NE";
+      //         }
+      //         this.caTypes.push({
+      //           name: text,
+      //           type: data[i],
+      //         });
 
-            // this.caTypes.forEach((template) => {
-            //   if (this.colorMap[template.type]) {
-            //     template.color = this.colorMap[template.type];
-            //   }
-            // });
-            const catype = data.map(type => {
-               const parts = type.split("-"); 
+      //  } 
 
- const baseType = parts[parts.length - 1].trim()
-  const key = baseType.replace(/\s+/g, "_").toUpperCase();
-  return {
-    name: type,
-    color: this.colorMap[key] || "#FFFFFF" // fallback: light gray if not found 
-  };
-});
-  return catype; 
-  }
-},
+      // this.caTypes.forEach((template) => {
+      //   if (this.colorMap[template.type]) {
+      //     template.color = this.colorMap[template.type];
+      //   }
+      // });
+      const catype = data.map(type => {
+        const parts = type.split("-");
+
+        const baseType = parts[parts.length - 1].trim()
+        const key = baseType.replace(/\s+/g, "_").toUpperCase();
+        return {
+          name: type,
+          color: this.colorMap[key] || "#FFFFFF" // fallback: light gray if not found 
+        };
+      });
+      return catype;
+    }
+  },
 };
 </script>
 
