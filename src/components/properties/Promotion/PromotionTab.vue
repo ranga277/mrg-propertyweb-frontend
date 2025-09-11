@@ -4754,7 +4754,7 @@
       </v-card>
     </v-dialog>
 
-    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId"
+    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId" :propertyDetailObj="propertyDetailObj"
       :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer" :promotionsList="promotionsList"
       :promotionPlanIndex="promotionPlanIndex" @close-navigation-drawer-emitted="closeNavigation" />
     <!-- <RichTextEditorPopup
