@@ -415,7 +415,7 @@
         </v-col>
       </v-row>
 
-      <v-row class="rowContainerWrapper">
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Exclusive Property</div>
         </v-col>
@@ -424,7 +424,7 @@
             : {{ dataObj.exclusive ? "Yes" : "No" }}
           </div>
         </v-col>
-      </v-row>
+      </v-row> -->
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Location Verified</div>

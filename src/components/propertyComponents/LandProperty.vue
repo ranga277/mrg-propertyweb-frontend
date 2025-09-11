@@ -480,7 +480,7 @@
                       </v-text-field>
                     </v-col>
                   </v-row>
-                  <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
+                  <!-- <v-row class="rowContainerWrapper" style="display: flex; align-items: center">
                     <v-col class="pa-0" cols="12" md="2">
                       <div class="" style="display: flex; gap: 5px">
                         Exclusive Property
@@ -494,16 +494,10 @@
                           :items="exclusiveList" v-model="requestObj.exclusive" item-title="name" item-value="value"
                           required :rules="[isRequired]">
                         </v-select>
-                        <!-- <v-checkbox
-                            v-model="requestObj.exclusive"
-                            hide-details
-                            density="compact"
-                            :color="primaryColor"
-                          >
-                          </v-checkbox> -->
+                  
                       </v-row>
                     </v-col>
-                  </v-row>
+                  </v-row> -->
                   <v-row class="rowContainerWrapper" style="
                       display: flex;
                       align-items: center;
@@ -592,7 +586,19 @@
 
                       <v-select v-show="requestObj.caRequired" v-model="requestObj.caType" class="custom-error-field"
                         density="compact" variant="outlined" hide-details :items="caTypes"
+                                         item-title="name"
+                          item-value="name"
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
+                        <template #item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :style="{
+                      backgroundColor: item.raw.color ? item.raw.color : '',
+                    }"
+                  >
+                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                  </v-list-item>
+                </template>
 
                       </v-select>
 
@@ -650,8 +656,21 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-select v-show="isCommissionAgreementSigned" v-model="requestObj.caStatusType"
-                        class="custom-error-field" density="compact" variant="outlined" hide-details :items="caTypes"
+                        class="custom-error-field" density="compact" variant="outlined" hide-details :items="signedCaTypes" item-title="name"
+  item-value="name" 
+                        
                         placeholder="Select Commission Agreement Type" required :rules="requiredRule">
+                                <template #item="{ props, item }">
+                  <v-list-item
+                    v-bind="props"
+                    :style="{
+                      backgroundColor: item.raw.color ? item.raw.color : '',
+                    }"
+                  >
+                    <!-- <v-list-item-title>{{ item.raw.name }}</v-list-item-title> -->
+                  </v-list-item>
+                </template>
+
 
                       </v-select>
 
@@ -2889,8 +2908,10 @@ export default {
         // promotionalTargetBudgetFormatted: "",
         // promotionDeadline: null,
         data: {},
-        caType: "",
-        caStatusType: ""
+        caType:"", 
+        caStatusType: "",
+       
+        
       },
       onGetHouseAtLandValue: false,
       sourceList: [],
@@ -3096,6 +3117,13 @@ export default {
       staffList: [],
       inspectionUser: "",
       caTypes: [],
+      signedCaTypes: [],
+            colorMap : {
+                      COMBINED_EX_VS_NE: "#ADD8E6", // light blue
+                      EXCLUSIVE: "#F08080", // light coral
+                      NON_EXCLUSIVE: "#90EE90", // light green
+                      PRIVATE_NE: "#FAFAD2", // light yellow
+                    },
 
     };
   },
@@ -3211,6 +3239,7 @@ export default {
     this.getAgentsCount();
     this.getCommon("BOTH", CommonEnums.LAND_ADDRESS_TOWNS);
     this.getCommon("", CommonEnums.CA_TYPE_LIST);
+     this.getCommon("", CommonEnums.SIGNED_CA_TYPE_LIST);
     if (this.id != "x") {
       console.log("CREATE ------------------------........", this.id);
       this.getLandDetails(this.id);
@@ -3532,8 +3561,8 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.exclusive !== null &&
-        this.requestObj.exclusive !== "" &&
+        // this.requestObj.exclusive !== null &&
+        // this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&
@@ -3749,8 +3778,8 @@ export default {
         this.requestObj.rentOrSell &&
         this.requestObj.categories.length > 0 &&
         this.requestObj.ownership &&
-        this.requestObj.exclusive !== null &&
-        this.requestObj.exclusive !== "" &&
+        // this.requestObj.exclusive !== null &&
+        // this.requestObj.exclusive !== "" &&
         this.validateRentOrSell() &&
         this.requestObj.inspectionPersonName &&
         this.requestObj.inspectionPersonContact &&
@@ -5096,7 +5125,11 @@ export default {
             }
           } else if (type == CommonEnums.CA_TYPE_LIST) {
             console.log("this.caTypes", res.data);
-            this.caTypes = data;
+            this.caTypes =  this.getColor(data);
+
+          } else if (type == CommonEnums.SIGNED_CA_TYPE_LIST) {
+            console.log("this.signedCaTypes", res.data);
+            this.signedCaTypes = this.getColor(data);
 
           } else {
             var hType = this.getFeatureKey(type);
@@ -5540,6 +5573,19 @@ export default {
           toastId: "00003",
         });
     },
+     getColor(data) {  
+            const catype = data.map(type => {
+               const parts = type.split("-"); 
+
+ const baseType = parts[parts.length - 1].trim()
+  const key = baseType.replace(/\s+/g, "_").toUpperCase();
+  return {
+    name: type,
+    color: this.colorMap[key] || "#FFFFFF" // fallback: light gray if not found 
+  };
+});
+  return catype; 
+  }
   },
 };
 </script>

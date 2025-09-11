@@ -112,7 +112,7 @@
                       >
                       </v-text-field>
                     </v-col>
-                    <v-col cols="6" class="d-flex align-center">
+                    <v-col cols="3">
                       <!-- <span class="mr-2">Promotion Total Cost</span> -->
                       <v-row>
                         <v-col>
@@ -127,18 +127,20 @@
                           >
                           </v-text-field>
                         </v-col>
-                        <v-col>
-                          <v-row class="ma-0 pa-0">
+                      </v-row>
+                    </v-col>
+                    <v-col cols="3" class="ma-0 pa-0">
+                      <v-row class="ma-0 pa-0">
                             <v-btn
                               @click="overlay = true"
                               variant="text"
-                              class="text-decoration-underline"
-                              style="color: #366bfd; font-size: 14px"
+                              class="text-decoration-underline ma-0 pa-0"
+                              style="color: #366bfd; font-size: 14px; flex-wrap: wrap;"
                             >
                               View Summary
                             </v-btn>
                             <v-spacer></v-spacer>
-                            <!-- <v-btn
+                            <v-btn
                               v-if="
                                 item.promotionPlanId != 1 &&
                                 promotionsList &&
@@ -152,11 +154,21 @@
                               :color="primaryColor"
                               variant="outlined"
                               style="font-weight: bold"
-                              class="mt-0 pa-0"
+                              class="ma-0 pa-0 mr-3"
                               >{{
-                                item.status == "DONE" ? "Plan Completed" : "Complete"
+                                item.status == "DONE" ? "Plan Completed" : "Complete Plan"
                               }}</v-btn
-                            > -->
+                            >
+                            <v-btn
+                              v-if="promotionsList && promotionsList.length == 0"
+                              @click="deletePromotionPlan(item, n)"
+                              :color="primaryColor"
+                              variant="outlined"
+                              style="font-weight: bold"
+                              class="mt-0 pa-0 mr-3"
+                            >
+                              Delete Plan
+                            </v-btn>
                             <!-- <div>
                             <v-overlay
                               persistent
@@ -1201,8 +1213,7 @@
                             </v-overlay>
                           </div> -->
                           </v-row>
-                        </v-col>
-                      </v-row>
+                      
                     </v-col>
                   </v-row>
 
@@ -1249,7 +1260,7 @@
                           class="my-1"
                         ></v-combobox></div>
                         <v-spacer></v-spacer>
-                        <v-btn
+                        <!-- <v-btn
                       v-if="
                         item.promotionPlanId != 1 &&
                         promotionsList &&
@@ -1267,7 +1278,10 @@
                       >{{
                         item.status == "DONE" ? "Plan Completed" : "Complete Plan"
                       }}</v-btn
-                    >
+                    > -->
+                    
+                      </v-row>
+                    </v-col>
                     <v-btn
                       @click="actionButtonClicked(item, n)"
                       :disabled="!(n == promotionPlansList.length - 1)"
@@ -1277,18 +1291,6 @@
                       class="mt-0 pa-0 ml-1"
                       >Save Plan</v-btn
                     >
-                    <v-btn
-                      v-if="promotionsList && promotionsList.length == 0"
-                      @click="deletePromotionPlan(item, n)"
-                      :color="primaryColor"
-                      variant="outlined"
-                      style="font-weight: bold"
-                      class="mt-0 pa-0 ml-1"
-                      >Delete Plan</v-btn
-                    >
-                      </v-row>
-                    </v-col>
-                    
                     
                   </v-row>
                 </v-card-text>
@@ -3394,7 +3396,7 @@ data.promotionDeadline= promotionDeadline;
           "Cannot create a new plan until the current plan is inprogress !",
           true
         );
-      } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Outside - Private NE" || this.newPropertyDetailObj.caStatusType === "Within - Private NE")) {
+      } else if (this.newPropertyDetailObj.caStatusType && (this.newPropertyDetailObj.caStatusType === "Within - Private NE" || this.newPropertyDetailObj.caStatusType === "Outside - Private NE") ) {
         this.showNewPlanDisableDialog = true;
       }
        else {
@@ -3958,7 +3960,7 @@ data.promotionDeadline= promotionDeadline;
           this.staffList = response.data.map((staff) => ({
             staffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+            displayText: `${staff.fullName}`, // Combine full name and mobile number
           })).sort((a, b) => a.displayText.localeCompare(b.displayText));
           this.setProcessing(false);
         },
