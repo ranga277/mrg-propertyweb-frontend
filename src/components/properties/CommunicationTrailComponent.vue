@@ -2380,6 +2380,8 @@ this.loading = false;
               data: {
                 summary: response.summary,
                 description: response.description,
+                buyerMsg: eventData.buyerMsg,
+                sellerMsg: eventData.sellerMsg,
                 startTime: Math.floor(new Date(response.start.dateTime) / 1000),
                 endTime: Math.floor(new Date(response.end.dateTime) / 1000),
                 location: response.location,
@@ -2425,6 +2427,8 @@ this.loading = false;
               data: {
                 summary: response.summary,
                 description: response.description,
+                buyerMsg: eventData.buyerMsg,
+                sellerMsg: eventData.sellerMsg,
                 startTime: Math.floor(new Date(response.start.dateTime) / 1000),
                 endTime: Math.floor(new Date(response.end.dateTime) / 1000),
                 location: response.location,
@@ -3122,6 +3126,8 @@ this.loading = false;
             : this.calendarId,
           summary: eventData.title,
           description: `${this.propertyDetailObj.propertyId}:${eventData.description}`,
+          sellerMsg: `${eventData.sellerMsg}`,
+          buyerMsg: `${eventData.buyerMsg}`,
           timeZone: "Asia/Colombo",
           startDateTime: new Date(datetimeStart).getTime() / 1000,
           endDateTime: new Date(datetimeEnd).getTime() / 1000,
@@ -3151,6 +3157,7 @@ this.loading = false;
         },
       };
       this.loading = true;
+      console.log("BEFORE APPOINMENT CREATE DATA_____",options);
       Service.createAppointment(
         options,
         (response) => {
