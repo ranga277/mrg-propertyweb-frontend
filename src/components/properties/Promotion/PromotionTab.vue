@@ -4754,7 +4754,7 @@
       </v-card>
     </v-dialog>
 
-    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId"
+    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId" :propertyDetailObj="propertyDetailObj"
       :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer" :promotionsList="promotionsList"
       :promotionPlanIndex="promotionPlanIndex" @close-navigation-drawer-emitted="closeNavigation" />
     <!-- <RichTextEditorPopup
@@ -7844,7 +7844,7 @@ export default {
           await this.fetchSignature();
         }
         var formattedDateTimes = [];
-        this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
+        this.emailSubject = `${this.propertyDetailObj.propertyId} - ${this.propertyDetailObj.sellerName} - ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         const commentHtml = this.promotionObj.comment?.trim()
           ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>

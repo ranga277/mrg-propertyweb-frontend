@@ -331,6 +331,7 @@ export default {
     propertyId: String,
     promotionsList: Array,
     promotionPlanIndex: Number,
+    propertyDetailObj: Object,
   },
   // created() {
   //   console.log("PromotionsList in Com Trail", this.promotionsList);
@@ -441,8 +442,8 @@ export default {
           "From:" + this.userEmail,
           //"Cc:" + this.ccTo.join(",") + "," + this.IccTo.join(","),
           "Subject:" +
-            this.propertyId +
-            " Advertisement " +
+            this.propertyId + " - "+ this.propertyDetailObj.sellerName+ " - " + 
+            "Advertisement " +
             this.option +
             " Request",
           "MIME-Version: 1.0",
