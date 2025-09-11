@@ -102,7 +102,6 @@
                       <v-text-field
                         class="custom-error-field"
                         v-model="mobileNumber"
-                        type="number"
                         variant="outlined"
                         density="compact"
                         persistent-counter
