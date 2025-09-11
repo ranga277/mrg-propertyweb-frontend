@@ -994,7 +994,9 @@ export default {
           `<b>- Date :</b> ${this.appointmentDetails.date}<br>` +
           `<b>- Time :</b> ${this.appointmentDetails.time}<br>` +
           `<b>- Accompanied by :</b> ${this.appointmentDetails.officer.displayText}<br>` +
-          `<b>- Inspection Coordinator :</b> ${dataObj.inspectionDetails} will accompany the Interested party to the property and assist throughout the inspection.<br>` +
+          `<b>- Inspection Coordinator :</b> ${this.appointmentDetails.officer.displayText
+            .split("-")[0]
+            .trim()} will accompany the Interested party to the property and assist throughout the inspection.<br>` +
           `<b>- Kindly accommodate this viewing<br>` +
           `<b>- Thank you,<br>` +
           `<b>- ${this.getUserDetails.fullName}<br>` +
@@ -1135,7 +1137,7 @@ export default {
           `$1${newPoint}$3`
         );
       }
-      console.log("BUYER_MSG_UPDATED---------",this.eventData.buyerMsg);
+      console.log("BUYER_MSG_UPDATED---------", this.eventData.buyerMsg);
     },
     async createAppoinmentHadel() {
       this.setData();
