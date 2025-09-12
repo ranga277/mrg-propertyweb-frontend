@@ -722,23 +722,91 @@
                     >
                       <v-btn
                         class=""
-                        @click="showAppointmentDescription()"
+                        @click="showSellerMsgDialog()"
                         v-if="appointment.data.description"
                         :style="{ border: '2px solid ' + primaryColor }"
                       >
-                        Show/Hide Description
+                        Show Seller Message
+                      </v-btn>
+                      <v-btn
+                        class=""
+                        @click="showBuyerMsgDialog()"
+                        v-if="appointment.data.description"
+                        :style="{ border: '2px solid ' + primaryColor }"
+                      >
+                        Show Buyer Message
                       </v-btn>
                     </v-row>
 
-                    <div
-                      v-if="showAppointmentDescriptionDialog"
-                      v-html="appointment.data.description"
-                      style="
-                        padding: 2px;
-                        white-space: normal;
-                        background-color: rgba(245, 245, 245);
-                      "
-                    ></div>
+                     <v-dialog
+                      v-model="showSellerMsg"
+                      scrollable
+                      persistent
+                      :overlay="false"
+                      height="600"
+                      width="800"
+                      transition="dialog-transition"
+                    >
+                      <v-card>
+                        <v-card-title class="text-h5">
+                          <v-col>
+                            <v-row>
+                              <span> Seller Message </span>
+                              <v-spacer></v-spacer>
+                              <v-btn icon @click="showSellerMsgDialog()">
+                                <v-icon>mdi-close</v-icon>
+                              </v-btn>
+                            </v-row>
+                          </v-col>
+                        </v-card-title>
+                        <v-card-text>
+                          <div
+                            v-if="showSellerMsg"
+                            v-html="appointment.data.sellerMsg"
+                            style="
+                              padding: 2px;
+                              white-space: normal;
+                              background-color: rgba(245, 245, 245);
+                            "
+                          ></div>
+                        </v-card-text>
+                      </v-card>
+                    </v-dialog>
+
+                    <v-dialog
+                      v-model="showBuyerMsg"
+                      scrollable
+                      persistent
+                      :overlay="false"
+                      height="600"
+                      width="800"
+                      transition="dialog-transition"
+                    >
+                      <v-card>
+                        <v-card-title class="text-h5">
+                          <v-col>
+                            <v-row>
+                              <span> Buyer Message </span>
+                              <v-spacer></v-spacer>
+                              <v-btn icon @click="showBuyerMsgDialog()">
+                                <v-icon>mdi-close</v-icon>
+                              </v-btn>
+                            </v-row>
+                          </v-col>
+                        </v-card-title>
+                        <v-card-text>
+                          <div
+                            v-if="showBuyerMsg"
+                            v-html="appointment.data.buyerMsg"
+                            style="
+                              padding: 2px;
+                              white-space: normal;
+                              background-color: rgba(245, 245, 245);
+                            "
+                          ></div>
+                        </v-card-text>
+                      </v-card>
+                    </v-dialog>
                     <!-- <textarea
                 type="text"
                 v-model="eventData.description"
@@ -2910,7 +2978,8 @@ export default {
       },
       depositLR: null,
       depositTR: null,
-      showAppointmentDescriptionDialog: false,
+      showSellerMsg: false,
+      showBuyerMsg: false,
       openPropertyReservation: null,
       offerRemarksPanal: null,
 
@@ -3440,7 +3509,7 @@ export default {
           this.officerList = response.data.map((staff) => ({
             satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+            displayText: `${staff.salutation}${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
           }));
         },
         (error) => {
@@ -4435,9 +4504,13 @@ Buyer's Remarks:
         );
       }
     },
-    showAppointmentDescription() {
-      this.showAppointmentDescriptionDialog =
-        !this.showAppointmentDescriptionDialog;
+    showSellerMsgDialog() {
+      this.showSellerMsg =
+        !this.showSellerMsg;
+    },
+    showBuyerMsgDialog() {
+      this.showBuyerMsg =
+        !this.showBuyerMsg;
     },
     onDecimalPercentageInput(index, field, event) {
       let val = parseFloat(event.target.value);

@@ -936,7 +936,7 @@
                     style="display: none"
                     @change="(event) => handleFileUpload(event)"
                   /> -->
-                    <input ref="fileInputAddDocument" type="file" style="display: none" @change="onFileChange" />
+                    <input ref="fileInputAddDocument" type="file" multiple style="display: none" @change="onFileChange" />
                   </v-col>
                 </v-row>
                 <v-row v-if="promotionObj.promotionType == 'Social Media'" class="rowContainerWrapper py-1"
@@ -988,7 +988,7 @@
                       Download Images
                     </v-btn>
 
-                    <input ref="fileInputAddFinalImage" type="file" style="display: none"
+                    <input ref="fileInputAddFinalImage" type="file" multiple style="display: none"
                       @change="onFinalImageChange" />
                   </v-row>
                 </v-col>
@@ -4182,7 +4182,7 @@
           <v-spacer></v-spacer>
           <v-btn color="#B12721" class="px-4" width="200px" variant="flat" rounded
             @click="addPropertyImageToAttchments">
-            Confirm
+            Save
           </v-btn>
         </v-card-actions>
       </v-card>
@@ -4348,7 +4348,7 @@
         </v-card-text>
         <v-card-actions class="px-9 pb-4 mt-5 justify-center">
           <v-btn variant="outlined" :color="btnColor" width="200px" style="background-color: white; font-weight: bold"
-            @click="saveImageOrder" :disabled="!canUpdate">Save Image Order</v-btn>
+            @click="saveImageOrder" :disabled="!canUpdate">Save</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -4754,7 +4754,7 @@
       </v-card>
     </v-dialog>
 
-    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId"
+    <AddToCommunicationTrailDrawer :promotionObj="promotionObj" :propertyId="propertyDetailObj.propertyId" :propertyDetailObj="propertyDetailObj"
       :showAddToCommunicationTrailDrawer="showAddToCommunicationTrailDrawer" :promotionsList="promotionsList"
       :promotionPlanIndex="promotionPlanIndex" @close-navigation-drawer-emitted="closeNavigation" />
     <!-- <RichTextEditorPopup
@@ -7004,28 +7004,52 @@ export default {
     },
     async onFileChange(e) {
       this.loading = true;
-      var files = e.target.files || e.dataTransfer.files;
+      const files = e.target.files || e.dataTransfer.files;
 
       if (!files.length) return;
-      const element = files[0];
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
-          this.file = element;
-          this.url = URL.createObjectURL(element);
-          this.createDocument(this.file);
-        } else {
-          this.Alert.error(
-            "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
-            true
-          );
-        }
 
-        //this.loading = false;
-      };
-      reader.readAsDataURL(element);
+      // Wrap FileReader + createDocument in promises
+      const promises = Array.from(files).map((element) => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+
+          reader.onload = async () => {
+            if (CommonFunctions.isAllowedMediaType(element, "PROMOTION_DOCUMENT")) {
+              try {
+                const file = element;
+                const url = URL.createObjectURL(element);
+                await this.createDocument(file, url);
+                resolve();
+              } catch (err) {
+                reject(err);
+              }
+            } else {
+              this.Alert.error(
+                "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
+                true
+              );
+              resolve(); // still resolve so it doesn’t block other files
+            }
+          };
+
+          reader.onerror = reject;
+          reader.readAsDataURL(element);
+        });
+      });
+
+      // Wait for all documents to be created
+      try {
+        await Promise.all(promises);
+        this.actionButtonClicked();
+      } catch (err) {
+        console.error("Error creating documents:", err);
+        this.Alert.error("Some documents failed to process", true);
+      }
+
       this.$refs.fileInputAddDocument.value = null;
+      this.loading = false;
     },
+
     async onFinalImageChange(e) {
       this.loading = true;
       var files = e.target.files || e.dataTransfer.files;
@@ -7090,6 +7114,7 @@ export default {
       this.deletedAttachments.push(item);
     },
     createDocument(file) {
+      this.loading = true;
       let formData = new FormData();
       // formData.append("referenceId", this.detailObj.pid);
       // formData.append("name", this.documentName);
@@ -7355,7 +7380,7 @@ export default {
           this.attachments.splice(i, 1);
         }
       }
-
+      this.actionButtonClicked();
       this.viewPropertyImagesDialog = false;
     },
 
@@ -7819,7 +7844,7 @@ export default {
           await this.fetchSignature();
         }
         var formattedDateTimes = [];
-        this.emailSubject = `${this.propertyDetailObj.propertyId} ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
+        this.emailSubject = `${this.propertyDetailObj.propertyId} - ${this.propertyDetailObj.sellerName} - ${this.promotionObj.promotionType} ${this.promotionObj.promotionId} - Ready to Publish`;
 
         const commentHtml = this.promotionObj.comment?.trim()
           ? `<Li><strong>Comment:</strong> ${this.promotionObj.comment}</Li>
@@ -8490,6 +8515,7 @@ export default {
         this.attachments = this.OrderedAttachments;
         if (this.isAtachementChanged) {
           this.isattachnemt = true;
+          this.actionButtonClicked();
         }
         this.viewAttachmentsDialog = false;
       } else {

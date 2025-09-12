@@ -37,7 +37,6 @@
               <!-- <label class="mb-1 mt-3"><strong> Title</strong> </label>
                 <br /> -->
               <strong>{{ formattedAppointmentTitle }}</strong>
-
               <!-- <input
                   type="text"
                   
@@ -150,7 +149,7 @@
               <v-col cols="4">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
-              <v-col cols="4">
+              <!-- <v-col cols="4">
                 <v-checkbox
                   label="Send Notification"
                   hide-details
@@ -158,7 +157,7 @@
                   v-model="isSellereSelectd"
                   class="mt-n5"
                 ></v-checkbox>
-              </v-col>
+              </v-col> -->
             </v-row>
             <v-row class="d-flex">
               <v-col cols="3" class="d-flex">
@@ -169,7 +168,7 @@
               <v-col cols="4">
                 <p>{{ appointmentDetails.buyer.displayText }}</p>
               </v-col>
-              <v-col cols="4">
+              <!-- <v-col cols="4">
                 <v-checkbox
                   label="Send Notification"
                   hide-details
@@ -177,7 +176,7 @@
                   v-model="isBuyerSelectd"
                   class="mt-n5"
                 />
-              </v-col>
+              </v-col> -->
             </v-row>
             <v-row
               class="d-flex"
@@ -458,7 +457,8 @@
               :disabled="
                 eventData.startDate === '' ||
                 eventData.startTime === '' ||
-                eventData.selectedCalendar === ''
+                eventData.selectedCalendar === '' ||
+                meetingPoint === ''
               "
               >Create Appointment</v-btn
             >
@@ -482,7 +482,7 @@
 
 <script>
 import Service from "@/services/api.service";
-import { mapActions } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 
 export default {
@@ -543,11 +543,13 @@ export default {
       locationPinValue: "",
       buyerLocationPinValue: "",
       inputEmail: "",
+      meetingPoint: "",
 
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
   },
   computed: {
+    ...mapGetters(["getUserDetails"]),
     computedLocation() {
       if (
         this.eventData.requestObj.province &&
@@ -643,7 +645,8 @@ export default {
     calendarList: Array,
     appointmentDetails: Object,
   },
-  mounted() {},
+  mounted() {
+  },
   watch: {
     dialogVisible(val) {
       console.log("dialogVisible>>>>>>", val);
@@ -656,6 +659,8 @@ export default {
           title: "",
           description: "",
           selectedCalendar: "",
+          buyerMsg: "",
+          sellerMsg: "",
         };
       }
     },
@@ -668,7 +673,6 @@ export default {
     computedBuyerLocation(newVal) {
       this.buyerLocationPinValue = newVal; // Update the value reactively
     },
-  
 
     // selectedLocation(newVal) {
     //   if (newVal === "propertyLocation") {
@@ -712,6 +716,9 @@ export default {
             : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}Bimsara HO`;
 
+        const googleMapsLink = `https://www.google.com/maps?q=${this.buyerLocationObj.locationLatitude},${this.buyerLocationObj.locationLongitude}`;
+        const meetingLocationLine = `<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a>`;
+
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
           : [];
@@ -721,7 +728,8 @@ export default {
           .filter((line) => line.trim() !== "");
 
         updatedLines.push(locationLine);
-
+        this.meetingPoint = meetingLocationLine;
+        this.updateMeetingPoint(this.meetingPoint);
         this.eventData.description = updatedLines.join("<br>");
       } else if (newVal === "setLocation") {
         this.buyerLocationPinValue = "";
@@ -751,7 +759,8 @@ export default {
         const updatedLines = lines
           .filter((line) => !line.startsWith(locationLinePrefix))
           .filter((line) => line.trim() !== "");
-
+        this.meetingPoint = "";
+        this.updateMeetingPoint(this.meetingPoint);
         this.eventData.description = updatedLines.join("<br>");
       } else if (newVal === "atThePropertyLocation") {
         const locationLinePrefix =
@@ -759,6 +768,9 @@ export default {
             ? "<b>- Tenant meeting location :</b> "
             : "<b>- Buyer meeting location :</b> ";
         const locationLine = `${locationLinePrefix}At The Property Location`;
+
+        const googleMapsLink = `https://www.google.com/maps?q=${this.propertyDetailObj.locationLatitude},${this.propertyDetailObj.locationLongitude}`;
+        const meetingLocationLine = `<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a>`;
 
         const lines = this.eventData.description
           ? this.eventData.description.split("<br>")
@@ -769,7 +781,8 @@ export default {
           .filter((line) => line.trim() !== "");
 
         updatedLines.push(locationLine);
-
+        this.meetingPoint = meetingLocationLine;
+        this.updateMeetingPoint(this.meetingPoint);
         this.eventData.description = updatedLines.join("<br>");
       }
     },
@@ -901,13 +914,19 @@ export default {
       this.eventData.startDate = this.appointmentDetails.date;
       this.eventData.startTime = this.appointmentDetails.time;
 
-      console.log(this.propertyDetailObj, this.appointmentDetails.buyer);
+      console.log(
+        "INIT_SET_DATA",
+        this.propertyDetailObj,
+        this.appointmentDetails.buyer
+      );
+      console.log("meeeting point-----------", this.meetingPoint);
       var address = "";
       if (this.propertyDetailObj.propertyClass == "APARTMENT") {
-        address = await this.getProjectAddress(
-          this.propertyDetailObj.projectId
-        );
-        // console.log("ADDRESS", address);
+        address =
+          (this.propertyDetailObj.unitNo
+            ? this.propertyDetailObj.unitNo + ", "
+            : "") +
+          (await this.getProjectAddress(this.propertyDetailObj.projectId));
       } else {
         address =
           (this.propertyDetailObj.addressAssessmentNo
@@ -920,7 +939,7 @@ export default {
             ? this.propertyDetailObj.addressTown + " "
             : "");
       }
-
+      console.log("ADDRESS", address);
       var inspectionDetails = "";
       if (
         this.propertyDetailObj.inspectionPersonName &&
@@ -950,13 +969,67 @@ export default {
         this.propertyDetailObj.locationLongitude;
       const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
 
-      if (this.propertyDetailObj.rentOrSell === "SELL") {
+      if (this.appointmentDetails.type === "Accompanied") {
         this.eventData.description =
           `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
           `<b>- Address:</b> ${dataObj.address}<br>` +
           `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
           `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
           `<b>- Buyer details:</b> ${dataObj.buyer}<br>`;
+
+        //         Property ID : <>
+        // Property Address : <Sanasa Project, TOPPASS, NUWARA ELIYA (B TYPE 1)>
+        // Date :
+        // Time :
+        // Accompanied by: <Mr. Bimsara +94777800606‬>
+        // Inspection Coordinator : <Mr. Bimsara> will accompany the Interested party to the property and assist throughout the inspection.
+        // Kindly accommodate this viewing
+        // Thank you,
+        // <logged user's name>
+        // Bimsara Real Estate
+        this.eventData.sellerMsg =
+          `<b>- Property Viewing Appointment Confirmation<br>` +
+          `<b>- Property ID :</b> ${dataObj.propertyId}<br>` +
+          `<b>- Property Address :</b> ${dataObj.address}<br>` +
+          `<b>- Date :</b> ${this.appointmentDetails.date}<br>` +
+          `<b>- Time :</b> ${this.appointmentDetails.time}<br>` +
+          `<b>- Accompanied by :</b> ${this.appointmentDetails.officer.displayText}<br>` +
+          `<b>- Inspection Coordinator :</b> ${this.appointmentDetails.officer.displayText
+            .split("-")[0]
+            .trim()} will accompany the Interested party to the property and assist throughout the inspection.<br>` +
+          `<b>- Kindly accommodate this viewing<br>` +
+          `<b>- Thank you,<br>` +
+          `<b>- ${this.getUserDetails.fullName}<br>` +
+          `<b>- Bimsara Real Estate<br>`;
+
+        //         Buyer msg
+        // Property Viewing Appointment Confirmation
+        // Property ID :
+        // Meeting Point: https://www.google.com/maps?q=6.895591039598315,79.89261001936588
+        // Date :
+        // Time :
+        // Accompanied by: <Mr. Bimsara – ‪+94777800606‬>
+        // Inspection Coordinator: <Mr. Bimsara> will guide you to the property and assist throughout the inspection.
+        // Please be punctual, and feel free to contact <Mr. Bimsara> if you require any assistance on the day.
+        // Thank you,
+        // <logged user's name>
+        // Bimsara Real Estate
+        this.eventData.buyerMsg =
+          `<b>- Property Viewing Appointment Confirmation<br>` +
+          `<b>- Property ID :</b> ${dataObj.propertyId}<br>` +
+          `<b>- Meeting Point :</b> ${this.meetingPoint}<br>` +
+          `<b>- Date :</b> ${this.appointmentDetails.date}<br>` +
+          `<b>- Time :</b> ${this.appointmentDetails.time}<br>` +
+          `<b>- Accompanied by :</b> ${this.appointmentDetails.officer.displayText}<br>` +
+          `<b>- Inspection Coordinator :</b> ${this.appointmentDetails.officer.displayText
+            .split("-")[0]
+            .trim()} will guide you to the property and assist throughout the inspection.<br>` +
+          `<b>- Please be punctual, and feel free to contact ${this.appointmentDetails.officer.displayText
+            .split("-")[0]
+            .trim()} if you require any assistance on the day.<br>` +
+          `<b>- Thank you,<br>` +
+          `<b>- ${this.getUserDetails.fullName}<br>` +
+          `<b>- Bimsara Real Estate<br>`;
       } else {
         this.eventData.description =
           `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
@@ -964,6 +1037,66 @@ export default {
           `<b>- Inspection details:</b> ${dataObj.inspectionDetails}<br>` +
           `<b>- Property ID:</b> ${dataObj.propertyId}<br>` +
           `<b>- Tenant details:</b> ${dataObj.buyer}<br>`;
+
+        //         Seller msg
+        // Property Viewing Appointment Confirmation
+        // Property ID :
+        // Property Address : Sanasa Project, TOPPASS, NUWARA ELIYA (B TYPE 1)
+        // Date :
+        // Time :
+        // Interested party information
+        // Name : <Mr. buyer name - 073364310>
+        // NIC : <5455>
+        // Vehicle Number : <CAI 54545>
+        // Kindly assist the Interested party throughout the inspection.
+        // Please refrain from sharing contact details or participating in pricing discussions
+        // Thank you,
+        // <logged user's name>
+        // Bimsara Real Estate
+        this.eventData.sellerMsg =
+          `<b>- Property Viewing Appointment Confirmation<br>` +
+          `<b>- Property ID :</b> ${dataObj.propertyId}<br>` +
+          `<b>- Property Address :</b> ${dataObj.address}<br>` +
+          `<b>- Date :</b> ${this.appointmentDetails.date}<br>` +
+          `<b>- Time :</b> ${this.appointmentDetails.time}<br>` +
+          `<b>- Interested party information<br>` +
+          `<b>- Name :</b> ${this.appointmentDetails.buyer.displayText}<br>` +
+          `<b>- NIC :</b> ${this.appointmentDetails.tenantNIC}<br>` +
+          `<b>- Vehicle Number :</b> ${this.appointmentDetails.vehicleNumber}<br>` +
+          `<b>- Kindly assist the Interested party throughout the inspection.<br>` +
+          `<b>- Please refrain from sharing contact details or participating in pricing discussions<br>` +
+          `<b>- Thank you,<br>` +
+          `<b>- ${this.getUserDetails.fullName}<br>` +
+          `<b>- Bimsara Real Estate<br>`;
+
+        //         Buyer msg
+        // Property Viewing Appointment Confirmation
+        // Property ID :
+        // Property Address : <Sanasa Project, TOPPASS, NUWARA ELIYA (B TYPE 1)>
+        // Location Pin : https://www.google.com/maps?q=6.9911747,80.7474558
+        // Inspection Contact :
+        // Date :
+        // Time :
+        // Please be punctual, and feel free to contact <Mr. Bimsara> if you require any assistance on the day
+        // We look forward to receive your feedback after the inspection
+        // Thank you,
+        // <logged user's name>
+        // Bimsara Real Estate
+        this.eventData.buyerMsg =
+          `<b>- Property Viewing Appointment Confirmation<br>` +
+          `<b>- Property ID :</b> ${dataObj.propertyId}<br>` +
+          `<b>- Property Address :</b> ${dataObj.address}<br>` +
+          `<b>- Location Pin :</b> ${this.meetingPoint}<br>` +
+          `<b>- Inspection Contact :</b> ${dataObj.inspectionDetails}<br>` +
+          `<b>- Date :</b> ${this.appointmentDetails.date}<br>` +
+          `<b>- Time :</b> ${this.appointmentDetails.time}<br>` +
+          `<b>- Please be punctual, and feel free to contact ${dataObj.inspectionDetails
+            .split("-")[0]
+            .trim()} if you require any assistance on the day.<br>` +
+          `<b>- We look forward to receive your feedback after the inspection<br>` +
+          `<b>- Thank you,<br>` +
+          `<b>- ${this.getUserDetails.fullName}<br>` +
+          `<b>- Bimsara Real Estate<br>`;
       }
 
       // `- Meeting Location: ${dataObj.meetingLocation}`;
@@ -992,13 +1125,23 @@ export default {
 
       // this.getSeller();
     },
-      async createAppoinmentHadel(){
-        this.setData();
-        this.chackCalendarsList();
-      
-                   
-              
-          
+    updateMeetingPoint(newPoint) {
+      if (this.appointmentDetails.type === "Accompanied") {
+        this.eventData.buyerMsg = this.eventData.buyerMsg.replace(
+          /(Meeting Point\s*:<\/b>\s*)(.*?)(<br>)/,
+          `$1${newPoint}$3`
+        );
+      } else {
+        this.eventData.buyerMsg = this.eventData.buyerMsg.replace(
+          /(Location Pin\s*:<\/b>\s*)(.*?)(<br>)/,
+          `$1${newPoint}$3`
+        );
+      }
+      console.log("BUYER_MSG_UPDATED---------", this.eventData.buyerMsg);
+    },
+    async createAppoinmentHadel() {
+      this.setData();
+      this.chackCalendarsList();
     },
 
     async getProjectAddress(id) {
@@ -1213,6 +1356,7 @@ export default {
 
       const googleMapsLink = `https://www.google.com/maps?q=${locationLatitude},${locationLongitude}`;
       const locationLine = `${locationLinePrefix}<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a>`;
+      const meetingLocationLine = `<a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a>`;
 
       // Split existing lines
       const lines = this.eventData.description
@@ -1229,7 +1373,8 @@ export default {
       } else {
         updatedLines.push(locationLine); // Add to bottom
       }
-
+      this.meetingPoint = meetingLocationLine;
+      this.updateMeetingPoint(this.meetingPoint);
       this.eventData.description = updatedLines.join("<br>");
     },
 
@@ -1270,7 +1415,6 @@ export default {
       }
     },
     chackCalendarsList() {
-     
       if (!this.calendarList.length > 0) {
         this.$emit("get-calendarList");
       }
