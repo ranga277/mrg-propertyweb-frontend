@@ -32,16 +32,26 @@
             </v-row> -->
 
             <v-row class="ma-1">
-              <label class="mb-1 mt-3"><strong> Title</strong> </label>
-              <br />
-
-              <input type="text" placeholder="Appointment Title" v-model="eventData.title" style="
-                  width: 500px;
-                  margin-left: 10px;
-                  border: none;
-                  outline: none;
-                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-                " class="rounded-lg pa-2" />
+              <v-select
+                :style="selectedTitle == 'Custom' ? { maxWidth: '150px' } : {}"
+                v-model="selectedTitle"
+                hide-details
+                density="compact"
+                variant="outlined"
+                :items="titleList"
+                placeholder="Select Title"
+                bg-color="white"
+                label="Title"
+              >
+              </v-select>
+              <v-text-field
+                hide-details
+                density="compact"
+                variant="outlined"
+                v-if="selectedTitle == 'Custom'"
+                v-model="customTitle"
+                label="Enter custom Title"
+              ></v-text-field>
             </v-row>
             <!-- Date and Time Inputs -->
             <v-row class="align-center justify-left">
@@ -122,10 +132,10 @@
               <v-col cols="3">
                 <p>{{ propertyDetailObj.sellerName }}</p>
               </v-col>
-              <v-col cols="4">
+              <!-- <v-col cols="4">
                 <v-checkbox label="Send Notification" hide-details color="red-darken-3" v-model="isSellereSelectd"
                   class="mt-n5"></v-checkbox>
-              </v-col>
+              </v-col> -->
             </v-row>
 
             <v-row class="d-flex" v-if="newEntryUserType == 'Seller'">
@@ -247,7 +257,7 @@
             resetForm();
             " style="color: red; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)">Cancel</v-btn>
 
-            <v-btn @click="handleClick" style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)" :disabled="eventData.startDate === '' ||
+            <v-btn @click="handleClick" style="color: balck; box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2)" :disabled="selectedTitle == ''|| (selectedTitle == 'Custom' && customTitle == '') ||eventData.startDate === '' ||
               eventData.startTime === '' ||
               eventData.selectedCalendar === ''
               ">Create Appointment</v-btn>
@@ -324,6 +334,9 @@ export default {
       officerList: [],
       previousFieldOfficerEmail: [],
       calendarList: [],
+      selectedTitle: "",
+      customTitle: "",
+      titleList: [],
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
   },
@@ -469,6 +482,16 @@ export default {
     }
   },
   mounted() {
+    this.selectedTitle = '';
+    this.customTitle = '';
+    this.titleList = [
+      this.propertyDetailObj.propertyId + " - First inspection",
+      this.propertyDetailObj.propertyId + " - Inventory taking",
+      this.propertyDetailObj.propertyId + " - Periodic inspection",
+      this.propertyDetailObj.propertyId + " - Checking-Out",
+      this.propertyDetailObj.propertyId + " - Checking-In",
+      "Custom",
+    ];
     if (this.newEntryUserType == "Seller") {
       this.getFiledOfficersList();
     }
@@ -644,7 +667,11 @@ export default {
       console.log("Form cleared!");
     },
     handleClick() {
-
+      if(this.selectedTitle == 'Custom'){
+        this.eventData.title = this.customTitle;
+      } else {
+        this.eventData.title = this.selectedTitle;
+      }
       // console.log(this.selectedCalendar);
       console.log("handleClick")
       this.eventData.inviteesList = [...this.eventData.inviteesList, ...this.userAddinginviteesList];

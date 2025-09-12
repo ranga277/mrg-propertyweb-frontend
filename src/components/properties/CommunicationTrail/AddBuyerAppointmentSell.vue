@@ -3152,7 +3152,7 @@ export default {
       eventData.pid = this.propertyDetailObj.pid;
       eventData.sellerId = this.propertyDetailObj.sellerId;
       eventData.buyerId = this.selectedBuyer.buyerId;
-      // eventData.title = this.formattedAppointmentTitle();
+      eventData.title = this.formattedAppointmentTitle();
 
       eventData.appointmentType = this.slectedAppinmentType;
       eventData.accompaniedInfo.isDateSet = this.isDateSet;
