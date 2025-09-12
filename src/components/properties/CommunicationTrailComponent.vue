@@ -2834,7 +2834,7 @@ this.loading = false;
           this.buyerList = response.data.map((buyer) => ({
             buyerId: buyer.buyerId,
             buyerEmails: buyer.emails,
-            displayText: `${buyer.fullName} - ${buyer.mobileNumber}`,
+            displayText: `${buyer.salutation}${buyer.fullName} - ${buyer.mobileNumber}`,
             idNumber: buyer.idNumber,
             idType: buyer.idType,
             salutation: buyer.salutation,

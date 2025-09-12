@@ -36,8 +36,27 @@
             <v-row class="ma-1">
               <!-- <label class="mb-1 mt-3"><strong> Title</strong> </label>
                 <br /> -->
-              <strong>{{ formattedAppointmentTitle }}</strong>
-
+              <!-- <strong>{{ formattedAppointmentTitle }}</strong> -->
+              <v-select
+                :style="selectedTitle == 'Custom' ? { maxWidth: '150px' } : {}"
+                v-model="selectedTitle"
+                hide-details
+                density="compact"
+                variant="outlined"
+                :items="titleList"
+                placeholder="Select Title"
+                bg-color="white"
+                label="Title"
+              >
+              </v-select>
+              <v-text-field
+                hide-details
+                density="compact"
+                variant="outlined"
+                v-if="selectedTitle == 'Custom'"
+                v-model="customTitle"
+                label="Enter custom Title"
+              ></v-text-field>
               <!-- <input
                   type="text"
                   
@@ -545,6 +564,9 @@ export default {
       buyerLocationPinValue: "",
       inputEmail: "",
       meetingPoint: "",
+      selectedTitle: "",
+      customTitle: "",
+      titleList: [],
 
       // emailList1: ["madu@gamil", "pasi@gail.com", "tharidu@gamail.com"]
     };
@@ -646,7 +668,16 @@ export default {
     calendarList: Array,
     appointmentDetails: Object,
   },
-  mounted() {},
+  mounted() {
+    this.titleList = [
+      this.propertyDetailObj.propertyId + " - First inspection",
+      this.propertyDetailObj.propertyId + " - Inventory taking",
+      this.propertyDetailObj.propertyId + " - Periodic inspection",
+      this.propertyDetailObj.propertyId + " - Checking-Out",
+      this.propertyDetailObj.propertyId + " - Checking-In",
+      "Custom",
+    ];
+  },
   watch: {
     dialogVisible(val) {
       console.log("dialogVisible>>>>>>", val);
@@ -1247,6 +1278,11 @@ export default {
         console.log("Form cleared!");
     },
     handleClick() {
+      if(this.selectedTitle == 'Custom'){
+        this.eventData.title = this.customTitle;
+      } else {
+        this.eventData.title = this.selectedTitle;
+      }
       this.eventData.inviteesList = [
         ...this.eventData.inviteesList,
         ...this.userAddinginviteesList,

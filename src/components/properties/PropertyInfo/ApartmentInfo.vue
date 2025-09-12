@@ -1980,7 +1980,7 @@ export default {
           this.staffList = response.data.map((staff) => ({
             id:staff.id, 
             fullName: staff.fullName,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`,
+            displayText: `${staff.salutation}${staff.fullName} - ${staff.mobileNumber}`,
           }));
         },
         (error) => {

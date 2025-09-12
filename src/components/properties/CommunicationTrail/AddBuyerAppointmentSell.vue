@@ -3152,7 +3152,7 @@ export default {
       eventData.pid = this.propertyDetailObj.pid;
       eventData.sellerId = this.propertyDetailObj.sellerId;
       eventData.buyerId = this.selectedBuyer.buyerId;
-      eventData.title = this.formattedAppointmentTitle();
+      // eventData.title = this.formattedAppointmentTitle();
 
       eventData.appointmentType = this.slectedAppinmentType;
       eventData.accompaniedInfo.isDateSet = this.isDateSet;
@@ -3509,7 +3509,7 @@ export default {
           this.officerList = response.data.map((staff) => ({
             satffId: staff.staffId, // Ensure this matches the correct field for the unique ID
             staffEmails: staff.emails,
-            displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+            displayText: `${staff.salutation}${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
           }));
         },
         (error) => {
