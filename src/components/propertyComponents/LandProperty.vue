@@ -5550,7 +5550,7 @@ export default {
             .map((staff) => ({
               id:staff.id, 
               staffEmails: staff.emails,
-              displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+              displayText: `${staff.salutation}${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
               fullName: staff.fullName,
             }))
             .sort((a, b) => a.fullName.localeCompare(b.fullName)); // Sort A-Z;

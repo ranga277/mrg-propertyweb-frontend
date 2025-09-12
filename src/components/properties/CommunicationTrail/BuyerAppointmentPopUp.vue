@@ -37,7 +37,6 @@
               <!-- <label class="mb-1 mt-3"><strong> Title</strong> </label>
                 <br /> -->
               <strong>{{ formattedAppointmentTitle }}</strong>
-
               <!-- <input
                   type="text"
                   
@@ -646,7 +645,8 @@ export default {
     calendarList: Array,
     appointmentDetails: Object,
   },
-  mounted() {},
+  mounted() {
+  },
   watch: {
     dialogVisible(val) {
       console.log("dialogVisible>>>>>>", val);
