@@ -2279,7 +2279,7 @@ export default {
           : this.calendarId,
         data: {
           summary: eventData.title, // Event title
-          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`, // Event description
+          description: `${this.propertyDetailObj.propertyId}:\n`+`${eventData.description}`, // Event description
           start: {
             dateTime: datetimeStart, // Replace with dynamic start time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
