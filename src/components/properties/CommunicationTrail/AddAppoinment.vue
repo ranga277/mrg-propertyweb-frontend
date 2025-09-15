@@ -31,7 +31,11 @@
               <h5 class="ma-1">Agent ID</h5>
             </v-row> -->
 
-            <v-row class="ma-1">
+            <v-row class="ma-1" style="display: flex; align-items: center; gap: 5px;">
+              <div>
+                {{ propertyDetailObj.propertyId }}
+              </div>
+              
               <v-select
                 :style="selectedTitle == 'Custom' ? { maxWidth: '150px' } : {}"
                 v-model="selectedTitle"
@@ -485,11 +489,11 @@ export default {
     this.selectedTitle = '';
     this.customTitle = '';
     this.titleList = [
-      this.propertyDetailObj.propertyId + " - First inspection",
-      this.propertyDetailObj.propertyId + " - Inventory taking",
-      this.propertyDetailObj.propertyId + " - Periodic inspection",
-      this.propertyDetailObj.propertyId + " - Checking-Out",
-      this.propertyDetailObj.propertyId + " - Checking-In",
+      "First inspection",
+      "Inventory taking",
+      "Periodic inspection",
+      "Checking-Out",
+      "Checking-In",
       "Custom",
     ];
     if (this.newEntryUserType == "Seller") {
@@ -543,9 +547,9 @@ export default {
       // this.eventData.inviteesList.splice(index, 1); // Remove item by index
       this.userAddinginviteesList.splice(index, 1);
     },
-    checkLogin() {
+    async checkLogin() {
       this.initializeGapi();
-
+      this.setData();
     },
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
@@ -600,6 +604,75 @@ export default {
       //   },
       //   (error) => console.error("Error initializing GAPI:", error)
       // );
+    },
+
+    async setData() {
+      // this.eventData.startDate = this.appointmentDetails.date;
+      // this.eventData.startTime = this.appointmentDetails.time;
+
+      console.log(
+        "INIT_SET_DATA",
+        this.propertyDetailObj
+      );
+      var address = "";
+      if (this.propertyDetailObj.propertyClass == "APARTMENT") {
+        address =
+          (this.propertyDetailObj.unitNo
+            ? this.propertyDetailObj.unitNo + ", "
+            : "") +
+          (await this.getProjectAddress(this.propertyDetailObj.projectId));
+      } else {
+        address =
+          (this.propertyDetailObj.addressAssessmentNo
+            ? this.propertyDetailObj.addressAssessmentNo + ", "
+            : "") +
+          (this.propertyDetailObj.addressStreetName
+            ? this.propertyDetailObj.addressStreetName + ", "
+            : "") +
+          (this.propertyDetailObj.addressTown
+            ? this.propertyDetailObj.addressTown + " "
+            : "");
+      }
+      console.log("ADDRESS", address);
+      var sellerDetails = "";
+      sellerDetails =
+          this.propertyDetailObj.sellerName +
+          " - " +
+          this.propertyDetailObj.sellerMobile;
+
+      const dataObj = {
+        address: address,
+        sellerDetails: sellerDetails,
+        propertyId: this.propertyDetailObj.propertyId,
+        // meetingLocation: this.propertyDetailObj.meetingLocation
+      };
+      this.eventData.requestObj.locationLatitude =
+        this.propertyDetailObj.locationLatitude;
+      this.eventData.requestObj.locationLongitude =
+        this.propertyDetailObj.locationLongitude;
+      // const googleMapsLink = `https://www.google.com/maps?q=${this.eventData.requestObj.locationLatitude},${this.eventData.requestObj.locationLongitude}`;
+
+      this.eventData.description =
+          // `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+          `Address: ${dataObj.address}\n` +
+          `Seller details: ${dataObj.sellerDetails}\n`
+    },
+
+    async getProjectAddress(id) {
+      const options = { id: id, data: {} };
+
+      return new Promise((resolve) => {
+        Service.getApartmentProject(
+          options,
+          (res) => {
+            resolve(res.data.address);
+          },
+          (err) => {
+            console.error(err);
+            resolve(""); // fallback address
+          }
+        );
+      });
     },
 
     getCalendarsList() {
@@ -668,9 +741,9 @@ export default {
     },
     handleClick() {
       if(this.selectedTitle == 'Custom'){
-        this.eventData.title = this.customTitle;
+        this.eventData.title = this.propertyDetailObj.propertyId + " - " + this.customTitle;
       } else {
-        this.eventData.title = this.selectedTitle;
+        this.eventData.title = this.propertyDetailObj.propertyId + " - " +this.selectedTitle;
       }
       // console.log(this.selectedCalendar);
       console.log("handleClick")
