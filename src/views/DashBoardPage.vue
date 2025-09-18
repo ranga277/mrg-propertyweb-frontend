@@ -100,32 +100,7 @@
           </div>
           <div>
             <v-card
-              width="120px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.CA_SENT;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.CA_SENT
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
-              <v-card-text>
-                <div align-self="center" class="text-center">
-                  <p class="text-h4">{{ propertyStatusSummary.caSentCount }}</p>
-                  <p>CA Sent</p>
-                </div>
-              </v-card-text>
-            </v-card>
-          </div>
-          <div>
-            <v-card
-              width="120px"
+              width="110px"
               height="100px"
               style="margin: 0; padding: 0"
               density="compact"
@@ -150,6 +125,31 @@
               </v-card-text>
             </v-card>
           </div>
+          <div>
+            <v-card
+              width="120px"
+              height="100px"
+              style="margin: 0; padding: 0"
+              density="compact"
+              @click="
+                currentSelectedFilter = propertySummeryType.CA_SENT;
+                currentPage = 1;
+                setFilters();
+              "
+              :color="
+                currentSelectedFilter === propertySummeryType.CA_SENT
+                  ? '#B12721'
+                  : '#fcbd8e'
+              "
+            >
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">{{ propertyStatusSummary.caSentCount }}</p>
+                  <p>CA Sent</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
           <!-- <div>
             <v-card width="120px" height="100px"
               style="margin: 0; padding: 0;"
@@ -166,7 +166,7 @@
           </div> -->
           <div v-if="isgetUserCEO()">
             <v-card
-              width="120px"
+              width="110px"
               height="100px"
               style="margin: 0; padding: 0"
               density="compact"
@@ -194,7 +194,7 @@
           </div>
           <div>
             <v-card
-              width="120px"
+              width="110px"
               height="100px"
               style="margin: 0; padding: 0"
               density="compact"
@@ -217,6 +217,33 @@
                     {{ propertyStatusSummary.inspectionRequiredOwnCount }}
                   </p>
                   <p>Inspection Required</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card
+              width="110px"
+              height="100px"
+              style="margin: 0; padding: 0"
+              density="compact"
+              @click="
+                currentSelectedFilter = propertySummeryType.PROMOTION_REQUIRED;
+                currentPage = 1;
+                setFilters();
+              "
+              :color="
+                currentSelectedFilter === propertySummeryType.PROMOTION_REQUIRED
+                  ? '#B12721'
+                  : '#fcbd8e'
+              "
+            >
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">
+                    {{ propertyStatusSummary.promotionRequiredCount }}
+                  </p>
+                  <p>Promotion Required</p>
                 </div>
               </v-card-text>
             </v-card>
@@ -279,7 +306,7 @@
           </div>
           <div>
             <v-card
-              width="120px"
+              width="110px"
               height="100px"
               style="margin: 0; padding: 0"
               density="compact"
@@ -529,6 +556,7 @@ export default {
         caInformCount: 0,
         inspectionRequiredCount: 0,
         inspectionRequiredOwnCount: 0,
+        promotionRequiredCount: 0,
         promotionPendingCount: 0,
         promotionInProgressCount: 0,
         promotionDoneCount: 0,
@@ -542,6 +570,7 @@ export default {
         CA_INFORM: "caInform",
         INSPECTION_REQUIRED: "inspectionRequired",
         INSPECTION_REQUIRED_OWN: "inspectionRequiredOwn",
+        PROMOTION_REQUIRED: "promotionRequired",
         PROMOTION_PENDING: "promotionPending",
         PROMOTION_INPROGRESS: "promotionInProgress",
         PROMOTION_DONE: "promotionDone",
@@ -556,6 +585,7 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
     this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED);
     this.getPropertySummeries(this.propertySummeryType.INSPECTION_REQUIRED_OWN);
+    this.getPropertySummeries(this.propertySummeryType.PROMOTION_REQUIRED);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_PENDING);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
@@ -854,6 +884,47 @@ export default {
             this.itemsPerPage,
             inspectionRequiredFilter,
             this.propertySummeryType.INSPECTION_REQUIRED_OWN
+          );
+          break;
+        }
+
+        case this.propertySummeryType.PROMOTION_REQUIRED: {
+          let promotionRequiredFilter = [];
+          promotionRequiredFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "caStatusType",
+              value: "Within - Private NE",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "caStatusType",
+              value: "Outside - Private NE",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "promotionUser",
+              value: this.getUser.id,
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+          ];
+          this.getPropertiesCount(
+            promotionRequiredFilter,
+            this.propertySummeryType.PROMOTION_REQUIRED
+          );
+          this.getPropertiesList(
+            this.currentPage,
+            this.itemsPerPage,
+            promotionRequiredFilter,
+            this.propertySummeryType.PROMOTION_REQUIRED
           );
           break;
         }
@@ -1176,6 +1247,33 @@ export default {
                     groupingOperator: "AND",
                   },
                 ]
+              : type === this.propertySummeryType.PROMOTION_REQUIRED
+              ? [
+                  {
+                    property: "propertyInspectionStatus",
+                    value: "Required",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "caStatusType",
+                    value: "Within - Private NE",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "caStatusType",
+                    value: "Outside - Private NE",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "promotionUser",
+                    value: this.getUser.id,
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                ]
               : type === this.propertySummeryType.PROMOTION_PENDING
               ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
                 ? [
@@ -1277,6 +1375,10 @@ export default {
               this.propertyStatusSummary.inspectionRequiredOwnCount =
                 response.data.count;
               break;
+            case this.propertySummeryType.PROMOTION_REQUIRED:
+              this.propertyStatusSummary.promotionRequiredCount =
+                response.data.count;
+              break;
             case this.propertySummeryType.PROMOTION_PENDING:
               this.propertyStatusSummary.promotionPendingCount =
                 response.data.count;
@@ -1310,6 +1412,7 @@ export default {
         propertySummeryType &&
         (propertySummeryType === "inspectionRequiredOwn" ||
           propertySummeryType === "inspectionRequired" ||
+          propertySummeryType === "promotionRequired" ||
           propertySummeryType === "promotionPending" ||
           propertySummeryType === "promotionInProgress" ||
           propertySummeryType === "promotionDone")
@@ -1462,6 +1565,7 @@ export default {
         propertySummeryType &&
         (propertySummeryType === "inspectionRequiredOwn" ||
           propertySummeryType === "inspectionRequired" ||
+          propertySummeryType === "promotionRequired" ||
           propertySummeryType === "promotionPending" ||
           propertySummeryType === "promotionInProgress" ||
           propertySummeryType === "promotionDone")
