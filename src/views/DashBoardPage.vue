@@ -651,6 +651,30 @@ export default {
               operator: "EQUAL",
               groupingOperator: "AND",
             },
+            // {
+            //   property: "commissionAgreementStatus",
+            //   value: "",
+            //   operator: "STRING_EQUAL",
+            //   groupingOperator: "AND",
+            // },
+            {
+              property: "commissionAgreementStatus",
+              value: "Informed",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "Sent",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "commissionAgreementStatus",
+              value: "Signed",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
 
           this.getPropertiesCount(
@@ -969,6 +993,30 @@ export default {
                     property: "caRequired",
                     value: true,
                     operator: "EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  // {
+                  //   property: "commissionAgreementStatus",
+                  //   value: "",
+                  //   operator: "STRING_EQUAL",
+                  //   groupingOperator: "AND",
+                  // },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Informed",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Sent",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Signed",
+                    operator: "STRING_NOT_EQUAL",
                     groupingOperator: "AND",
                   },
                   {
