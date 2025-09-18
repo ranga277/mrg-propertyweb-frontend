@@ -1797,7 +1797,7 @@
                       :ref="(el) => (fileInputs[index] = el)"
                       type="file"
                       style="display: none"
-                      @change="onFileChange($event, offer)"
+                      @change="onFileChange($event, offer,index)"
                     />
                   </div>
                   <div v-else>
@@ -5107,7 +5107,7 @@ Buyer's Remarks:
       if (input && input.click) input.click();
       else console.warn("File input not found for index", index);
     },
-    async onFileChange(e, offer) {
+    async onFileChange(e, offer, index) {
       console.log("FIle Upload");
       if (!e?.target?.files?.length) return;
 
@@ -5123,7 +5123,7 @@ Buyer's Remarks:
             ? "pdf"
             : "unknown";
 
-          this.createDocument(element, offer, mediaType);
+          this.createDocument(element, offer, index, mediaType);
         } else {
           this.Alert.error(
             "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
@@ -5173,7 +5173,7 @@ Buyer's Remarks:
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
     },
-    createDocument(file, offer) {
+    createDocument(file, offer, index) {
       this.loading = true;
       let formData = new FormData();
       formData.append("referenceId", this.propertyDetailObj.pid);
@@ -5195,6 +5195,7 @@ Buyer's Remarks:
           if (response.status === 200) {
             this.Alert.success("Document added successfully!", false);
             offer.data.responseDoc = response.data;
+            this.updateOfferSheet(offer, index);
           }
           this.loading = false;
         },

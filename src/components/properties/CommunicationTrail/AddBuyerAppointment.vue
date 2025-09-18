@@ -1478,7 +1478,7 @@
                       :ref="(el) => (fileInputs[index] = el)"
                       type="file"
                       style="display: none"
-                      @change="onFileChange($event, offer)"
+                      @change="onFileChange($event, offer, index)"
                     />
                   </div>
                   <div v-else>
@@ -1879,20 +1879,8 @@
                                 </div>
                               </v-col>
                             </v-row>
-                            <v-row no-gutters class="ma-0 pa-0">
-                              <v-textarea
-                                :readonly="buyerOffers.length > index + 1"
-                                variant="outlined"
-                                density="compact"
-                                hide-details
-                                placeholder="Comment"
-                                v-model="offer.data.rentInAdvanceCommentLR"
-                                class="ml-2"
-                                auto-grow
-                              >
-                              </v-textarea>
-                            </v-row>
-                            <v-row no-gutters class="ma-0 pa-0">
+
+                            <!-- <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="12" class="d-flex">
                                 <div>
                                   <v-checkbox
@@ -1905,32 +1893,10 @@
                                     class="ma-0 pa-0"
                                     v-model="offer.data.IsRefundableDepositLR"
                                   ></v-checkbox>
-                                  <!-- </v-col>
-                                  <v-col cols="12" md="6" class="mt-1 "> -->
                                 </div>
-                                <div style="display: flex; align-items: center">
-                                  <v-text-field
-                                    :readonly="buyerOffers.length > index + 1"
-                                    variant="solo"
-                                    auto-grow
-                                    density="compact"
-                                    hide-details
-                                    style="width: 80px"
-                                    class="ml-2 mr-1"
-                                    v-model="offer.data.refundableDepositLR"
-                                    type="number"
-                                    @input="
-                                      offer.data.refundableDepositLR =
-                                        offer.data.refundableDepositLR
-                                          .replace(/\D/g, '')
-                                          .slice(0, 3)
-                                    "
-                                  >
-                                  </v-text-field>
-                                  <span>Month(s)</span>
-                                </div>
+                                
                               </v-col>
-                            </v-row>
+                            </v-row> -->
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
                                 <div>
@@ -1974,6 +1940,27 @@
                                   >
                                   </v-text-field>
                                 </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    :readonly="buyerOffers.length > index + 1"
+                                    variant="solo"
+                                    auto-grow
+                                    density="compact"
+                                    hide-details
+                                    style="width: 80px"
+                                    class="ml-2 mr-1"
+                                    v-model="offer.data.refundableDepositLR"
+                                    type="number"
+                                    @input="
+                                      offer.data.refundableDepositLR =
+                                        offer.data.refundableDepositLR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
@@ -2008,6 +1995,22 @@
                                   />
                                 </div>
                               </v-col>
+                            </v-row>
+                            <p class="ma-1">Comments</p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-textarea
+                                :readonly="buyerOffers.length > index + 1"
+                                variant="outlined"
+                                density="compact"
+                                hide-details
+                                placeholder="Comments"
+                                v-model="offer.data.rentInAdvanceCommentLR"
+                                class="ml-2"
+                                auto-grow
+                              >
+                              </v-textarea>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
                               <v-radio-group
                                 :readonly="buyerOffers.length > index + 1"
                                 color="red-darken-3"
@@ -2235,20 +2238,8 @@
                                 </div>
                               </v-col>
                             </v-row>
-                            <v-row no-gutters class="ma-0 pa-0">
-                              <v-textarea
-                                :readonly="buyerOffers.length > index + 1"
-                                variant="outlined"
-                                density="compact"
-                                placeholder="Comment"
-                                hide-details
-                                class="ml-2"
-                                v-model="offer.data.rentInAdvanceCommentTR"
-                                type="text"
-                              >
-                              </v-textarea>
-                            </v-row>
-                            <v-row no-gutters class="ma-0 pa-0">
+
+                            <!-- <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="12" class="d-flex">
                                 <div>
                                   <v-checkbox
@@ -2261,32 +2252,10 @@
                                     class="ma-0 pa-0"
                                     v-model="offer.data.IsRefundableDepositTR"
                                   ></v-checkbox>
-                                  <!-- </v-col>
-                                  <v-col cols="12" md="6" class="mt-1 "> -->
                                 </div>
-                                <div style="display: flex; align-items: center">
-                                  <v-text-field
-                                    :readonly="buyerOffers.length > index + 1"
-                                    variant="solo"
-                                    auto-grow
-                                    density="compact"
-                                    hide-details
-                                    style="width: 80px"
-                                    class="ml-2 mr-1"
-                                    v-model="offer.data.refundableDepositTR"
-                                    type="number"
-                                    @input="
-                                      offer.data.refundableDepositTR =
-                                        offer.data.refundableDepositTR
-                                          .replace(/\D/g, '')
-                                          .slice(0, 3)
-                                    "
-                                  >
-                                  </v-text-field>
-                                  <span>Month(s)</span>
-                                </div>
+                                
                               </v-col>
-                            </v-row>
+                            </v-row> -->
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
                                 <div>
@@ -2330,6 +2299,27 @@
                                   >
                                   </v-text-field>
                                 </div>
+                                <div style="display: flex; align-items: center">
+                                  <v-text-field
+                                    :readonly="buyerOffers.length > index + 1"
+                                    variant="solo"
+                                    auto-grow
+                                    density="compact"
+                                    hide-details
+                                    style="width: 80px"
+                                    class="ml-2 mr-1"
+                                    v-model="offer.data.refundableDepositTR"
+                                    type="number"
+                                    @input="
+                                      offer.data.refundableDepositTR =
+                                        offer.data.refundableDepositTR
+                                          .replace(/\D/g, '')
+                                          .slice(0, 3)
+                                    "
+                                  >
+                                  </v-text-field>
+                                  <span>Month(s)</span>
+                                </div>
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
@@ -2364,6 +2354,22 @@
                                   />
                                 </div>
                               </v-col>
+                            </v-row>
+                            <p class="ma-1">Comments</p>
+                            <v-row no-gutters class="ma-0 pa-0">
+                              <v-textarea
+                                :readonly="buyerOffers.length > index + 1"
+                                variant="outlined"
+                                density="compact"
+                                placeholder="Comment"
+                                hide-details
+                                class="ml-2"
+                                v-model="offer.data.rentInAdvanceCommentTR"
+                                type="text"
+                              >
+                              </v-textarea>
+                            </v-row>
+                            <v-row no-gutters class="ma-0 pa-0">
                               <v-radio-group
                                 :readonly="buyerOffers.length > index + 1"
                                 color="red-darken-3"
@@ -5071,23 +5077,14 @@ Landlord's Remarks:
 - Rent in Advance: ${
             offer.data.IsRentInAdvanceMethodLR
               ? offer.data.rentInAdvanceMethodLR
-                ? `${offer.data.rentInAdvanceMethodLR} Month(s), Comment: ${
-                    offer.data.rentInAdvanceCommentLR || "None"
-                  }`
-                : "Not specified"
-              : "Not specified"
-          }
-- Refundable Deposit: ${
-            offer.data.IsRefundableDepositLR
-              ? offer.data.refundableDepositLR
-                ? `${offer.data.refundableDepositLR} Month(s)`
+                ? `${offer.data.rentInAdvanceMethodLR} Month(s)`
                 : "Not specified"
               : "Not specified"
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositLR
-              ? offer.data.securityDepositLRFormatted
-                ? offer.data.securityDepositLRFormatted
+              ? offer.data.securityDepositLRFormatted && offer.data.refundableDepositLR
+                ? `${offer.data.securityDepositLRFormatted} - ${offer.data.refundableDepositLR} Month(s)`
                 : "Not specified"
               : "Not specified"
           }
@@ -5097,6 +5094,11 @@ Landlord's Remarks:
                 ? offer.data.dateOfCommencementLR
                 : "Not specified"
               : "Not specified"
+          }
+- Comment: ${
+            offer.data.rentInAdvanceCommentLR
+              ? offer.data.rentInAdvanceCommentLR
+              : "-"
           }
 - Status: ${offer.data.termsStatusLR || "Not specified"}
 `;
@@ -5136,23 +5138,14 @@ Tenant's Remarks:
 - Rent in Advance: ${
             offer.data.IsRentInAdvanceMethodTR
               ? offer.data.rentInAdvanceMethodTR
-                ? `${offer.data.rentInAdvanceMethodTR} Month(s), Comment: ${
-                    offer.data.rentInAdvanceCommentTR || "None"
-                  }`
-                : "Not specified"
-              : "Not specified"
-          }
-- Refundable Deposit: ${
-            offer.data.IsRefundableDepositTR
-              ? offer.data.refundableDepositTR
-                ? `${offer.data.refundableDepositTR} Month(s)`
+                ? `${offer.data.rentInAdvanceMethodTR} Month(s)`
                 : "Not specified"
               : "Not specified"
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositTR
-              ? offer.data.securityDepositTRFormatted
-                ? offer.data.securityDepositTRFormatted
+              ? offer.data.securityDepositTRFormatted && offer.data.refundableDepositTR
+                ? `${offer.data.securityDepositTRFormatted} - ${offer.data.refundableDepositTR} Month(s)`
                 : "Not specified"
               : "Not specified"
           }
@@ -5162,6 +5155,11 @@ Tenant's Remarks:
                 ? offer.data.dateOfCommencementTR
                 : "Not specified"
               : "Not specified"
+          }
+- Comment: ${
+            offer.data.rentInAdvanceCommentTR
+              ? offer.data.rentInAdvanceCommentTR
+              : "-"
           }
 - Status: ${offer.data.termsStatusTR || "Not specified"}
 `;
@@ -6141,7 +6139,7 @@ Tenant's Remarks:
       if (input && input.click) input.click();
       else console.warn("File input not found for index", index);
     },
-    async onFileChange(e, offer) {
+    async onFileChange(e, offer, index) {
       console.log("FIle Upload");
       if (!e?.target?.files?.length) return;
 
@@ -6157,7 +6155,7 @@ Tenant's Remarks:
             ? "pdf"
             : "unknown";
 
-          this.createDocument(element, offer, mediaType);
+          this.createDocument(element, offer, index, mediaType);
         } else {
           this.Alert.error(
             "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
@@ -6207,7 +6205,7 @@ Tenant's Remarks:
     getMediaType(file) {
       return CommonFunctions.getMediaType(file);
     },
-    createDocument(file, offer) {
+    createDocument(file, offer, index) {
       this.loading = true;
       let formData = new FormData();
       formData.append("referenceId", this.propertyDetailObj.pid);
@@ -6229,6 +6227,7 @@ Tenant's Remarks:
           if (response.status === 200) {
             this.Alert.success("Document added successfully!", false);
             offer.data.responseDoc = response.data;
+            this.updateOfferSheet(offer, index);
           }
           this.loading = false;
         },
