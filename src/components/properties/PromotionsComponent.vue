@@ -2149,7 +2149,7 @@
           class="mb-4"
           style="display: flex;text-align: center"
         >
-          Please check the signed commission agreement type.
+          Please check the signed commission agreement type and inspection status.
         </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
