@@ -3397,8 +3397,9 @@ data.promotionDeadline= promotionDeadline;
           true
         );
       } else if (
-          (this.newPropertyDetailObj.propertyInspectionStatus ? this.newPropertyDetailObj.propertyInspectionStatus === 'Required' : false) || 
-          (this.newPropertyDetailObj.caStatusType ? (this.newPropertyDetailObj.caStatusType === 'Within - Private NE' || this.newPropertyDetailObj.caStatusType === 'Outside - Private NE') : false)
+          (this.newPropertyDetailObj.propertyInspectionStatus ? this.newPropertyDetailObj.propertyInspectionStatus === 'Required' : false) ||
+          (!this.newPropertyDetailObj.commissionAgreementStatus) ||
+          ((this.newPropertyDetailObj.commissionAgreementStatus ? this.newPropertyDetailObj.commissionAgreementStatus === 'Signed' : false) && this.newPropertyDetailObj.caStatusType ? (this.newPropertyDetailObj.caStatusType === 'Within - Private NE' || this.newPropertyDetailObj.caStatusType === 'Outside - Private NE') : false)
         ) {
         this.showNewPlanDisableDialog = true;
       }
