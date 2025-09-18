@@ -1435,18 +1435,75 @@
                   color="red-darken-3"
                   v-model="offer.data.responseStatus"
                   :readonly="buyerOffers.length > index + 1"
+                  density="compact"
+                  hide-details
                 >
                   <v-radio
                     label="Responded"
                     value="Responded"
-                    class="ma-0 pa-0 mt-n1"
+                    class="ma-0 pa-0"
                   ></v-radio>
                   <v-radio
                     label="Declined"
                     value="Declined"
-                    class="ma-0 pa-0 mt-n3"
+                    class="ma-0 pa-0"
                   ></v-radio>
                 </v-radio-group>
+
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: center;
+                  "
+                  v-if="offer.data.responseStatus == 'Responded'"
+                >
+                  <!-- <v-icon size="60"> mdi-upload </v-icon>
+                  <p>Drag and drop files here</p> -->
+                  <div v-if="!offer.data.responseDoc">
+                    <v-btn
+                      variant="outlined"
+                      style="background-color: white"
+                      @click="selectFiles(index)"
+                      >Upload PDF</v-btn
+                    >
+                    <!-- <input
+                      :ref="`fileInputAddDocument_${index}`"
+                      type="file"
+                      style="display: none"
+                      @change="onFileChange($event, offer)"
+                    /> -->
+                    <input
+                      :ref="(el) => (fileInputs[index] = el)"
+                      type="file"
+                      style="display: none"
+                      @change="onFileChange($event, offer)"
+                    />
+                  </div>
+                  <div v-else>
+                    <v-btn
+                      variant="outlined"
+                      style="background-color: white"
+                      @click="viewDocument(offer.data.responseDoc)"
+                      >View</v-btn
+                    >
+                    <v-btn
+                      rounded
+                      variant="outlined"
+                      :color="primaryColor"
+                      width="100px"
+                      @click.stop="
+                        openDeleteConfirmationDialog(
+                          offer.data.responseDoc,
+                          offer,
+                          index
+                        )
+                      "
+                      >Delete</v-btn
+                    >
+                  </div>
+                </div>
                 <!-- <v-row no-gutters class="ma-0 pa-0 mt-n2">
                       <v-col cols="12">
                         <v-checkbox
@@ -1471,7 +1528,7 @@
                         ></v-checkbox>
                       </v-col>
                     </v-row> -->
-                <v-row no-gutters class="ma-0 pa-0 mt-n2">
+                <v-row no-gutters class="ma-0 pa-0">
                   <v-label>completeness of the offer sheet</v-label>
 
                   <v-col cols="12">
@@ -1484,21 +1541,33 @@
                       v-model="offer.data.offerBackground"
                       :readonly="buyerOffers.length > index + 1"
                     ></v-checkbox>
-                    <v-checkbox
-                      label="Referees"
-                      color="red-darken-3"
-                      hide-details
-                      density="compact"
-                      class="ma-0 pa-0 mt-n3"
-                      v-model="offer.data.offerReferees"
-                      :readonly="buyerOffers.length > index + 1"
-                    ></v-checkbox>
+                    <div style="display: flex; align-items: center; gap: 5px">
+                      <v-checkbox
+                        label="Referees"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        class="ma-0 pa-0"
+                        v-model="offer.data.offerReferees"
+                        :readonly="buyerOffers.length > index + 1"
+                      ></v-checkbox>
+                      <v-select
+                        v-if="offer.data.offerReferees"
+                        :items="[1, 2]"
+                        variant="solo"
+                        hide-details
+                        density="compact"
+                        style="max-width: 100px !important"
+                        class="ma-0 pa-0"
+                        v-model="offer.data.offerRefereesCount"
+                      ></v-select>
+                    </div>
                     <v-checkbox
                       label="Current landload"
                       color="red-darken-3"
                       hide-details
                       density="compact"
-                      class="ma-0 pa-0 mt-n3"
+                      class="ma-0 pa-0 mt-n2"
                       v-model="offer.data.offerCurrentLandlord"
                       :readonly="buyerOffers.length > index + 1"
                     ></v-checkbox>
@@ -1526,7 +1595,7 @@
                 >
                   <v-expansion-panel>
                     <v-expansion-panel-title>
-                      Buyer Offer Details:
+                      Offer Details:
                     </v-expansion-panel-title>
                     <v-expansion-panel-text>
                       <v-row no-gutters class="ma-0 pa-0">
@@ -1956,8 +2025,8 @@
                                   class="ma-0 pa-0"
                                 ></v-radio>
                                 <v-radio
-                                  label="Forward Counter offer Forwarded to Tenant"
-                                  value="Forward Counter offer Forwarded to Tenant"
+                                  label="Counter offer Forwarded to Tenant"
+                                  value="Counter offer Forwarded to Tenant"
                                   class="ma-0 pa-0"
                                 ></v-radio>
                               </v-radio-group>
@@ -2312,8 +2381,8 @@
                                   class="ma-0 pa-0"
                                 ></v-radio>
                                 <v-radio
-                                  label="Forward Counter offer Forwarded to Tenant"
-                                  value="Forward Counter offer Forwarded to Tenant"
+                                  label="Counter offer Forwarded to LandLord"
+                                  value="Counter offer Forwarded to LandLord"
                                   class="ma-0 pa-0"
                                 ></v-radio>
                               </v-radio-group>
@@ -3408,6 +3477,52 @@
         </v-card-actions>
       </v-card>
     </v-dialog>
+    <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
+    <PdfViewerDialog
+      :title="'View PDF'"
+      :viewItem="viewItem"
+      :showDialog="showPdfDialog"
+      @close-dialog="closePdfDialog"
+    />
+    <ImageViewerDialog
+      :title="'View Image'"
+      :viewItem="viewItem"
+      :showDialog="showImageDialog"
+      @close-dialog="closeImageDialog"
+    />
+    <v-dialog
+      v-model="showDeleteConfirmationDialog"
+      persistent
+      :overlay="false"
+      max-width="500px"
+      transition="dialog-transition"
+    >
+      <v-card>
+        <v-card-title class="text-h5">
+          <v-col>
+            <v-row>
+              <span>Delete Document</span>
+              <v-spacer></v-spacer>
+              <v-btn icon @click="closeDeleteConfirmationDialog">
+                <v-icon>mdi-close</v-icon>
+              </v-btn>
+            </v-row>
+          </v-col>
+        </v-card-title>
+        <v-card-text>
+          Are you sure you want to delete this document and save changes?
+        </v-card-text>
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn color="primary" @click="closeDeleteConfirmationDialog"
+            >Cancel</v-btn
+          >
+          <v-btn color="error" @click="deleteDocument(selectedDocument)"
+            >Yes</v-btn
+          >
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -3428,6 +3543,9 @@ import PostTransactionFollowup from "./postTransactionFollowup.vue";
 import PropertyReservation from "./PropertyReservation.vue";
 import FinalizingTransaction from "./FinalizingTransaction.vue";
 import BuyerLogFunctions from "@/utils/BuyerComunicationTrailLogFunctions.js";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+import PdfViewerDialog from "@/components/mediaViewers/PdfViewerDialog.vue";
+import ImageViewerDialog from "@/components/mediaViewers/ImageViewerDialog.vue";
 import {
   WorkFlowEnums,
   RichTextEditorEnums,
@@ -3463,6 +3581,9 @@ export default {
     InvoicePopup,
     PropertyReservation,
     FinalizingTransaction,
+    LoadingComponent,
+    PdfViewerDialog,
+    ImageViewerDialog,
   },
   data() {
     return {
@@ -3630,6 +3751,15 @@ export default {
       calendarList: [],
       InvoicePopupKey: 0,
       addOfferKey: 0,
+      loading: false,
+      viewItem: null,
+      showImageDialog: false,
+      showPdfDialog: false,
+      fileInputs: [],
+      showDeleteConfirmationDialog: false,
+      selectedDocument: null,
+      selectedOffer: null,
+      selectedIndex: null,
     };
   },
   props: {
@@ -5432,12 +5562,10 @@ Tenant's Remarks:
     },
 
     showSellerMsgDialog() {
-      this.showSellerMsg =
-        !this.showSellerMsg;
+      this.showSellerMsg = !this.showSellerMsg;
     },
     showBuyerMsgDialog() {
-      this.showBuyerMsg =
-        !this.showBuyerMsg;
+      this.showBuyerMsg = !this.showBuyerMsg;
     },
     onDecimalPercentageInput(index, field, event) {
       let val = parseFloat(event.target.value);
@@ -6005,6 +6133,165 @@ Tenant's Remarks:
     },
     getOfferSheetTamplate() {
       this.addOfferKey++;
+    },
+    selectFiles(index) {
+      const input = this.fileInputs[index];
+      console.log("Selected input:", input);
+
+      if (input && input.click) input.click();
+      else console.warn("File input not found for index", index);
+    },
+    async onFileChange(e, offer) {
+      console.log("FIle Upload");
+      if (!e?.target?.files?.length) return;
+
+      this.loading = true;
+      const element = e.target.files[0];
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (CommonFunctions.isAllowedMediaType(element, "PROPERTY_DOCUMENT")) {
+          const mediaType = element.type.startsWith("image/")
+            ? "image"
+            : element.type === "application/pdf"
+            ? "pdf"
+            : "unknown";
+
+          this.createDocument(element, offer, mediaType);
+        } else {
+          this.Alert.error(
+            "Only support for ( image/png, image/jpg, image/jpeg, image/webp, application/pdf )",
+            true
+          );
+        }
+
+        this.loading = false;
+      };
+
+      reader.readAsDataURL(element);
+
+      // Reset only the input that triggered the event
+      e.target.value = null;
+    },
+    viewDocument(item) {
+      console.log(item);
+      this.viewItem = item;
+      const options = {
+        isThumb: true,
+        id: this.viewItem.documentId,
+      };
+      const optionsOriginal = {
+        isThumb: false,
+        id: this.viewItem.documentId,
+      };
+      this.viewItem.documentUrl = this.viewItem.received
+        ? Service.getMedia(options) + "&random=" + Math.random()
+        : "";
+      this.viewItem.documentUrlOriginal = this.viewItem.received
+        ? Service.getMedia(optionsOriginal) + "&random=" + Math.random()
+        : "";
+      if (item.mediaType == "image") {
+        this.showImageDialog = true;
+      } else if (item.mediaType == "pdf") {
+        this.showPdfDialog = true;
+      }
+    },
+    closeImageDialog() {
+      this.showImageDialog = false;
+      this.viewItem = null;
+    },
+    closePdfDialog() {
+      this.showPdfDialog = false;
+      this.viewItem = null;
+    },
+    getMediaType(file) {
+      return CommonFunctions.getMediaType(file);
+    },
+    createDocument(file, offer) {
+      this.loading = true;
+      let formData = new FormData();
+      formData.append("referenceId", this.propertyDetailObj.pid);
+      formData.append("name", "Offer Response - " + offer.id);
+      formData.append("description", "");
+      if (file) {
+        formData.append("file", file);
+        formData.append("mediaType", this.getMediaType(file));
+      }
+      formData.append("type", this.getDocumentType(this.propertyDetailObj));
+
+      const options = {
+        data: formData,
+      };
+      Service.createDocument(
+        options,
+        (response) => {
+          console.log(response);
+          if (response.status === 200) {
+            this.Alert.success("Document added successfully!", false);
+            offer.data.responseDoc = response.data;
+          }
+          this.loading = false;
+        },
+        (error) => {
+          this.loading = false;
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+    },
+    getDocumentType(detailObj) {
+      return CommonFunctions.getDocumentType(detailObj);
+    },
+    openDeleteConfirmationDialog(item, offer, index) {
+      this.selectedDocument = item;
+      this.selectedOffer = offer;
+      this.selectedIndex = index;
+      this.showDeleteConfirmationDialog = true;
+    },
+    closeDeleteConfirmationDialog() {
+      this.selectedDocument = null;
+      this.selectedOffer = null;
+      this.showDeleteConfirmationDialog = false;
+    },
+    deleteDocument(document) {
+      this.loading = true;
+      const options = {
+        id: document.documentId,
+        data: {},
+      };
+
+      Service.deleteDocument(
+        options,
+        (res) => {
+          if (res.status == 204) {
+            this.Alert.success("Document deleted successfully!", false);
+            const offer = this.buyerOffers.find(
+              (x) => x.id === this.selectedOffer.id
+            );
+            if (offer) {
+              offer.data.responseDoc = null;
+            }
+            this.loading = false;
+            this.updateOfferSheet(this.selectedOffer, this.selectedIndex);
+            this.closeDeleteConfirmationDialog();
+          }
+        },
+        (err) => {
+          console.log(err);
+          this.loading = false;
+          this.closeDeleteConfirmationDialog();
+          this.Alert.error(
+            err.response
+              ? err.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
     },
   },
 };
