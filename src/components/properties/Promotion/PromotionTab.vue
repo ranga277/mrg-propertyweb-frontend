@@ -61,7 +61,7 @@
               border-color: #e6e8eb;
               color: #556b78;
             ">
-            Communication Trail
+            Modify Ad
           </v-btn>
         </v-row>
         <div style="display: flex; flex: 1 0 auto; height: 100px">

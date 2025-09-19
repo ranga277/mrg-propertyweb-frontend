@@ -909,6 +909,24 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "promotionPlanStatus",
+              value: "PENDING",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "promotionPlanStatus",
+              value: "INPROGRESS",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "promotionPlanStatus",
+              value: "DONE",
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
           this.getPropertiesCount(
             promotionRequiredFilter,
@@ -965,7 +983,7 @@ export default {
 
         case this.propertySummeryType.PROMOTION_INPROGRESS: {
           let promotionInProgressFilter = [];
-          if (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
+          if (this.getUser.roles.some((role) => role === UserRoleEnums.FRANCHISEE || UserRoleEnums.BDE)) {
             promotionInProgressFilter = [
               {
                 property: "promotionPlanStatus",
@@ -974,22 +992,23 @@ export default {
                 groupingOperator: "AND",
               },
             ];
-          } else {
-            promotionInProgressFilter = [
-              {
-                property: "promotionPlanStatus",
-                value: "INPROGRESS",
-                operator: "STRING_EQUAL",
-                groupingOperator: "AND",
-              },
-              {
-                property: "promotionUser",
-                value: this.getUser.id,
-                operator: "STRING_EQUAL",
-                groupingOperator: "AND",
-              },
-            ];
-          }
+          } 
+          // else {
+          //   promotionInProgressFilter = [
+          //     {
+          //       property: "promotionPlanStatus",
+          //       value: "INPROGRESS",
+          //       operator: "STRING_EQUAL",
+          //       groupingOperator: "AND",
+          //     },
+          //     {
+          //       property: "promotionUser",
+          //       value: this.getUser.id,
+          //       operator: "STRING_EQUAL",
+          //       groupingOperator: "AND",
+          //     },
+          //   ];
+          // }
           this.getPropertiesCount(
             promotionInProgressFilter,
             this.propertySummeryType.PROMOTION_INPROGRESS
@@ -1261,6 +1280,24 @@ export default {
                     operator: "STRING_NOT_EQUAL",
                     groupingOperator: "AND",
                   },
+                  {
+                    property: "promotionPlanStatus",
+                    value: "PENDING",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "promotionPlanStatus",
+                    value: "INPROGRESS",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "promotionPlanStatus",
+                    value: "DONE",
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
                 ]
               : type === this.propertySummeryType.PROMOTION_PENDING
               ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
@@ -1287,7 +1324,7 @@ export default {
                     },
                   ]
               : type === this.propertySummeryType.PROMOTION_INPROGRESS
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
+              ? this.getUser.roles.some((role) => role === UserRoleEnums.FRANCHISEE || UserRoleEnums.BDE)
                 ? [
                     {
                       property: "promotionPlanStatus",
@@ -1296,20 +1333,7 @@ export default {
                       groupingOperator: "AND",
                     },
                   ]
-                : [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "INPROGRESS",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "promotionUser",
-                      value: this.getUser.id,
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
+                : []
               : type === this.propertySummeryType.PROMOTION_DONE
               ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
                 ? [
