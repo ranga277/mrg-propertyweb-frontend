@@ -134,8 +134,16 @@ UpdateE
                   <v-col sm="10" class="mt-n6">
                     :
                     <div class="mt-n6 ml-2">
-                      <div class="d-flex ml-1" v-for="(item, colorIndex) in task.labelList" :key="colorIndex">
-                        <strong style="width: 600px; margin-top: 5px">{{
+                      <div class="d-flex ml-1 " v-for="(item, colorIndex) in task.labelList" :key="colorIndex">
+                         <div style="height: 15px; margin-top: 5px; width: 75px" :style="{
+                          backgroundColor: item.color,
+                          color:
+                            item.color?.toLowerCase() === '#ffffff'
+                              ? 'black'
+                              : 'white',
+                          // border: '1px solid black',
+                        }"></div>
+                        <strong style="margin-top: 5px ; margin-left: 5px;">{{
                           item.label
                         }}</strong>
                         <!-- <v-btn @click="colorDialogOn(task, colorIndex)" :style="{
@@ -149,14 +157,7 @@ UpdateE
                       }">
                         {{ "" }}
                       </v-btn> -->
-                        <div style="height: 15px; width: 75px" :style="{
-                          backgroundColor: item.color,
-                          color:
-                            item.color?.toLowerCase() === '#ffffff'
-                              ? 'black'
-                              : 'white',
-                          // border: '1px solid black',
-                        }"></div>
+                       
                       </div>
                     </div>
                   </v-col>
@@ -173,7 +174,13 @@ UpdateE
                     {{ formatTime12h(task.startTime) }}
                   </v-col>
                   <v-col cols="6" class="mt-n5">
-                    {{ task.calendar }}
+                                           <span v-if="getCalendarName(task.calendar)">
+  {{ getCalendarName(task.calendar) }}
+</span>
+<span v-else style="color: red;" v-show="task.createEvent">
+  You are not signed in to Gmail
+</span>
+            
                   </v-col>
                 </v-row>
               </div>
@@ -348,7 +355,12 @@ UpdateE
                     </v-col>
                     <v-col cols="6" class="mt-n3">
                       <div v-if="!task.isEditing" class="mt-3">
-                        {{ task.calendar }}
+                       <span v-if="getCalendarName(task.calendar)">
+  {{ getCalendarName(task.calendar) }}
+</span>
+<span v-else style="color: red;">
+  You are not signed in to Gmail
+</span>
                       </div>
                       <v-select v-model="task.calendar" class="custom-error-field" v-else-if="task.createEvent"
                         density="compact" variant="outlined" hide-details :items="calendarList" item-title="summary"
@@ -552,8 +564,8 @@ UpdateE
                             ">
                             <!-- Fixed-size color square -->
                             <div :style="{
-                              width: '15px',
-                              height: '15px',
+                              width: '40px',
+                              height: '18px',
                               backgroundColor: item.color,
                               marginRight: '6px',
                               flexShrink: 0,
@@ -772,9 +784,9 @@ UpdateE
           </v-card-text>
           <v-card-actions class="mt-n14">
             <v-btn color="blue darken-1" text @click="showSubTaskDialog = false">
-              Cancel
+              Close
             </v-btn>
-            <v-btn color="blue darken-1" text @click="validateSave">
+            <v-btn color="blue darken-1" text @click="validateSave" v-show="dialogSubTask.isEditing">
               Save
             </v-btn>
             <!-- <v-btn color="red darken-1" text @click="deleteSubTask" :disabled="dialogSubTask.isEditing" >
@@ -840,7 +852,7 @@ UpdateE
               </v-list-item>
               <v-list-item>
                 <v-list-item-title><b>Calendar:</b>
-                  {{ currentTask.value.calendar }}
+                  {{ getCalendarName(currentTask.value.calendar) }}
                 </v-list-item-title>
               </v-list-item>
             </v-list>
@@ -982,6 +994,12 @@ export default {
           // this.getWorkFlows("TaskManager");
           this.getTaskList();
         }
+        if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+
+        console.log("User is already signed in");
+        return this.getCalendarsList();
+      }
       },
     },
 
@@ -2311,6 +2329,13 @@ export default {
     getStaffName(staffId) {
       const staff = this.staffList.find((s) => s.staffId === staffId);
       return staff ? staff.displayText : "";
+    },
+      getCalendarName(id) {
+    
+      
+      const calendar = this.calendarList.find((c) => c.id=== id);
+       return calendar ? calendar.summary: null
+     
     },
     // New method to open the dialog
     openSubTaskDialog(task, sub, subIndex) {
