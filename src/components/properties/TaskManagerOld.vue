@@ -194,12 +194,14 @@ UpdateE
                         :rules="[(v) => !!v || 'User is required']" :menu-props="{ disabled: true }" readonly />
                     </v-col>
                     <v-col cols="12" sm="6">
+                     
                       <div v-if="!task.isEditing">
                         <strong>Assignee:</strong>
                         {{ getStaffName(task.taskAssignee) }}
                       </div>
                       <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
                     density="compact" /> -->
+                 
                       <v-select v-else v-model="task.taskAssignee" :items="staffList" label="Assignee" hide-details
                         variant="outlined" density="compact" item-title="displayText" item-value="staffId"
                         :rules="[(v) => !!v || 'User is required']" />
@@ -2285,14 +2287,15 @@ export default {
         data: {},
       };
 
-      Service.getStaffList(
+      Service.getFieldOfficersList(
         options,
         (response) => {
           this.staffList = response.data
+       
             .map((staff) => ({
-              staffId: staff.staffId, // Ensure this matches the correct field for the unique ID
+              staffId: staff.id, // Ensure this matches the correct field for the unique ID
               staffEmails: staff.emails,
-              displayText: `${staff.fullName} - ${staff.mobileNumber}`, // Combine full name and mobile number
+              displayText: `${staff.fullName}`, // Combine full name and mobile number
             }))
             .sort((a, b) => a.displayText.localeCompare(b.displayText));
           this.loading = false;
