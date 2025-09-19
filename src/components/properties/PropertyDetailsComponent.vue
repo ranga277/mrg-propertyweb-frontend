@@ -642,7 +642,7 @@ import PropertyDocsAdditonalComponent from "./PropertyDocsAdditonalComponent.vue
 import PropertyStateChangeComponent from "./PropertyStateChangeComponent.vue";
 import PromotionsComponent from "./PromotionsComponent.vue";
 import SalesAgreemenComponent from "./SalesAgreemenComponent.vue";
-import TaskManager from "./TaskManager.vue";
+import TaskManager from "./TaskManagerOld.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import EventBus from "@/commons/EventBus";
 import { mapActions } from "vuex";

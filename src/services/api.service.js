@@ -911,7 +911,8 @@ class Service {
         }, refreshInMs);
 
         console.log(
-          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer
+          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${
+            this.tokenRefreshTimer
           }`
         );
       }
@@ -1293,6 +1294,33 @@ class Service {
     options.method = Methods.PUT;
     CALLERS.caller(options, callback, errorCallback);
   }
+  createTask(options, callback, errorCallback) {
+    options.url = `/properties/task/`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+  updateTask(options, callback, errorCallback) {
+    options.url = `/properties/task/`;
+    options.method = Methods.PUT;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+  getTaskList(options, callback, errorCallback) {
+    options.url = `/properties/task/list`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  getTask(options, callback, errorCallback) {
+    options.url = `/properties/task/${options.id}`;
+    options.method = Methods.GET;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+
+  deleteTask(options, callback, errorCallback) {
+    options.url = `/properties/task/${options.id}`;
+    options.method = Methods.DELETE;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
   //    async createGoogleForm(options, propertyDetailObj, callback, errorCallback) {
 
@@ -1337,6 +1365,7 @@ class Service {
     script.src = `${scriptUrl}?callback=${callbackName}&accessToken=${accessToken}&templateformId=${templateformId}&copyFolderId=${copyFolderId}&fileName=${encodeURIComponent(
       fileName
     )}&newTitle=${encodeURIComponent(newTitle)}`;
+
     // Catch unexpected loading errors
     script.onerror = function (error) {
       console.error("Failed to load script:", error);
@@ -1358,7 +1387,6 @@ class Service {
   searchGoogleForm(propertyObj, callback, errorCallback, retryCount = 0) {
     console.log("propertyObj", propertyObj);
 
-
     // Replace with your access token
     // const accessToken = gapi.auth.getToken()?.access_token;
 
@@ -1371,59 +1399,101 @@ class Service {
     //   query
     // )}`;
 
-
-
-
-
     let FOLDER_ID = "";
     if (
       propertyObj.propertyClass === PropertyTypeEnums.HOUSE &&
       propertyObj.rentOrSell === "SELL"
     ) {
       FOLDER_ID = globals.HOUSE_SELL_FOLDER;
-
-
     } else if (
       propertyObj.propertyClass === PropertyTypeEnums.HOUSE &&
       propertyObj.rentOrSell === "RENT"
     ) {
       FOLDER_ID = globals.HOUSE_RENT_FOLDER;
-
     } else if (
       propertyObj.propertyClass === PropertyTypeEnums.APARTMENT &&
       propertyObj.rentOrSell === "RENT"
     ) {
       FOLDER_ID = globals.APARTMENT_RENT_FOLDER;
-
     } else if (
       propertyObj.propertyClass === PropertyTypeEnums.APARTMENT &&
       propertyObj.rentOrSell === "SELL"
     ) {
       FOLDER_ID = globals.APARTMENT_SELL_FOLDER;
-
     } else if (
       propertyObj.propertyClass === PropertyTypeEnums.LAND &&
       propertyObj.rentOrSell === "SELL"
     ) {
       FOLDER_ID = globals.LAND_SELL_FOLDER;
-
-
-
     } else {
       FOLDER_ID = globals.LAND_RENT_FOLDER;
-
-
     }
 
+    //  // const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
+    // const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form' and '${FOLDER_ID}' in parents and trashed = false`;
 
+    // const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
 
+    // fetch(url, {
+    //   method: "GET",
+    //   headers: {
+    //     Authorization: `Bearer ${sessionStorage.getItem("accessToken")}`,
+    //   },
+    // })
+    //   .then(async (response) => {
+    //     if (!response.ok) {
+    //       const errorCode = response?.status;
+    //       if (errorCode === 401 && retryCount < 2) {
+    //         try {
+    //           await this.getFreshAccessToken();
+    //           this.scheduleTokenRefresh();
+    //           retryCount++;
 
-
-    // const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form'`;
+    //           // Retry with correct token
+    //           this.searchGoogleForm(
+    //             propertyObj,
+    //             callback,
+    //             errorCallback,
+    //             retryCount
+    //           );
+    //         } catch (refreshError) {
+    //           console.error("Google Token refresh failed", refreshError);
+    //           Alert.error(
+    //             "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+    //             true
+    //           );
+    //           if (typeof errorCallback === "function") errorCallback(response);
+    //         }
+    //       } else {
+    //         // Clean up retry count
+    //         Alert.error(
+    //           "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+    //           true
+    //         );
+    //         if (typeof errorCallback === "function") errorCallback(response);
+    //       }
+    //     }
+    //     return response.json();
+    //   })
+    //   .then((data) => {
+    //     const files = data.files || [];
+    //     if (files.length > 0) {
+    //       console.log("Found Google Form:", files);
+    //       callback(files);
+    //     } else {
+    //       callback(files);
+    //       console.log("No matching Google Form found.");
+    //     }
+    //   })
+    //   .catch(async (error) => {
+    //     console.error("Error fetching data:", error);
+    //     if (typeof errorCallback === "function") errorCallback(error);
+    //   });
     const query = `name contains '${propertyObj.propertyId}' and mimeType = 'application/vnd.google-apps.form' and '${FOLDER_ID}' in parents and trashed = false`;
-    
-    const url = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
 
+    const url =
+      globals.GOOGLE_DRIVE_API_URL +
+      `/files?q=${encodeURIComponent(query)}&fields=files(id,name,createdTime)`;
 
     fetch(url, {
       method: "GET",
@@ -1434,14 +1504,14 @@ class Service {
       .then(async (response) => {
         if (!response.ok) {
           const errorCode = response?.status;
+
           if (errorCode === 401 && retryCount < 2) {
             try {
               await this.getFreshAccessToken();
               this.scheduleTokenRefresh();
               retryCount++;
 
-              // Retry with correct token
-              this.searchGoogleForm(
+              return this.searchGoogleForm(
                 propertyObj,
                 callback,
                 errorCallback,
@@ -1450,33 +1520,39 @@ class Service {
             } catch (refreshError) {
               console.error("Google Token refresh failed", refreshError);
               Alert.error(
-                "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+                "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists.",
                 true
               );
-              if (typeof errorCallback === "function") errorCallback(response);
+              return errorCallback && errorCallback(refreshError);
             }
           } else {
-            // Clean up retry count
             Alert.error(
-              "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists. !",
+              "We’re experiencing a temporary issue. Please try again shortly or contact support if the issue persists.",
               true
             );
-            if (typeof errorCallback === "function") errorCallback(response);
+            return errorCallback && errorCallback(response);
           }
         }
-        return response.json();
+
+        // Safely parse JSON
+        try {
+          return await response.json();
+        } catch (e) {
+          console.error("Failed to parse JSON", e);
+          return errorCallback && errorCallback(e);
+        }
       })
       .then((data) => {
+        if (!data) return;
         const files = data.files || [];
         if (files.length > 0) {
           console.log("Found Google Form:", files);
-          callback(files);
         } else {
-          callback(files);
           console.log("No matching Google Form found.");
         }
+        callback(files);
       })
-      .catch(async (error) => {
+      .catch((error) => {
         console.error("Error fetching data:", error);
         if (typeof errorCallback === "function") errorCallback(error);
       });
@@ -1488,7 +1564,8 @@ class Service {
     let templats = {};
 
     const query = `'${folderId}' in parents and mimeType = 'application/vnd.google-apps.folder'`;
-    const url =globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
+    const url =
+      globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
 
     fetch(url, {
       method: "GET",
@@ -1576,7 +1653,8 @@ class Service {
     // Construct the query to find Google Forms in the specified folder
     const query = `'${folder.id}' in parents and mimeType = 'application/vnd.google-apps.form'`;
 
-    const url = globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
+    const url =
+      globals.GOOGLE_DRIVE_API_URL + `/files?q=${encodeURIComponent(query)}`;
 
     fetch(url, {
       method: "GET",
@@ -1647,9 +1725,9 @@ class Service {
     try {
       // 1. Get folder ID
       const folderQuery = `name = '${folderName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-      const folderUrl = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
-        folderQuery
-      )}&fields=files(id,name)`;
+      const folderUrl =
+        globals.GOOGLE_DRIVE_API_URL +
+        `/files?q=${encodeURIComponent(folderQuery)}&fields=files(id,name)`;
 
       const folderRes = await fetch(folderUrl, {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -1673,9 +1751,11 @@ class Service {
 
       // 2. List files in folder
       const fileQuery = `'${folderId}' in parents and trashed = false`;
-      const fileUrl = globals.GOOGLE_DRIVE_API_URL+`/files?q=${encodeURIComponent(
-        fileQuery
-      )}&fields=files(id,name,mimeType)`;
+      const fileUrl =
+        globals.GOOGLE_DRIVE_API_URL +
+        `/files?q=${encodeURIComponent(
+          fileQuery
+        )}&fields=files(id,name,mimeType)`;
 
       const fileRes = await fetch(fileUrl, {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -1698,7 +1778,8 @@ class Service {
 
       // 3. Fetch content (as Blob) for each file
       for (const file of fileData.files) {
-        const contentUrl =globals.GOOGLE_DRIVE_API_URL+`/files/${file.id}?alt=media`;
+        const contentUrl =
+          globals.GOOGLE_DRIVE_API_URL + `/files/${file.id}?alt=media`;
 
         const res = await fetch(contentUrl, {
           headers: { Authorization: `Bearer ${accessToken}` },

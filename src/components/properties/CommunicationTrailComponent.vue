@@ -18,7 +18,7 @@
           >
             <div>
               <!-- <v-icon color="grey mr-2">mdi-file-document</v-icon> -->
-              <span style="font-size: 18px">Communication Trail</span>
+              <span style="font-size: 18px">Communication Trail </span>
             </div>
 
             <v-btn
@@ -224,13 +224,14 @@
                 v-model="calendar"
                 :items="calendarList"
                 item-title="summary"
-                label="Select a calendar"
+                label="Select a calenda "
                 return-object
                 dense
                 variant="outlined"
                 density="compact"
                 hide-details
                 class="pa-2"
+                @click="onClendarSelectClick"
               ></v-select>
             </v-card>
           </v-container>
@@ -1711,7 +1712,8 @@ export default {
     tabType: Object,
     propertyDetailObj: Object,
     isPublic: Boolean,
-    isBuyerRequirementMode: Boolean,
+    isBuyerRequirementMode: Boolean, 
+    
   },
   emits: ["logged-in"],
   watch: {
@@ -1721,6 +1723,7 @@ export default {
         this.clearDocumnts();
         this.getCommunicationTrailsCount();
       }
+     
     },
 
     activeTab(val) {
@@ -1730,8 +1733,20 @@ export default {
       ) {
         return;
       }
+      
+
 
       // this.initializeGapi();
+    },
+    activeListTab(val){
+      if(val == "APPOINTMENTS"){
+        this.onClendarSelectClick();
+      }else if(val == "COMMUNICATION_TRAIL") {
+        this.getCommunicationTrailsCount();
+
+
+      }
+
     },
     selectedBuyerId: {
       handler() {
@@ -2566,6 +2581,8 @@ this.loading = false;
     /*==================================================================================*/
     changeTab(type) {
       // console.log("type", type);
+     
+      
       this.activeListTab = type;
     },
     // formattedAppointment(appointment) {
@@ -3494,7 +3511,15 @@ this.loading = false;
       const blob = await response.blob();
       return new File([blob], filename, { type: mimeType });
     },
+    onClendarSelectClick(){
+   
+    if(!(this.calendarList.length >0)){
+     
+      this.initializeGapi();
+    }
+  }
   },
+  
 };
 </script>
 
