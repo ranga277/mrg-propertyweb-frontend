@@ -2149,7 +2149,7 @@
           class="mb-4"
           style="display: flex;text-align: center"
         >
-          Please check the signed commission agreement type.
+          Please check the signed commission agreement type and inspection status.
         </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
@@ -3397,8 +3397,9 @@ data.promotionDeadline= promotionDeadline;
           true
         );
       } else if (
-          (this.newPropertyDetailObj.propertyInspectionStatus ? this.newPropertyDetailObj.propertyInspectionStatus === 'Required' : false) || 
-          (this.newPropertyDetailObj.caStatusType ? (this.newPropertyDetailObj.caStatusType === 'Within - Private NE' || this.newPropertyDetailObj.caStatusType === 'Outside - Private NE') : false)
+          (this.newPropertyDetailObj.propertyInspectionStatus ? this.newPropertyDetailObj.propertyInspectionStatus === 'Required' : false) ||
+          (!this.newPropertyDetailObj.commissionAgreementStatus) ||
+          ((this.newPropertyDetailObj.commissionAgreementStatus ? this.newPropertyDetailObj.commissionAgreementStatus === 'Signed' : false) && this.newPropertyDetailObj.caStatusType ? (this.newPropertyDetailObj.caStatusType === 'Within - Private NE' || this.newPropertyDetailObj.caStatusType === 'Outside - Private NE') : false)
         ) {
         this.showNewPlanDisableDialog = true;
       }
