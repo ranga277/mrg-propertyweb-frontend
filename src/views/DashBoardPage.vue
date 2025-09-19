@@ -909,12 +909,6 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
-            {
-              property: "promotionUser",
-              value: this.getUser.id,
-              operator: "STRING_EQUAL",
-              groupingOperator: "AND",
-            },
           ];
           this.getPropertiesCount(
             promotionRequiredFilter,
@@ -1265,12 +1259,6 @@ export default {
                     property: "caStatusType",
                     value: "Outside - Private NE",
                     operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "promotionUser",
-                    value: this.getUser.id,
-                    operator: "STRING_EQUAL",
                     groupingOperator: "AND",
                   },
                 ]
