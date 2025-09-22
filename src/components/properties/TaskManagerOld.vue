@@ -1262,7 +1262,7 @@ export default {
       this.loading = true;
       console.log("selectedCalendar", eventData);
       const options = {
-        calendarId: eventData.selectedCalendar,
+        calendarId: this.getCalendarId(eventData.selectedCalendar),
         // ? eventData.selectedCalendar
         // : this.calendarId,
         data: {
@@ -1739,20 +1739,30 @@ export default {
     //   sub.isEditing = !sub.isEditing;
     // },
 
-    formatUnix(ts) {
-      if (!ts) return "";
-      // Convert to milliseconds and create Date object
-      const date = new Date(ts * 1000);
-      // Adjust for timezone offset to get the correct local date
-      const adjustedDate = new Date(
-        date.getTime() + date.getTimezoneOffset() * 60000
-      );
-      return adjustedDate.toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      });
-    },
+    // formatUnix(ts) {
+    //   if (!ts) return "";
+    //   // Convert to milliseconds and create Date object
+    //   const date = new Date(ts * 1000);
+    //   // Adjust for timezone offset to get the correct local date
+    //   const adjustedDate = new Date(
+    //     date.getTime() + date.getTimezoneOffset() * 60000
+    //   );
+    //   return adjustedDate.toLocaleDateString("en-US", {
+    //     year: "numeric",
+    //     month: "short",
+    //     day: "numeric",
+    //   });
+    // },
+formatUnix(ts) {
+  if (!ts) return "";
+  const date = new Date(ts * 1000);
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "Asia/Colombo"
+  });
+},
     isAnySubtaskEditing(task) {
       return (
         Array.isArray(task.subTasks) &&
@@ -2280,34 +2290,59 @@ export default {
     convertEpochToTime(epochSeconds) {
       const date = new Date(epochSeconds * 1000);
 
-      const startTime = date.toLocaleTimeString("en-GB", {
+      const startTime = date.toLocaleTimeString("en-US", {
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
+        timeZone: "Asia/Colombo"
       });
 
       return startTime;
     },
- combineDateAndTime(startDateEpoch, startTime) {
-  console.log("startDateEpoch (input):", startDateEpoch);
-  console.log("startTime (input):", startTime);
+//  combineDateAndTime(startDateEpoch, startTime) {
+//   console.log("startDateEpoch (input):", startDateEpoch);
+//   console.log("startTime (input):", startTime);
 
+//   const [hours, minutes] = startTime.split(":").map(Number);
+
+//   // Convert epoch to UTC date parts (year, month, day)
+//   const baseDate = new Date(startDateEpoch * 1000);
+//   const year = baseDate.getUTCFullYear();
+//   const month = baseDate.getUTCMonth();   // 0-based
+//   const day = baseDate.getUTCDate();
+
+//   // Build new UTC datetime using the same date + time
+//   // const combined = new Date(Date.UTC(year, month, day+1, hours-6 , minutes+30, 0, 0));
+//    const combined = new Date(Date.UTC(year, month, day, hours , minutes, 0, 0));
+
+//   const convertTime = Math.floor(combined.getTime() / 1000);
+
+
+//   return convertTime;
+// }, 
+combineDateAndTime(startDateEpoch, startTime) {
   const [hours, minutes] = startTime.split(":").map(Number);
 
-  // Convert epoch to UTC date parts (year, month, day)
+  // Interpret the epoch as start of day in Colombo
   const baseDate = new Date(startDateEpoch * 1000);
-  const year = baseDate.getUTCFullYear();
-  const month = baseDate.getUTCMonth();   // 0-based
-  const day = baseDate.getUTCDate();
 
-  // Build new UTC datetime using the same date + time
-  const combined = new Date(Date.UTC(year, month, day+1, hours-6 , minutes+30, 0, 0));
+  // Extract date parts in Colombo timezone
+  const options = { timeZone: "Asia/Colombo", year: "numeric", month: "2-digit", day: "2-digit" };
+  const parts = new Intl.DateTimeFormat("en-CA", options).formatToParts(baseDate);
+  const year = Number(parts.find(p => p.type === "year").value);
+  const month = Number(parts.find(p => p.type === "month").value);
+  const day = Number(parts.find(p => p.type === "day").value);
 
-  const convertTime = Math.floor(combined.getTime() / 1000);
+  // Build a date string in Colombo time
+  const dateString = `${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}T${String(hours).padStart(2,"0")}:${String(minutes).padStart(2,"0")}:00`;
+
+  // Let JS parse it as Colombo time
+  const combined = new Date(dateString + "+05:30"); 
+
+  return Math.floor(combined.getTime() / 1000);
+},
 
 
-  return convertTime;
-}, 
 
 
     getStaffList() {
@@ -2348,6 +2383,13 @@ export default {
       
       const calendar = this.calendarList.find((c) => c.id=== id);
        return calendar ? calendar.summary: null
+     
+    },
+       getCalendarId(summary) {
+    
+      
+      const calendar = this.calendarList.find((c) => c.summary=== summary);
+       return calendar ? calendar.id: null
      
     },
     // New method to open the dialog
