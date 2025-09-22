@@ -174,12 +174,13 @@ UpdateE
                     {{ formatTime12h(task.startTime) }}
                   </v-col>
                   <v-col cols="6" class="mt-n5">
-                                           <span v-if="getCalendarName(task.calendar)">
-  {{ getCalendarName(task.calendar) }}
+                                           <span v-if=task.calendar>
+ <!-- {{ getCalendarName(task.calendar) }} -->
+   {{task.calendar }}
 </span>
-<span v-else style="color: red;" v-show="task.createEvent">
+<!-- <span v-else style="color: red;" v-show="task.createEvent">
   You are not signed in to Gmail
-</span>
+</span> -->
             
                   </v-col>
                 </v-row>
@@ -355,8 +356,9 @@ UpdateE
                     </v-col>
                     <v-col cols="6" class="mt-n3">
                       <div v-if="!task.isEditing" class="mt-3">
-                       <span v-if="getCalendarName(task.calendar)">
-  {{ getCalendarName(task.calendar) }}
+                       <span v-if="task.calendar">
+  <!-- {{ getCalendarName(task.calendar) }} -->
+ {{task.calendar}}
 </span>
 <span v-else style="color: red;">
   You are not signed in to Gmail
@@ -364,7 +366,7 @@ UpdateE
                       </div>
                       <v-select v-model="task.calendar" class="custom-error-field" v-else-if="task.createEvent"
                         density="compact" variant="outlined" hide-details :items="calendarList" item-title="summary"
-                        item-value="id" placeholder="Select a calendar" required
+                        item-value="summary" placeholder="Select a calendar" required
                         :rules="[(v) => !!v || 'calendar is required']" :disabled="!isLoggedIn"
                         :readonly="setCreateEventReadOnly('main', index)">
                       </v-select>
@@ -774,7 +776,7 @@ UpdateE
                 <v-col cols="10" class="mt-n4">
                   <v-select v-model="dialogSubTask.calendar" class="custom-error-field" v-if="dialogSubTask.createEvent"
                     density="compact" variant="outlined" hide-details :items="calendarList" item-title="summary"
-                    item-value="id" placeholder="Select a calendar" required
+                    item-value="summary" placeholder="Select a calendar" required
                     :rules="[(v) => !!v || 'calendar is required']" :disabled="!isLoggedIn"
                     :readonly="setCreateEventReadOnly('sub')">
                   </v-select>
@@ -852,7 +854,8 @@ UpdateE
               </v-list-item>
               <v-list-item>
                 <v-list-item-title><b>Calendar:</b>
-                  {{ getCalendarName(currentTask.value.calendar) }}
+                  <!-- {{ getCalendarName(currentTask.value.calendar) }} -->
+                    {{ currentTask.value.calendar }}
                 </v-list-item-title>
               </v-list-item>
             </v-list>
@@ -1021,12 +1024,12 @@ export default {
       this.dialogSubTask.label = null;
     },
     "dialogSubTask.createEvent"(newVal) {
-      if (newVal) {
+      if (newVal && this.dialogSubTask.isEditing) {
         this.initializeGapi();
-        if (this.dialogSubTask.isEditing) {
+        // if (this.dialogSubTask.isEditing) {
           this.dialogSubTask.startDate =
             this.dialogSubTask.taskAssignDate || null;
-        }
+        // }
       }
     },
   },
@@ -1080,7 +1083,8 @@ export default {
       this.selectedLabelIndex = index;
     },
     onChangedCreateEvent(task, newVal) {
-      if (newVal) {
+      if (newVal && task.isNewTask) {
+        
         this.initializeGapi();
         task.startDate = task.taskAssignDate || null;
       }
@@ -2284,18 +2288,27 @@ export default {
 
       return startTime;
     },
-    combineDateAndTime(startDateEpoch, startTime) {
-      // Convert startDateEpoch to Date at midnight
-      const baseDate = new Date(startDateEpoch * 1000);
+ combineDateAndTime(startDateEpoch, startTime) {
+  console.log("startDateEpoch (input):", startDateEpoch);
+  console.log("startTime (input):", startTime);
 
-      // Split "HH:mm"
-      const [hours, minutes] = startTime.split(":").map(Number);
+  const [hours, minutes] = startTime.split(":").map(Number);
 
-      // Apply time
-      baseDate.setHours(hours, minutes, 0, 0);
+  // Convert epoch to UTC date parts (year, month, day)
+  const baseDate = new Date(startDateEpoch * 1000);
+  const year = baseDate.getUTCFullYear();
+  const month = baseDate.getUTCMonth();   // 0-based
+  const day = baseDate.getUTCDate();
 
-      return Math.floor(baseDate.getTime() / 1000); // full epoch in seconds
-    },
+  // Build new UTC datetime using the same date + time
+  const combined = new Date(Date.UTC(year, month, day+1, hours-6 , minutes+30, 0, 0));
+
+  const convertTime = Math.floor(combined.getTime() / 1000);
+
+
+  return convertTime;
+}, 
+
 
     getStaffList() {
       this.loading = true;
