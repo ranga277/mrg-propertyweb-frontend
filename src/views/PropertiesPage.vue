@@ -293,12 +293,7 @@ rentOrSell<template>
 
               <!-- Search bar -->
               <div class="px-2" style="border-right: 1px solid #cbcbcb; flex: 1 0 auto">
-               <input 
-  type="text" 
-  v-model="inputValue1" 
-  placeholder="Test" 
-  class="border rounded px-2 py-1"
-/>
+
                 <!-- <v-text-field :disabled="isAccordionOpen" variant="plain" density="compact" hide-details
                   v-model.lazy="inputValue" @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked"
                   :placeholder="tabValue == PropertyTypeEnums.APARTMENT
@@ -942,7 +937,7 @@ export default {
       items: [],
       isAccordionOpen: false,
       loading: false,
-      itemsPerPage: 100,
+      itemsPerPage: 20, 
       headers: [
         //{ title: "Image", key: "imageUrl", width: "120px" },
         { title: "ID", key: "propertyId", minWidth: "120px" },
@@ -1005,8 +1000,8 @@ export default {
         },
       ],
       searchStr: "",
-      inputValue: "",
-      inputValue1: "",
+     
+     
       currentPage: 1,
       totalCount: 0,
       date1: null,
@@ -1262,7 +1257,7 @@ export default {
 
     clearSearchStr() {
       this.searchStr = "";
-      this.inputValue = "";
+  
     },
     async processItems() {
       if (this.items && this.items.length > 0) {
@@ -1373,7 +1368,7 @@ export default {
           type: this.tabValue,
         },
       });
-      this.inputValue="";
+    
       this.searchStr = "";
       this.currentPage = 1;
       this.filteredStatus = "READY_TO_SELL";
@@ -1762,7 +1757,7 @@ export default {
       }
     },
     searchEnterClicked(page = 1) {
-    // this.searchStr=this.inputValue;
+
       if (typeof page === "object") {
         // Event object detected, reset to default
         page = 1;
