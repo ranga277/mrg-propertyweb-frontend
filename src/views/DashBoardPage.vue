@@ -1032,6 +1032,12 @@ export default {
                 operator: "STRING_EQUAL",
                 groupingOperator: "AND",
               },
+              {
+                property: "promotionPlanCompleteStatus",
+                value: false,
+                operator: "EQUAL",
+                groupingOperator: "AND",
+              },
             ];
           } else {
             promotionDoneFilter = [
@@ -1039,6 +1045,12 @@ export default {
                 property: "promotionPlanStatus",
                 value: "DONE",
                 operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+              {
+                property: "promotionPlanCompleteStatus",
+                value: false,
+                operator: "EQUAL",
                 groupingOperator: "AND",
               },
               {
@@ -1343,12 +1355,24 @@ export default {
                       operator: "STRING_EQUAL",
                       groupingOperator: "AND",
                     },
+                    {
+                      property: "promotionPlanCompleteStatus",
+                      value: false,
+                      operator: "EQUAL",
+                      groupingOperator: "AND",
+                    },
                   ]
                 : [
                     {
                       property: "promotionPlanStatus",
                       value: "DONE",
                       operator: "STRING_EQUAL",
+                      groupingOperator: "AND",
+                    },
+                    {
+                      property: "promotionPlanCompleteStatus",
+                      value: false,
+                      operator: "EQUAL",
                       groupingOperator: "AND",
                     },
                     {
