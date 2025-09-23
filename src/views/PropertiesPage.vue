@@ -293,8 +293,9 @@ rentOrSell<template>
 
               <!-- Search bar -->
               <div class="px-2" style="border-right: 1px solid #cbcbcb; flex: 1 0 auto">
+                <v-text-field v-model="inputValue1" label="Test"></v-text-field>
                 <v-text-field :disabled="isAccordionOpen" variant="plain" density="compact" hide-details
-                  v-model="searchStr" @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked"
+                  v-model.lazy="inputValue" @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked"
                   :placeholder="tabValue == PropertyTypeEnums.APARTMENT
                     ? 'ID | Seller Name | Seller Mobile | Description | Project Name | Town '
                     : 'ID | Seller Name | Seller Mobile | Description | Town '
@@ -1002,6 +1003,8 @@ export default {
         },
       ],
       searchStr: "",
+      inputValue: "",
+      inputValue1: "",
       currentPage: 1,
       totalCount: 0,
       date1: null,
@@ -1256,6 +1259,7 @@ export default {
 
     clearSearchStr() {
       this.searchStr = "";
+      this.inputValue = "";
     },
     async processItems() {
       if (this.items && this.items.length > 0) {
@@ -1366,6 +1370,7 @@ export default {
           type: this.tabValue,
         },
       });
+      this.inputValue="";
       this.searchStr = "";
       this.currentPage = 1;
       this.filteredStatus = "READY_TO_SELL";
@@ -1754,6 +1759,7 @@ export default {
       }
     },
     searchEnterClicked(page = 1) {
+    this.searchStr=this.inputValue;
       if (typeof page === "object") {
         // Event object detected, reset to default
         page = 1;
@@ -1763,6 +1769,7 @@ export default {
     },
     resetFilter() {
       this.currentPage = 1;
+      this.inputValue="";
       this.searchStr = "";
       this.filteredStatus = "READY_TO_SELL";
       this.filters.cAStatus = "";
