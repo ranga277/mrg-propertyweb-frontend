@@ -272,6 +272,7 @@
                     </v-btn>
                     <v-btn
                       v-if="
+                        isPermittedUser() &&
                         item.promotionPlanId != 1 &&
                         promotionsList &&
                         promotionsList.length != 0
@@ -1203,6 +1204,12 @@
         >
           Some promotion are still not published.
         </div>
+        <div v-for="(item, index) in incompletedPromotionList" :key="index"
+          class="mb-4"
+          style="display: flex;text-align: center"
+        >
+          {{item.promotionId}}- {{item.promotionType}}
+        </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
@@ -1251,6 +1258,7 @@ import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
 import EventBus from "@/commons/EventBus";
 import { mapGetters } from "vuex";
+import { UserRoleEnums } from "@/commons/enums";
 
 export default {
   data() {
@@ -1367,6 +1375,7 @@ export default {
       newPropertyDetailObj: {},
       showNewPlanDisableDialog: false,
       showPromotionIncompleteWarningDialog: false,
+      incompletedPromotionList: [],
     };
   },
   components: {
@@ -1486,7 +1495,7 @@ export default {
     setInterval(() => {
       this.getFullTotal();
     }, 1000);
-    this.activatorRef = this.$refs.activatorRef;
+    //this.activatorRef = this.$refs.activatorRef;
     EventBus.on("Unsaved-changes-promo", this.unsavedPromotionAlert);
     EventBus.on(
       "promotion-unsaved-changes-to-complete-button",
@@ -1653,7 +1662,7 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -1751,7 +1760,7 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -1761,7 +1770,7 @@ export default {
       console.log("selected tab before getlist tab", this.selectedTab);
 
       console.log("selected tab after getlist tab", this.selectedTab);
-      this.setProcessing(true);
+      this.loading = true;
       const options = {
         id: this.pid,
         data: {},
@@ -1900,7 +1909,7 @@ export default {
               );
             }
 
-            this.setProcessing(false);
+            this.loading = false;
             this.refreshTabs();
           }
         },
@@ -1911,7 +1920,7 @@ export default {
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -2011,7 +2020,7 @@ export default {
     save(item, n) {
       var promotionDeadline = null;
       if (this.$refs.formPromotionPlan.validate()) {
-        this.setProcessing(true);
+        this.loading = true;
         if (item.promotionDeadline == null || item.promotionDeadline == 0) {
           // item.promotionDeadline = 0;
           promotionDeadline = 0;
@@ -2100,11 +2109,11 @@ data.promotionDeadline= promotionDeadline;
             //   this.deleteDocument(element);
             // });
             //this.getPromotion();
-            this.setProcessing(false);
+            this.loading = false;
           },
           (err) => {
             console.log(err);
-            this.setProcessing(false);
+            this.loading = false;
           }
         );
       }
@@ -2117,7 +2126,7 @@ data.promotionDeadline= promotionDeadline;
       }
  
       if (this.$refs.formPromotionPlan.validate()) {
-        this.setProcessing(true);
+        this.loading = true;
         // if (this.promotionObj.adContent) {
         //   this.promotionObj.adContent.attachments = this.attachments;
         // }
@@ -2233,7 +2242,7 @@ data.promotionDeadline= promotionDeadline;
               n,
               time
             );
-            this.setProcessing(false);
+            this.loading = false;
 
             //   this.deletedAttachments.forEach((element) => {
             //     this.deleteDocument(element);
@@ -2253,7 +2262,7 @@ data.promotionDeadline= promotionDeadline;
                 : "Something went wrong !",
               true
             );
-            this.setProcessing(false);
+            this.loading = false;
           }
         );
       }
@@ -2264,7 +2273,7 @@ data.promotionDeadline= promotionDeadline;
       }
  
       if (this.$refs.formPromotionPlan.validate()) {
-        this.setProcessing(true);
+        this.loading = true;
         // const dateEpoch = new Date(this.promotionObj.publishDate).getTime();
         // this.promotionObj.publishDate = dateEpoch;
 
@@ -2318,7 +2327,7 @@ data.promotionDeadline= promotionDeadline;
             //this.$emit("Unsaved-changes", false);
             //EventBus.emit("Unsaved-changes", false);
             //this.$emit("updatePromotionsList", "DELETE OCCURED");
-            this.setProcessing(false);
+            this.loading = false;
           },
           (error) => {
             console.log(error);
@@ -2328,7 +2337,7 @@ data.promotionDeadline= promotionDeadline;
                 : "Something went wrong !",
               true
             );
-            this.setProcessing(false);
+            this.loading = false;
           }
         );
       }
@@ -2337,7 +2346,7 @@ data.promotionDeadline= promotionDeadline;
       this.loading = true;
 
       let complete = true; 
-
+      this.incompletedPromotionList = [];
       for (const promotion of this.promotionsList) {
         try {
           const response = await this.getPromotion(promotion);
@@ -2345,12 +2354,12 @@ data.promotionDeadline= promotionDeadline;
           if (response && response.checklist) {
             const { Posted, published, installed, distributionStarted } = response.checklist;
 
-            if (Posted === true || published === true || installed === true || distributionStarted === true) {
+            if (Posted === true || published === true || installed === true || distributionStarted === true || (response.checklist.advertisedWeeks ? Array.isArray(response.checklist.advertisedWeeks) && !(response.checklist.advertisedWeeks.includes(false)) : false)) {
               complete = true;
-            } else {
+            }else {
               complete = false;
+              this.incompletedPromotionList.push(promotion);
               console.log("Incompleted Plan",response.checklist);
-              break;
             }
           }
         } catch (error) {
@@ -2359,8 +2368,8 @@ data.promotionDeadline= promotionDeadline;
           break; 
         }
       }
-
-      if (complete === false) {
+      console.log(complete);
+      if (this.incompletedPromotionList.length !== 0) {
         this.showPromotionIncompleteWarningDialog = true;
       } else {
         this.updateStatus(item, n);
@@ -2399,10 +2408,8 @@ data.promotionDeadline= promotionDeadline;
       });
     },
     updateStatus(item, n) {
-    
-
       console.log("Update plan status:::::::::");
-      this.setProcessing(true);
+      this.loading = true;
       var isCompleted = item.status == "DONE" ? false : true;
 
       // if (item.status == "DONE") {
@@ -2434,7 +2441,7 @@ data.promotionDeadline= promotionDeadline;
             n,
             time
           );
-          this.setProcessing(false);
+          this.loading = false;
         },
         (error) => {
           console.log(error);
@@ -2444,11 +2451,12 @@ data.promotionDeadline= promotionDeadline;
               : "Something went wrong !",
             true
           );
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
     donePlanStatus() {
+      this.loading = true;
       this.newPropertyDetailObj.promotionPlanCompleteStatus = true;
       
       this.updateProperty();
@@ -2758,7 +2766,7 @@ data.promotionDeadline= promotionDeadline;
     // },
 
     getFullTotal() {
-      this.setProcessing(true);
+      this.loading = true;
       var fullTotal = 0.0;
       if (this.promotionsList) {
         this.promotionsList.forEach((element) => {
@@ -2782,7 +2790,7 @@ data.promotionDeadline= promotionDeadline;
         });
       }
 
-      this.setProcessing(false);
+      this.loading = false;
       return fullTotal;
     },
     getSelectedTypeTotal(type) {
@@ -2940,7 +2948,7 @@ data.promotionDeadline= promotionDeadline;
       n,
       time
     ) {
-      this.setProcessing(true);
+      this.loading = true;
 
       if (alert == "Promotion plan completed!") {
         var summary = `\n\n${this.getCostSummaryText()}`;
@@ -2965,7 +2973,7 @@ data.promotionDeadline= promotionDeadline;
         },
       };
       console.log("Promotion communication trail entry data", options.data);
-      this.setProcessing(false);
+      this.loading = false;
 
       Service.createCommunicationTrail(
         options,
@@ -2974,7 +2982,7 @@ data.promotionDeadline= promotionDeadline;
           this.Alert.success("Entry added to Communication trail!", true);
           this.showDialog = false;
           EventBus.emit("promotion-entry-added");
-          this.setProcessing(false);
+          this.loading = false;
         },
         (error) => {
           console.log(error);
@@ -2983,7 +2991,7 @@ data.promotionDeadline= promotionDeadline;
             message: error.response.data.fault.description,
             toastId: "00002",
           });
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -3071,7 +3079,7 @@ data.promotionDeadline= promotionDeadline;
     },
 
     getStaffList() {
-      this.setProcessing(true);
+      this.loading = true;
       const options = {
         data: {},
       };
@@ -3094,11 +3102,11 @@ data.promotionDeadline= promotionDeadline;
             staffEmails: staff.emails,
             displayText: `${staff.fullName}`, // Combine full name and mobile number
           })).sort((a, b) => a.displayText.localeCompare(b.displayText));
-          this.setProcessing(false);
+          this.loading = false;
         },
         (error) => {
           console.log("error", error);
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -3117,7 +3125,7 @@ data.promotionDeadline= promotionDeadline;
     },
     getApartmentDetails(id) {
       console.log("Inside get Apt");
-      this.setProcessing(true);
+      this.loading = true;
       const options = {
         id: id,
         data: {},
@@ -3135,15 +3143,17 @@ data.promotionDeadline= promotionDeadline;
           } else {
             this.selectedPromotionUser = null;
           }
-          this.promotionPlanDoneStatus = this.newPropertyDetailObj.promotionPlanCompleteStatus;      
+          this.promotionPlanDoneStatus = this.newPropertyDetailObj.promotionPlanCompleteStatus;
+          this.loading = false;      
         },
         (err) => {
           console.log(err);
+          this.loading = false;
         }
       );
     },
     getHouseDetails(id) {
-      this.setProcessing(true);
+      this.loading = true;
       const options = {
         id: id,
         data: {},
@@ -3162,16 +3172,16 @@ data.promotionDeadline= promotionDeadline;
             this.selectedPromotionUser = null;
           }
           this.promotionPlanDoneStatus =   this.newPropertyDetailObj.promotionPlanCompleteStatus;
-          this.setProcessing(false);
+          this.loading = false;
         },
         (err) => {
           console.log(err);
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
     getLandDetails(id) {
-      this.setProcessing(true);
+      this.loading = true;
       const options = {
         id: id,
         data: {},
@@ -3190,11 +3200,11 @@ data.promotionDeadline= promotionDeadline;
             this.selectedPromotionUser = null;
           }
           this.promotionPlanDoneStatus =   this.newPropertyDetailObj.promotionPlanCompleteStatus;
-          this.setProcessing(false);
+          this.loading = false;
         },
         (err) => {
           console.log(err);
-          this.setProcessing(false);
+          this.loading = false;
         }
       );
     },
@@ -3219,8 +3229,6 @@ data.promotionDeadline= promotionDeadline;
       ) {
         this.updateLand(this.newPropertyDetailObj);
       }
-      //here need to add update requests for types as well
-      this.setProcessing(false);
     },
     updateApartment(requestObj) {
       const options = {
@@ -3243,6 +3251,7 @@ data.promotionDeadline= promotionDeadline;
               : "Something went wrong !",
             true
           );
+          this.loading = false;
         }
       );
     },
@@ -3268,6 +3277,7 @@ data.promotionDeadline= promotionDeadline;
               : "Something went wrong !",
             true
           );
+          this.loading = false;
         }
       );
     },
@@ -3293,8 +3303,16 @@ data.promotionDeadline= promotionDeadline;
               : "Something went wrong !",
             true
           );
+          this.loading = false;
         }
       );
+    },
+    isPermittedUser() {
+      return (
+        this.getUser?.roles.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN
+      ));
+
+        
     },
 
     // refresh(obj) {
