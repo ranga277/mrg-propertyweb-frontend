@@ -259,7 +259,7 @@
                         promotionsList &&
                         promotionsList.length != 0
                       "
-                      @click="updateStatus(item, n)"
+                      @click="checkAllPromotionsPublished(item, n)"
                       :disabled="!(n == promotionPlansList.length - 1) || isCompletedButtonDisabled || promotionPlanDoneStatus === true"
                       :color="primaryColor"
                       variant="outlined"
@@ -1185,6 +1185,39 @@
       </v-col>
     </v-card>
   </v-dialog>
+  <v-dialog v-model="showPromotionIncompleteWarningDialog" max-width="368px">
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Cannot complete promotion plan! 
+        </div>
+        <div
+          class="mb-4"
+          style="display: flex;text-align: center"
+        >
+          Some promotion are still not published.
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
+          style="flex: 0"
+        >
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="showPromotionIncompleteWarningDialog = false"
+          >
+            OK
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
 
   <!-- </div> -->
   <!-- <v-dialog max-width="400px" v-model="totalDialogVisible" content-class="bottom-dialog-hey" scrollable persistent hide-overlay full-width transition="dialog-bottom-transition">
@@ -1202,6 +1235,7 @@
           </v-card-text>
     </v-card>
   </v-dialog> -->
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
 </template>
 
 <script>
@@ -1211,6 +1245,7 @@ import { mapActions } from "vuex";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 //import PromotionTab from "@/components/properties/Promotion/PromotionTab.vue";
 import PromotionDetailComponent from "@/components/properties/PromotionDetailComponent.vue";
+import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 //import PromotionDetailsComponent from "@/components/properties/Promotion/PromotionDetailsComponent.vue";
 //import PromotionsSideBar from "@/components/properties/Promotion/PromotionsSideBar.vue";
 import CommonFunctions from "@/commons/CommonFunctions";
@@ -1224,6 +1259,7 @@ export default {
       primaryColor: ColorVariables.mainTxtColor,
       selectedPlanTab: "",
       tabsKey: 0,
+      loading: false,
       promotionsList: [],
       isAddButtonDisabled: false,
       dataObj: {},
@@ -1330,11 +1366,13 @@ export default {
       selectedPromotionUser: {},
       newPropertyDetailObj: {},
       showNewPlanDisableDialog: false,
+      showPromotionIncompleteWarningDialog: false,
     };
   },
   components: {
     //PromotionTab,
     PromotionDetailComponent,
+    LoadingComponent,
   },
   props: {
     activeTab: String,
@@ -2294,6 +2332,71 @@ data.promotionDeadline= promotionDeadline;
           }
         );
       }
+    },
+    async checkAllPromotionsPublished(item, n) { 
+      this.loading = true;
+
+      let complete = true; 
+
+      for (const promotion of this.promotionsList) {
+        try {
+          const response = await this.getPromotion(promotion);
+
+          if (response && response.checklist) {
+            const { Posted, published, completed } = response.checklist;
+
+            if (Posted === true || published === true || completed === true) {
+              complete = true;
+            } else {
+              complete = false;
+              console.log("Incompleted Plan",response.checklist);
+              break;
+            }
+          }
+        } catch (error) {
+          console.error(`Error fetching promotion ${promotion.promotionId}:`, error);
+          complete = false;
+          break; 
+        }
+      }
+
+      if (complete === false) {
+        this.showPromotionIncompleteWarningDialog = true;
+      } else {
+        this.updateStatus(item, n);
+      }
+
+      this.loading = false;
+    },
+
+    async getPromotion(item) {
+      
+      return new Promise((resolve, reject) => {
+      const options = {
+        data: item,
+        id: this.pid,
+        promotionId: item.promotionId,
+      };
+
+      Service.getPromotion(
+        options,
+        async (res) => {
+          console.log(res.data);
+          console.log("Get Promotion:", res.data);
+          resolve(res.data);
+        },
+        (error) => {
+          console.log(error);
+          reject(error);
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+        }
+      );
+      });
     },
     updateStatus(item, n) {
     
