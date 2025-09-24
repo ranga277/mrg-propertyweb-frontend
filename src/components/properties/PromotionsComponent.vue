@@ -2343,9 +2343,9 @@ data.promotionDeadline= promotionDeadline;
           const response = await this.getPromotion(promotion);
 
           if (response && response.checklist) {
-            const { Posted, published, completed } = response.checklist;
+            const { Posted, published, installed, distributionStarted } = response.checklist;
 
-            if (Posted === true || published === true || completed === true) {
+            if (Posted === true || published === true || installed === true || distributionStarted === true) {
               complete = true;
             } else {
               complete = false;
