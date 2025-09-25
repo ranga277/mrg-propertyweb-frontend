@@ -711,6 +711,7 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+
           ];
 
           this.getPropertiesCount(
@@ -1352,6 +1353,15 @@ export default {
                     operator: "STRING_NOT_EQUAL",
                     groupingOperator: "AND",
                   },
+                  {
+                    property: "own",
+                    value: this.isfilterByOwn([
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ]),
+                    operator: this.FilteringOperators.CUSTOM,
+                    groupingOperator: "AND",
+                  },
                 ]
               : type === this.propertySummeryType.PROMOTION_PENDING
               ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
@@ -1430,6 +1440,7 @@ export default {
                     {
                     property: "own",
                     value: this.isfilterByOwn([
+                      UserRoleEnums.CEO,
                       UserRoleEnums.BDE,
                       UserRoleEnums.FRANCHISEE,
                       UserRoleEnums.MANAGER,
