@@ -275,7 +275,7 @@
               </v-card-text>
             </v-card>
           </div>
-          <div>
+          <div v-if="isPermittedUserForPromotionInprogress()">
             <v-card
               width="120px"
               height="100px"
@@ -304,7 +304,7 @@
               </v-card-text>
             </v-card>
           </div>
-          <div>
+          <div v-if="isPermittedUserForPromotionCompleted()">
             <v-card
               width="110px"
               height="100px"
@@ -326,7 +326,7 @@
                   <p class="text-h4">
                     {{ propertyStatusSummary.promotionDoneCount }}
                   </p>
-                  <p>Promotion DONE</p>
+                  <p>Promotion Completed</p>
                 </div>
               </v-card-text>
             </v-card>
@@ -1764,6 +1764,16 @@ export default {
     isgetUserCEO() {
       return (
         this.getUser?.roles?.some((role) => role === UserRoleEnums.CEO) || false
+      );
+    },
+    isPermittedUserForPromotionInprogress() {
+      return (
+        this.getUser?.roles?.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN) 
+      );
+    },
+    isPermittedUserForPromotionCompleted() {
+      return (
+        this.getUser?.roles?.some((role) => role === UserRoleEnums.BDE || role === UserRoleEnums.FRANCHISEE) 
       );
     },
   },
