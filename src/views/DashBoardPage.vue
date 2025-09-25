@@ -1440,6 +1440,7 @@ export default {
                     {
                     property: "own",
                     value: this.isfilterByOwn([
+                      UserRoleEnums.CEO,
                       UserRoleEnums.BDE,
                       UserRoleEnums.FRANCHISEE,
                       UserRoleEnums.MANAGER,
