@@ -711,6 +711,7 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+
           ];
 
           this.getPropertiesCount(
@@ -1350,6 +1351,15 @@ export default {
                     property: "promotionPlanStatus",
                     value: "DONE",
                     operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "own",
+                    value: this.isfilterByOwn([
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ]),
+                    operator: this.FilteringOperators.CUSTOM,
                     groupingOperator: "AND",
                   },
                 ]
