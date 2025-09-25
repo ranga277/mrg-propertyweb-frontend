@@ -911,8 +911,7 @@ class Service {
         }, refreshInMs);
 
         console.log(
-          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${
-            this.tokenRefreshTimer
+          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer
           }`
         );
       }
@@ -1319,6 +1318,16 @@ class Service {
   deleteTask(options, callback, errorCallback) {
     options.url = `/properties/task/${options.id}`;
     options.method = Methods.DELETE;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+  getStaffTaskLabels(options, callback, errorCallback) {
+    options.url = `/properties/task_label/${options.id}`;
+    options.method = Methods.GET;
+    CALLERS.caller(options, callback, errorCallback);
+  }
+  updateStaffTaskLabels(options, callback, errorCallback) {
+    options.url = `/properties/task_label/`;
+    options.method = Methods.PUT;
     CALLERS.caller(options, callback, errorCallback);
   }
 

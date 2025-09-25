@@ -749,6 +749,7 @@ export default {
     isPublic: Boolean,
     scrollNotNeeded: Boolean,
     isBuyerRequirementMode: Boolean,
+    
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),

@@ -29,6 +29,7 @@ import CalendarPage from '@/views/CalendarPage.vue';
 import ProjectDetailsPage from '@/views/ProjectDetailsPage.vue'
 import CallListPage from '@/views/CallListPage.vue';
 import DocumentsPage from '@/views/DocumentsPage.vue';
+import TaskPage from '@/views/TaskPage.vue';
 
 const routes = [
   {
@@ -178,6 +179,11 @@ const routes = [
     path: "/documents",
     name: "Documents",
     component: DocumentsPage
+  },
+    {
+    path: "/tasks",
+    name: "Tasks",
+    component: TaskPage 
   },
 
 ];
