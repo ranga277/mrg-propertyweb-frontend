@@ -705,6 +705,12 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
           ];
 
           this.getPropertiesCount(
@@ -826,6 +832,12 @@ export default {
                 operator: "STRING_EQUAL",
                 groupingOperator: "AND",
               },
+              {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
             ];
           } else {
             inspectionRequiredFilter = [
@@ -841,6 +853,12 @@ export default {
                 operator: "STRING_EQUAL",
                 groupingOperator: "AND",
               },
+              {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: "STRING_NOT_EQUAL",
+              groupingOperator: "AND",
+            },
             ];
           }
 
@@ -871,6 +889,12 @@ export default {
               property: "inspectionUser",
               value: this.getUser.id,
               operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.REGISTERED,
+              operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
           ];
@@ -1124,6 +1148,12 @@ export default {
                     operator: this.FilteringOperators.CUSTOM,
                     groupingOperator: "AND",
                   },
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
                 ]
               : type === this.propertySummeryType.PENDING
               ? [
@@ -1242,6 +1272,12 @@ export default {
                       operator: "STRING_EQUAL",
                       groupingOperator: "AND",
                     },
+                    {
+                      property: "status",
+                      value: PropertyStatusEnums.REGISTERED,
+                      operator: "STRING_NOT_EQUAL",
+                      groupingOperator: "AND",
+                    },
                   ]
                 : [
                     {
@@ -1271,7 +1307,13 @@ export default {
                     operator: "STRING_EQUAL",
                     groupingOperator: "AND",
                   },
-                ]
+                  {
+                    property: "status",
+                    value: PropertyStatusEnums.REGISTERED,
+                    operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                      ]
               : type === this.propertySummeryType.PROMOTION_REQUIRED
               ? [
                   {
