@@ -5034,56 +5034,16 @@ export default {
             toastId: "00001",
           });
 
-          this.addCommunicationTailUpdate(offer, index);
+          // this.addCommunicationTailUpdate(offer, index);
           this.offerPanel = null;
           console.log(response);
-          const type = "Offer sheet updated";
+
           const time = Math.floor(new Date().getTime() / 1000);
 
           // Format landlord remarks
           const offerName = `Offer ${index + 1} - ${this.formatedDate(
             offer.createdAt
           )}`;
-          const offerResponse = `-Offer response status: ${
-            offer.data.responseStatus
-              ? offer.data.responseStatus
-              : "not specified"
-          }
-${
-            offer.data.responseStatus
-              ? `-Offer response document: ${
-                  docStatus
-                    ? docStatus
-                    : offer.data.responseDoc
-                    ? "Uploaded"
-                    : "not Uploaded"
-                }`
-              : "not specified"
-          }`;
-
-          const offerCompletedness = `-Occupation/ Professional background: ${
-            offer.data.offerBackground
-              ? offer.data.offerBackground
-              : "not specified"
-          }
--Referees: ${
-            offer.data.offerReferees
-              ? offer.data.offerReferees +
-                (offer.data.offerRefereesCount
-                  ? offer.data.offerRefereesCount
-                  : "")
-              : "not specified"
-          }
--Current Seller: ${offer.data.offerCurrentLandlord ? "Yes" : "No"}`;
-
-          const offerDetails = `-Share Offer with seller: ${
-            offer.data.shareOfferwithLandlord ? "Yes" : "No"
-          }
--Received feedback from the seller: ${
-            offer.data.receivedFeedback
-              ? offer.data.receivedFeedback
-              : "not specified"
-          }`;
 
           const landlordChecklist = `
 Landlord's Remarks:
@@ -5125,7 +5085,8 @@ Landlord's Remarks:
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositLR
-              ? offer.data.securityDepositLRFormatted && offer.data.refundableDepositLR
+              ? offer.data.securityDepositLRFormatted &&
+                offer.data.refundableDepositLR
                 ? `${offer.data.securityDepositLRFormatted} - ${offer.data.refundableDepositLR} Month(s)`
                 : "Not specified"
               : "Not specified"
@@ -5186,7 +5147,8 @@ Tenant's Remarks:
           }
 - Security Deposit: ${
             offer.data.IsSecurityDepositTR
-              ? offer.data.securityDepositTRFormatted && offer.data.refundableDepositTR
+              ? offer.data.securityDepositTRFormatted &&
+                offer.data.refundableDepositTR
                 ? `${offer.data.securityDepositTRFormatted} - ${offer.data.refundableDepositTR} Month(s)`
                 : "Not specified"
               : "Not specified"
@@ -5205,16 +5167,54 @@ Tenant's Remarks:
           }
 - Status: ${offer.data.termsStatusTR || "Not specified"}
 `;
-          var comment = null;
+          var type = "Offer sheet updated";
+          // var comment = null;
           var commentSections = [];
           var initOffer = this.initBuyerOffers[index];
           console.log("OFFER_COMPARISON", offer, initOffer);
+          // Build up comment sections dynamically
+
+          // 1️⃣ Offer Response Section
           if (
             offer.data.responseStatus !== initOffer.data.responseStatus ||
-            offer.data.responseDoc !== initOffer.data.responseDoc
+            offer.data.responseDoc?.documentId !==
+              initOffer.data.responseDoc?.documentId
           ) {
-            commentSections.push(offerResponse);
+            // Only push if initOffer fields are NOT null/undefined OR there is a real value in offer
+            if (
+              initOffer.data.responseStatus != null ||
+              initOffer.data.responseDoc?.documentId != null ||
+              offer.data.responseStatus != null ||
+              offer.data.responseDoc?.documentId != null
+            ) {
+              const offerResponse = `
+-Offer response status: ${
+                offer.data.responseStatus !== initOffer.data.responseStatus
+                  ? `${initOffer.data.responseStatus || "not specified"} -> ${
+                      offer.data.responseStatus || "not specified"
+                    }`
+                  : offer.data.responseStatus || "not specified"
+              }
+-Offer response document: ${
+                offer.data.responseDoc?.documentId !==
+                initOffer.data.responseDoc?.documentId
+                  ? `${
+                      docStatus
+                        ? docStatus
+                        : offer.data.responseDoc
+                        ? "Uploaded"
+                        : "not Uploaded"
+                    }`
+                  : offer.data.responseDoc?.documentId
+                  ? `${docStatus ? docStatus : "Uploaded"}`
+                  : "not Uploaded"
+              }
+`;
+              commentSections.push(offerResponse);
+            }
           }
+
+          // 2️⃣ Offer Completedness Section
           if (
             offer.data.offerBackground !== initOffer.data.offerBackground ||
             offer.data.offerReferees !== initOffer.data.offerReferees ||
@@ -5223,67 +5223,206 @@ Tenant's Remarks:
             offer.data.offerCurrentLandlord !==
               initOffer.data.offerCurrentLandlord
           ) {
-            commentSections.push(offerCompletedness);
+            if (
+              initOffer.data.offerBackground != null ||
+              initOffer.data.offerReferees != null ||
+              initOffer.data.offerRefereesCount != null ||
+              initOffer.data.offerCurrentLandlord != null ||
+              offer.data.offerBackground != null ||
+              offer.data.offerReferees != null ||
+              offer.data.offerRefereesCount != null ||
+              offer.data.offerCurrentLandlord != null
+            ) {
+              const offerCompletedness = `
+-Occupation/ Professional background: ${
+                offer.data.offerBackground !== initOffer.data.offerBackground
+                  ? `${initOffer.data.offerBackground ? "Yes" : "No"} -> ${
+                      offer.data.offerBackground ? "Yes" : "No"
+                    }`
+                  : offer.data.offerBackground
+                  ? "Yes"
+                  : "No"
+              }
+-Referees: ${
+                offer.data.offerReferees !== initOffer.data.offerReferees ||
+                offer.data.offerRefereesCount !==
+                  initOffer.data.offerRefereesCount
+                  ? `${initOffer.data.offerReferees ? "Yes" : "No"}${
+                      initOffer.data.offerReferees &&
+                      initOffer.data.offerRefereesCount
+                        ? ` (${initOffer.data.offerRefereesCount})`
+                        : ""
+                    } -> ${offer.data.offerReferees ? "Yes" : "No"}${
+                      offer.data.offerReferees && offer.data.offerRefereesCount
+                        ? ` (${offer.data.offerRefereesCount})`
+                        : ""
+                    }`
+                  : `${offer.data.offerReferees ? "Yes" : "No"}${
+                      offer.data.offerReferees && offer.data.offerRefereesCount
+                        ? ` (${offer.data.offerRefereesCount})`
+                        : ""
+                    }`
+              }
+-Current Seller: ${
+                offer.data.offerCurrentLandlord !==
+                initOffer.data.offerCurrentLandlord
+                  ? `${initOffer.data.offerCurrentLandlord ? "Yes" : "No"} -> ${
+                      offer.data.offerCurrentLandlord ? "Yes" : "No"
+                    }`
+                  : offer.data.offerCurrentLandlord
+                  ? "Yes"
+                  : "No"
+              }
+`;
+              commentSections.push(offerCompletedness);
+            }
           }
+
+          // 3️⃣ Offer Details Section
           if (
             offer.data.shareOfferwithLandlord !==
               initOffer.data.shareOfferwithLandlord ||
             offer.data.receivedFeedback !== initOffer.data.receivedFeedback
           ) {
-            commentSections.push(offerDetails);
+            if (
+              initOffer.data.shareOfferwithLandlord != null ||
+              initOffer.data.receivedFeedback != null ||
+              offer.data.shareOfferwithLandlord != null ||
+              offer.data.receivedFeedback != null
+            ) {
+              const offerDetails = `
+-Share Offer with seller: ${
+                offer.data.shareOfferwithLandlord !==
+                initOffer.data.shareOfferwithLandlord
+                  ? `${
+                      initOffer.data.shareOfferwithLandlord ? "Yes" : "No"
+                    } -> ${offer.data.shareOfferwithLandlord ? "Yes" : "No"}`
+                  : offer.data.shareOfferwithLandlord
+                  ? "Yes"
+                  : "No"
+              }
+-Received feedback from the seller: ${
+                offer.data.receivedFeedback !== initOffer.data.receivedFeedback
+                  ? `${initOffer.data.receivedFeedback || "not specified"} -> ${
+                      offer.data.receivedFeedback || "not specified"
+                    }`
+                  : offer.data.receivedFeedback || "not specified"
+              }
+`;
+              commentSections.push(offerDetails);
+            }
           }
+
+          // ✅ Finally, if we have any changes, combine and send once
+          if (commentSections.length > 0) {
+            const comment =
+              offerName + "\n" + commentSections.join("\n") + "\n";
+
+            console.log("COMMENT___", commentSections, comment);
+            console.log("COM ENTRY", type, offerName, comment, time);
+
+            this.createCommunicationTrail(type, comment, time);
+          }
+
           if (
-            offer.data.isPriceCheckedLR !== initOffer.data.isPriceCheckedLR ||
-            offer.data.priceLRFormatted !== initOffer.data.priceLRFormatted ||
-            offer.data.IsSaleTermCheckedLR !==
-              initOffer.data.IsSaleTermCheckedLR ||
-            offer.data.saleTermsLR !== initOffer.data.saleTermsLR ||
-            offer.data.IsSecurityDepositLR !==
+            offer.data.isRentCheckedLR !== initOffer.data.isRentCheckedLR ||
+            offer.data.rentLRFormatted != initOffer.data.rentLRFormatted ||
+            offer.data.IsPaymentFrequencyLR !=
+              initOffer.data.IsPaymentFrequencyLR ||
+            offer.data.IsperiodicRentIncrementLR !=
+              initOffer.data.IsperiodicRentIncrementLR ||
+            offer.data.precentageValueLR != initOffer.data.precentageValueLR ||
+            offer.data.periodicRentIncrementPrecentageLR !=
+              initOffer.data.periodicRentIncrementPrecentageLR ||
+            offer.data.IsRentalTermLR != initOffer.data.IsRentalTermLR ||
+            offer.data.IsRentInAdvanceMethodLR !=
+              initOffer.data.IsRentInAdvanceMethodLR ||
+            offer.data.IsSecurityDepositLR !=
               initOffer.data.IsSecurityDepositLR ||
-            offer.data.securityDepositLRFormatted !==
+            offer.data.securityDepositLRFormatted !=
               initOffer.data.securityDepositLRFormatted ||
-            offer.data.IsdateOfSalesLR !== initOffer.data.IsdateOfSalesLR ||
-            offer.data.termsStatusLR !== initOffer.data.termsStatusLR ||
-            offer.data.isAgreedToCounterOfferLR !==
-              initOffer.data.isAgreedToCounterOfferLR
+            offer.data.refundableDepositLR !=
+              initOffer.data.refundableDepositLR ||
+            offer.data.IsdateOfCommencementLR !=
+              initOffer.data.IsdateOfCommencementLR ||
+            offer.data.termsStatusLR != initOffer.data.termsStatusLR
           ) {
-            commentSections.push(landlordChecklist);
+            console.log("OFFER COMPARISON CHANGES", initOffer.data);
+            if (
+              offer.data.isRentCheckedLR != null ||
+              offer.data.rentLRFormatted != null ||
+              offer.data.IsPaymentFrequencyLR != null ||
+              offer.data.IsperiodicRentIncrementLR != null ||
+              offer.data.precentageValueLR != null ||
+              offer.data.periodicRentIncrementPrecentageLR != null ||
+              offer.data.IsRentalTermLR != null ||
+              offer.data.IsRentInAdvanceMethodLR != null ||
+              offer.data.IsSecurityDepositLR != null ||
+              offer.data.securityDepositLRFormatted != null ||
+              offer.data.refundableDepositLR != null ||
+              offer.data.IsdateOfCommencementLR != null ||
+              offer.data.termsStatusLR != null
+            ) {
+              console.log("OFFER DATA NOT NULL", offer.data);
+
+              type = "Negotiate terms Updated";
+              const comment = offerName + "\n" + landlordChecklist + "\n";
+              this.createCommunicationTrail(type, comment, time);
+            }
           }
+
           if (
-            offer.data.isPriceCheckedTR !== initOffer.data.isPriceCheckedTR ||
-            offer.data.priceTRFormatted !== initOffer.data.priceTRFormatted ||
-            offer.data.IsSaleTermCheckedTR !==
-              initOffer.data.IsSaleTermCheckedTR ||
-            offer.data.saleTermsTR !== initOffer.data.saleTermsTR ||
-            offer.data.IsSecurityDepositTR !==
+            offer.data.isRentCheckedTR !== initOffer.data.isRentCheckedTR ||
+            offer.data.rentTRFormatted != initOffer.data.rentTRFormatted ||
+            offer.data.IsPaymentFrequencyTR !=
+              initOffer.data.IsPaymentFrequencyTR ||
+            offer.data.IsperiodicRentIncrementTR !=
+              initOffer.data.IsperiodicRentIncrementTR ||
+            offer.data.precentageValueTR != initOffer.data.precentageValueTR ||
+            offer.data.periodicRentIncrementPrecentageTR !=
+              initOffer.data.periodicRentIncrementPrecentageTR ||
+            offer.data.IsRentalTermTR != initOffer.data.IsRentalTermTR ||
+            offer.data.IsRentInAdvanceMethodTR !=
+              initOffer.data.IsRentInAdvanceMethodTR ||
+            offer.data.IsSecurityDepositTR !=
               initOffer.data.IsSecurityDepositTR ||
-            offer.data.securityDepositTRFormatted !==
+            offer.data.securityDepositTRFormatted !=
               initOffer.data.securityDepositTRFormatted ||
-            offer.data.IsdateOfSalesTR !== initOffer.data.IsdateOfSalesTR ||
-            offer.data.termsStatusTR !== initOffer.data.termsStatusTR ||
-            offer.data.isAgreedToCounterOfferTR !==
-              initOffer.data.isAgreedToCounterOfferTR
+            offer.data.refundableDepositTR !=
+              initOffer.data.refundableDepositTR ||
+            offer.data.IsdateOfCommencementTR !=
+              initOffer.data.IsdateOfCommencementTR ||
+            offer.data.termsStatusTR != initOffer.data.termsStatusTR
           ) {
-            commentSections.push(tenantChecklist);
+            console.log("OFFER COMPARISON CHANGES", initOffer.data);
+            if (
+              offer.data.isRentCheckedTR != null ||
+              offer.data.rentTRFormatted != null ||
+              offer.data.IsPaymentFrequencyTR != null ||
+              offer.data.IsperiodicRentIncrementTR != null ||
+              offer.data.precentageValueTR != null ||
+              offer.data.periodicRentIncrementPrecentageTR != null ||
+              offer.data.IsRentalTermTR != null ||
+              offer.data.IsRentInAdvanceMethodTR != null ||
+              offer.data.IsSecurityDepositTR != null ||
+              offer.data.securityDepositTRFormatted != null ||
+              offer.data.refundableDepositTR != null ||
+              offer.data.IsdateOfCommencementTR != null ||
+              offer.data.termsStatusTR != null
+            ) {
+              console.log("OFFER DATA NOT NULL", offer.data);
+              type = "Negotiate terms Updated";
+              const comment = offerName + "\n" + tenantChecklist + "\n";
+              this.createCommunicationTrail(type, comment, time);
+            }
           }
+
           // if (this.offerRemarksPanal && this.offerRemarksPanal == 0) {
           //   comment = offerName + "\n" + landlordChecklist;
           // } else if (this.offerRemarksPanal && this.offerRemarksPanal == 1) {
           //   comment = offerName + "\n" + tenantChecklist;
           // }
 
-          comment =
-            offerName +
-            "\n" +
-            commentSections.map((section) => section).join("\n") +
-            "\n";
-          console.log("COMMENT___", commentSections, comment);
-
-          // This is for confirmation dialog
-
-          // Save the comment
-          console.log("COM ENTRY", type, offerName, comment, time);
-          // this.createCommunicationTrail(type, comment, time);
           this.getWorkFlows("offerSheet", { setTempEntryObject: true });
         },
         (error) => {
@@ -5307,8 +5446,7 @@ Tenant's Remarks:
           attachments: [],
         },
       };
-      console.log(options.data);
-      this.setProcessing(false);
+      console.log("create com trail", options.data);
 
       Service.createCommunicationTrail(
         options,
@@ -6382,7 +6520,11 @@ Tenant's Remarks:
               offer.data.responseDoc = null;
             }
             this.loading = false;
-            this.updateOfferSheet(this.selectedOffer, this.selectedIndex, "Document Deleted");
+            this.updateOfferSheet(
+              this.selectedOffer,
+              this.selectedIndex,
+              "Document Deleted"
+            );
             this.closeDeleteConfirmationDialog();
           }
         },
