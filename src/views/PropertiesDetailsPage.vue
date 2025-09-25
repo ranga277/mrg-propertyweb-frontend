@@ -42,6 +42,7 @@
         </v-row>
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" style="display: flex; flex-direction: column">
+           
             <v-row class="rowContainerWrapper">
               <div style="
                   display: flex;
@@ -50,7 +51,7 @@
                   width: 100%;
                   border-radius: 10px;
                 " class="main-v-card-border-color-class list-wrapper-background-color">
-                <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false"
+                <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false" :initSelectedTab="ActiveTab"
                   :scrollNotNeeded="false" :isBuyerRequirementMode="false" />
               </div>
             </v-row>
@@ -147,6 +148,7 @@ export default {
       showClonePopup: false,
       showGetAvailableDatePopup: false,
       cloneAvailableAt: 0,
+      ActiveTab:""
     };
   },
 
@@ -166,6 +168,9 @@ export default {
 
   created() {
     let propertyId = this.$route.params.id;
+     if (this.$route.query.ActiveTab) {
+      this.ActiveTab = this.$route.query.ActiveTab;
+    }
 
     if (propertyId && propertyId !== "x") {
       this.propertyId = propertyId;
