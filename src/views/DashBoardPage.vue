@@ -923,6 +923,12 @@ export default {
               groupingOperator: "AND",
             },
             {
+              property: "commissionAgreementStatus",
+              value: "Signed",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
               property: "caStatusType",
               value: "Within - Private NE",
               operator: "STRING_NOT_EQUAL",
@@ -1339,6 +1345,12 @@ export default {
                     property: "propertyInspectionStatus",
                     value: "Required",
                     operator: "STRING_NOT_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
+                    property: "commissionAgreementStatus",
+                    value: "Signed",
+                    operator: "STRING_EQUAL",
                     groupingOperator: "AND",
                   },
                   {
