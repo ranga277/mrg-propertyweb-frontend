@@ -223,7 +223,10 @@ methods:{
     }, 
     confirmSelection(){
       
-      this.myTaskLabels.push(this.selectedLabel);
+    this.myTaskLabels.push({
+  label: this.selectedLabel,
+  createdAt: Math.floor(Date.now() / 1000) 
+});
       this.addStaffTaskLabels();
       this.taskLabelDialog=false;
       this.selectedLabel="";
@@ -265,7 +268,7 @@ methods:{
 
   try {
     for (let i = 0; i < this.myTaskLabels.length; i++) {
-      const currentLabel = this.myTaskLabels[i];
+      const currentLabel = this.myTaskLabels[i].label;
 
       let options = {
         data: {
@@ -334,8 +337,8 @@ methods:{
       Service.getStaffTaskLabels(
         options,
         (res) => {
-          // console.log(res.data);
-          this.myTaskLabels = res.data.labels;
+          const labels =res.data.labels;
+          this.myTaskLabels = labels.sort((a, b) => a.createdAt - b.createdAt);
           this.allMyTask=[];
             
            this.getTaskList();
