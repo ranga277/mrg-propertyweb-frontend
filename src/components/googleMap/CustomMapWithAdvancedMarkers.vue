@@ -527,13 +527,13 @@ export default {
           if (exactResult) {
             const localAuthorityComponent = this.extractLocalAuthorityArea(response.data.results);
             console.log("LCA",localAuthorityComponent,city);
-            if (localAuthorityComponent) {
-              localAuthority = city;
-            } else {
+            // if (localAuthorityComponent) {
+            //   localAuthority = city;
+            // } else {
               localAuthority = dsDivision !== "GN Division not found"
               ? dsDivision
               : "Local authority area not found";
-            }
+            // }
             
           }
 

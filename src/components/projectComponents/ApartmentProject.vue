@@ -150,13 +150,12 @@
                     </v-col>
                     <v-col class="pa-0" cols="12" md="3">
                       <v-text-field
-                        :value="requestObj.localAuthorityArea"
+                        v-model="requestObj.localAuthorityArea"
                         placeholder="Local Authority Area"
                         density="compact"
                         variant="outlined"
                         bg-color="white"
                         hide-details
-                        readonly
                       >
                       </v-text-field>
                     </v-col>
