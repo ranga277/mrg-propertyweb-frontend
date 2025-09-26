@@ -44,41 +44,46 @@
         "
         class="main-v-card-border-color-class list-wrapper-background-color"
       >
-      <v-row class="d-flex align-stretch ml-1 mt-0">
+      <v-row  class="ml-1 mt-0" align="start" no-gutters    >
+
 <v-col
   cols="12"
-  sm="4"
+  sm="3"
   v-for="item, index in allMyTask"
   :key="index"
   class="pa-1 ma-0"
+  style="height: 27vh; width: 100%;"
+  
+  
 >
-  <v-card outlined class="d-flex flex-column fill-height" style="max-height: 45vh;">
-<v-card-title class="d-flex align-center justify-space-between">
-  <v-tooltip bottom v-if="item.label.length > 30">
+  <v-card outlined class="d-flex flex-column fill-height"   >
+<v-card-title class="d-flex align-center justify-space-between"  style="height: 6vh;">
+  <v-tooltip bottom v-if="item.label.length > 28" >
     <template #activator="{ props }">
-      <span v-bind="props">
-        {{ item.label.length > 30 ? item.label.slice(0, 27) + '...' : item.label }}
+      <span v-bind="props" style="font-size: 14px; font-weight: bold; ">
+        {{ item.label.length > 28 ? item.label.slice(0, 25) + '...' : item.label }}
       </span>
     </template>
-    <span >{{ item.label }}</span>
+    <span style="font-size: 14px; font-weight: bold;">{{ item.label }}</span>
     
     
   </v-tooltip>
-  <span v-else>{{ item.label }}</span>
+ 
+<span v-else style="font-size: 14px; font-weight: bold;">{{ item.label }}</span>
 
-
-  <v-icon
-    small
-    class="cursor-pointer"
-    @click="removeItem(index)"
-  >
-    mdi-close
-  </v-icon>
+<v-btn
+  icon
+  size="x-small"
+ 
+  @click="removeItem(index)"
+>
+  <v-icon size="16">mdi-close</v-icon>
+</v-btn>
 </v-card-title>
 
     <v-card-text class="pa-0 ma-0 flex-grow-1">
       <div
-        style="height: 35vh; overflow-y: auto; overflow-x: hidden;"
+        style="height: 20vh; overflow-y: auto; overflow-x: hidden;"
         class="ma-0 pa-0 mr-3"
       >
      <v-row no-gutters>
@@ -88,7 +93,9 @@
     v-for="task, tIndex in item.tasks"
     :key="tIndex"
     class="pa-1"
+   
   >
+
     <v-tooltip location="top" class="custom-tooltip">
       <template #activator="{ props }">
         <div
@@ -102,19 +109,22 @@
         </div>
       </template>
       
-       <v-card class="pa-2" elevation="3" style="
+       <!-- <v-card class="pa-0" elevation="3" style="
                       background-color: #faefce;
                       color: #e74b02;
                       width: 50%;
                       max-width: none;
                       min-width: 200px;
-                      min-height: 100%;
+                      min-height: 50%;
                     ">
-                    <v-card-text>
-                      <span>{{ task.taskName }}</span>
+                    <v-card-text> -->
+                      <div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
+<span>{{ task.taskName }}</span>
+                      </div>
+                      
                  
-                    </v-card-text>
-                  </v-card>
+                    <!-- </v-card-text>
+                  </v-card> -->
     </v-tooltip>
 
 
@@ -125,6 +135,20 @@
     </v-card-text>
   </v-card>
 </v-col>
+<template v-if="9 - allMyTask.length > 0">
+  <v-col
+    v-for="x in 9 - allMyTask.length"
+    :key="'placeholder-' + x"
+    cols="12"
+    sm="3"
+    class="pa-1 ma-0"
+  >
+    <v-card
+      outlined
+      style="height: 27vh; width: 100%; visibility: hidden;"
+    />
+  </v-col>
+</template>
 
 </v-row>
 
@@ -235,79 +259,71 @@ methods:{
         }
       );
     },
-     getTaskList() {
-      this.loading = true;
-      for( let i=0; i < this.myTaskLabels.length; i++){
-         const currentLabel = this.myTaskLabels[i]; 
-        
-        let options = {
+   async getTaskList() {
+  this.loading = true;
+  this.allMyTask = []; // reset before fetching
+
+  try {
+    for (let i = 0; i < this.myTaskLabels.length; i++) {
+      const currentLabel = this.myTaskLabels[i];
+
+      let options = {
         data: {
           skip: 0,
           limit: 100,
           filterData: [
-            
-              {
-               groupingOperator:"AND",
-                property: "l.label",
-                value: currentLabel,
-                operator: "STRING_EQUAL"
-
-            }
-          ],
-          // orderFields: ["t.createdAt desc"],
-        },
-      };
-      if(!this.checkUserPermissions(this.permission)){
-        options.data.filterData.push(          
-
-        
             {
               groupingOperator: "AND",
-              property: "t.taskAssignor",
-              value: this.getUser.id,
+              property: "l.label",
+              value: currentLabel,
               operator: "STRING_EQUAL",
-              group: "user",
-
             },
-            {
-              groupingOperator: "OR",
-              property: "t.taskAssignee",
-              value: this.getUser.id,
-              operator: "STRING_EQUAL",
-              group: "user",
-
-            },
-
-        )
-
-      }
-
-       Service.getTaskList(
-        options,
-        (response) => {
-          const responseTasks = response.data;
-          console.log("tasks", responseTasks);
-          this.allMyTask.push({
-            label:currentLabel,
-            tasks:responseTasks
-          })
-          console.log(this.allMyTask);
-          this.loading = false;
-       
+          ],
         },
-        (error) => {
-          console.log(error);
-          this.loading = false;
-        }
-      );
+      };
 
-
+      if (!this.checkUserPermissions(this.permission)) {
+        options.data.filterData.push(
+          {
+            groupingOperator: "AND",
+            property: "t.taskAssignor",
+            value: this.getUser.id,
+            operator: "STRING_EQUAL",
+            group: "user",
+          },
+          {
+            groupingOperator: "OR",
+            property: "t.taskAssignee",
+            value: this.getUser.id,
+            operator: "STRING_EQUAL",
+            group: "user",
+          }
+        );
       }
 
+      // Wrap Service.getTaskList in a Promise
+      const responseTasks = await new Promise((resolve, reject) => {
+        Service.getTaskList(
+          options,
+          (response) => resolve(response.data),
+          (error) => reject(error)
+        );
+      });
 
+      this.allMyTask.push({
+        label: currentLabel,
+        tasks: responseTasks,
+      });
 
-     
-    },
+      console.log("Added tasks for:", currentLabel);
+    }
+  } catch (error) {
+    console.error("Error loading tasks:", error);
+  } finally {
+    this.loading = false;
+  }
+},
+
     getMyTaskLabels(){
       const options = {
         id:this.getUser.id,
@@ -389,6 +405,7 @@ open(event , task) {
       query: {
         last:"d_l",
         ActiveTab: "TASKS",
+        task_id:task.taskId,
       },
     }).href;
 
@@ -401,10 +418,12 @@ open(event , task) {
          id:task.pid,
         class:task.propertyClass,
         
+        
       },
       query: {
         last:"d_l",       
         ActiveTab: "TASKS",
+        task_id:task.taskId,
       },
     });
   }
