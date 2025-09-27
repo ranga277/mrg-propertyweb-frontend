@@ -1046,9 +1046,11 @@ export default {
         options,
         (response) => {
           this.emailBody = response.data.value.content;
-          const buyerName =
-            this.buyer.salutation + " " + this.buyer.displayText.split("-")[0].trim();
+          // const buyerName =
+          //   this.buyer.salutation + " " + this.buyer.displayText.split("-")[0].trim();
+              const buyerName =this.buyer.displayText.split("-")[0].trim();
           console.log("buyerName", buyerName + ",");
+          console.log("buyerName", this.emailBody + ",");
           if (this.emailBody) {
             this.emailBody = this.emailBody
               .replace("BuyerName", buyerName)

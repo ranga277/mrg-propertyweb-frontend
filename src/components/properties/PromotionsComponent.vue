@@ -216,6 +216,9 @@
                           item-title="displayText"
                           hide-details
                           class="my-1"
+                          required
+                          :rules="[(v) => !!v || 'This field is required']"
+                          :error="!selectedPromotionUser"
                         ></v-combobox></div>
                         <v-spacer></v-spacer>
                         <!-- <v-btn
@@ -1948,7 +1951,8 @@ export default {
         if (
           item.promotionDeadline ||
           item.promotionBudget > 0 ||
-          this.isOneSelected
+          this.isOneSelected ||
+          this.selectedPromotionUser || JSON.stringify(this.selectedPromotionUser) !== "{}"
         ) {
           this.isSubmitted = false;
           //await this.getProperty();
@@ -1979,7 +1983,8 @@ export default {
         if (
           item.promotionDeadline &&
           this.tempBudget > 0.0 &&
-          this.isOneSelected
+          this.isOneSelected &&
+          this.selectedPromotionUser && JSON.stringify(this.selectedPromotionUser) !== "{}" 
         ) {
           //await this.getProperty();
           this.save(item, n);
@@ -2008,7 +2013,8 @@ export default {
       if (
         item.promotionDeadline &&
         this.tempBudget > 0.0 &&
-        this.isOneSelected
+        this.isOneSelected &&
+        this.selectedPromotionUser && JSON.stringify(this.selectedPromotionUser) !== "{}"
       ) {
         this.isSubmitted = false;
         //this.isOneSelected = false;

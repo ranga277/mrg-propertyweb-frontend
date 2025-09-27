@@ -1,0 +1,451 @@
+<template>
+      <div class="content-wrap">
+    <v-row
+      class="rowContainerWrapper"
+      style="flex: 0"
+
+    >
+     <v-col cols="12" class="colContainerWrapper px-3 pb-0">
+
+      
+       
+
+        <div style="display: flex; justify-content: flex-start">
+       
+          <v-btn
+            class="pa-3 main-btn-theme-class"
+            variant="outlined"
+            style="
+              font-weight: 600;
+              font-size: 20px;
+              display: flex;
+              background-color: white;
+            "
+            hide-details
+            @click="taskLabelDialog=true"
+          >
+            <v-icon class="mr-3">mdi-plus-box</v-icon>
+            Add Label Widget
+          </v-btn>
+        </div>
+      </v-col>
+    </v-row>
+        <v-row class="mt-4 mx-0 mb-0 pb-3 px-3" >
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          flex: 1 0 auto;
+          width: 100%;
+          max-height: calc(100vh - 80px);  
+          border-radius: 10px;
+            overflow-y: overlay;  
+           overflow-x: hidden; 
+        "
+        class="main-v-card-border-color-class list-wrapper-background-color"
+      >
+      <v-row  class="ml-1 mt-0" align="start" no-gutters    >
+
+<v-col
+  cols="12"
+  sm="3"
+  v-for="item, index in allMyTask"
+  :key="index"
+  class="pa-1 ma-0"
+  style="height: 27vh; width: 100%;"
+  
+  
+>
+  <v-card outlined class="d-flex flex-column fill-height"   >
+<v-card-title class="d-flex align-center justify-space-between"  style="height: 6vh;">
+  <v-tooltip bottom v-if="item.label.length > 28" >
+    <template #activator="{ props }">
+      <span v-bind="props" style="font-size: 14px; font-weight: bold; ">
+        {{ item.label.length > 28 ? item.label.slice(0, 25) + '...' : item.label }}
+      </span>
+    </template>
+    <span style="font-size: 14px; font-weight: bold;">{{ item.label }}</span>
+    
+    
+  </v-tooltip>
+ 
+<span v-else style="font-size: 14px; font-weight: bold;">{{ item.label }}</span>
+
+<v-btn
+  icon
+  size="x-small"
+ 
+  @click="removeItem(index)"
+>
+  <v-icon size="16">mdi-close</v-icon>
+</v-btn>
+</v-card-title>
+
+    <v-card-text class="pa-0 ma-0 flex-grow-1">
+      <div
+        style="height: 20vh; overflow-y: auto; overflow-x: hidden;"
+        class="ma-0 pa-0 mr-3"
+      >
+     <v-row no-gutters>
+  <v-col
+    cols="12"
+    sm="2"
+    v-for="task, tIndex in item.tasks"
+    :key="tIndex"
+    class="pa-1"
+   
+  >
+
+    <v-tooltip location="top" class="custom-tooltip">
+      <template #activator="{ props }">
+        <div
+          v-bind="props"
+        
+          class="cursor-pointer task-box"
+          :style="{ backgroundColor: getTaskColor(task.labelList, item.label) }"
+          @click="open($event, task)"
+        >
+          
+        </div>
+      </template>
+      
+       <!-- <v-card class="pa-0" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 50%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 50%;
+                    ">
+                    <v-card-text> -->
+                      <div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
+<span>{{ task.taskName }}</span>
+                      </div>
+                      
+                 
+                    <!-- </v-card-text>
+                  </v-card> -->
+    </v-tooltip>
+
+
+  </v-col>
+</v-row>
+
+      </div>
+    </v-card-text>
+  </v-card>
+</v-col>
+<template v-if="9 - allMyTask.length > 0">
+  <v-col
+    v-for="x in 9 - allMyTask.length"
+    :key="'placeholder-' + x"
+    cols="12"
+    sm="3"
+    class="pa-1 ma-0"
+  >
+    <v-card
+      outlined
+      style="height: 27vh; width: 100%; visibility: hidden;"
+    />
+  </v-col>
+</template>
+
+</v-row>
+
+
+</div>
+<!-- Dialog -->
+   
+</v-row>
+    </div>
+     <v-dialog v-model="taskLabelDialog" max-width="400">
+      <v-card>
+        <v-card-title>Select a Label</v-card-title>
+
+        <v-card-text>
+          <v-select
+            v-model="selectedLabel"
+            :items="labels"
+            label="Choose label"
+            variant="outlined"
+            hide-details
+            density="compact"
+          />
+        </v-card-text>
+
+        <v-card-actions>
+          <v-spacer></v-spacer>
+          <v-btn text @click="taskLabelDialog= false">Cancel</v-btn>
+          <v-btn color="primary" @click="confirmSelection">OK</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
+</template>
+<script>
+import CommonFunctions from "@/commons/CommonFunctions";
+import { UserRoleEnums , CommonEnums} from "@/commons/enums";
+import Service from "@/services/api.service";
+import { mapActions, mapGetters } from "vuex";
+export default {
+  data() {
+    return {
+      UserRoleEnums,
+      CommonEnums,
+      taskLabelDialog:false,
+      selectedLabel:"",
+      labels : [],
+      myTaskLabels:[],
+      allMyTask:[],
+      myTaskLabelsCount:0,
+        permission: [        
+            UserRoleEnums.CEO,          
+          ],
+    }
+
+},
+mounted(){
+  this.getCommon(CommonEnums.TASK_LABELS);
+  this.getMyTaskLabels();
+ 
+
+},
+  computed: {
+ 
+    ...mapGetters(["getUser", "getUserDetails"]),
+  },
+
+methods:{
+   ...mapActions(["setProcessing"]),
+       checkUserPermissions(permission) {
+      return CommonFunctions.checkUserPermissions(this.getUser, permission);
+    }, 
+    confirmSelection(){
+      
+    this.myTaskLabels.push({
+  label: this.selectedLabel,
+  createdAt: Math.floor(Date.now() / 1000) 
+});
+      this.addStaffTaskLabels();
+      this.taskLabelDialog=false;
+      this.selectedLabel="";
+
+    },
+
+    removeItem(index){
+      this.myTaskLabels.splice(index, 1);
+      this.addStaffTaskLabels();
+
+    },
+  getCommon(type) {
+      this.loading = true;
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          // console.log(res.data);
+          this.labels = res.data;
+       
+
+          this.loading = false;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.loading = false;
+          this.setProcessing(false);
+        }
+      );
+    },
+   async getTaskList() {
+  this.loading = true;
+  this.allMyTask = []; // reset before fetching
+
+  try {
+    for (let i = 0; i < this.myTaskLabels.length; i++) {
+      const currentLabel = this.myTaskLabels[i].label;
+
+      let options = {
+        data: {
+          skip: 0,
+          limit: 100,
+          filterData: [
+            {
+              groupingOperator: "AND",
+              property: "l.label",
+              value: currentLabel,
+              operator: "STRING_EQUAL",
+            },
+          ],
+        },
+      };
+
+      if (!this.checkUserPermissions(this.permission)) {
+        options.data.filterData.push(
+          {
+            groupingOperator: "AND",
+            property: "t.taskAssignor",
+            value: this.getUser.id,
+            operator: "STRING_EQUAL",
+            group: "user",
+          },
+          {
+            groupingOperator: "OR",
+            property: "t.taskAssignee",
+            value: this.getUser.id,
+            operator: "STRING_EQUAL",
+            group: "user",
+          }
+        );
+      }
+
+      // Wrap Service.getTaskList in a Promise
+      const responseTasks = await new Promise((resolve, reject) => {
+        Service.getTaskList(
+          options,
+          (response) => resolve(response.data),
+          (error) => reject(error)
+        );
+      });
+
+      this.allMyTask.push({
+        label: currentLabel,
+        tasks: responseTasks,
+      });
+
+      console.log("Added tasks for:", currentLabel);
+    }
+  } catch (error) {
+    console.error("Error loading tasks:", error);
+  } finally {
+    this.loading = false;
+  }
+},
+
+    getMyTaskLabels(){
+      const options = {
+        id:this.getUser.id,
+        data: {
+          
+        },
+      };
+      Service.getStaffTaskLabels(
+        options,
+        (res) => {
+          const labels =res.data.labels;
+          this.myTaskLabels = labels.sort((a, b) => a.createdAt - b.createdAt);
+          this.allMyTask=[];
+            
+           this.getTaskList();
+       
+
+          this.loading = false;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.loading = false;
+          this.setProcessing(false);
+        }
+      );
+
+    },
+      addStaffTaskLabels(){
+      const options = {
+        
+        data: {
+          staffId:this.getUser.id,
+          labels:this.myTaskLabels,
+          
+        },
+      };
+      Service.updateStaffTaskLabels(
+        options,
+        (res) => {
+          // console.log(res.data);
+          this.myTaskLabels = res.data.labels;
+          this.allMyTask=[];
+            
+           this.getTaskList();
+       
+
+          this.loading = false;
+          this.setProcessing(false);
+        },
+        (err) => {
+          console.log(err);
+          this.loading = false;
+          this.setProcessing(false);
+        }
+      );
+
+    },
+     getTaskColor(labelList, label) {
+      
+      const labelObject=labelList.find(l => l.label=label);
+     
+      return labelObject ? labelObject.color :"";
+   
+    
+  },
+
+open(event , task) {
+  console.log("hffffffffff",task);
+  // Check if Ctrl (or Cmd on Mac) + Enter is pressed
+  if (event.ctrlKey || event.metaKey) {
+    const url = this.$router.resolve({
+      name: "PropertiesDetailsPage",
+      params: {
+        id: task.pid,
+        class: task.propertyClass,
+        
+      },
+      query: {
+        last:"d_l",
+        ActiveTab: "TASKS",
+        task_id:task.taskId,
+      },
+    }).href;
+
+    window.open(url, "_blank"); // open in new tab
+  } else {
+    // default navigation in same tab
+    this.$router.push({
+      name: "PropertiesDetailsPage",
+      params: {
+         id:task.pid,
+        class:task.propertyClass,
+        
+        
+      },
+      query: {
+        last:"d_l",       
+        ActiveTab: "TASKS",
+        task_id:task.taskId,
+      },
+    });
+  }
+},
+
+
+
+},
+};
+</script>
+<style>
+.task-box {
+  width: 100%;          /* fills the column width */
+  aspect-ratio: 1 / 1;  /* makes height equal to width */
+  transition: border 0.2s;
+  border-radius: 4px;   
+}
+
+.task-box:hover {
+  border: 2px solid black;
+}
+</style>

@@ -711,6 +711,7 @@ export default {
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+
           ];
 
           this.getPropertiesCount(
@@ -922,6 +923,12 @@ export default {
               groupingOperator: "AND",
             },
             {
+              property: "commissionAgreementStatus",
+              value: "Signed",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
               property: "caStatusType",
               value: "Within - Private NE",
               operator: "STRING_NOT_EQUAL",
@@ -1007,12 +1014,21 @@ export default {
 
         case this.propertySummeryType.PROMOTION_INPROGRESS: {
           let promotionInProgressFilter = [];
-          if (this.getUser.roles.some((role) => role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)) {
+          if (this.getUser.roles.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)) {
             promotionInProgressFilter = [
               {
                 property: "promotionPlanStatus",
                 value: "INPROGRESS",
                 operator: "STRING_EQUAL",
+                groupingOperator: "AND",
+              },
+              {
+                property: "own",
+                value: this.isfilterByOwn([
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ]),
+                operator: this.FilteringOperators.CUSTOM,
                 groupingOperator: "AND",
               },
             ];
@@ -1060,6 +1076,15 @@ export default {
                 property: "promotionPlanCompleteStatus",
                 value: false,
                 operator: "EQUAL",
+                groupingOperator: "AND",
+              },
+              {
+                property: "own",
+                value: this.isfilterByOwn([
+                  UserRoleEnums.BDE,
+                  UserRoleEnums.FRANCHISEE,
+                ]),
+                operator: this.FilteringOperators.CUSTOM,
                 groupingOperator: "AND",
               },
             ];
@@ -1323,6 +1348,12 @@ export default {
                     groupingOperator: "AND",
                   },
                   {
+                    property: "commissionAgreementStatus",
+                    value: "Signed",
+                    operator: "STRING_EQUAL",
+                    groupingOperator: "AND",
+                  },
+                  {
                     property: "caStatusType",
                     value: "Within - Private NE",
                     operator: "STRING_NOT_EQUAL",
@@ -1352,6 +1383,15 @@ export default {
                     operator: "STRING_NOT_EQUAL",
                     groupingOperator: "AND",
                   },
+                  {
+                    property: "own",
+                    value: this.isfilterByOwn([
+                      UserRoleEnums.BDE,
+                      UserRoleEnums.FRANCHISEE,
+                    ]),
+                    operator: this.FilteringOperators.CUSTOM,
+                    groupingOperator: "AND",
+                  },
                 ]
               : type === this.propertySummeryType.PROMOTION_PENDING
               ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
@@ -1378,7 +1418,7 @@ export default {
                     },
                   ]
               : type === this.propertySummeryType.PROMOTION_INPROGRESS
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
+              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
                 ? [
                     {
                       property: "promotionPlanStatus",
@@ -1391,8 +1431,6 @@ export default {
                     value: this.isfilterByOwn([
                       UserRoleEnums.BDE,
                       UserRoleEnums.FRANCHISEE,
-                      UserRoleEnums.MANAGER,
-                      UserRoleEnums.SUPER_ADMIN,
                     ]),
                     operator: this.FilteringOperators.CUSTOM,
                     groupingOperator: "AND",
@@ -1428,16 +1466,14 @@ export default {
                       groupingOperator: "AND",
                     },
                     {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                      UserRoleEnums.MANAGER,
-                      UserRoleEnums.SUPER_ADMIN,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
+                      property: "own",
+                      value: this.isfilterByOwn([
+                        UserRoleEnums.BDE,
+                        UserRoleEnums.FRANCHISEE,
+                      ]),
+                      operator: this.FilteringOperators.CUSTOM,
+                      groupingOperator: "AND",
+                    },
                   ]
                 : [
                     {
@@ -1525,10 +1561,9 @@ export default {
         propertySummeryType &&
         (propertySummeryType === "inspectionRequiredOwn" ||
           propertySummeryType === "inspectionRequired" ||
-          propertySummeryType === "promotionRequired" ||
           propertySummeryType === "promotionPending" ||
-          propertySummeryType === "promotionInProgress" ||
-          propertySummeryType === "promotionDone")
+          (propertySummeryType === "promotionInProgress" && !this.isPermittedUserForPromotionInprogress) ||
+          (propertySummeryType === "promotionDone" && !this.isPermittedUserForPromotionCompleted))
       ) {
         filterData = [
           // {
@@ -1678,10 +1713,9 @@ export default {
         propertySummeryType &&
         (propertySummeryType === "inspectionRequiredOwn" ||
           propertySummeryType === "inspectionRequired" ||
-          propertySummeryType === "promotionRequired" ||
           propertySummeryType === "promotionPending" ||
-          propertySummeryType === "promotionInProgress" ||
-          propertySummeryType === "promotionDone")
+          (propertySummeryType === "promotionInProgress" && !this.isPermittedUserForPromotionInprogress) ||
+          (propertySummeryType === "promotionDone" && !this.isPermittedUserForPromotionCompleted))
       ) {
         filterData = [
           // {
