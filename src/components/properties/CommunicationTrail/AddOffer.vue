@@ -142,6 +142,8 @@
 
       </v-card-title>
       <v-card-text>
+         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="publishForm"
+          label="Click 'Publish' , then click 'Publish' again in the popup window."></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="notifyOn"
           label="Notify on form responses"></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="setCEOmail"
@@ -151,7 +153,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn @click="manageGoogleForm" :disabled="!SetNotifi1 || !setCEOmail || !notifyOn" class="ma-2 border"
+        <v-btn @click="manageGoogleForm" :disabled="!SetNotifi1 || !setCEOmail || !notifyOn || !publishForm" class="ma-2 border"
           color="blue">Confirm</v-btn>
       </v-card-actions>
     </v-card>
@@ -196,6 +198,7 @@ export default {
       enableShare: false,
       NotiConfirmation: false,
       notifyOn: false,
+      publishForm:false,
       setCEOmail: false,
       SetNotifi1: false,
     };
@@ -357,7 +360,7 @@ export default {
         oprions,
 
         (res) => {
-          console.log("script excecuted>>>>>", res);
+          console.log("script excecuted for create >>>>>", res);
           this.currentGoogleFormId = res.data;
           // this.getEmailTempalteDetail(oprions.newTitle);   
 
@@ -369,10 +372,23 @@ export default {
           this.isShareOfferSheetOn = false;
         },
         (error) => {
-          console.log(error);
+        
+          console.log("script excecuted for error >>>>>", error);
+            this.searchGoogleForm();
+            
+          this.selectedTemplate = null;
           this.loading = false;
+          this.isShareOfferSheetOn = false;
+          // this.Alert.error(
+          //   error.response
+          //     ? error?.response?.data?.fault?.description
+          //     : "Something went wrong !",
+          //   true
+          // );
+          // this.loading = false;
         }
       );
+      
       // }
     },
 
@@ -780,7 +796,7 @@ export default {
       // }
     },
     searchGoogleForm() {
-      console.log("script excecuted>>>>>", this.propertyDetailObj)
+      // console.log("searchGoogleForm >>>>>", this.propertyDetailObj)
       this.userEmail = sessionStorage.getItem("userEmail")
         ? sessionStorage.getItem("userEmail")
         : null;
@@ -796,11 +812,12 @@ export default {
         this.propertyDetailObj,
 
         (res) => {
-          console.log("script excecuted>>>>>", res)
+          console.log("searchGoogleForm >>>>>", res)
           this.currentGoogleForms = res ? res : [];
 
         },
         (error) => {
+          console.log("searchGoogleForm  error >>>>>", error)
           console.log(error);
         }
       );
@@ -1048,7 +1065,7 @@ export default {
           this.emailBody = response.data.value.content;
           // const buyerName =
           //   this.buyer.salutation + " " + this.buyer.displayText.split("-")[0].trim();
-              const buyerName =this.buyer.displayText.split("-")[0].trim();
+          const buyerName = this.buyer.displayText.split("-")[0].trim();
           console.log("buyerName", buyerName + ",");
           console.log("buyerName", this.emailBody + ",");
           if (this.emailBody) {
