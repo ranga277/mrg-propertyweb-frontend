@@ -142,6 +142,8 @@
 
       </v-card-title>
       <v-card-text>
+         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="publishForm"
+          label="Click 'Publish' , then click 'Publish' again in the popup window."></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="notifyOn"
           label="Notify on form responses"></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="setCEOmail"
@@ -151,7 +153,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn @click="manageGoogleForm" :disabled="!SetNotifi1 || !setCEOmail || !notifyOn" class="ma-2 border"
+        <v-btn @click="manageGoogleForm" :disabled="!SetNotifi1 || !setCEOmail || !notifyOn || !publishForm" class="ma-2 border"
           color="blue">Confirm</v-btn>
       </v-card-actions>
     </v-card>
@@ -196,6 +198,7 @@ export default {
       enableShare: false,
       NotiConfirmation: false,
       notifyOn: false,
+      publishForm:false,
       setCEOmail: false,
       SetNotifi1: false,
     };
