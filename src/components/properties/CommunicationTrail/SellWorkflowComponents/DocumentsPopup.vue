@@ -14,6 +14,7 @@
             hide-details
             density="compact"
             class="ma-0 pa-0"
+            readonly
           />
           <div>{{ item.name }}</div>
         </v-row>
@@ -90,15 +91,14 @@
       </ul>
     </v-alert>
   </div>
-  <LoadingComponent
-        :loadingText="'Please Wait...'"
-        :loading="loading" />
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
 </template>
 
 <script>
 import Service from "@/services/api.service";
 import EventBus from "@/commons/EventBus";
 import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
+import { PropertyTypeEnums, CommonEnums } from "@/commons/enums";
 export default {
   data() {
     return {
@@ -113,6 +113,7 @@ export default {
       showUrlChangedDocs: true,
       documents: [],
       loading: false,
+      documentTypeList: [],
     };
   },
   props: {
@@ -123,10 +124,15 @@ export default {
     // documents: Array,
   },
   created() {
-    this.getProperty(this.pid);
+    if (this.pClass == PropertyTypeEnums.APARTMENT)
+      this.getCommon(CommonEnums.APARTMENT_ADDITIONAL_DOCUMENTS);
+    else if (this.pClass == PropertyTypeEnums.HOUSE)
+      this.getCommon(CommonEnums.HOUSE_ADDITIONAL_DOCUMENTS);
+    else if (this.pClass == PropertyTypeEnums.LAND)
+      this.getCommon(CommonEnums.LAND_ADDITIONAL_DOCUMENTS);
   },
   components: {
-    LoadingComponent
+    LoadingComponent,
   },
   watch: {
     buyerId: {
@@ -145,6 +151,32 @@ export default {
       } else {
         this.saveDetails();
       }
+    },
+    getCommon(type) {
+      this.loading = true;
+      const options = {
+        data: {
+          type: type,
+        },
+      };
+      Service.getCommon(
+        options,
+        (res) => {
+          this.documentTypeList = res.data;
+
+          // Remove "Custom" before sorting
+          this.documentTypeList = this.documentTypeList.filter(
+            (item) => item !== "Custom"
+          );
+          this.documentTypeList.sort((a, b) => a.localeCompare(b));
+          this.getProperty(this.pid);
+          this.loading = false;
+        },
+        (err) => {
+          console.log(err);
+          this.loading = false;
+        }
+      );
     },
     getProperty(id) {
       this.loading = true;
@@ -185,7 +217,7 @@ export default {
       Service.getBuyerAppointments(
         options,
         (response) => {
-          console.log("INIT____", this.documents);
+          console.log("INIT____", this.documents, this.documentTypeList);
           if (response.data.length > 0) {
             this.documentWorkflow = response.data[0];
             this.listId = response.data[0].id;
@@ -193,73 +225,19 @@ export default {
             this.dataObj = response.data[0].data || {};
             this.dataObj.documents = this.dataObj.documents || [];
 
-            if (this.dataObj.documents.length > 0) {
-              const existingDocs = this.dataObj.documents;
-              const sourceDocs = this.documents;
+            // ✅ Always rebuild dataObj.documents based on documentTypeList
+            this.dataObj.documents = this.documentTypeList.map((typeName) => {
+              const matchingDoc = this.documents.find(
+                (d) => d.name === typeName
+              );
 
-              const missingNames = [];
-              const removedNames = [];
-              const urlChangedNames = [];
+              return {
+                name: typeName,
+                value: !!matchingDoc, // true if found, false if not
+              };
+            });
 
-              const existingMap = new Map(existingDocs.map((d) => [d.name, d]));
-
-              const updatedDocs = [];
-              for (const doc of sourceDocs) {
-                const existing = existingMap.get(doc.name);
-
-                const newValue = doc.received;
-
-                if (!existing) {
-                  // missing → add
-                  updatedDocs.push({
-                    name: doc.name,
-                    documentUrl: doc.documentUrl,
-                    value: newValue,
-                  });
-                  missingNames.push(doc.name);
-                } else {
-                  const oldValue = existing.value;
-                  if (oldValue !== newValue) {
-                    urlChangedNames.push(doc.name);
-                  }
-
-                  updatedDocs.push({
-                    ...existing,
-                    documentUrl: doc.documentUrl,
-                    value: newValue,
-                  });
-                }
-              }
-
-              // detect removed docs
-              for (const oldDoc of existingDocs) {
-                const stillExists = sourceDocs.some(
-                  (s) => s.name === oldDoc.name
-                );
-                if (!stillExists) {
-                  removedNames.push(oldDoc.name);
-                }
-              }
-
-              this.dataObj.documents = updatedDocs;
-              this.missingDocs = missingNames;
-              this.removedDocs = removedNames;
-              this.urlChangedDocs = urlChangedNames;
-
-              console.log("MISSING", this.missingDocs);
-              console.log("REMOVED", this.removedDocs);
-              console.log("URLCHANGED", this.urlChangedDocs);
-            } else {
-              // initialize from this.documents
-              this.dataObj.documents = this.documents.map((doc) => ({
-                name: doc.name,
-                documentUrl: doc.documentUrl,
-                value:
-                  doc.documentUrl && doc.documentUrl.trim() !== ""
-                    ? true
-                    : false,
-              }));
-            }
+            console.log("FINAL DOCUMENTS", this.dataObj.documents);
           } else {
             this.resetData();
           }
@@ -274,11 +252,7 @@ export default {
       );
     },
     resetData() {
-      this.dataObj.documents = this.documents.map((doc) => ({
-        name: doc.name,
-        documentUrl: doc.documentUrl,
-        value: doc.documentUrl && doc.documentUrl.trim() !== "" ? true : false,
-      }));
+      this.dataObj.documents = this.documentTypeList;
       this.listId = null;
     },
 

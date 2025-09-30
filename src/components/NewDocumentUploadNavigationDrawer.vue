@@ -28,33 +28,38 @@
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col style="display: flex; flex-direction: column; gap: 10px">
         <div>Document Type</div>
-        <div style="display: flex; flex-direction: row; gap: 10px; justify-content: center; align-items:center;">
-        <v-select
-          v-model="documentType"
-          hide-details
-          density="compact"
-          variant="outlined"
-          :items="documentTypeList"
-          placeholder="Select Type"
-          bg-color="white"
-        >
-        </v-select>
         <div
-          v-if="checkUserPermissions([UserRoleEnums.CEO])"
-          @click="addNewItem('Document Type')"
-          style="display: flex"
+          style="
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+          "
         >
-          <v-icon
-            :color="primaryColor"
-            class="mr-2"
-            style="cursor: pointer"
-            >mdi-plus</v-icon
+          <v-select
+            v-model="documentType"
+            hide-details
+            density="compact"
+            variant="outlined"
+            :items="documentTypeList"
+            placeholder="Select Type"
+            bg-color="white"
           >
-        </div>
+          </v-select>
+          <div
+            v-if="checkUserPermissions([UserRoleEnums.CEO])"
+            @click="addNewItem('Document Type')"
+            style="display: flex"
+          >
+            <v-icon :color="primaryColor" class="mr-2" style="cursor: pointer"
+              >mdi-plus</v-icon
+            >
+          </div>
         </div>
         <div v-if="documentType === 'Custom'">Document Name</div>
-        <v-text-field 
-           v-if="documentType === 'Custom'"
+        <v-text-field
+          v-if="documentType === 'Custom'"
           placeholder="Document Name"
           density="compact"
           variant="outlined"
@@ -202,55 +207,53 @@
     </div>
   </v-navigation-drawer>
   <v-dialog v-model="showFeatureExistsConfirmDialog" max-width="500px">
-      <v-card class="pa-2" style="border-radius: 5px">
-        <v-col
-          class="colContainerWrapper d-flex align-center justify-center pt-2"
+    <v-card class="pa-2" style="border-radius: 5px">
+      <v-col
+        class="colContainerWrapper d-flex align-center justify-center pt-2"
+        style="flex: 0"
+      >
+        <div
+          class="mb-5"
+          style="font-size: 18px; display: flex; font-weight: bold"
+        >
+          Already exsists in {{ ExistingFeature }}!
+        </div>
+        <div
+          class="mb-5"
+          style="font-size: 14px; display: flex; text-align: center"
+        >
+          <!-- This will also create a land property record using the data you entered.  -->
+          Would you like to continue?
+        </div>
+        <v-row
+          class="rowContainerWrapper d-flex align-center justify-center"
           style="flex: 0"
         >
-          <div
-            class="mb-5"
-            style="font-size: 18px; display: flex; font-weight: bold"
+          <v-btn
+            color="white"
+            class="warning-button pl-8 pr-8 mx-2"
+            @click="closeFeatureExistsConfirmDialog"
           >
-            Already exsists in {{ ExistingFeature }}!
-          </div>
-          <div
-            class="mb-5"
-            style="font-size: 14px; display: flex; text-align: center"
+            Cancel
+          </v-btn>
+          <v-btn
+            color="white"
+            class="active-button pl-8 pr-8 mx-2"
+            @click="confirmFeatureExistsConfirmDialog"
           >
-            <!-- This will also create a land property record using the data you entered.  -->
-            Would you like to continue?
-          </div>
-          <v-row
-            class="rowContainerWrapper d-flex align-center justify-center"
-            style="flex: 0"
-          >
-            <v-btn
-              color="white"
-              class="warning-button pl-8 pr-8 mx-2"
-              @click="closeFeatureExistsConfirmDialog"
-            >
-              Cancel
-            </v-btn>
-            <v-btn
-              color="white"
-              class="active-button pl-8 pr-8 mx-2"
-              @click="confirmFeatureExistsConfirmDialog"
-            >
-              Confirm
-            </v-btn>
-          </v-row>
-        </v-col>
-      </v-card>
-    </v-dialog>
+            Confirm
+          </v-btn>
+        </v-row>
+      </v-col>
+    </v-card>
+  </v-dialog>
   <AddItemDialog
-      :addItemObj="addItemObj"
-      :viewDialog="viewDialog"
-      @cancel-clicked="closeAddItem"
-      @confirm-clicked="pushAddItem"
-    />
-   <LoadingComponent
-        :loadingText="'Please Wait...'"
-        :loading="loading2" />
+    :addItemObj="addItemObj"
+    :viewDialog="viewDialog"
+    @cancel-clicked="closeAddItem"
+    @confirm-clicked="pushAddItem"
+  />
+  <LoadingComponent :loadingText="'Please Wait...'" :loading="loading2" />
 </template>
 
 <script>
@@ -259,15 +262,15 @@ import AddItemDialog from "@/components/AddItemDialogComponent.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
-import { PropertyTypeEnums,UserRoleEnums,CommonEnums, } from "@/commons/enums";
+import { PropertyTypeEnums, UserRoleEnums, CommonEnums } from "@/commons/enums";
 import EventBus from "@/commons/EventBus";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 
-
 export default {
   data() {
     return {
+      primaryColor: ColorVariables.mainTxtColor,
       UserRoleEnums,
       drawerNewDocument: false,
       dragging: false,
@@ -288,16 +291,14 @@ export default {
       documentTypeList: [],
     };
   },
-  components:{
+  components: {
     LoadingComponent,
-    AddItemDialog
+    AddItemDialog,
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
   },
-  created() {
-    this.getCommon("ADD", CommonEnums.ADDITIONAL_DOCUMENTS);
-  },
+  created() {},
   methods: {
     ...mapActions(["setProcessing"]),
     updationDone(items) {
@@ -307,7 +308,6 @@ export default {
       this.detailObj.attachedVideos = items;
     },
     addDocument() {
-      
       if (this.documentType && this.description) this.createDocument(this.file);
       else this.Alert.error("Document name, description required!", true);
     },
@@ -321,6 +321,13 @@ export default {
     openDrawer(detailObj) {
       this.detailObj = JSON.parse(JSON.stringify(detailObj));
       this.drawerNewDocument = true;
+      console.log("created_DETAILOBJ", this.detailObj);
+      if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT)
+        this.getCommon("ADD", CommonEnums.APARTMENT_ADDITIONAL_DOCUMENTS);
+      else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE)
+        this.getCommon("ADD", CommonEnums.HOUSE_ADDITIONAL_DOCUMENTS);
+      else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND)
+        this.getCommon("ADD", CommonEnums.LAND_ADDITIONAL_DOCUMENTS);
     },
     onDragOver() {
       this.dragging = true;
@@ -392,14 +399,13 @@ export default {
       return CommonFunctions.getDocumentType(detailObj);
     },
     createDocument(file) {
-      this.loading2=true;
+      this.loading2 = true;
       this.setProcessing(true);
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
       if (this.documentType === "Custom") {
         formData.append("name", this.documentName);
-      }
-      else {
+      } else {
         formData.append("name", this.documentType);
       }
       formData.append("description", this.description);
@@ -407,7 +413,12 @@ export default {
         formData.append("file", file);
         formData.append("mediaType", this.getMediaType(file));
       }
-      formData.append("type", this.getDocumentType(this.detailObj));
+      if (this.documentType === "Custom") {
+        formData.append("type", this.getDocumentType(this.detailObj) + "_CUSTOM");
+      } else {
+        formData.append("type", this.getDocumentType(this.detailObj));
+      }
+      
 
       const options = {
         data: formData,
@@ -431,7 +442,7 @@ export default {
           }
         },
         (error) => {
-          this.loading2=false;
+          this.loading2 = false;
           this.setProcessing(false);
           this.Alert.error(
             error.response
@@ -453,10 +464,10 @@ export default {
         options,
         () => {
           EventBus.emit("new-document-upload-data-emitted", newDocument);
-          this.loading2=false;
+          this.loading2 = false;
         },
         (err) => {
-          this.loading2=false;
+          this.loading2 = false;
           console.log(err);
           this.Alert.error(
             err.response
@@ -478,11 +489,11 @@ export default {
         options,
         () => {
           EventBus.emit("new-document-upload-data-emitted", newDocument);
-          this.loading2=false;
+          this.loading2 = false;
         },
         (err) => {
           console.log(err);
-          this.loading2=false;
+          this.loading2 = false;
           this.Alert.error(
             err.response
               ? err.response.data.fault.description
@@ -503,11 +514,11 @@ export default {
         options,
         () => {
           EventBus.emit("new-document-upload-data-emitted", newDocument);
-          this.loading2=false;
+          this.loading2 = false;
         },
         (err) => {
           console.log(err);
-          this.loading2=false;
+          this.loading2 = false;
           this.Alert.error(
             err.response
               ? err.response.data.fault.description
@@ -520,17 +531,28 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
-    addNewItem(
-      type
-    ) {
+    addNewItem(type) {
       this.addItemObj.title = type;
       this.viewDialog = true;
     },
     pushAddItem(val, obj) {
       switch (obj.title) {
-        
         case "Document Type":
-          this.createCommonValidate(val, CommonEnums.ADDITIONAL_DOCUMENTS);
+          if (this.detailObj.propertyClass == PropertyTypeEnums.APARTMENT)
+            this.createCommonValidate(
+              val,
+              CommonEnums.APARTMENT_ADDITIONAL_DOCUMENTS
+            );
+          else if (this.detailObj.propertyClass == PropertyTypeEnums.HOUSE)
+            this.createCommonValidate(
+              val,
+              CommonEnums.HOUSE_ADDITIONAL_DOCUMENTS
+            );
+          else if (this.detailObj.propertyClass == PropertyTypeEnums.LAND)
+            this.createCommonValidate(
+              val,
+              CommonEnums.LAND_ADDITIONAL_DOCUMENTS
+            );
           break;
 
         default:
@@ -562,43 +584,16 @@ export default {
       this.setProcessing(true);
       const normalizedFeature = name.trim().toLowerCase().replace(/\s+/g, "");
       var exists = false;
-      var existsInOther = false;
-
-      
+      exists = this.documentTypeList.some(
+        (feature) =>
+          feature.toLowerCase().replace(/\s+/g, "") === normalizedFeature
+      );
 
       if (exists) {
-        // console.log("------FEATURE EXISTS------");
-        if (type == CommonEnums.ADDITIONAL_DOCUMENTS) {
-          this.Alert.error("Already Existing !", true);
-        } else {
-          this.Alert.error(
-            "Already Existing in " + this.getReadableFeatureKey(type) + " !",
-            true
-          );
-        }
-
+        this.Alert.error("Already Existing !", true);
         this.setProcessing(false);
       } else {
-        if (
-          this.documentTypeList.some(
-            (feature) =>
-              feature.toLowerCase().replace(/\s+/g, "") ===
-              normalizedFeature
-          )
-        ) {
-          existsInOther = true;
-          this.ExistingFeature = "Document Type";
-        }
-
-        if (existsInOther) {
-          this.showFeatureExistsConfirmDialog = true;
-          // this.Alert.error("Already Existing in another feature list!", true);
-          this.featureExistsData.name = name;
-          this.featureExistsData.type = type;
-          this.setProcessing(false);
-        } else {
-          this.createCommon(name, type);
-        }
+        this.createCommon(name, type);
       }
     },
     createCommon(name, type) {
@@ -611,11 +606,11 @@ export default {
       Service.createCommon(
         options,
         (res) => {
-          // console.log(res.data);
-          if (res) {
-            this.getCommon("BOTH", type);
-          }
+          console.log("COMMON_CREATED", res.data);
           this.setProcessing(false);
+          if (res) {
+            this.getCommon("ADD", type);
+          }
         },
         (err) => {
           console.log(err);
@@ -635,27 +630,28 @@ export default {
         (res) => {
           this.documentTypeList = [];
           this.documentTypeList = res.data;
-          // console.log(res.data);
+          console.log("GET_DOCUMENT_LIST", res.data);
           //var data = res.data;
-            //var hType = "additionalDocuments";
-            // for (let index = 0; index < data.length; index++) {
-            //   const element = data[index];
-            //   if (!this.documentTypeList.find((e) => e.name == element)) {
-            //     this.documentTypeList.push({
-            //       name: element,
-            //       selected: false,
-            //       // mode == "ADD" ? true : mode == "EDIT" ? false : true,
-            //       checkBoxVisible: true,
-            //     });
-            //   }
-            // }
-            if (mode != "BOTH") {
-              this.documentTypeList.sort((a, b) =>
-                a.name.localeCompare(b.name)
-              );
-            }
-          
-
+          //var hType = "additionalDocuments";
+          // for (let index = 0; index < data.length; index++) {
+          //   const element = data[index];
+          //   if (!this.documentTypeList.find((e) => e.name == element)) {
+          //     this.documentTypeList.push({
+          //       name: element,
+          //       selected: false,
+          //       // mode == "ADD" ? true : mode == "EDIT" ? false : true,
+          //       checkBoxVisible: true,
+          //     });
+          //   }
+          // }
+          if (mode != "BOTH") {
+            this.documentTypeList.sort((a, b) => {
+              if (a === "Custom") return 1; // push "Custom" down
+              if (b === "Custom") return -1; // pull others above "Custom"
+              return a.localeCompare(b); // normal alphabetical sort
+            });
+            console.log("AFTER_SORT", this.documentTypeList);
+          }
           this.setProcessing(false);
         },
         (err) => {
