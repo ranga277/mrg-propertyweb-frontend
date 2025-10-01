@@ -176,8 +176,8 @@
             : {{ setSeller(dataObj) }}
           </div> -->
           <div class="text-value-style" :style="{
-            color: this.sellerVal == 'Private Seller' ? '#B12721' : '',
-            fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
+            color: this.sellerVal == 'Private Seller' ? '' : '#B12721',
+            fontWeight: this.sellerVal == 'Private Seller' ? '' : 'bold',
           }">
             : {{ this.sellerVal }}
           </div>
@@ -2173,7 +2173,7 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         if (this.getUserDetails?.transactionType == "RENT") {
-          if (item.rentAgentId == this.getUser?.id) {
+          // if (item.rentAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -2200,11 +2200,11 @@ export default {
                 return "---";
               }
             }
-          } else {
-            return "Private Seller";
-          }
+          // } else {
+          //   return "Private Seller";
+          // }
         } else if (this.getUserDetails?.transactionType == "SELL") {
-          if (item.sellAgentId == this.getUser?.id) {
+          // if (item.sellAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -2231,9 +2231,9 @@ export default {
                 return "---";
               }
             }
-          } else {
-            return "Private Seller";
-          }
+          // } else {
+          //   return "Private Seller";
+          // }
         }
       } else {
         if (
@@ -2260,7 +2260,7 @@ export default {
             return "---";
           }
         }
-      }
+      } 
     },
     getWithCommas(data, currencyType = "LKR") {
       return CommonFunctions.numberWithCommas(data, currencyType);

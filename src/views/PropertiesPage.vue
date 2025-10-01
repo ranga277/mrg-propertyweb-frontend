@@ -535,8 +535,8 @@ rentOrSell<template>
                     ]) &&
                       (item.rentAgentId === this.getUser.id ||
                         item.sellAgentId === this.getUser.id)
-                      ? '#B12721'
-                      : '',
+                      ? ''
+                      : '#B12721' ,
                   fontWeight:
                     checkUserPermissions([
                       UserRoleEnums.BDE,
@@ -544,8 +544,8 @@ rentOrSell<template>
                     ]) &&
                       (item.rentAgentId === this.getUser.id ||
                         item.sellAgentId === this.getUser.id)
-                      ? 'bold'
-                      : '',
+                      ? ''
+                      : 'bold', 
                 }">
                   {{}}
                   {{
@@ -554,8 +554,8 @@ rentOrSell<template>
                         UserRoleEnums.BDE,
                         UserRoleEnums.FRANCHISEE,
                       ])
-                        ? item.rentAgentId === this.getUser.id ||
-                          item.sellAgentId === this.getUser.id
+                        // ? item.rentAgentId === this.getUser.id ||
+                        //   item.sellAgentId === this.getUser.id
                           ? item.sellerName.length > 22
                             ? item.sellerType == "PERSONAL"
                               ? item.sellerSalutation +
@@ -565,7 +565,7 @@ rentOrSell<template>
                             : item.sellerType == "PERSONAL"
                               ? item.sellerSalutation + item.sellerName
                               : item.sellerName
-                          : "Private Seller"
+                          // : "Private Seller"
                         : item.sellerName.length > 22
                           ? item.sellerType == "PERSONAL"
                             ? item.sellerSalutation +
@@ -1321,25 +1321,26 @@ export default {
 
     setSellerName(item) {
       console.log("item -> ", item);
-      if (
-        this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
-      ) {
-        if (this.getUserDetails.transactionType === "RENT") {
-          if (item.rentAgentId === this.getUser.id) {
-            return this.formatSellerName(item);
-          } else {
-            return "Private Seller";
-          }
-        } else if (this.getUserDetails.transactionType === "SELL") {
-          if (item.sellAgentId === this.getUser.id) {
-            return this.formatSellerName(item);
-          } else {
-            return "Private Seller";
-          }
-        }
-      } else {
-        return this.formatSellerName(item);
-      }
+      // if (
+      //   this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
+      // ) {
+      //   if (this.getUserDetails.transactionType === "RENT") {
+      //     if (item.rentAgentId === this.getUser.id) {
+      //       return this.formatSellerName(item);
+      //     } else {
+      //       return "Private Seller";
+      //     }
+      //   } else if (this.getUserDetails.transactionType === "SELL") {
+      //     if (item.sellAgentId === this.getUser.id) {
+      //       return this.formatSellerName(item);
+      //     } else {
+      //       return "Private Seller";
+      //     }
+      //   }
+      // } else {
+      //   return this.formatSellerName(item);
+      // }
+          return this.formatSellerName(item);
     },
 
     formatSellerName(item) {
