@@ -118,9 +118,10 @@
                       min-height: 50%;
                     ">
                     <v-card-text> -->
-                      <div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
-<span>{{ task.taskName }}</span>
-                      </div>
+<div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
+  <div>Title : {{ task.taskName }}</div>
+  <div>Task Id : {{ task.tid }}</div>
+</div>
                       
                  
                     <!-- </v-card-text>

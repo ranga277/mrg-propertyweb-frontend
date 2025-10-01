@@ -1225,9 +1225,10 @@ UpdateE
               </v-row>
             </v-container>
           </v-card-text>
-          <v-card-actions class="mt-n14">
+          <v-card-actions class="mt-n10">
             <v-btn
-              color="blue darken-1"
+              color="red darken-1"
+                style="border: 1px solid #E53935; border-radius: 20px;"
               text
               @click="showSubTaskDialog = false"
             >
@@ -1238,6 +1239,7 @@ UpdateE
               text
               @click="validateSave"
               v-show="dialogSubTask.isEditing"
+                style="border: 1px solid #1E88E5; border-radius: 20px;"
             >
               Save
             </v-btn>
@@ -1832,8 +1834,12 @@ export default {
       // this.dialogVisible = false;
       // this.$refs.childRef.resetForm();
     },
+    getAllLabels(task) {
+  return task.labelList.map(t => t.label).join(", ");
+},
     createCommunicationTrailAppointment(eventData, id, action, time) {
       this.loading = true;
+      const tempTask=this.getMainTampTask(eventData.task);
 
       console.log(id, action, time);
       let comment = "";
@@ -1847,23 +1853,40 @@ export default {
       console.log("this.getUser.id", this.getUser.id);
       let ownerName =
         eventData.taskType +
-        (eventData.task.isNewTask ? " Created" : " Updated");
-      comment =
-        ownerName +
+        (eventData.task.isNewTask ? " Created" : " Updated") ;
+      comment = eventData.taskType + " "+eventData.tid + (eventData.task.isNewTask ? " Created" : " Updated")   +
         "( " +
         this.propertyDetailObj.propertyId +
-        " ) : " +
-        eventData.title;
-      console.log("Task Date", time);
-
-      if (id != this.getUser.id) {
-        comment += "\nTask Appoinment Created";
-        comment += `\nTask Appointent Date: ${this.getReadableDateTime(time)}`;
-      }
-
-      comment += `\nTask Date: ${this.getReadableDateTime(
+        " ) " ;
+      
+      comment += `\nTitel : ${eventData.title}`
+      comment += `\nAssignor : ${this.getStaffName(eventData.task.taskAssignor)}`
+      comment += `\nAssignee : ${this.getStaffName(eventData.task.taskAssignee)}`
+      comment += `\nStatus : ${eventData.task.taskAction}` 
+       comment += `\nlabels : ${this.getAllLabels(eventData.task)}`       
+     comment += `\nComment : ${eventData.task.taskComment}` 
+       comment += `\nAssign Date : ${this.getReadableDateTime(
         eventData.task.taskAssignDate
       )}`;
+         comment += `\nEnd Date : ${this.getReadableDateTime(
+        eventData.task.taskAssignDate
+      ).split(" ")[0]}`;
+      if (id != this.getUser.id) {
+
+        if(!tempTask || !tempTask.createEvent){
+          comment +=  "\nTask Appoinment Created";
+
+        }else {
+          comment +=  "\nTask Appoinment Updated";
+
+        }
+  
+        
+        
+        
+        comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
+        comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
+      }
       const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
@@ -2081,7 +2104,7 @@ export default {
         endDateMenu: false,
         subTasks: [],
         startDateMenu: false,
-        label: "",
+        label: null, 
         createEvent: false,
         startTime: "",
         startDate: "",
@@ -2247,7 +2270,7 @@ export default {
         endDateMenu: false,
         subTasks: [],
         startDateMenu: false,
-        label: "",
+        label: null,
         createEvent: false,
         startTime: "",
         startDate: "",
@@ -2369,6 +2392,7 @@ export default {
             });
 
             task.isEditing = !task.isEditing;
+
             console.log(response.data);
 
             // const subTask = currentSubTaskIndex != -1 ? task.subTasks[currentSubTaskIndex] : null;
@@ -2385,15 +2409,16 @@ export default {
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
+                tid:response.data.tid,
               };
 
             
+        console.log("subTask?.createEvent", subTask?.createEvent)
         
-        
-              if (subTask?.createEvent &&   (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
+              if (subTask?.createEvent &&  ( (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
           (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
           (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
-          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate) ) {
+          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate) ) ) {
                
                 console.log("eventData",eventData)
                 this.createAppointment(eventData);
@@ -2419,6 +2444,7 @@ export default {
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
+                tid:response.data.tid,
               };
               if (task?.createEvent && 
               (!tempTask || 
@@ -2474,6 +2500,7 @@ export default {
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
+                tid:response.data.tid,
               };
               if (subTask?.createEvent && (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
           (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
@@ -2504,6 +2531,7 @@ export default {
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
+                tid:response.data.tid,
               };
                 if (task?.createEvent && 
               (!tempTask || 
@@ -2822,11 +2850,11 @@ export default {
                   labelList: sub.labelList,
                   parentTaskId: sub.parentTaskId ? sub.parentTaskId : "",
                   isEditing: false,
-                  label: "",
+                  label: null,
                   isNewTask: false,
                 };
               }),
-              label: "",
+              label: null,
               isEditing: false,
               isNewTask: false,
             };
