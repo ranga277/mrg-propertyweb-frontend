@@ -951,10 +951,10 @@ export default {
               }
             } else {
               this.tabs = [
-                // {
-                //   name: "Communication Trail",
-                //   value: "COMMUNICATION_TRAIL",
-                // },
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
                 {
                   name: "Property Docs",
                   value: "PROPERTY_DOCS",
@@ -970,6 +970,10 @@ export default {
                 {
                   name: "Promotions",
                   value: "PROMOTIONS",
+                },
+                {
+                  name: "Commission Agreement",
+                  value: "SALES_AGREEMENT",
                 },
                 {
                   name: "Tasks",
@@ -1023,10 +1027,10 @@ export default {
               }
             } else {
               this.tabs = [
-                // {
-                //   name: "Communication Trail",
-                //   value: "COMMUNICATION_TRAIL",
-                // },
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
                 {
                   name: "Property Docs",
                   value: "PROPERTY_DOCS",
@@ -1042,6 +1046,10 @@ export default {
                 {
                   name: "Promotions",
                   value: "PROMOTIONS",
+                },
+                {
+                  name: "Commission Agreement",
+                  value: "SALES_AGREEMENT",
                 },
                 {
                   name: "Tasks",
