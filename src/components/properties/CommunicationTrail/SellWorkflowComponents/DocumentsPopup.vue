@@ -252,7 +252,13 @@ export default {
       );
     },
     resetData() {
-      this.dataObj.documents = this.documentTypeList;
+      //this.dataObj.documents = this.documentTypeList;
+      this.dataObj.documents = this.documentTypeList.map((typeName) => {
+        return {
+          name: typeName,
+          value: false,
+        };
+      });
       this.listId = null;
     },
 
