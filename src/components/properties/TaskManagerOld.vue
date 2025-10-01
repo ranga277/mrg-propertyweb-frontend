@@ -2502,10 +2502,10 @@ export default {
                 task: subTask,
                 tid:response.data.tid,
               };
-              if (subTask?.createEvent && (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
+              if (subTask?.createEvent && ((this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
           (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
           (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
-          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate)) {
+          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate))) {
                
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
