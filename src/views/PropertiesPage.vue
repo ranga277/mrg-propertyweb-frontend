@@ -761,7 +761,7 @@ rentOrSell<template>
                         <div v-if="isLoadingSellerDetails == false">
                                                  
                           <div v-if="
-                            sellerObj.otherContactNumbers &&
+                            sellerObj && sellerObj.otherContactNumbers &&
                             sellerObj.otherContactNumbers.length > 0
                           ">
                             <div v-for="otherContactNumber , index in sellerObj.otherContactNumbers" :key="index"                        
@@ -1355,7 +1355,7 @@ export default {
           );
         }
       } else {
-        if (item.sellerName.length > 0) {
+        if (item.sellerName && item.sellerName.length > 0) {
           if (this.sellerObj.type === "COOPERATE") {
             return item.sellerName;
           } else {
