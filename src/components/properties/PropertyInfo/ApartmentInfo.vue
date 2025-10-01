@@ -179,8 +179,8 @@
             : {{ setSeller(dataObj) }}
           </div> -->
           <div :style="{
-            color: sellerVal == 'Private Seller' ? '#B12721' : '',
-            fontWeight: this.sellerVal == 'Private Seller' ? 'bold' : '',
+            color: sellerVal == 'Private Seller' ? '' : '#B12721',
+            fontWeight: this.sellerVal == 'Private Seller' ? '' : 'bold',
           }" class="text-value-style">
             : {{ sellerVal }}
           </div>
@@ -1667,7 +1667,7 @@ export default {
         this.checkUserPermissions([UserRoleEnums.BDE, UserRoleEnums.FRANCHISEE])
       ) {
         if (this.getUserDetails?.transactionType == "RENT") {
-          if (item.rentAgentId == this.getUser?.id) {
+          // if (item.rentAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -1700,11 +1700,11 @@ export default {
                 this.sellerVal = "---";
               }
             }
-          } else {
-            this.sellerVal = "Private Seller";
-          }
+          // } else {
+          //   this.sellerVal = "Private Seller";
+          // }
         } else if (this.getUserDetails?.transactionType == "SELL") {
-          if (item.sellAgentId == this.getUser?.id) {
+          // if (item.sellAgentId == this.getUser?.id) {
             if (
               (item.sellerSalutation + " " + item.sellerName).length >
               characterLength
@@ -1731,9 +1731,9 @@ export default {
                 this.sellerVal = "---";
               }
             }
-          } else {
-            this.sellerVal = "Private Seller";
-          }
+          // } else {
+          //   this.sellerVal = "Private Seller";
+          // }
         }
       } else {
         if (
