@@ -52,12 +52,12 @@ UpdateE
                   "
                   @click="toggleTaskDetails(index)"
                 >
-                  <div v-if="task.taskName && task.taskName.length > 80">
+                  <div v-if="task.taskName && task.taskName.length > 53">
                     <v-tooltip location="top" class="custom-tooltip">
                       <template v-slot:activator="{ props }">
                         <span v-bind="props">
                           <div>
-                            {{ task.taskName.substring(0, 80) + "..." }}
+                            {{ task.tid ? task.tid :"<Task Id>"  }} {{  " - " + task.taskName.substring(0, 50) + "..." }}
                           </div>
                         </span>
                       </template>
@@ -68,24 +68,31 @@ UpdateE
                           background-color: #faefce;
                           color: #e74b02;
                           width: 100%;
-                          max-width: 200px;
+                          max-width: 500px;
                           min-width: 200px;
                           min-height: 100%;
                         "
                       >
                         <v-card-text>
-                          <span>{{ task.taskName }}</span>
+                          <span>{{ task.tid ? task.tid :"<Task Id>" }} {{  " - " + task.taskName }}</span>
                         </v-card-text>
                       </v-card>
                     </v-tooltip>
                   </div>
                   <div v-else>
-                    {{ task.taskName || "New Task" }}
+                    {{ task.tid ? task.tid :"<Task Id>"   }}
+                    {{  " - " + task.taskName }}
                   </div>
                 </div>
+                <div  v-else class="d-flex">
+                <div style="font-size: 16px; font-weight: bold; margin-top: 5px; margin-right: 6px; ">
+  {{ task.tid ? task.tid : " " }}
+</div>
+                   <div style="width:500px">
 
+                   
                 <v-text-field
-                  v-else
+                 
                   v-model="task.taskName"
                   hide-details
                   variant="outlined"
@@ -94,6 +101,9 @@ UpdateE
                   style="flex: 1"
                   :rules="[(v) => !!v || 'Task name is required']"
                 />
+                </div>
+                </div>
+
               </div>
             </div>
             <div>
@@ -149,6 +159,7 @@ UpdateE
             <v-card-text v-if="isTaskExpanded(index)" class="pl-4">
               <div v-if="!task.isEditing">
                 <v-row>
+                  
                   <v-col sm="2" class="mt-n2">
                     <strong>Assignor</strong>
                   </v-col>
@@ -230,7 +241,7 @@ UpdateE
                       hide-details
                       density="compact"
                       :readonly="
-                        setCreateEventReadOnly('main', index) || !task.isEditing
+                       !task.isEditing
                       "
                       @update:model-value="onChangedCreateEvent(task, $event)"
                     ></v-checkbox>
@@ -491,7 +502,7 @@ UpdateE
                         hide-details
                         density="compact"
                         :readonly="
-                          setCreateEventReadOnly('main', index) ||
+                         
                           !task.isEditing
                         "
                         @update:model-value="onChangedCreateEvent(task, $event)"
@@ -509,7 +520,8 @@ UpdateE
                         offset-y
                         :close-on-content-click="false"
                         v-else-if="task.createEvent"
-                        :disabled="!isLoggedIn"
+                      
+                       
                       >
                         <template #activator="{ props }">
                           <v-text-field
@@ -521,15 +533,17 @@ UpdateE
                             variant="outlined"
                             density="compact"
                             hide-details
+                            @click="initializeGapi2()"
                           />
                         </template>
                         <v-date-picker
                           :model-value="toDate(task.startDate)"
-                          v-if="!setCreateEventReadOnly('main', index)"
+                         
                           @update:model-value="
                             task.startDate = toTimestamp($event);
-                            task.startDateMenu = false;
+                            task.startDateMenu = false; 
                           "
+                          
                         />
                       </v-menu>
                     </v-col>
@@ -545,9 +559,10 @@ UpdateE
                         hide-details
                         variant="outlined"
                         density="compact"
-                        :disabled="!isLoggedIn"
+                       
                         :rules="[(v) => !!v || 'Start Time is required']"
-                        :readonly="setCreateEventReadOnly('main', index)"
+                        
+                        @click="initializeGapi2()"
                       ></v-text-field>
                     </v-col>
                     <v-col cols="6" class="mt-n3">
@@ -573,8 +588,8 @@ UpdateE
                         placeholder="Select a calendar"
                         required
                         :rules="[(v) => !!v || 'calendar is required']"
-                        :disabled="!isLoggedIn"
-                        :readonly="setCreateEventReadOnly('main', index)"
+                       @click="initializeGapi2()"
+                        
                       >
                       </v-select>
                     </v-col>
@@ -592,7 +607,8 @@ UpdateE
                   <v-table density="compact" style="min-width: 1600px">
                     <thead>
                       <tr>
-                        <th style="font-weight: bold">Task</th>
+                         <th style="font-weight: bold">Task ID</th>
+                        <th style="font-weight: bold">Task Name</th>
                         <th style="font-weight: bold">Assignor</th>
                         <th style="font-weight: bold">Assignee</th>
                         <th style="font-weight: bold">Assign Date</th>
@@ -613,6 +629,9 @@ UpdateE
                         :key="subIndex"
                       >
                         <!-- Name -->
+                          <td>
+                          <div>{{ sub.tid }}</div>
+                        </td>
                         <td>
                           <div v-if="sub.taskName && sub.taskName.length > 25">
                             <v-tooltip location="top" class="custom-tooltip">
@@ -877,12 +896,12 @@ UpdateE
         >
           <v-card-title>
             <span class="text-h5">
-              {{
+              {{ 
                 dialogSubTask.isEditing
                   ? dialogSubTask.isNewTask
                     ? "Add Subtask"
-                    : "Edit SubTask"
-                  : "View Subtask"
+                    : "Edit SubTask - " + dialogSubTask.tid  
+                  : "View Subtask - " +  dialogSubTask.tid  
               }}</span
             >
           </v-card-title>
@@ -1123,7 +1142,7 @@ UpdateE
                     hide-details
                     density="compact"
                     :readonly="
-                      setCreateEventReadOnly('sub') || !dialogSubTask.isEditing
+                     !dialogSubTask.isEditing
                     "
                   ></v-checkbox>
                 </v-col>
@@ -1135,7 +1154,8 @@ UpdateE
                     offset-y
                     :close-on-content-click="false"
                     v-if="dialogSubTask.createEvent"
-                    :disabled="!isLoggedIn"
+                   
+                    
                   >
                     <template #activator="{ props }">
                       <v-text-field
@@ -1147,10 +1167,14 @@ UpdateE
                         variant="outlined"
                         density="compact"
                         hide-details
+                         @click="dialogSubTask.isEditing && initializeGapi2()"
+                   
+                        
                       />
                     </template>
                     <v-date-picker
-                      v-if="!setCreateEventReadOnly('sub')"
+                    v-if="dialogSubTask.isEditing"
+                    
                       :model-value="toDate(dialogSubTask.startDate)"
                       @update:model-value="
                         dialogSubTask.startDate = toTimestamp($event);
@@ -1168,9 +1192,13 @@ UpdateE
                     hide-details
                     variant="outlined"
                     density="compact"
-                    :disabled="!isLoggedIn"
+                    @click="dialogSubTask.isEditing && initializeGapi2()"
                     :rules="[(v) => !!v || 'Start Time is required']"
-                    :readonly="setCreateEventReadOnly('sub')"
+                     :readonly="
+                     !dialogSubTask.isEditing
+                    "
+                  
+                    
                   ></v-text-field>
                 </v-col>
                 <v-col cols="10" class="mt-n4">
@@ -1187,8 +1215,10 @@ UpdateE
                     placeholder="Select a calendar"
                     required
                     :rules="[(v) => !!v || 'calendar is required']"
-                    :disabled="!isLoggedIn"
-                    :readonly="setCreateEventReadOnly('sub')"
+                 :readonly="
+                     !dialogSubTask.isEditing
+                    "
+                    @click="dialogSubTask.isEditing && initializeGapi2()"
                   >
                   </v-select>
                 </v-col>
@@ -1272,8 +1302,8 @@ UpdateE
 
           <v-card-text>
             <p style="color: red">
-              Once you create this event, the data <b>cannot be changed</b>.
-              Please review carefully:
+              Once you create this,  <b>  a Google Calendar event will be generated.</b>
+              Please review the details carefully.
             </p>
 
             <v-list density="compact">
@@ -1418,6 +1448,7 @@ export default {
       datetimeStart: "",
       subTaskDatetimeEnd: "",
       subTaskdatetimeStart: "",
+      tempdialogSubTask:"",
       selectedTask: "",
       isMTLColor: false,
       taskDatetimeEnd: "",
@@ -1552,7 +1583,7 @@ export default {
       this.selectedLabelIndex = index;
     },
     onChangedCreateEvent(task, newVal) {
-      if (newVal && task.isNewTask) {
+      if (newVal) {
         this.initializeGapi();
         task.startDate = task.taskAssignDate || null;
       }
@@ -1575,6 +1606,11 @@ export default {
 
       // reset select so user can pick more
       task.label = null;
+    },
+
+    getMainTampTask(task){
+      return this.tempTask.find((t) => t.id==task.id) || null ;
+     
     },
     setCreateEventReadOnly(task, mainTaskIndex = -1) {
       if (task == "main") {
@@ -1953,6 +1989,7 @@ export default {
     removeMainTaskLabel(task, index) {
       task.labelList.splice(index, 1);
     },
+
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
@@ -1981,6 +2018,29 @@ export default {
 
       console.log("User not logged in or GAPI not initialized");
       this.dialogSubTask.createEvent = false;
+      this.isLoggedIn = false;
+    },
+     initializeGapi2() {
+  
+
+      // If GAPI is already initialized, attempt to sign in
+      if (sessionStorage.getItem("loggedIn") != "true" && Service.initialized) {
+        return Service.signIn(
+          () => {
+            this.$emit("logged-in", "true"); // Call your method AFTER successful sign-in
+            this.getCalendarsList(); // Then call getCalendarsList()
+          },
+
+          (error) => {
+            console.error("Sign-in error:", error);
+            // this.dialogSubTask.createEvent = false;
+            this.isLoggedIn = false;
+          }
+        );
+      }
+
+      console.log("User not logged in or GAPI not initialized");
+      // this.dialogSubTask.createEvent = false;
       this.isLoggedIn = false;
     },
     getCalendarsList() {
@@ -2050,6 +2110,7 @@ export default {
     },
     toggleEditTask(task, index) {
       console.log("TASK", task);
+      const tempTask= this.getMainTampTask(task);
 
       if (task.isEditing) {
         // this.toggleTaskDetails(index);
@@ -2071,8 +2132,7 @@ export default {
           return;
         }
         if (
-          task.createEvent &&
-          !this.setCreateEventReadOnly("main", index) &&
+          task.createEvent &&         
           (!task.calendar || !task.startTime || !task.startDate)
         ) {
           EventBus.emit("alert", {
@@ -2124,15 +2184,35 @@ export default {
           //   return;
           // }
 
-          if (task.createEvent && !this.setCreateEventReadOnly("main", index)) {
-            console.log(
-              "this.setCreateEventReadOnly('main')",
-              this.setCreateEventReadOnly("main", index)
-            );
-            this.currentTask.type = "main";
+          if (task.createEvent && 
+            (!tempTask ||
+            tempTask.createEvent != task.createEvent ||
+            tempTask.startDate!= task.startDate ||
+            tempTask.startTime != task.startTime ||
+            tempTask.calendar != task.calendar)          
+
+          ) {
+               if ( sessionStorage.getItem("loggedIn") == "true") { 
+       
+          this.currentTask.type = "main";
             this.currentTask.value = task;
             this.currentTask.index = index;
             this.confirmDialog = true;
+
+          } else {
+                 EventBus.emit("alert", {
+              type: "warning",
+              message: "You are not logged into your Gmail account.",
+              toastId: "00003",
+            });
+            this.initializeGapi2();
+            return;
+            
+       
+         
+        } 
+           
+           
           } else {
             this.confirmDialog = false;
             this.saveTask(
@@ -2306,13 +2386,16 @@ export default {
                 inviteesList: [],
                 task: subTask,
               };
-              if (subTask?.createEvent && !this.setCreateEventReadOnly("sub")) {
-                console.log(
-                  "this.setCreateEventReadOnly('sub')",
-                  this.setCreateEventReadOnly("sub")
-                );
 
-                // console.log("eventData",eventData)
+            
+        
+        
+              if (subTask?.createEvent &&   (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
+          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
+          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
+          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate) ) {
+               
+                console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
                 this.createCommunicationTrailAppointment(
@@ -2324,6 +2407,7 @@ export default {
                 // this.showSubTaskDialog = false;
               }
             } else {
+              const tempTask = this.getMainTampTask(task);
               const eventData = {
                 datetimeStart: datetimeStart,
                 datetimeEnd: datetimeEnd,
@@ -2336,10 +2420,14 @@ export default {
                 inviteesList: [],
                 task: task,
               };
-              if (
-                task?.createEvent &&
-                !this.setCreateEventReadOnly("main", taskIndex)
-              ) {
+              if (task?.createEvent && 
+              (!tempTask || 
+            tempTask.createEvent != task.createEvent ||
+            tempTask.startDate!= task.startDate ||
+            tempTask.startTime != task.startTime ||
+            tempTask.calendar != task.calendar)           
+
+          ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2387,12 +2475,11 @@ export default {
                 inviteesList: [],
                 task: subTask,
               };
-              if (subTask?.createEvent && !this.setCreateEventReadOnly("sub")) {
-                console.log(
-                  "this.setCreateEventReadOnly('sub')",
-                  this.setCreateEventReadOnly("sub")
-                );
-
+              if (subTask?.createEvent && (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
+          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
+          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
+          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate)) {
+               
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2405,6 +2492,7 @@ export default {
                 // this.showSubTaskDialog = false;
               }
             } else {
+              const tempTask = this.getMainTampTask(task);
               const eventData = {
                 datetimeStart: datetimeStart,
                 datetimeEnd: datetimeEnd,
@@ -2417,10 +2505,14 @@ export default {
                 inviteesList: [],
                 task: task,
               };
-              if (
-                task?.createEvent &&
-                !this.setCreateEventReadOnly("main", taskIndex)
-              ) {
+                if (task?.createEvent && 
+              (!tempTask || 
+            tempTask.createEvent != task.createEvent ||
+            tempTask.startDate!= task.startDate ||
+            tempTask.startTime != task.startTime ||
+            tempTask.calendar != task.calendar)           
+
+          ){
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2689,6 +2781,7 @@ export default {
 
             return {
               id: task.taskId,
+              tid:task.tid,
               taskName: task.taskName,
               taskAssignor: task.taskAssignor,
               taskAssignee: task.taskAssignee,
@@ -2710,6 +2803,7 @@ export default {
                 const hasSubEvent = !!sub.eventStartAt;
                 return {
                   id: sub.taskId,
+                  tid:sub.tid,
                   taskName: sub.taskName,
                   taskAssignor: sub.taskAssignor,
                   taskAssignee: sub.taskAssignee,
@@ -2864,6 +2958,7 @@ export default {
     // New method to open the dialog
     openSubTaskDialog(task, sub, subIndex) {
       this.dialogSubTask = JSON.parse(JSON.stringify(sub));
+      this.tempdialogSubTask  = JSON.parse(JSON.stringify(sub));
       this.currentSubTaskTaskIndex = this.tasks.indexOf(task);
       this.currentSubTaskIndex = subIndex;
       this.showSubTaskDialog = true;
@@ -2882,6 +2977,7 @@ export default {
       }
     },
     validateSave() {
+     
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -2898,7 +2994,7 @@ export default {
       }
       if (
         this.dialogSubTask.createEvent &&
-        !this.setCreateEventReadOnly("sub") &&
+      
         (!this.dialogSubTask.calendar ||
           !this.dialogSubTask.startTime ||
           !this.dialogSubTask.startDate)
@@ -2909,7 +3005,13 @@ export default {
           toastId: "00003",
         });
         return;
-      } else if (this.dialogSubTask.createEvent) {
+      } 
+      
+     
+      
+      else if (this.dialogSubTask.createEvent) {
+           console.log("this.tempdialogSubTask.createEvent", this.tempdialogSubTask)
+         console.log("this.dialogSubTask.createEvent", this.dialogSubTask)
         const startDate = this.epochToIso(this.dialogSubTask.startDate);
         console.log(
           "this.dialogSubTask.startDate",
@@ -2957,33 +3059,51 @@ export default {
         //   });
         //   return;
         // }
+      
 
         if (
-          this.dialogSubTask.createEvent &&
-          !this.setCreateEventReadOnly("sub")
+          (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
+          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
+          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
+          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate)
         ) {
-          console.log(
-            "this.setCreateEventReadOnly('sub')",
-            this.setCreateEventReadOnly("sub")
-          );
-          this.currentTask.type = "sub";
+         
+          if ( sessionStorage.getItem("loggedIn") == "true") { 
+       
+             this.currentTask.type = "sub";
           this.currentTask.value = this.dialogSubTask;
           this.confirmDialog = true;
-        } else {
+
+          } else {
+                 EventBus.emit("alert", {
+              type: "warning",
+              message: "You are not logged into your Gmail account.",
+              toastId: "00003",
+            });
+            this.initializeGapi2();
+            return;
+            
+       
+         
+        } 
+      } else {
           this.confirmDialog = false;
           this.saveSubTaskDialog(
             this.subTaskdatetimeStart,
             this.subTaskdatetimeEnd
           );
         }
-      } else {
+      
+    
+    
+      }else {
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
           (this.dialogSubTask.startTime = "");
 
         this.saveSubTaskDialog();
-      }
+      }  
     },
 
     saveConfirm() {
