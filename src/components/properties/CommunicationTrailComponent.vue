@@ -1880,6 +1880,8 @@ export default {
     EventBus.off("promotion-entry-added", this.getCommunicationTrailsCount);
   },
   mounted() {
+    console.log("property-status-change-emitted")
+    this.initializeGapi2();
     this.selfActions = slfAc[this.getUser.roles[0]];
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
@@ -1908,7 +1910,20 @@ export default {
   methods: {
     ...mapActions(["setProcessing"]),
     /*==================================================================================*/
+    
+  initializeGapi2() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.$emit("logged-in", "true");
+        console.log("User is already signed in");
+        this.getCommunicationTrailsCount()
+        return this.getCalendarsList();
+      }
 
+     
+   
+    },
     initializeGapi() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in

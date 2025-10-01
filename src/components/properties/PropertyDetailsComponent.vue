@@ -563,7 +563,7 @@
           :scrollNotNeeded="scrollNotNeeded" :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyDetailObj="propertyDetailObj" :propertyProjectDetailObj="propertyProjectDetailObj"
           :hideContactInfo="true" />
-        <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
+        <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj" :key="communicationTrailComponentKey"
           :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode" @logged-in="handleGoogleLogin" />
         <PropertyImagesComponent :activeTab="activeSubTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
           :showOnlySubTabs="showOnlySubTabs" :isBuyerRequirementMode="isBuyerRequirementMode" />
@@ -724,6 +724,7 @@ export default {
       loggedIn: sessionStorage.getItem("loggedIn") === "true",
       userEmail: "",
       isUnsavedPromotion: false,
+      communicationTrailComponentKey:0,
     };
   },
 
@@ -833,6 +834,12 @@ export default {
         }
       }
     },
+    activeTab(newVal){
+      if(newVal==="COMMUNICATION_TRAIL"){
+        console.log("this.communicationTrailComponentKey")
+        this.communicationTrailComponentKey++
+      }
+    }
   },
   methods: {
     ...mapActions(["setProcessing"]),
@@ -840,6 +847,7 @@ export default {
       this.loggedIn = loggedIn;
       this.userEmail = sessionStorage.getItem("userEmail");
     },
+   
     viewLocation() {
       var obj = {};
       obj.lat = this.propertyDetailObj.locationLatitude;
@@ -943,10 +951,10 @@ export default {
               }
             } else {
               this.tabs = [
-                // {
-                //   name: "Communication Trail",
-                //   value: "COMMUNICATION_TRAIL",
-                // },
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
                 {
                   name: "Property Docs",
                   value: "PROPERTY_DOCS",
@@ -962,6 +970,10 @@ export default {
                 {
                   name: "Promotions",
                   value: "PROMOTIONS",
+                },
+                {
+                  name: "Commission Agreement",
+                  value: "SALES_AGREEMENT",
                 },
                 {
                   name: "Tasks",
@@ -1015,10 +1027,10 @@ export default {
               }
             } else {
               this.tabs = [
-                // {
-                //   name: "Communication Trail",
-                //   value: "COMMUNICATION_TRAIL",
-                // },
+                {
+                  name: "Communication Trail",
+                  value: "COMMUNICATION_TRAIL",
+                },
                 {
                   name: "Property Docs",
                   value: "PROPERTY_DOCS",
@@ -1034,6 +1046,10 @@ export default {
                 {
                   name: "Promotions",
                   value: "PROMOTIONS",
+                },
+                {
+                  name: "Commission Agreement",
+                  value: "SALES_AGREEMENT",
                 },
                 {
                   name: "Tasks",
