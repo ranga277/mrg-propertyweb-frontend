@@ -371,6 +371,7 @@
                 class="custom-table py-1"
                 hide-default-footer
                 density="compact"
+                :row-props="colorItem"
               >
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -591,6 +592,7 @@ export default {
       ],
       loading: false,
       items: [],
+      selectedProperty: null,
       itemsPerPage: 100,
       currentPage: 1,
       totalCount: 0,
@@ -645,6 +647,9 @@ export default {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
     ...mapGetters(["getUser", "getUserDetails"]),
+  },
+  async mounted() {
+    this.selectedProperty = localStorage.getItem("selectedId");
   },
   methods: {
     editUser() {},
@@ -704,6 +709,8 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
+      localStorage.setItem("selectedId", row.item.pid);
+      this.selectedProperty = row.item.pid;
       //if open in new route page below code should enable
       this.$router.push({
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
@@ -1936,6 +1943,18 @@ export default {
         this.getUser?.roles?.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN) 
       );
     },
+    colorItem(item) {
+      // console.log('colorItem', item);
+      if (item && this.selectedProperty) {
+        return item.internalItem.raw.pid === this.selectedProperty
+          ? {
+            class: {
+              "selected-row": true,
+            },
+          }
+          : {};
+      }
+    },
   },
 };
 </script>
@@ -1971,5 +1990,8 @@ canvas.custom-canvas {
   top: 0px;
   right: 0px;
   z-index: 1000;
+}
+.selected-row {
+  background-color: #6d9ced !important;
 }
 </style>
