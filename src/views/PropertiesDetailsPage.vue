@@ -369,7 +369,7 @@ export default {
           EventBus.emit("Back-to-Dashboard", true);
           this.$router.push({
             path: "/",
-            query: { id: this.$route.params.id, last: "d_l", currentSelectedFilter: this.currentSelectedFilter ? JSON.stringify(this.currentSelectedFilter) : "", },
+            query: { id: this.$route.params.id, last: "d_l", currentSelectedFilter: this.$route.query.currentSelectedFilter },
           });
           break;
 

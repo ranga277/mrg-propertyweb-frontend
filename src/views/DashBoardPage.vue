@@ -630,11 +630,12 @@ export default {
     };
   },
   created() {
-    if(!this.currentSelectedFilter) {
+    if(this.$route.query.currentSelectedFilter) {
+      this.currentSelectedFilter = this.$route.query.currentSelectedFilter;
+    }else {
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     }
-    
     this.getPropertySummeries(this.propertySummeryType.PENDING);
     this.getPropertySummeries(this.propertySummeryType.CA_SENT);
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
