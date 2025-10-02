@@ -371,6 +371,7 @@
                 class="custom-table py-1"
                 hide-default-footer
                 density="compact"
+                :row-props="colorItem"
               >
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -413,6 +414,35 @@
                     {{ item.sourceType ? item.sourceType : "---" }}
                   </div>
                 </template>
+                <template v-slot:[`item.caRequired`]="{ item }">
+                  <span>
+                    <!-- 1. If caRequired is false -->
+                    <template v-if="!item.caRequired">
+                      Not required
+                    </template>
+
+                    <template v-else>
+                      
+                      <template v-if="!item.commissionAgreementStatus">
+                        not Sent
+                      </template>
+
+                      <template v-else-if="['Sent', 'Informed'].includes(item.commissionAgreementStatus)">
+                        Pending
+                      </template>
+
+                      <template v-else-if="item.commissionAgreementStatus === 'Signed'">
+                        Signed
+                      </template>
+                      
+                      <template v-else>
+                        {{ item.commissionAgreementStatus }}
+                      </template>
+
+                    </template>
+                  </span>
+                </template>
+
               </v-data-table>
             </div>
           </v-card>
@@ -492,6 +522,7 @@ import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 import NotificationDrawer from "@/components/NotificationDrawer.vue";
 // import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import { mapGetters } from "vuex";
+import EventBus from "@/commons/EventBus";
 
 export default {
   components: {
@@ -502,33 +533,53 @@ export default {
     return {
       headers: [
         // { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" },
+        { title: "ID", 
+          key: "propertyId",
+          minWidth: "150px", 
+        },
         {
-          title: "Property Category",
-          key: "propertyClass",
+          title: "Seller Name",
+          key: "sellerName",
+          minWidth: "150px", 
+        },
+        {
+          title: "Contract",
+          key: "caStatusType",
           minWidth: "150px",
         },
         {
-          title: "Sales Division",
-          key: "rentOrSell",
+          title: "CA",
+          key: "caRequired",
           minWidth: "150px",
         },
         {
-          title: "Source",
-          key: "sourceType",
-          minWidth: "75px",
+          title: "Area / City",
+          key: "locationCity",
+          minWidth: "150px",
         },
-        // {
-        //   title: "Area / City",
-        //   key: "locationCity",
-        //   minWidth: "150px",
-        // },
         {
           title: "State",
           key: "status",
           minWidth: "150px",
         },
+        {
+          title: "Property Category",
+          key: "propertyClass",
+          minWidth: "150px",
+        },
+        // { title: "Date", key: "createdAtReadable" },
+        // {
+        //   title: "Sales Division",
+        //   key: "rentOrSell",
+        //   minWidth: "150px",
+        // },
+        // {
+        //   title: "Source",
+        //   key: "sourceType",
+        //   minWidth: "75px",
+        // },
+        
+        
         // {
         //   title: "Last Com. Trail Note",
         //   key: "lastCom.TrailNote",
@@ -542,6 +593,7 @@ export default {
       ],
       loading: false,
       items: [],
+      selectedProperty: null,
       itemsPerPage: 100,
       currentPage: 1,
       totalCount: 0,
@@ -578,8 +630,12 @@ export default {
     };
   },
   created() {
-    this.getPropertiesCount();
-    this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    if(this.$route.query.currentSelectedFilter) {
+      this.currentSelectedFilter = this.$route.query.currentSelectedFilter;
+    }else {
+      this.getPropertiesCount();
+      this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    }
     this.getPropertySummeries(this.propertySummeryType.PENDING);
     this.getPropertySummeries(this.propertySummeryType.CA_SENT);
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
@@ -590,12 +646,19 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
     this.getPropertySummeries(this.propertySummeryType.CA_REQUIRED);
+    
   },
   computed: {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
     ...mapGetters(["getUser", "getUserDetails"]),
+  },
+  async mounted() {
+    this.selectedProperty = localStorage.getItem("selectedId");
+    this.currentSelectedFilter = localStorage.getItem("selectedFilter");
+    this.setFilters();
+    EventBus.on("Back-to-Dashboard",this.setFilters)
   },
   methods: {
     editUser() {},
@@ -655,10 +718,13 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
+      localStorage.setItem("selectedId", row.item.pid);
+      localStorage.setItem("selectedFilter", this.currentSelectedFilter);
+      this.selectedProperty = row.item.pid;
       //if open in new route page below code should enable
       this.$router.push({
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
-        query: { id: this.$route.params.id, last: "d_l" },
+        query: { id: this.$route.params.id, last: "d_l", currentSelectedFilter: this.currentSelectedFilter ? JSON.stringify(this.currentSelectedFilter) : "", },
       });
 
       //if open in drawer below code should enable
@@ -1887,6 +1953,18 @@ export default {
         this.getUser?.roles?.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN) 
       );
     },
+    colorItem(item) {
+      // console.log('colorItem', item);
+      if (item && this.selectedProperty) {
+        return item.internalItem.raw.pid === this.selectedProperty
+          ? {
+            class: {
+              "selected-row": true,
+            },
+          }
+          : {};
+      }
+    },
   },
 };
 </script>
@@ -1922,5 +2000,8 @@ canvas.custom-canvas {
   top: 0px;
   right: 0px;
   z-index: 1000;
+}
+.selected-row {
+  background-color: #6d9ced !important;
 }
 </style>
