@@ -437,7 +437,7 @@
                       <template v-else>
                         {{ item.commissionAgreementStatus }}
                       </template>
-                      
+
                     </template>
                   </span>
                 </template>
@@ -542,7 +542,7 @@ export default {
         },
         {
           title: "Contract",
-          key: "caType",
+          key: "caStatusType",
           minWidth: "150px",
         },
         {
