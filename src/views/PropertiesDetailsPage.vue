@@ -366,7 +366,11 @@ export default {
           this.$router.push("/buyers/" + this.$route.query.id);
           break;
         case "d_l":
-          this.$router.push("/");
+          EventBus.emit("Back-to-Dashboard", true);
+          this.$router.push({
+            path: "/",
+            query: { id: this.$route.params.id, last: "d_l", currentSelectedFilter: this.currentSelectedFilter ? JSON.stringify(this.currentSelectedFilter) : "", },
+          });
           break;
 
         default:
