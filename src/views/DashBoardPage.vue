@@ -371,6 +371,7 @@
                 class="custom-table py-1"
                 hide-default-footer
                 density="compact"
+                :row-props="colorItem"
               >
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
@@ -521,6 +522,7 @@ import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
 import NotificationDrawer from "@/components/NotificationDrawer.vue";
 // import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import { mapGetters } from "vuex";
+import EventBus from "@/commons/EventBus";
 
 export default {
   components: {
@@ -591,6 +593,7 @@ export default {
       ],
       loading: false,
       items: [],
+      selectedProperty: null,
       itemsPerPage: 100,
       currentPage: 1,
       totalCount: 0,
@@ -627,8 +630,11 @@ export default {
     };
   },
   created() {
-    this.getPropertiesCount();
-    this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    if(!this.currentSelectedFilter) {
+      this.getPropertiesCount();
+      this.getPropertiesList(this.currentPage, this.itemsPerPage);
+    }
+    
     this.getPropertySummeries(this.propertySummeryType.PENDING);
     this.getPropertySummeries(this.propertySummeryType.CA_SENT);
     this.getPropertySummeries(this.propertySummeryType.CA_INFORM);
@@ -639,12 +645,19 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
     this.getPropertySummeries(this.propertySummeryType.CA_REQUIRED);
+    
   },
   computed: {
     totalPages() {
       return Math.ceil(this.totalCount / this.itemsPerPage);
     },
     ...mapGetters(["getUser", "getUserDetails"]),
+  },
+  async mounted() {
+    this.selectedProperty = localStorage.getItem("selectedId");
+    this.currentSelectedFilter = localStorage.getItem("selectedFilter");
+    this.setFilters();
+    EventBus.on("Back-to-Dashboard",this.setFilters)
   },
   methods: {
     editUser() {},
@@ -704,10 +717,13 @@ export default {
     },
     openSelectedRowDialog(event, row) {
       event;
+      localStorage.setItem("selectedId", row.item.pid);
+      localStorage.setItem("selectedFilter", this.currentSelectedFilter);
+      this.selectedProperty = row.item.pid;
       //if open in new route page below code should enable
       this.$router.push({
         path: "/properties/" + row.item.pid + "/" + row.item.propertyClass,
-        query: { id: this.$route.params.id, last: "d_l" },
+        query: { id: this.$route.params.id, last: "d_l", currentSelectedFilter: this.currentSelectedFilter ? JSON.stringify(this.currentSelectedFilter) : "", },
       });
 
       //if open in drawer below code should enable
@@ -1936,6 +1952,18 @@ export default {
         this.getUser?.roles?.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN) 
       );
     },
+    colorItem(item) {
+      // console.log('colorItem', item);
+      if (item && this.selectedProperty) {
+        return item.internalItem.raw.pid === this.selectedProperty
+          ? {
+            class: {
+              "selected-row": true,
+            },
+          }
+          : {};
+      }
+    },
   },
 };
 </script>
@@ -1971,5 +1999,8 @@ canvas.custom-canvas {
   top: 0px;
   right: 0px;
   z-index: 1000;
+}
+.selected-row {
+  background-color: #6d9ced !important;
 }
 </style>
