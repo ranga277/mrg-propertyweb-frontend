@@ -413,6 +413,35 @@
                     {{ item.sourceType ? item.sourceType : "---" }}
                   </div>
                 </template>
+                <template v-slot:[`item.caRequired`]="{ item }">
+                  <span>
+                    <!-- 1. If caRequired is false -->
+                    <template v-if="!item.caRequired">
+                      Not required
+                    </template>
+
+                    <template v-else>
+                      
+                      <template v-if="!item.commissionAgreementStatus">
+                        not Sent
+                      </template>
+
+                      <template v-else-if="['Sent', 'Informed'].includes(item.commissionAgreementStatus)">
+                        Pending
+                      </template>
+
+                      <template v-else-if="item.commissionAgreementStatus === 'Signed'">
+                        Signed
+                      </template>
+                      
+                      <template v-else>
+                        {{ item.commissionAgreementStatus }}
+                      </template>
+
+                    </template>
+                  </span>
+                </template>
+
               </v-data-table>
             </div>
           </v-card>
@@ -502,33 +531,53 @@ export default {
     return {
       headers: [
         // { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", key: "propertyId" },
-        { title: "Date", key: "createdAtReadable" },
+        { title: "ID", 
+          key: "propertyId",
+          minWidth: "150px", 
+        },
         {
-          title: "Property Category",
-          key: "propertyClass",
+          title: "Seller Name",
+          key: "sellerName",
+          minWidth: "150px", 
+        },
+        {
+          title: "Contract",
+          key: "caStatusType",
           minWidth: "150px",
         },
         {
-          title: "Sales Division",
-          key: "rentOrSell",
+          title: "CA",
+          key: "caRequired",
           minWidth: "150px",
         },
         {
-          title: "Source",
-          key: "sourceType",
-          minWidth: "75px",
+          title: "Area / City",
+          key: "locationCity",
+          minWidth: "150px",
         },
-        // {
-        //   title: "Area / City",
-        //   key: "locationCity",
-        //   minWidth: "150px",
-        // },
         {
           title: "State",
           key: "status",
           minWidth: "150px",
         },
+        {
+          title: "Property Category",
+          key: "propertyClass",
+          minWidth: "150px",
+        },
+        // { title: "Date", key: "createdAtReadable" },
+        // {
+        //   title: "Sales Division",
+        //   key: "rentOrSell",
+        //   minWidth: "150px",
+        // },
+        // {
+        //   title: "Source",
+        //   key: "sourceType",
+        //   minWidth: "75px",
+        // },
+        
+        
         // {
         //   title: "Last Com. Trail Note",
         //   key: "lastCom.TrailNote",
