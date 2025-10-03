@@ -2,22 +2,29 @@
   <div>
     <v-row no-gutters class="rowContainerWrapper">
       <v-col cols="12" class="d-flex flex-column ma-0 pa-0">
-        <v-row
-          v-for="item in dataObj.documents"
-          :key="item.name"
-          class="rowContainerWrapper"
-          style="display: flex; align-items: center"
-        >
-          <v-checkbox
-            v-model="item.value"
-            color="red-darken-3"
-            hide-details
-            density="compact"
-            class="ma-0 pa-0"
-            readonly
-          />
-          <div>{{ item.name }}</div>
-        </v-row>
+        <div v-for="item in dataObj.documents" :key="item.name">
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center"
+          >
+            <v-checkbox
+              v-model="item.value"
+              color="red-darken-3"
+              hide-details
+              density="compact"
+              class="ma-0 pa-0"
+              readonly
+            />
+            <div style="font-weight: bold">{{ item.name }}</div>
+          </v-row>
+          <v-row
+            class="rowContainerWrapper"
+            style="display: flex; align-items: center; padding-left: 28px"
+          >
+            <div>{{ item.description }}</div>
+          </v-row>
+        </div>
+
         <v-row
           class="rowContainerWrapper pa-3"
           style="
@@ -218,30 +225,23 @@ export default {
         options,
         (response) => {
           console.log("INIT____", this.documents, this.documentTypeList);
-          if (response.data.length > 0) {
-            this.documentWorkflow = response.data[0];
-            this.listId = response.data[0].id;
+          this.documentWorkflow = response.data[0];
+          this.listId = response.data[0].id;
 
-            this.dataObj = response.data[0].data || {};
-            this.dataObj.documents = this.dataObj.documents || [];
+          this.dataObj = response.data[0].data || {};
+          this.dataObj.documents = this.dataObj.documents || [];
 
-            // ✅ Always rebuild dataObj.documents based on documentTypeList
-            this.dataObj.documents = this.documentTypeList.map((typeName) => {
-              const matchingDoc = this.documents.find(
-                (d) => d.name === typeName
-              );
+          // ✅ Always rebuild dataObj.documents based on documentTypeList
+          this.dataObj.documents = this.documents
+            .filter((doc) => !doc.type?.endsWith("_NON_TRANSACTIONAL")) // ✅ exclude non-transactional
+            .sort((a, b) => a.name.localeCompare(b.name)) // ✅ alphabetical sort by name
+            .map((doc) => ({
+              name: doc.name,
+              description: doc.description,
+              value: !!doc.received, // ✅ true/false from received
+            }));
 
-              return {
-                name: typeName,
-                value: !!matchingDoc, // true if found, false if not
-              };
-            });
-
-            console.log("FINAL DOCUMENTS", this.dataObj.documents);
-          } else {
-            this.resetData();
-          }
-
+          console.log("FINAL DOCUMENTS", this.dataObj.documents);
           this.$emit("data-loaded", this.dataObj);
           this.loading = false;
         },
