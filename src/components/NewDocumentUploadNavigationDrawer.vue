@@ -57,9 +57,19 @@
             >
           </div>
         </div>
-        <div v-if="documentType === 'Custom'">Document Name</div>
+        <div
+          v-if="
+            documentType === 'Non Transactional Document' ||
+            'Additional Transactional Document'
+          "
+        >
+          Document Name
+        </div>
         <v-text-field
-          v-if="documentType === 'Custom'"
+          v-if="
+            documentType === 'Non Transactional Document' ||
+            'Additional Transactional Document'
+          "
           placeholder="Document Name"
           density="compact"
           variant="outlined"
@@ -403,7 +413,10 @@ export default {
       this.setProcessing(true);
       let formData = new FormData();
       formData.append("referenceId", this.detailObj.pid);
-      if (this.documentType === "Custom") {
+      if (
+        this.documentType === "Non Transactional Document" ||
+        this.documentType === "Additional Transactional Document"
+      ) {
         formData.append("name", this.documentName);
       } else {
         formData.append("name", this.documentType);
@@ -413,12 +426,16 @@ export default {
         formData.append("file", file);
         formData.append("mediaType", this.getMediaType(file));
       }
-      if (this.documentType === "Custom") {
-        formData.append("type", this.getDocumentType(this.detailObj) + "_CUSTOM");
+      if (
+        this.documentType === "Non Transactional Document"
+      ) {
+        formData.append(
+          "type",
+          this.getDocumentType(this.detailObj) + "_NON_TRANSACTIONAL"
+        );
       } else {
         formData.append("type", this.getDocumentType(this.detailObj));
       }
-      
 
       const options = {
         data: formData,
@@ -646,10 +663,18 @@ export default {
           // }
           if (mode != "BOTH") {
             this.documentTypeList.sort((a, b) => {
-              if (a === "Custom") return 1; // push "Custom" down
-              if (b === "Custom") return -1; // pull others above "Custom"
-              return a.localeCompare(b); // normal alphabetical sort
+              // put Non Transactional Document last
+              if (a === "Non Transactional Document") return 1;
+              if (b === "Non Transactional Document") return -1;
+
+              // put Additional Transactional Document just before last
+              if (a === "Additional Transactional Document") return 1;
+              if (b === "Additional Transactional Document") return -1;
+
+              // normal alphabetical for the rest
+              return a.localeCompare(b);
             });
+
             console.log("AFTER_SORT", this.documentTypeList);
           }
           this.setProcessing(false);
