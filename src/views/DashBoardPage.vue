@@ -414,7 +414,7 @@
                               {{
                                 propertyObj.inspectionPersonName && propertyObj.inspectionPersonName.length < 22 ? propertyObj.inspectionPersonName : "Inspection Person"
                               }}- {{
-                                propertyObj.inspectionPersonContact
+                                propertyObj.inspectionPersonContact4ewqayt
                               }}
                           </div>
                           <div v-else>No other contact numbers</div>
@@ -499,7 +499,7 @@
                         </div>
                       </span>
                     </template>
-                    <v-card class="pa-2" elevation="3" style="
+                    <v-card v-if="item.propertyClass === 'HOUSE' || item.propertyClass === 'LAND'" class="pa-2" elevation="3" style="
                         background-color: #faefce;
                         color: #e74b02;
                         width: 100%;
