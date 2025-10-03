@@ -379,7 +379,7 @@
                 <template v-slot:[`item.sellerName`]="{ item }">
                   <v-tooltip class="custom-tooltip">
                   <template v-slot:activator="{ props }">
-                    <span v-bind="props" @mouseover="onSellerMobileMouseOver(item)">
+                    <span v-bind="props" @mouseover="onMouseOver(item)">
                       <div>
                         {{ item.sellerName ? item.sellerName : "---" }}
                       </div>
@@ -401,12 +401,19 @@
 
                         <div v-if="isLoadingPropertyDetails == false">
                            <div>
-                              Seller- {{ item.sellerMobile ? item.sellerMobile : "---" }}
+                            {{
+                                propertyObj.sellerSalutation && propertyObj.sellerName && propertyObj.sellerName.length < 22 ? propertyObj.sellerSalutation : ""
+                              }}
+                              {{
+                                propertyObj.sellerName && propertyObj.sellerName.length < 22 ? propertyObj.sellerName : "Seller"
+                              }}- {{ item.sellerMobile ? item.sellerMobile : "---" }}
                             </div>                      
                           <div v-if="
                             propertyObj && propertyObj.inspectionPersonContact
                             ">
-                              Inspection Person- {{
+                              {{
+                                propertyObj.inspectionPersonName && propertyObj.inspectionPersonName.length < 22 ? propertyObj.inspectionPersonName : "Inspection Person"
+                              }}- {{
                                 propertyObj.inspectionPersonContact
                               }}
                           </div>
@@ -483,7 +490,58 @@
                     </template>
                   </span>
                 </template>
+                <template v-slot:[`item.locationCity`]="{ item }">
+                  <v-tooltip class="custom-tooltip">
+                    <template v-slot:activator="{ props }">
+                      <span v-bind="props" @mouseover="onMouseOver(item)">
+                        <div>
+                          {{ item.locationCity ? item.locationCity : "---" }}
+                        </div>
+                      </span>
+                    </template>
+                    <v-card class="pa-2" elevation="3" style="
+                        background-color: #faefce;
+                        color: #e74b02;
+                        width: 100%;
+                        max-width: none;
+                        min-width: 200px;
+                        min-height: 100%;
+                      ">
+                      <v-card-text>
+                        <div>
+                          <div v-if="isLoadingPropertyDetails == true">
+                            Loading..
+                          </div>
 
+                          <div v-if="isLoadingPropertyDetails == false">
+                            <div v-if="propertyObj && (propertyObj.addressAssessmentNo || propertyObj.addressStreetName || propertyObj.addressTown)">
+                               Address- 
+                               <div v-if="propertyObj && propertyObj.addressAssessmentNo">
+                                {{ propertyObj.addressAssessmentNo }}
+                                {{ propertyObj.addressStreetName || item.addressStreetName ? "," : "" }}
+                              </div>
+                              <div v-if="propertyObj && propertyObj.addressStreetName">
+                                {{ propertyObj.addressStreetName }}
+                                {{ propertyObj.locationCity ? "," : "" }}
+                              </div>
+                              <div v-if="propertyObj && propertyObj.addressTown">
+                                {{ propertyObj.addressTown }}
+                              </div>                      
+                              <div v-if="
+                                propertyObj && propertyObj.addressTown
+                                ">
+                                  Town- {{
+                                    propertyObj.addressTown
+                                  }}
+                              </div>
+                            </div> 
+                            <div v-else>No address details</div>
+                          </div>
+                        </div>
+                      </v-card-text>
+                    </v-card>
+                  </v-tooltip>
+                </template>
               </v-data-table>
             </div>
           </v-card>
@@ -2008,7 +2066,7 @@ export default {
           : {};
       }
     },
-    onSellerMobileMouseOver(item) {
+    onMouseOver(item) {
       this.propertyObj = {};
       this.isLoadingPropertyDetails = true;
       this.getProperty(item);
