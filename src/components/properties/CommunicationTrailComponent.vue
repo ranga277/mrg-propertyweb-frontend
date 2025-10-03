@@ -1914,13 +1914,15 @@ export default {
   initializeGapi2() {
       console.log("Calling initializeGapi>>>>>>>");
       // Check if the user is already logged in
+        this.getCommunicationTrailsCount();
+        
       if (sessionStorage.getItem("loggedIn") == "true") {
         this.$emit("logged-in", "true");
         console.log("User is already signed in");
         
         return this.getCalendarsList();
       }
-      this.getCommunicationTrailsCount();
+    
 
      
    
