@@ -60,7 +60,7 @@
         <div
           v-if="
             documentType === 'Non Transactional Document' ||
-            'Additional Transactional Document'
+            documentType === 'Additional Transactional Document'
           "
         >
           Document Name
@@ -68,7 +68,7 @@
         <v-text-field
           v-if="
             documentType === 'Non Transactional Document' ||
-            'Additional Transactional Document'
+            documentType === 'Additional Transactional Document'
           "
           placeholder="Document Name"
           density="compact"
