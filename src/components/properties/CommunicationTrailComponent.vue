@@ -1917,9 +1917,10 @@ export default {
       if (sessionStorage.getItem("loggedIn") == "true") {
         this.$emit("logged-in", "true");
         console.log("User is already signed in");
-        this.getCommunicationTrailsCount()
+        
         return this.getCalendarsList();
       }
+      this.getCommunicationTrailsCount();
 
      
    
@@ -3045,6 +3046,7 @@ this.loading = false;
     //API calls
 
     getCommunicationTrailsCount() {
+    this.loading=true;
       
       const options = {
         data: {
@@ -3062,6 +3064,7 @@ this.loading = false;
         options,
         (response) => {
           this.getCommunicationTrailsList(response.data.count);
+          
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -3069,12 +3072,13 @@ this.loading = false;
             message: error,
             toastId: "00001",
           });
+           this.loading=false;
         }
       );
     },
 
     getCommunicationTrailsList(totalCount) {
-    
+    this.loading=true;
       const options = {
         data: {
           skip: 0,
@@ -3102,6 +3106,7 @@ this.loading = false;
             " = ",
             this.communicationTrailData.length
           );
+          this.loading=false;
         },
         (error) => {
           EventBus.emit("showToast", {
@@ -3109,6 +3114,7 @@ this.loading = false;
             message: error,
             toastId: "00001",
           });
+          this.loading=false;
           console.log("error", error);
         }
       );
