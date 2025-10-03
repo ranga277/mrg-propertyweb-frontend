@@ -376,6 +376,47 @@
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
                 </template> -->
+                <template v-slot:[`item.sellerName`]="{ item }">
+                  <v-tooltip class="custom-tooltip">
+                  <template v-slot:activator="{ props }">
+                    <span v-bind="props" @mouseover="onSellerMobileMouseOver(item)">
+                      <div>
+                        {{ item.sellerName ? item.sellerName : "---" }}
+                      </div>
+                    </span>
+                  </template>
+                  <v-card class="pa-2" elevation="3" style="
+                      background-color: #faefce;
+                      color: #e74b02;
+                      width: 100%;
+                      max-width: none;
+                      min-width: 200px;
+                      min-height: 100%;
+                    ">
+                    <v-card-text>
+                      <div>
+                        <div v-if="isLoadingPropertyDetails == true">
+                          Loading..
+                        </div>
+
+                        <div v-if="isLoadingPropertyDetails == false">
+                           <div>
+                              Seller- {{ item.sellerMobile ? item.sellerMobile : "---" }}
+                            </div>                      
+                          <div v-if="
+                            propertyObj && propertyObj.inspectionPersonContact
+                            ">
+                              Inspection Person- {{
+                                propertyObj.inspectionPersonContact
+                              }}
+                          </div>
+                          <div v-else>No other contact numbers</div>
+                        </div>
+                      </div>
+                    </v-card-text>
+                  </v-card>
+                </v-tooltip>
+                </template>
                 <template v-slot:[`item.propertyItemCol`]="{ item }">
                   <div style="font-weight: bold">
                     {{ item.propertyItemCol.propertyItem }}
@@ -518,7 +559,7 @@
 import CommonFunctions from "@/commons/CommonFunctions";
 import globals from "@/globals";
 import Service from "@/services/api.service";
-import { PropertyStatusEnums, UserRoleEnums } from "@/commons/enums";
+import { PropertyStatusEnums, UserRoleEnums, PropertyTypeEnums } from "@/commons/enums";
 import NotificationDrawer from "@/components/NotificationDrawer.vue";
 // import TableThumbnailImageComponent from "@/components/TableThumbnailImageComponent.vue";
 import { mapGetters } from "vuex";
@@ -543,13 +584,13 @@ export default {
           minWidth: "150px", 
         },
         {
-          title: "Contract",
-          key: "caStatusType",
+          title: "CA",
+          key: "caRequired",
           minWidth: "150px",
         },
         {
-          title: "CA",
-          key: "caRequired",
+          title: "Contract",
+          key: "caStatusType",
           minWidth: "150px",
         },
         {
@@ -562,11 +603,11 @@ export default {
           key: "status",
           minWidth: "150px",
         },
-        {
-          title: "Property Category",
-          key: "propertyClass",
-          minWidth: "150px",
-        },
+        // {
+        //   title: "Property Category",
+        //   key: "propertyClass",
+        //   minWidth: "150px",
+        // },
         // { title: "Date", key: "createdAtReadable" },
         // {
         //   title: "Sales Division",
@@ -627,6 +668,8 @@ export default {
         PROMOTION_INPROGRESS: "promotionInProgress",
         PROMOTION_DONE: "promotionDone",
       },
+      propertyObj: {},
+      isLoadingPropertyDetails: false,
     };
   },
   created() {
@@ -1965,6 +2008,96 @@ export default {
           : {};
       }
     },
+    onSellerMobileMouseOver(item) {
+      this.propertyObj = {};
+      this.isLoadingPropertyDetails = true;
+      this.getProperty(item);
+
+      console.log("Mouse over sellerMobile:", item.sellerMobile);
+      // Add your logic here
+    },
+    getProperty(item) {
+      console.log("Inside get property");
+      if (
+        item.propertyClass == PropertyTypeEnums.APARTMENT
+      ) {
+        return this.getApartmentDetails(item.pid);
+      } else if (
+        item.propertyClass == PropertyTypeEnums.HOUSE
+      ) {
+        return this.getHouseDetails(item.pid);
+      } else if (
+        item.propertyClass == PropertyTypeEnums.LAND
+      ) {
+        return this.getLandDetails(item.pid);
+      }
+    },
+    getApartmentDetails(id) {
+      return new Promise((resolve, reject) => {
+        const options = {
+          id: id,
+          data: {},
+        };
+        Service.getApartment(
+          options,
+          (res) => {
+
+            console.log(res.data);
+            this.propertyObj = res.data;
+            this.isLoadingPropertyDetails = false;
+            resolve(res.data);
+          },
+          (err) => {
+            console.log(err);
+            reject(err);
+          }
+        );
+
+      });
+
+    },
+    getHouseDetails(id) {
+      return new Promise((resolve, reject) => {
+        const options = {
+          id: id,
+          data: {},
+        };
+        Service.getHouse(
+          options,
+          (res) => {
+            console.log("Got House", res.data);
+            this.propertyObj = res.data;
+            this.isLoadingPropertyDetails = false;
+            resolve(res.data);
+          },
+          (err) => {
+            console.log(err);
+            reject(err);
+          }
+        );
+      });
+    },
+    getLandDetails(id) {
+      return new Promise((resolve, reject) => {
+        const options = {
+          id: id,
+          data: {},
+        };
+        Service.getLand(
+          options,
+          (res) => {
+            console.log(res.data);
+            this.propertyObj = res.data;
+            this.isLoadingPropertyDetails = false;
+            resolve(res.data);
+          },
+          (err) => {
+            console.log(err);
+            reject(err);
+          }
+        );
+      });
+    },
   },
 };
 </script>
@@ -2003,5 +2136,8 @@ canvas.custom-canvas {
 }
 .selected-row {
   background-color: #6d9ced !important;
+}
+.custom-tooltip {
+  --v-theme-surface-variant: #f5e6b8 !important;
 }
 </style>
