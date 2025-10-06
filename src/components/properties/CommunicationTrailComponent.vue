@@ -1881,7 +1881,7 @@ export default {
   },
   mounted() {
     console.log("property-status-change-emitted")
-    this.initializeGapi2();
+    // this.initializeGapi2();  
     this.selfActions = slfAc[this.getUser.roles[0]];
     this.newCommunicationTrailEntry = null;
     this.selectedCommunicationTrailEntry = null;
