@@ -563,7 +563,7 @@
           :scrollNotNeeded="scrollNotNeeded" :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyDetailObj="propertyDetailObj" :propertyProjectDetailObj="propertyProjectDetailObj"
           :hideContactInfo="true" />
-        <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj" :key="communicationTrailComponentKey"
+        <CommunicationTrailComponent :activeTab="activeTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"  ref="communicationTrailComponentKey"
           :isPublic="isPublic" :isBuyerRequirementMode="isBuyerRequirementMode" @logged-in="handleGoogleLogin" />
         <PropertyImagesComponent :activeTab="activeSubTab" :tabType="tabType" :propertyDetailObj="propertyDetailObj"
           :showOnlySubTabs="showOnlySubTabs" :isBuyerRequirementMode="isBuyerRequirementMode" />
@@ -724,7 +724,7 @@ export default {
       loggedIn: sessionStorage.getItem("loggedIn") === "true",
       userEmail: "",
       isUnsavedPromotion: false,
-      communicationTrailComponentKey:0,
+      // communicationTrailComponentKey:null,
     };
   },
 
@@ -837,7 +837,8 @@ export default {
     activeTab(newVal){
       if(newVal==="COMMUNICATION_TRAIL"){
         console.log("this.communicationTrailComponentKey")
-        this.communicationTrailComponentKey++
+        this.$refs.communicationTrailComponentKey.getCommunicationTrailsCount(); 
+        //this.communicationTrailComponentKey++
       }
     }
   },
