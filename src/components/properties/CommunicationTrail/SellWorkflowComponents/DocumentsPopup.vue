@@ -225,11 +225,11 @@ export default {
         options,
         (response) => {
           console.log("INIT____", this.documents, this.documentTypeList);
-          this.documentWorkflow = response.data[0];
-          this.listId = response.data[0].id;
-
-          this.dataObj = response.data[0].data || {};
-          this.dataObj.documents = this.dataObj.documents || [];
+          if (response.data.length > 0) {
+            this.documentWorkflow = response.data[0];
+            this.listId = response.data[0].id;
+            this.dataObj = response.data[0].data
+          }
 
           // ✅ Always rebuild dataObj.documents based on documentTypeList
           this.dataObj.documents = this.documents
