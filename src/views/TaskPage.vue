@@ -12,7 +12,7 @@
 
         <div style="display: flex; justify-content: flex-start">
        
-          <v-btn
+          <!-- <v-btn
             class="pa-3 main-btn-theme-class"
             variant="outlined"
             style="
@@ -26,7 +26,7 @@
           >
             <v-icon class="mr-3">mdi-plus-box</v-icon>
             Add Label Widget
-          </v-btn>
+          </v-btn> -->
         </div>
       </v-col>
     </v-row>
@@ -48,7 +48,7 @@
 
 <v-col
   cols="12"
-  sm="3"
+sm="4"
   v-for="item, index in allMyTask"
   :key="index"
   class="pa-1 ma-0"
@@ -81,7 +81,7 @@
 </v-btn>
 </v-card-title>
 
-    <v-card-text class="pa-0 ma-0 flex-grow-1">
+    <!-- <v-card-text class="pa-0 ma-0 flex-grow-1">
       <div
         style="height: 20vh; overflow-y: auto; overflow-x: hidden;"
         class="ma-0 pa-0 mr-3"
@@ -108,26 +108,76 @@
           
         </div>
       </template>
-      
-       <!-- <v-card class="pa-0" elevation="3" style="
-                      background-color: #faefce;
-                      color: #e74b02;
-                      width: 50%;
-                      max-width: none;
-                      min-width: 200px;
-                      min-height: 50%;
-                    ">
-                    <v-card-text> -->
+   
 <div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
   <div>Title : {{ task.taskName }}</div>
   <div>Task Id : {{ task.tid }}</div>
 </div>
                       
                  
-                    <!-- </v-card-text>
-                  </v-card> -->
     </v-tooltip>
 
+
+  </v-col>
+</v-row>
+
+      </div>
+    </v-card-text> -->
+
+    
+    <v-card-text class="pa-0 ma-0 flex-grow-1">
+      <div
+        style="height: 20vh; overflow-y: auto; overflow-x: hidden;"
+        class="ma-0 pa-0 mr-3"
+      >
+     <v-row no-gutters>
+  <v-col
+    cols="12"
+   
+    v-for="task, tIndex in item.tasks"
+    :key="tIndex"
+    class="pa-1"
+   
+  >
+
+    <v-tooltip  v-if="task.taskName.length > 35"
+  location="top"
+  class="custom-tooltip">
+      <template #activator="{ props }">
+        <div
+          v-bind="props"
+        
+          class="cursor-pointer d-flex task-box"          
+          @click="open($event, task)"
+        >
+        <strong>{{task.tid}} : 
+         
+        </strong>
+        <p> {{ task.taskName.length > 35 ? task.taskName.substring(0, 32) + '...' : task.taskName }}</p>
+          
+        </div>
+      </template>
+      
+    
+<div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
+  <div>Title : {{ task.taskName }}</div>
+
+</div>
+                      
+               
+    </v-tooltip 
+    
+    >
+<div
+  v-else
+  class="cursor-pointer d-flex task-box"
+  @click="open($event, task)"
+>
+  <strong>
+    {{ task.tid }} : 
+  </strong>
+  <p>{{ task.taskName }}</p>
+</div>
 
   </v-col>
 </v-row>
@@ -268,8 +318,8 @@ methods:{
   this.allMyTask = []; // reset before fetching
 
   try {
-    for (let i = 0; i < this.myTaskLabels.length; i++) {
-      const currentLabel = this.myTaskLabels[i].label;
+    for (let i = 0; i < this.labels.length; i++) {
+      const currentLabel = this.labels[i];
 
       let options = {
         data: {
@@ -313,11 +363,14 @@ methods:{
           (error) => reject(error)
         );
       });
-
-      this.allMyTask.push({
+      if(responseTasks.length > 0) {
+           this.allMyTask.push({
         label: currentLabel,
         tasks: responseTasks,
       });
+
+      } 
+   
 
       console.log("Added tasks for:", currentLabel);
     }
@@ -440,13 +493,14 @@ open(event , task) {
 </script>
 <style>
 .task-box {
-  width: 100%;          /* fills the column width */
-  aspect-ratio: 1 / 1;  /* makes height equal to width */
+  width: 100%;         
+  /* aspect-ratio: 1 / 1;   */
   transition: border 0.2s;
   border-radius: 4px;   
 }
 
 .task-box:hover {
-  border: 2px solid black;
+  border: 1px solid black;
+  background-color: aquamarine;
 }
 </style>
