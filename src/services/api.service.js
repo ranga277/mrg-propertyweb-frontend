@@ -893,9 +893,8 @@ class Service {
         }
         clearInterval(checkPopupClosed);
         errorCallback(error);
-      }).finally(() => {
-    console.log("Sign-in attempt finished (success or failure).");
-  });
+      });
+
 
     } catch (e) {
         // !!! THIS CATCHES ERRORS THAT PREVENT ALL PROMISE LOGS !!!
