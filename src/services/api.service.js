@@ -809,6 +809,8 @@ class Service {
 
     signInPromise
       .then((user) => {
+        console.log("user:", user);
+
         clearInterval(checkPopupClosed); // Stop checking when signed in
         const userProfile = user.getBasicProfile();
         const userEmail = userProfile.getEmail();
