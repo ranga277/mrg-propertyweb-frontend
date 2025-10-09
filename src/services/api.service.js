@@ -834,7 +834,9 @@ class Service {
         }
         clearInterval(checkPopupClosed);
         errorCallback(error);
-      });
+      }).finally(() => {
+    console.log("Sign-in attempt finished (success or failure).");
+  });
   }
 
   signOut(callback, errorCallback) {
