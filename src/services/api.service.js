@@ -867,18 +867,35 @@ class Service {
             }
         }, 500); // Check every 500ms
 
-        signInPromise
-            .then((user) => {
-                console.log("user:", user);
-                // ... rest of success logic ...
-            })
-            .catch((error) => {
-                console.log("Sign-in error:", error);
-                // ... rest of error logic ...
-            })
-            .finally(() => {
-                console.log("Sign-in attempt finished (success or failure).");
-            });
+              signInPromise.then((user) => {
+        console.log("user:", user);
+
+        clearInterval(checkPopupClosed); // Stop checking when signed in
+        const userProfile = user.getBasicProfile();
+        const userEmail = userProfile.getEmail();
+        console.log("Signed-in user:", userEmail);
+
+        sessionStorage.setItem(
+          "accessToken",
+          user.getAuthResponse().access_token
+        );
+
+        // Restore session after successful sign-in
+        this.restoreSession(user);
+        this.scheduleTokenRefresh();
+
+        callback();
+      })
+      .catch((error) => {
+        console.log("Sign-in error:", error);
+        if (error.error === "popup_closed_by_user") {
+          popupClosed = true; // Detect if the popup was manually closed
+        }
+        clearInterval(checkPopupClosed);
+        errorCallback(error);
+      }).finally(() => {
+    console.log("Sign-in attempt finished (success or failure).");
+  });
 
     } catch (e) {
         // !!! THIS CATCHES ERRORS THAT PREVENT ALL PROMISE LOGS !!!
