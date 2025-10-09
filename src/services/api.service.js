@@ -828,6 +828,7 @@ class Service {
         callback();
       })
       .catch((error) => {
+        console.log("Sign-in error:", error);
         if (error.error === "popup_closed_by_user") {
           popupClosed = true; // Detect if the popup was manually closed
         }
