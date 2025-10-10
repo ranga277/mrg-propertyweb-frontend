@@ -780,64 +780,64 @@ class Service {
     console.log("Session restored for:", userEmail, "Token:", accessToken);
   }
 
-  // signIn(callback, errorCallback) {
-  //   if (!this.initialized) {
-  //     return errorCallback("GAPI client not initialized. Call init() first.");
-  //   }
+  signIn(callback, errorCallback) {
+    if (!this.initialized) {
+      return errorCallback("GAPI client not initialized. Call init() first.");
+    }
 
-  //   const authInstance = gapi.auth2.getAuthInstance();
-  //   if (!authInstance) {
-  //     return errorCallback("GAPI Auth instance not available.");
-  //   }
+    const authInstance = gapi.auth2.getAuthInstance();
+    if (!authInstance) {
+      return errorCallback("GAPI Auth instance not available.");
+    }
 
-  //   // Open sign-in popup
-  //   const signInPromise = authInstance.signIn({
-  //     prompt: "select_account",
-  //   });
+    // Open sign-in popup
+    const signInPromise = authInstance.signIn({
+      prompt: "select_account",
+    });
 
-  //   // Track popup state
-  //   let popupClosed = false;
+    // Track popup state
+    let popupClosed = false;
 
-  //   const checkPopupClosed = setInterval(() => {
-  //     if (popupClosed) {
-  //       clearInterval(checkPopupClosed);
-  //       errorCallback(
-  //         "Sign-in popup was closed before completing authentication."
-  //       );
-  //     }
-  //   }, 500); // Check every 500ms
+    const checkPopupClosed = setInterval(() => {
+      if (popupClosed) {
+        clearInterval(checkPopupClosed);
+        errorCallback(
+          "Sign-in popup was closed before completing authentication."
+        );
+      }
+    }, 500); // Check every 500ms
 
-  //   signInPromise
-  //     .then((user) => {
-  //       console.log("user:", user);
+    signInPromise
+      .then((user) => {
+        console.log("user:", user);
 
-  //       clearInterval(checkPopupClosed); // Stop checking when signed in
-  //       const userProfile = user.getBasicProfile();
-  //       const userEmail = userProfile.getEmail();
-  //       console.log("Signed-in user:", userEmail);
+        clearInterval(checkPopupClosed); // Stop checking when signed in
+        const userProfile = user.getBasicProfile();
+        const userEmail = userProfile.getEmail();
+        console.log("Signed-in user:", userEmail);
 
-  //       sessionStorage.setItem(
-  //         "accessToken",
-  //         user.getAuthResponse().access_token
-  //       );
+        sessionStorage.setItem(
+          "accessToken",
+          user.getAuthResponse().access_token
+        );
 
-  //       // Restore session after successful sign-in
-  //       this.restoreSession(user);
-  //       this.scheduleTokenRefresh();
+        // Restore session after successful sign-in
+        this.restoreSession(user);
+        this.scheduleTokenRefresh();
 
-  //       callback();
-  //     })
-  //     .catch((error) => {
-  //       console.log("Sign-in error:", error);
-  //       if (error.error === "popup_closed_by_user") {
-  //         popupClosed = true; // Detect if the popup was manually closed
-  //       }
-  //       clearInterval(checkPopupClosed);
-  //       errorCallback(error);
-  //     }).finally(() => {
-  //   console.log("Sign-in attempt finished (success or failure).");
-  // });
-  // }
+        callback();
+      })
+      .catch((error) => {
+        console.log("Sign-in error:", error);
+        if (error.error === "popup_closed_by_user") {
+          popupClosed = true; // Detect if the popup was manually closed
+        }
+        clearInterval(checkPopupClosed);
+        errorCallback(error);
+      }).finally(() => {
+    console.log("Sign-in attempt finished (success or failure).");
+  });
+  }
   // signIn(callback, errorCallback) {
   //   try {
   //     if (!this.initialized) {
@@ -906,89 +906,89 @@ class Service {
   //     errorCallback("Critical setup failure: " + e.message);
   //   }
   // }
-signIn(callback, errorCallback) {
-  if (!this.initialized) {
-    return errorCallback("GAPI client not initialized. Call init() first.");
-  }
+// signIn(callback, errorCallback) {
+//   if (!this.initialized) {
+//     return errorCallback("GAPI client not initialized. Call init() first.");
+//   }
   
-  const authInstance = gapi.auth2.getAuthInstance();
-  if (!authInstance) {
-    return errorCallback("GAPI Auth instance not available.");
-  }
+//   const authInstance = gapi.auth2.getAuthInstance();
+//   if (!authInstance) {
+//     return errorCallback("GAPI Auth instance not available.");
+//   }
   
-  // Check if already signed in
-  if (authInstance.isSignedIn.get()) {
-    console.log("User already signed in");
-    return callback();
-  }
+//   // Check if already signed in
+//   if (authInstance.isSignedIn.get()) {
+//     console.log("User already signed in");
+//     return callback();
+//   }
   
-  let timeoutId;
-  let isComplete = false;
+//   let timeoutId;
+//   let isComplete = false;
   
-  const signInPromise = authInstance.signIn({
-    prompt: "select_account",
-  });
+//   const signInPromise = authInstance.signIn({
+//     prompt: "select_account",
+//   });
   
-  // Wait a moment to see if the popup opens before setting timeout
-  // This prevents immediate timeout on popup blockers
-  setTimeout(() => {
-    if (!isComplete) {
-      // Set timeout only if sign-in is still in progress
-      timeoutId = setTimeout(() => {
-        if (!isComplete) {
-          isComplete = true;
-          console.error("Sign-in timeout - user took too long");
-          errorCallback("Sign-in timeout. Please try again.");
-        }
-      }, 120000); // 2 minutes
-    }
-  }, 100);
+//   // Wait a moment to see if the popup opens before setting timeout
+//   // This prevents immediate timeout on popup blockers
+//   setTimeout(() => {
+//     if (!isComplete) {
+//       // Set timeout only if sign-in is still in progress
+//       timeoutId = setTimeout(() => {
+//         if (!isComplete) {
+//           isComplete = true;
+//           console.error("Sign-in timeout - user took too long");
+//           errorCallback("Sign-in timeout. Please try again.");
+//         }
+//       }, 120000); // 2 minutes
+//     }
+//   }, 100);
   
-  signInPromise
-    .then((user) => {
-      if (isComplete) return;
-      isComplete = true;
-      if (timeoutId) clearTimeout(timeoutId);
+//   signInPromise
+//     .then((user) => {
+//       if (isComplete) return;
+//       isComplete = true;
+//       if (timeoutId) clearTimeout(timeoutId);
       
-      try {
-        const userProfile = user.getBasicProfile();
-        const userEmail = userProfile.getEmail();
-        const accessToken = user.getAuthResponse().access_token;
+//       try {
+//         const userProfile = user.getBasicProfile();
+//         const userEmail = userProfile.getEmail();
+//         const accessToken = user.getAuthResponse().access_token;
         
-        console.log("Signed-in user:", userEmail);
+//         console.log("Signed-in user:", userEmail);
         
-        sessionStorage.setItem("accessToken", accessToken);
+//         sessionStorage.setItem("accessToken", accessToken);
         
-        this.restoreSession(user);
-        this.scheduleTokenRefresh();
+//         this.restoreSession(user);
+//         this.scheduleTokenRefresh();
         
-        callback();
-      } catch (err) {
-        console.error("Error processing sign-in:", err);
-        errorCallback("Failed to process sign-in: " + err.message);
-      }
-    })
-    .catch((error) => {
-      if (isComplete) return;
-      isComplete = true;
-      if (timeoutId) clearTimeout(timeoutId);
+//         callback();
+//       } catch (err) {
+//         console.error("Error processing sign-in:", err);
+//         errorCallback("Failed to process sign-in: " + err.message);
+//       }
+//     })
+//     .catch((error) => {
+//       if (isComplete) return;
+//       isComplete = true;
+//       if (timeoutId) clearTimeout(timeoutId);
       
-      console.error("Sign-in error:", error);
+//       console.error("Sign-in error:", error);
       
-      // Handle specific error cases
-      if (error.error === "popup_closed_by_user") {
-        errorCallback("Sign-in cancelled. Please try again.");
-      } else if (error.error === "popup_blocked_by_browser") {
-        errorCallback("Popup blocked. Please allow popups for this site.");
-      } else if (error.error === "access_denied") {
-        errorCallback("Access denied. Please grant the required permissions.");
-      } else if (error.error === "immediate_failed") {
-        errorCallback("Sign-in requires user interaction.");
-      } else {
-        errorCallback(error.error || error.message || "Sign-in failed. Please try again.");
-      }
-    });
-}
+//       // Handle specific error cases
+//       if (error.error === "popup_closed_by_user") {
+//         errorCallback("Sign-in cancelled. Please try again.");
+//       } else if (error.error === "popup_blocked_by_browser") {
+//         errorCallback("Popup blocked. Please allow popups for this site.");
+//       } else if (error.error === "access_denied") {
+//         errorCallback("Access denied. Please grant the required permissions.");
+//       } else if (error.error === "immediate_failed") {
+//         errorCallback("Sign-in requires user interaction.");
+//       } else {
+//         errorCallback(error.error || error.message || "Sign-in failed. Please try again.");
+//       }
+//     });
+// }
 
   signOut(callback, errorCallback) {
     // Check if the user is logged in by checking sessionStorage
