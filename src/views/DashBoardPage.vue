@@ -1457,7 +1457,7 @@ export default {
               //         },
               //       ]
               type === this.propertySummeryType.INSPECTION_REQUIRED
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
+              // ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
                 ? [
                     {
                       property: "propertyInspectionStatus",
@@ -1472,20 +1472,20 @@ export default {
                       groupingOperator: "AND",
                     },
                   ]
-                : [
-                    {
-                      property: "propertyInspectionStatus",
-                      value: "Required",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "inspectionUser",
-                      value: this.getUser.id,
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
+                // : [
+                //     {
+                //       property: "propertyInspectionStatus",
+                //       value: "Required",
+                //       operator: "STRING_EQUAL",
+                //       groupingOperator: "AND",
+                //     },
+                //     {
+                //       property: "inspectionUser",
+                //       value: this.getUser.id,
+                //       operator: "STRING_EQUAL",
+                //       groupingOperator: "AND",
+                //     },
+                //   ]
               : type === this.propertySummeryType.INSPECTION_REQUIRED_OWN
               ? [
                   {
