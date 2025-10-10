@@ -55,7 +55,7 @@
       </template>
       <template v-slot:[`item.action`]="props">
         <div v-if="props" style="display: flex; align-items: center; gap: 5%; flex-wrap: wrap">
-          <v-btn v-if="
+          <v-btn disabled v-if="
             checkUserPermissions([
               UserRoleEnums.CEO,
               UserRoleEnums.MANAGER,

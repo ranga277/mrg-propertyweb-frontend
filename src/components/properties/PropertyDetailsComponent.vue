@@ -557,8 +557,8 @@
           </div>
         </div>
 
-        <!-- <PropertyDocsPredefinedComponent :activeTab="activeSubTab" :tabType="tabType"
-          :propertyDetailObj="propertyDetailObj" /> -->
+        <PropertyDocsPredefinedComponent :activeTab="activeSubTab" :tabType="tabType"
+          :propertyDetailObj="propertyDetailObj" />
         <PropertyInfoComponent :activeTab="activeSubTab" :tabType="tabType" :isPublic="isPublic"
           :scrollNotNeeded="scrollNotNeeded" :isBuyerRequirementMode="isBuyerRequirementMode"
           :propertyDetailObj="propertyDetailObj" :propertyProjectDetailObj="propertyProjectDetailObj"
@@ -634,7 +634,7 @@
 
 <script>
 import PropertyInfoComponent from "./PropertyInfoComponent.vue";
-// import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.vue";
+import PropertyDocsPredefinedComponent from "./PropertyDocsPredefinedComponent.vue";
 import CommunicationTrailComponent from "./CommunicationTrailComponent.vue";
 import PropertyImagesComponent from "./PropertyImagesComponent.vue";
 import PropertyVideosComponent from "./PropertyVideosComponent.vue";
@@ -675,7 +675,7 @@ export default {
         PROPERTY_DOCS: "PROPERTY_DOCS",
         PROPERTY_INFO: "PROPERTY_INFO",
         COMMUNICATION_TRAIL: "COMMUNICATION_TRAIL",
-        // PREDEFINED: "PREDEFINED",
+        PREDEFINED: "PREDEFINED",
         ADDITIONAL: "ADDITIONAL",
         INFO: "INFO",
         IMAGES: "IMAGES",
@@ -730,7 +730,7 @@ export default {
 
   components: {
     PropertyInfoComponent,
-    // PropertyDocsPredefinedComponent,
+    PropertyDocsPredefinedComponent,
     CommunicationTrailComponent,
     PropertyImagesComponent,
     PropertyVideosComponent,
@@ -1349,10 +1349,10 @@ export default {
       switch (type) {
         case "PROPERTY_DOCS":
           this.subTabs = [
-            // {
-            //   name: "Predifined",
-            //   value: "PREDEFINED",
-            // },
+            {
+              name: "Predifined",
+              value: "PREDEFINED",
+            },
             {
               name: "Additional",
               value: "ADDITIONAL",
