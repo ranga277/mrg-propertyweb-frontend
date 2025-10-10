@@ -258,7 +258,8 @@ export default {
 },
 mounted(){
   this.getCommon(CommonEnums.TASK_LABELS);
-  this.getMyTaskLabels();
+  // this.getMyTaskLabels();
+ 
  
 
 },
@@ -301,6 +302,7 @@ methods:{
         (res) => {
           // console.log(res.data);
           this.labels = res.data;
+           this.getTaskList();
        
 
           this.loading = false;
