@@ -1005,11 +1005,11 @@
         </v-row>
         <v-row class="rowContainerWrapper" v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId">
           <v-col class="pa-0" cols="12" md="4">
-            <v-row class="rowContainerWrapper text-label-style" style="font-weight: bold" :style="{ color: primaryColor }">Related House Property ID
+            <v-row class="rowContainerWrapper text-label-style" style="font-weight: bold; font-size:20px"  :style="{ color: primaryColor }">Related House Property ID
             </v-row>
           </v-col>
           <v-col class="pa-0" cols="12" md="8">
-            <v-row class="rowContainerWrapper text-value-style" style="font-weight: bold" :style="{ color: primaryColor }">
+            <v-row class="rowContainerWrapper text-value-style" style="font-weight: bold; font-size:20px"  :style="{ color: primaryColor }">
               :
               {{
                 dataObj.referencePropertyId
