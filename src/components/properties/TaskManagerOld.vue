@@ -408,15 +408,19 @@ UpdateE
                       <div v-if="!task.isEditing">
                         <strong>Comment:</strong> {{ task.taskComment }}
                       </div>
-                      <v-textarea
-                        v-else
-                        v-model="task.taskComment"
-                        label="Comment"
-                        rows="1"
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                      />
+                      <v-card variant="outlined" class="pa-2">
+  
+
+  <v-textarea
+    v-model="taskComment"
+    placeholder="Enter comment here..."
+    rows="3"
+    density="compact"
+    variant="outlined"
+    hide-details
+    :readonly="!isEditing"
+  />
+</v-card>
                     </v-col>
 
                     <v-col cols="6" class="mt-n3">
@@ -554,12 +558,12 @@ UpdateE
                       <v-text-field
                         v-else-if="task.createEvent"
                         v-model="task.startTime"
-                        label="Start a time"
+                        label="Start time"
                         type="time"
                         hide-details
                         variant="outlined"
                         density="compact"
-                       
+                        :disabled="task.allDay"
                         :rules="[(v) => !!v || 'Start Time is required']"
                         
                         @click="initializeGapi2()"
@@ -570,13 +574,11 @@ UpdateE
                         <v-checkbox
                          v-if="task.createEvent"
                         v-model="task.allDay"
-                         if="task.createEvent"
                         label="All day"
                         color="red-darken-3"
                         hide-details
                         density="compact"
                         :readonly="
-                         
                           !task.isEditing
                         "
                     
@@ -698,10 +700,13 @@ UpdateE
               >
             </v-row>
 
+            <div v-if="task.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
+  </div>
             <v-row class="ma-1">
+              
               <label class="mb-1 mt-3"  v-if="task.createEvent"><strong> General Note</strong> </label>
               <br />
-
+              
               <textarea v-model="task.description"  v-if="task.createEvent"  style="
                   width: 750px;
                   outline: none;
@@ -1580,7 +1585,7 @@ export default {
       datetimeStart: "",
       subTaskDatetimeEnd: "",
       subTaskdatetimeStart: "",
-      tempdialogSubTask:"",
+      tempdialogSubTask: "",
       selectedTask: "",
       isMTLColor: false,
       taskDatetimeEnd: "",
@@ -1588,21 +1593,22 @@ export default {
       currentTask: {},
       confirmDelteDialog: false,
       deleteTask: null,
-      showLoactionsDialog :false,
-      selectedLocationObj:null,
-      locationCity : "",
-        district : "",
-        province : "",
-      dsDivision : "",
-        locationLatitude :'',
-        locationLongitude :'',
-      localAuthorityArea :'',
-
+      showLoactionsDialog: false,
+      selectedLocationObj: null,
+      locationCity: "",
+      district: "",
+      province: "",
+      dsDivision: "",
+      locationLatitude: "",
+      locationLongitude: "",
+      localAuthorityArea: "",
+      locationPinValue: "",
+      commentPropertyDetails: "",
     };
   },
   components: {
     LoadingComponent,
-    SetAcceptableLocation
+    SetAcceptableLocation,
   },
 
   mounted() {
@@ -1617,6 +1623,7 @@ export default {
         if (newVal && newVal.pid) {
           // this.getWorkFlows("TaskManager");
           this.getTaskList();
+          this.setCommentDetails();
         }
         if (sessionStorage.getItem("loggedIn") == "true") {
           this.$emit("logged-in", "true");
@@ -1638,7 +1645,7 @@ export default {
           });
         } else {
           const result = this.findSubtaskIndex(newVal, taskId);
-          console.log("fugfg", result)
+          console.log("fugfg", result);
           this.expandedTasks.push(result.taskIndex);
           this.$nextTick(() => {
             this.scrollToTask(result.taskIndex);
@@ -1675,15 +1682,13 @@ export default {
         // }
       }
     },
-      computedLocation(newVal) {
+    computedLocation(newVal) {
       this.locationPinValue = newVal; // Update the value reactively
     },
     selectedLocation(newVal) {
       if (newVal === "propertyLocation") {
-        this.locationLatitude =
-          this.propertyDetailObj.locationLatitude;
-        this.locationLongitude =
-          this.propertyDetailObj.locationLongitude;
+        this.locationLatitude = this.propertyDetailObj.locationLatitude;
+        this.locationLongitude = this.propertyDetailObj.locationLongitude;
       } else if (newVal === "bimsaraHO") {
         this.locationLatitude = 6.918645239515895;
         this.locationLongitude = 79.89480650658733;
@@ -1697,7 +1702,7 @@ export default {
     //   return sessionStorage.getItem('loggedIn') !== 'true';
     // }
     ...mapGetters(["getUser", "getUserDetails"]),
-      computedLocation() {
+    computedLocation() {
       if (
         this.province &&
         this.district &&
@@ -1784,9 +1789,8 @@ export default {
       task.label = null;
     },
 
-    getMainTampTask(task){
-      return this.tempTask.find((t) => t.id==task.id) || null ;
-     
+    getMainTampTask(task) {
+      return this.tempTask.find((t) => t.id == task.id) || null;
     },
     setCreateEventReadOnly(task, mainTaskIndex = -1) {
       if (task == "main") {
@@ -1947,7 +1951,7 @@ export default {
         // : this.calendarId,
         data: {
           summary: eventData.title, // Event title
-          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`, // Event description
+          description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`, // Event description
           start: {
             dateTime: datetimeStart, // Replace with dynamic start time
             timeZone: "Asia/Colombo", // Adjust timezone as needed
@@ -1973,6 +1977,7 @@ export default {
           // sendUpdates: "all"
         },
       };
+      console.log("EVENT_DESCRIPTION",typeof options.data.description,options.data.description); // should log "string"
 
       console.log(JSON.stringify(options));
       Service.createEvent(
@@ -2009,11 +2014,11 @@ export default {
       // this.$refs.childRef.resetForm();
     },
     getAllLabels(task) {
-  return task.labelList.map(t => t.label).join(", ");
-},
+      return task.labelList.map((t) => t.label).join(", ");
+    },
     createCommunicationTrailAppointment(eventData, id, action, time) {
       this.loading = true;
-      const tempTask=this.getMainTampTask(eventData.task);
+      const tempTask = this.getMainTampTask(eventData.task);
 
       console.log(id, action, time);
       let comment = "";
@@ -2027,37 +2032,39 @@ export default {
       console.log("this.getUser.id", this.getUser.id);
       let ownerName =
         eventData.taskType +
-        (eventData.task.isNewTask ? " Created" : " Updated") ;
-      comment = eventData.taskType + " "+eventData.tid + (eventData.task.isNewTask ? " Created" : " Updated")   +
+        (eventData.task.isNewTask ? " Created" : " Updated");
+      comment =
+        eventData.taskType +
+        " " +
+        eventData.tid +
+        (eventData.task.isNewTask ? " Created" : " Updated") +
         "( " +
         this.propertyDetailObj.propertyId +
-        " ) " ;
-      
-      comment += `\nTitel : ${eventData.title}`
-      comment += `\nAssignor : ${this.getStaffName(eventData.task.taskAssignor)}`
-      comment += `\nAssignee : ${this.getStaffName(eventData.task.taskAssignee)}`
-      comment += `\nStatus : ${eventData.task.taskAction}` 
-       comment += `\nlabels : ${this.getAllLabels(eventData.task)}`       
-     comment += `\nComment : ${eventData.task.taskComment}` 
-       comment += `\nAssign Date : ${this.getReadableDateTime(
+        " ) ";
+
+      comment += `\nTitel : ${eventData.title}`;
+      comment += `\nAssignor : ${this.getStaffName(
+        eventData.task.taskAssignor
+      )}`;
+      comment += `\nAssignee : ${this.getStaffName(
+        eventData.task.taskAssignee
+      )}`;
+      comment += `\nStatus : ${eventData.task.taskAction}`;
+      comment += `\nlabels : ${this.getAllLabels(eventData.task)}`;
+      comment += `\nComment : ${eventData.task.taskComment}`;
+      comment += `\nAssign Date : ${this.getReadableDateTime(
         eventData.task.taskAssignDate
       )}`;
-         comment += `\nEnd Date : ${this.getReadableDateTime(
-        eventData.task.taskAssignDate
-      ).split(" ")[0]}`;
+      comment += `\nEnd Date : ${
+        this.getReadableDateTime(eventData.task.taskAssignDate).split(" ")[0]
+      }`;
       if (id != this.getUser.id) {
-
-        if(!tempTask || !tempTask.createEvent){
-          comment +=  "\nTask Appoinment Created";
-
-        }else {
-          comment +=  "\nTask Appoinment Updated";
-
+        if (!tempTask || !tempTask.createEvent) {
+          comment += "\nTask Appoinment Created";
+        } else {
+          comment += "\nTask Appoinment Updated";
         }
-  
-        
-        
-        
+
         comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
         comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
       }
@@ -2217,9 +2224,7 @@ export default {
       this.dialogSubTask.createEvent = false;
       this.isLoggedIn = false;
     },
-     initializeGapi2() {
-  
-
+    initializeGapi2() {
       // If GAPI is already initialized, attempt to sign in
       if (sessionStorage.getItem("loggedIn") != "true" && Service.initialized) {
         return Service.signIn(
@@ -2278,17 +2283,16 @@ export default {
         endDateMenu: false,
         subTasks: [],
         startDateMenu: false,
-        label: null, 
+        label: null,
         createEvent: false,
         startTime: "",
         startDate: "",
-        allDay:false, 
-        description:"",
-        selectedLocation:"",
+        allDay: false,
+        description: "",
+        selectedLocation: "",
         labelList: [],
         parentTaskId: "",
         isNewTask: true,
-
       });
       this.$nextTick(() => {
         this.scrollToBottom();
@@ -2311,7 +2315,7 @@ export default {
     },
     toggleEditTask(task, index) {
       console.log("TASK", task);
-      const tempTask= this.getMainTampTask(task);
+      const tempTask = this.getMainTampTask(task);
 
       if (task.isEditing) {
         // this.toggleTaskDetails(index);
@@ -2333,7 +2337,7 @@ export default {
           return;
         }
         if (
-          task.createEvent &&         
+          task.createEvent &&
           (!task.calendar || !task.startTime || !task.startDate)
         ) {
           EventBus.emit("alert", {
@@ -2385,35 +2389,28 @@ export default {
           //   return;
           // }
 
-          if (task.createEvent && 
+          if (
+            task.createEvent &&
             (!tempTask ||
-            tempTask.createEvent != task.createEvent ||
-            tempTask.startDate!= task.startDate ||
-            tempTask.startTime != task.startTime ||
-            tempTask.calendar != task.calendar)          
-
+              tempTask.createEvent != task.createEvent ||
+              tempTask.startDate != task.startDate ||
+              tempTask.startTime != task.startTime ||
+              tempTask.calendar != task.calendar)
           ) {
-               if ( sessionStorage.getItem("loggedIn") == "true") { 
-       
-          this.currentTask.type = "main";
-            this.currentTask.value = task;
-            this.currentTask.index = index;
-            this.confirmDialog = true;
-
-          } else {
-                 EventBus.emit("alert", {
-              type: "warning",
-              message: "You are not logged into your Gmail account.",
-              toastId: "00003",
-            });
-            this.initializeGapi2();
-            return;
-            
-       
-         
-        } 
-           
-           
+            if (sessionStorage.getItem("loggedIn") == "true") {
+              this.currentTask.type = "main";
+              this.currentTask.value = task;
+              this.currentTask.index = index;
+              this.confirmDialog = true;
+            } else {
+              EventBus.emit("alert", {
+                type: "warning",
+                message: "You are not logged into your Gmail account.",
+                toastId: "00003",
+              });
+              this.initializeGapi2();
+              return;
+            }
           } else {
             this.confirmDialog = false;
             this.saveTask(
@@ -2587,18 +2584,23 @@ export default {
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
-                tid:response.data.tid,
+                tid: response.data.tid,
               };
 
-            
-        console.log("subTask?.createEvent", subTask?.createEvent)
-        
-              if (subTask?.createEvent &&  ( (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
-          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
-          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
-          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate) ) ) {
-               
-                console.log("eventData",eventData)
+              console.log("subTask?.createEvent", subTask?.createEvent);
+
+              if (
+                subTask?.createEvent &&
+                (this.tempdialogSubTask.createEvent !=
+                  this.dialogSubTask.createEvent ||
+                  this.tempdialogSubTask.calendar !=
+                    this.dialogSubTask.calendar ||
+                  this.tempdialogSubTask.startTime !=
+                    this.dialogSubTask.startTime ||
+                  this.tempdialogSubTask.startDate !=
+                    this.dialogSubTask.startDate)
+              ) {
+                console.log("eventData", eventData);
                 this.createAppointment(eventData);
               } else {
                 this.createCommunicationTrailAppointment(
@@ -2622,16 +2624,17 @@ export default {
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
-                tid:response.data.tid,
+                tid: response.data.tid,
+                note: task.description,
               };
-              if (task?.createEvent && 
-              (!tempTask || 
-            tempTask.createEvent != task.createEvent ||
-            tempTask.startDate!= task.startDate ||
-            tempTask.startTime != task.startTime ||
-            tempTask.calendar != task.calendar)           
-
-          ) {
+              if (
+                task?.createEvent &&
+                (!tempTask ||
+                  tempTask.createEvent != task.createEvent ||
+                  tempTask.startDate != task.startDate ||
+                  tempTask.startTime != task.startTime ||
+                  tempTask.calendar != task.calendar)
+              ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2678,13 +2681,19 @@ export default {
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
-                tid:response.data.tid,
+                tid: response.data.tid,
               };
-              if (subTask?.createEvent && ((this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
-          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
-          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
-          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate))) {
-               
+              if (
+                subTask?.createEvent &&
+                (this.tempdialogSubTask.createEvent !=
+                  this.dialogSubTask.createEvent ||
+                  this.tempdialogSubTask.calendar !=
+                    this.dialogSubTask.calendar ||
+                  this.tempdialogSubTask.startTime !=
+                    this.dialogSubTask.startTime ||
+                  this.tempdialogSubTask.startDate !=
+                    this.dialogSubTask.startDate)
+              ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2709,16 +2718,17 @@ export default {
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
-                tid:response.data.tid,
+                tid: response.data.tid,
+                note: task.description,
               };
-                if (task?.createEvent && 
-              (!tempTask || 
-            tempTask.createEvent != task.createEvent ||
-            tempTask.startDate!= task.startDate ||
-            tempTask.startTime != task.startTime ||
-            tempTask.calendar != task.calendar)           
-
-          ){
+              if (
+                task?.createEvent &&
+                (!tempTask ||
+                  tempTask.createEvent != task.createEvent ||
+                  tempTask.startDate != task.startDate ||
+                  tempTask.startTime != task.startTime ||
+                  tempTask.calendar != task.calendar)
+              ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
               } else {
@@ -2987,7 +2997,7 @@ export default {
 
             return {
               id: task.taskId,
-              tid:task.tid,
+              tid: task.tid,
               taskName: task.taskName,
               taskAssignor: task.taskAssignor,
               taskAssignee: task.taskAssignee,
@@ -3009,7 +3019,7 @@ export default {
                 const hasSubEvent = !!sub.eventStartAt;
                 return {
                   id: sub.taskId,
-                  tid:sub.tid,
+                  tid: sub.tid,
                   taskName: sub.taskName,
                   taskAssignor: sub.taskAssignor,
                   taskAssignee: sub.taskAssignee,
@@ -3164,7 +3174,7 @@ export default {
     // New method to open the dialog
     openSubTaskDialog(task, sub, subIndex) {
       this.dialogSubTask = JSON.parse(JSON.stringify(sub));
-      this.tempdialogSubTask  = JSON.parse(JSON.stringify(sub));
+      this.tempdialogSubTask = JSON.parse(JSON.stringify(sub));
       this.currentSubTaskTaskIndex = this.tasks.indexOf(task);
       this.currentSubTaskIndex = subIndex;
       this.showSubTaskDialog = true;
@@ -3183,7 +3193,6 @@ export default {
       }
     },
     validateSave() {
-     
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -3200,7 +3209,6 @@ export default {
       }
       if (
         this.dialogSubTask.createEvent &&
-      
         (!this.dialogSubTask.calendar ||
           !this.dialogSubTask.startTime ||
           !this.dialogSubTask.startDate)
@@ -3211,13 +3219,12 @@ export default {
           toastId: "00003",
         });
         return;
-      } 
-      
-     
-      
-      else if (this.dialogSubTask.createEvent) {
-           console.log("this.tempdialogSubTask.createEvent", this.tempdialogSubTask)
-         console.log("this.dialogSubTask.createEvent", this.dialogSubTask)
+      } else if (this.dialogSubTask.createEvent) {
+        console.log(
+          "this.tempdialogSubTask.createEvent",
+          this.tempdialogSubTask
+        );
+        console.log("this.dialogSubTask.createEvent", this.dialogSubTask);
         const startDate = this.epochToIso(this.dialogSubTask.startDate);
         console.log(
           "this.dialogSubTask.startDate",
@@ -3265,51 +3272,42 @@ export default {
         //   });
         //   return;
         // }
-      
 
         if (
-          (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent) ||
-          (this.tempdialogSubTask.calendar != this.dialogSubTask.calendar) ||
-          (this.tempdialogSubTask.startTime != this.dialogSubTask.startTime) ||
-          (this.tempdialogSubTask.startDate != this.dialogSubTask.startDate)
+          this.tempdialogSubTask.createEvent !=
+            this.dialogSubTask.createEvent ||
+          this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
+          this.tempdialogSubTask.startTime != this.dialogSubTask.startTime ||
+          this.tempdialogSubTask.startDate != this.dialogSubTask.startDate
         ) {
-         
-          if ( sessionStorage.getItem("loggedIn") == "true") { 
-       
-             this.currentTask.type = "sub";
-          this.currentTask.value = this.dialogSubTask;
-          this.confirmDialog = true;
-
+          if (sessionStorage.getItem("loggedIn") == "true") {
+            this.currentTask.type = "sub";
+            this.currentTask.value = this.dialogSubTask;
+            this.confirmDialog = true;
           } else {
-                 EventBus.emit("alert", {
+            EventBus.emit("alert", {
               type: "warning",
               message: "You are not logged into your Gmail account.",
               toastId: "00003",
             });
             this.initializeGapi2();
             return;
-            
-       
-         
-        } 
-      } else {
+          }
+        } else {
           this.confirmDialog = false;
           this.saveSubTaskDialog(
             this.subTaskdatetimeStart,
             this.subTaskdatetimeEnd
           );
         }
-      
-    
-    
-      }else {
+      } else {
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
           (this.dialogSubTask.startTime = "");
 
         this.saveSubTaskDialog();
-      }  
+      }
     },
 
     saveConfirm() {
@@ -3408,11 +3406,10 @@ export default {
       }
     },
     findSubtaskIndex(tasks, subtaskId) {
-
       for (let taskIndex = 0; taskIndex < tasks.length; taskIndex++) {
         const task = tasks[taskIndex];
         const subtasks = task.subTasks || [];
-         console.log("hhhhhhhhhhhhhhhhhhhhhh")
+        console.log("hhhhhhhhhhhhhhhhhhhhhh");
 
         for (
           let subtaskIndex = 0;
@@ -3421,7 +3418,7 @@ export default {
         ) {
           const subtask = subtasks[subtaskIndex];
           if (subtask.id === subtaskId) {
-            console.log("hhhhhhhhhhhhhhhhhhhhhh")
+            console.log("hhhhhhhhhhhhhhhhhhhhhh");
             return {
               task,
               taskIndex,
@@ -3434,8 +3431,8 @@ export default {
       // not found
       return null;
     },
-  
-      openAddLocationsDialog(mode, item) {
+
+    openAddLocationsDialog(mode, item) {
       if (mode == "VIEW") this.selectedLocationObj = item;
       else this.selectedLocationObj = {};
       this.showLoactionsDialog = true;
@@ -3446,7 +3443,6 @@ export default {
     },
 
     onClickLocationPin() {
-     
       if (
         this.locationCity &&
         this.locationLatitude &&
@@ -3485,9 +3481,75 @@ export default {
         this.dsDivision = item.locations[0].dsDivision;
         this.locationLatitude = item.locations[0].lat;
         this.locationLongitude = item.locations[0].lng;
-        this.localAuthorityArea =
-          item.locations[0].localAuthority;
+        this.localAuthorityArea = item.locations[0].localAuthority;
+        console.log("LOCATION PIN", this.locationPinValue);
       }
+    },
+    async getProjectAddress(id) {
+      this.setProcessing(true);
+      const options = { id: id, data: {} };
+
+      return new Promise((resolve) => {
+        Service.getApartmentProject(
+          options,
+          (res) => {
+            this.setProcessing(false);
+            resolve(res.data.address);
+          },
+          (err) => {
+            this.setProcessing(false);
+            console.error(err);
+            resolve(""); // fallback address
+          }
+        );
+      });
+    },
+    async setCommentDetails() {
+      console.log("PRODETAILOBJ", this.propertyDetailObj);
+      const googleMapsLink = `https://www.google.com/maps?q=${this.propertyDetailObj.locationLatitude},${this.propertyDetailObj.locationLongitude}`;
+      var address = "";
+      if (this.propertyDetailObj.propertyClass == "APARTMENT") {
+        address =
+          (this.propertyDetailObj.unitNo
+            ? this.propertyDetailObj.unitNo + ", "
+            : "") + await this.getProjectAddress(this.propertyDetailObj.projectId);
+      } else {
+        address =
+          (this.propertyDetailObj.addressAssessmentNo
+            ? this.propertyDetailObj.addressAssessmentNo + ", "
+            : "") +
+          (this.propertyDetailObj.addressStreetName
+            ? this.propertyDetailObj.addressStreetName + ", "
+            : "") +
+          (this.propertyDetailObj.addressTown
+            ? this.propertyDetailObj.addressTown + " "
+            : "");
+      }
+      var inspectionDetails = "";
+      if (
+        this.propertyDetailObj.inspectionPersonName &&
+        this.propertyDetailObj.inspectionPersonContact
+      ) {
+        inspectionDetails =
+          this.propertyDetailObj.inspectionPersonName +
+          " - " +
+          this.propertyDetailObj.inspectionPersonContact;
+      } else {
+        inspectionDetails =
+          this.propertyDetailObj.sellerName +
+          " - " +
+          this.propertyDetailObj.sellerMobile;
+      }
+      const sellerLine =
+        this.propertyDetailObj.sellertype == "COOPERATE"
+          ? `<b>- Seller Details:</b> ${this.propertyDetailObj.sellerName} - ${this.propertyDetailObj.sellerMobile}<br>`
+          : `<b>- Seller Details:</b> ${this.propertyDetailObj.sellerSalutation}${this.propertyDetailObj.sellerName} - ${this.propertyDetailObj.sellerMobile}<br>`;
+      this.commentPropertyDetails =
+        `<b>- Contact person:</b> ${inspectionDetails}<br>` +
+        `<b>- Address:</b> ${address}<br>` +
+        `<b>- Location Pin :</b> <a href="${googleMapsLink}" target="_blank">${googleMapsLink}</a><br>` +
+        // ${buyer.salutation}${buyer.fullName} - ${buyer.mobileNumber}
+        sellerLine;
     },
   },
 };
