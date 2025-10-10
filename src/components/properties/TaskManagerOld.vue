@@ -457,7 +457,7 @@ UpdateE
                         <strong style="width: 600px; margin-top: 5px">{{
                           item.label
                         }}</strong>
-                        <v-btn
+                        <!-- <v-btn
                           @click="colorDialogOn(task, colorIndex)"
                           :style="{
                             backgroundColor: item.color,
@@ -470,7 +470,7 @@ UpdateE
                           }"
                         >
                           {{ task.isEditing ? "Change Color" : "" }}
-                        </v-btn>
+                        </v-btn> -->
                         <v-btn
                           class="ml-2 pb-2"
                           icon="mdi-close"
@@ -565,7 +565,28 @@ UpdateE
                         @click="initializeGapi2()"
                       ></v-text-field>
                     </v-col>
-                    <v-col cols="6" class="mt-n3">
+
+                      <v-col cols="2" class="mt-n3">
+                        <v-checkbox
+                         v-if="task.createEvent"
+                        v-model="task.allDay"
+                         if="task.createEvent"
+                        label="All day"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        :readonly="
+                         
+                          !task.isEditing
+                        "
+                    
+                      ></v-checkbox>
+                       
+                    </v-col>
+                  
+                  </v-row>
+                       <v-row class="d-flex ma-1">
+                          <v-col cols="5" class="mt-n3">
                       <div v-if="!task.isEditing" class="mt-3">
                         <span v-if="task.calendar">
                           <!-- {{ getCalendarName(task.calendar) }} -->
@@ -593,7 +614,105 @@ UpdateE
                       >
                       </v-select>
                     </v-col>
-                  </v-row>
+                    <v-col cols="7">
+                      <div class="d-flex" v-if="task.createEvent" >
+                          <div class="mr-3 d-flex align-center">
+                <label class="mr-r"
+                  ><strong
+                    ><span class="mr-1">Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                  </strong></label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="propertyLocation"
+                  name="location"
+                  value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="task.selectedLocation"
+                />
+                <label for="propertyLocation" class="ma-1"
+                  >Property Location</label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="bimsaraHO"
+                  name="location"
+                  value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="task.selectedLocation"
+                />
+                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="setLocation"
+                  name="location"
+                  value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="task.selectedLocation"
+                />
+                <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+              </div>
+
+                    </v-col>
+          
+            </v-row>
+            <v-row class="ma-1" v-if="task.selectedLocation === 'setLocation'">
+              <!-- <input type="text" placeholder="Google Maps Location Coordinates" style="
+                  width: 100% ;
+                  height: 40px;
+                  border: none;
+                  outline: none;
+                  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+                " class="rounded-lg pa-2" /> -->
+
+              <v-textarea
+                class="custom-error-field"
+                hide-details
+                v-model="locationPinValue"
+                placeholder="Location Details"
+                density="compact"
+                variant="solo"
+                bg-color="white"
+                readonly
+                :rules="requiredRule"
+                required
+                rows="2"
+              ></v-textarea>
+
+              <v-icon
+                size="40"
+                style="cursor: pointer"
+                @click="onClickLocationPin"
+                >mdi-map-marker-outline</v-icon
+              >
+            </v-row>
+
+            <v-row class="ma-1">
+              <label class="mb-1 mt-3"  v-if="task.createEvent"><strong> General Note</strong> </label>
+              <br />
+
+              <textarea v-model="task.description"  v-if="task.createEvent"  style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                 
+                " class="rounded-lg pa-2"></textarea>
+            </v-row>
                 </v-form>
               </div>
               <!-- Subtasks -->
@@ -1091,7 +1210,7 @@ UpdateE
                     <strong style="width: 330px; margin-top: 10px">{{
                       item.label
                     }}</strong>
-                    <v-btn
+                    <!-- <v-btn
                       @click="
                         colorDialog = true;
                         selectedLabelIndex = index;
@@ -1110,7 +1229,7 @@ UpdateE
                       }"
                     >
                       {{ dialogSubTask.isEditing ? "Change Color" : "" }}
-                    </v-btn>
+                    </v-btn> -->
                     <v-btn
                       class="ml-2 pb-2"
                       icon="mdi-close"
@@ -1374,6 +1493,16 @@ UpdateE
       </v-dialog>
     </v-row>
     <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
+        <SetAcceptableLocation
+      :title="'Set Acceptable Location'"
+      :locationSelectTopic="'Select Location'"
+      :isRadiusInputAvailable="false"
+      :showLoactionsDialog="showLoactionsDialog"
+      :locationPinsLimit="1"
+      :selectedLocationObj="selectedLocationObj"
+      @close-dialog-set-location="closeAddLocationsDialog"
+      @set-locations-emitted="setLocationsTriggered"
+    />
   </div>
 </template>
 
@@ -1385,6 +1514,7 @@ import LoadingComponent from "@/components/alerts/LoadingComponent.vue";
 import { CommonEnums, UserRoleEnums } from "@/commons/enums";
 import CommonFunctions from "@/commons/CommonFunctions";
 import { mapActions, mapGetters } from "vuex";
+import SetAcceptableLocation from "@/components/SetAcceptableLocation.vue";
 
 export default {
   props: { activeTab: String, tabType: Object, propertyDetailObj: Object },
@@ -1458,10 +1588,21 @@ export default {
       currentTask: {},
       confirmDelteDialog: false,
       deleteTask: null,
+      showLoactionsDialog :false,
+      selectedLocationObj:null,
+      locationCity : "",
+        district : "",
+        province : "",
+      dsDivision : "",
+        locationLatitude :'',
+        locationLongitude :'',
+      localAuthorityArea :'',
+
     };
   },
   components: {
     LoadingComponent,
+    SetAcceptableLocation
   },
 
   mounted() {
@@ -1534,6 +1675,20 @@ export default {
         // }
       }
     },
+      computedLocation(newVal) {
+      this.locationPinValue = newVal; // Update the value reactively
+    },
+    selectedLocation(newVal) {
+      if (newVal === "propertyLocation") {
+        this.locationLatitude =
+          this.propertyDetailObj.locationLatitude;
+        this.locationLongitude =
+          this.propertyDetailObj.locationLongitude;
+      } else if (newVal === "bimsaraHO") {
+        this.locationLatitude = 6.918645239515895;
+        this.locationLongitude = 79.89480650658733;
+      }
+    },
   },
   computed: {
     // isStartTimeDisabled() {
@@ -1542,6 +1697,25 @@ export default {
     //   return sessionStorage.getItem('loggedIn') !== 'true';
     // }
     ...mapGetters(["getUser", "getUserDetails"]),
+      computedLocation() {
+      if (
+        this.province &&
+        this.district &&
+        this.locationCity &&
+        this.dsDivision
+      ) {
+        return (
+          this.province +
+          ", " +
+          this.district +
+          " District, " +
+          this.locationCity +
+          " City, " +
+          this.dsDivision +
+          " District Secretory Division"
+        );
+      } else return "";
+    },
   },
 
   methods: {
@@ -2108,9 +2282,13 @@ export default {
         createEvent: false,
         startTime: "",
         startDate: "",
+        allDay:false, 
+        description:"",
+        selectedLocation:"",
         labelList: [],
         parentTaskId: "",
         isNewTask: true,
+
       });
       this.$nextTick(() => {
         this.scrollToBottom();
@@ -3255,6 +3433,61 @@ export default {
       }
       // not found
       return null;
+    },
+  
+      openAddLocationsDialog(mode, item) {
+      if (mode == "VIEW") this.selectedLocationObj = item;
+      else this.selectedLocationObj = {};
+      this.showLoactionsDialog = true;
+    },
+    closeAddLocationsDialog() {
+      this.showLoactionsDialog = false;
+      this.selectedLocationObj = {};
+    },
+
+    onClickLocationPin() {
+     
+      if (
+        this.locationCity &&
+        this.locationLatitude &&
+        this.locationLongitude
+      ) {
+        var obj = {};
+        // cities: ["colombo"];
+        // lat: 6.891734636993747;
+        // latitude: 6.891734636993747;
+        // lng: 79.8775086912936;
+        // longitude: 79.8775086912936;
+        // radius: 0;
+        // sortIndex: 0;
+        obj.lat = parseFloat(this.locationLatitude);
+        obj.latitude = parseFloat(this.locationLatitude);
+        obj.lng = parseFloat(this.locationLongitude);
+        obj.longitude = parseFloat(this.locationLongitude);
+        obj.cities = [];
+        obj.cities.push(this.locationCity);
+        obj.province = this.province;
+        obj.district = this.district;
+        obj.dsDivision = this.dsDivision;
+        obj.localAuthorityArea = this.localAuthorityArea;
+        obj.sortIndex = 0;
+        this.openAddLocationsDialog("VIEW", obj);
+      } else {
+        this.openAddLocationsDialog("ADD");
+      }
+    },
+    setLocationsTriggered(item) {
+      if (item.locations.length > 0) {
+        console.log("setLocationsTriggered");
+        this.locationCity = item.locations[0].cities[0];
+        this.district = item.locations[0].district;
+        this.province = item.locations[0].province;
+        this.dsDivision = item.locations[0].dsDivision;
+        this.locationLatitude = item.locations[0].lat;
+        this.locationLongitude = item.locations[0].lng;
+        this.localAuthorityArea =
+          item.locations[0].localAuthority;
+      }
     },
   },
 };
