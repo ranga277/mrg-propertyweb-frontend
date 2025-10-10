@@ -1005,11 +1005,11 @@
         </v-row>
         <v-row class="rowContainerWrapper" v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId">
           <v-col class="pa-0" cols="12" md="4">
-            <v-row class="rowContainerWrapper text-label-style">Related House Property ID
+            <v-row class="rowContainerWrapper text-label-style" style="font-weight: bold" :style="{ color: primaryColor }">Related House Property ID
             </v-row>
           </v-col>
           <v-col class="pa-0" cols="12" md="8">
-            <v-row class="rowContainerWrapper text-value-style">
+            <v-row class="rowContainerWrapper text-value-style" style="font-weight: bold" :style="{ color: primaryColor }">
               :
               {{
                 dataObj.referencePropertyId
@@ -1806,6 +1806,7 @@ import { PropertyTypeEnums } from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions } from "vuex";
 import { FilteringOperators } from "@/commons/enums";
+
 
 export default {
   data() {
