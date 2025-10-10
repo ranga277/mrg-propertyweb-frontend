@@ -164,7 +164,8 @@
               </v-card-text>
             </v-card>
           </div> -->
-          <div v-if="isgetUserCEO()">
+          <!-- <div v-if="isgetUserCEO()"> -->
+             <div >
             <v-card
               width="110px"
               height="100px"
