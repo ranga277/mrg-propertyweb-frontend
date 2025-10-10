@@ -840,68 +840,70 @@ class Service {
   // }
   signIn(callback, errorCallback) {
     try {
-        if (!this.initialized) {
-            return errorCallback("GAPI client not initialized. Call init() first.");
-        }
+      if (!this.initialized) {
+        return errorCallback("GAPI client not initialized. Call init() first.");
+      }
 
-        const authInstance = gapi.auth2.getAuthInstance();
-        console.log("authInstance", authInstance)
-        if (!authInstance) {
-            return errorCallback("GAPI Auth instance not available.");
-        }
-        
-        // Open sign-in popup
-        const signInPromise = authInstance.signIn({
-            prompt: "select_account",
-        });
-
-        // Track popup state
-        let popupClosed = false;
-
-        const checkPopupClosed = setInterval(() => {
-            if (popupClosed) {
-                clearInterval(checkPopupClosed);
-                errorCallback(
-                    "Sign-in popup was closed before completing authentication."
-                );
-            }
-        }, 500); // Check every 500ms
-
-              signInPromise.then((user) => {
-        console.log("user:", user);
-
-        clearInterval(checkPopupClosed); // Stop checking when signed in
-        const userProfile = user.getBasicProfile();
-        const userEmail = userProfile.getEmail();
-        console.log("Signed-in user:", userEmail);
-
-        sessionStorage.setItem(
-          "accessToken",
-          user.getAuthResponse().access_token
-        );
-
-        // Restore session after successful sign-in
-        this.restoreSession(user);
-        this.scheduleTokenRefresh();
-
-        callback();
-      })
-      .catch((error) => {
-        console.log("Sign-in error:", error);
-        if (error.error === "popup_closed_by_user") {
-          popupClosed = true; // Detect if the popup was manually closed
-        }
-        clearInterval(checkPopupClosed);
-        errorCallback(error);
+      const authInstance = gapi.auth2.getAuthInstance();
+      console.log("authInstance", authInstance);
+      if (!authInstance) {
+        return errorCallback("GAPI Auth instance not available.");
+      }
+      if (authInstance.isSignedIn.get()) {
+        console.log("User already signed in");
+        return callback();
+      }
+      // Open sign-in popup
+      const signInPromise = authInstance.signIn({
+        prompt: "select_account",
       });
 
+      // Track popup state
+      let popupClosed = false;
 
+      const checkPopupClosed = setInterval(() => {
+        if (popupClosed) {
+          clearInterval(checkPopupClosed);
+          errorCallback(
+            "Sign-in popup was closed before completing authentication."
+          );
+        }
+      }, 500); // Check every 500ms
+
+      signInPromise
+        .then((user) => {
+          console.log("user:", user);
+
+          clearInterval(checkPopupClosed); // Stop checking when signed in
+          const userProfile = user.getBasicProfile();
+          const userEmail = userProfile.getEmail();
+          console.log("Signed-in user:", userEmail);
+
+          sessionStorage.setItem(
+            "accessToken",
+            user.getAuthResponse().access_token
+          );
+
+          // Restore session after successful sign-in
+          this.restoreSession(user);
+          this.scheduleTokenRefresh();
+
+          callback();
+        })
+        .catch((error) => {
+          console.log("Sign-in error:", error);
+          if (error.error === "popup_closed_by_user") {
+            popupClosed = true; // Detect if the popup was manually closed
+          }
+          clearInterval(checkPopupClosed);
+          errorCallback(error);
+        });
     } catch (e) {
-        // !!! THIS CATCHES ERRORS THAT PREVENT ALL PROMISE LOGS !!!
-        console.error("CRITICAL SYNCHRONOUS SETUP FAILURE:", e);
-        errorCallback("Critical setup failure: " + e.message);
+      // !!! THIS CATCHES ERRORS THAT PREVENT ALL PROMISE LOGS !!!
+      console.error("CRITICAL SYNCHRONOUS SETUP FAILURE:", e);
+      errorCallback("Critical setup failure: " + e.message);
     }
-}
+  }
 
   signOut(callback, errorCallback) {
     // Check if the user is logged in by checking sessionStorage
@@ -980,7 +982,8 @@ class Service {
         }, refreshInMs);
 
         console.log(
-          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${this.tokenRefreshTimer
+          `Scheduled token refresh in ${refreshInMs / 1000} seconds ${
+            this.tokenRefreshTimer
           }`
         );
       }
