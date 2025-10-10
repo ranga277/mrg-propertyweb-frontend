@@ -57,7 +57,7 @@ sm="4"
   
 >
   <v-card outlined class="d-flex flex-column fill-height"   >
-<v-card-title class="d-flex align-center justify-space-between"  style="height: 6vh;">
+<v-card-title class="d-flex align-center justify-space-between"  style="height: 4vh; background-color: rgb(177, 39, 33); color:white">
   <v-tooltip bottom v-if="item.label.length > 28" >
     <template #activator="{ props }">
       <span v-bind="props" style="font-size: 14px; font-weight: bold; ">
@@ -71,14 +71,14 @@ sm="4"
  
 <span v-else style="font-size: 14px; font-weight: bold;">{{ item.label }}</span>
 
-<v-btn
+ <!-- <v-btn
   icon
   size="x-small"
  
   @click="removeItem(index)"
 >
   <v-icon size="16">mdi-close</v-icon>
-</v-btn>
+</v-btn> -->
 </v-card-title>
 
     <!-- <v-card-text class="pa-0 ma-0 flex-grow-1">
@@ -127,7 +127,7 @@ sm="4"
     
     <v-card-text class="pa-0 ma-0 flex-grow-1">
       <div
-        style="height: 20vh; overflow-y: auto; overflow-x: hidden;"
+        style="height: 22vh; overflow-y: auto; overflow-x: hidden;"
         class="ma-0 pa-0 mr-3"
       >
      <v-row no-gutters>
@@ -258,7 +258,8 @@ export default {
 },
 mounted(){
   this.getCommon(CommonEnums.TASK_LABELS);
-  this.getMyTaskLabels();
+  // this.getMyTaskLabels();
+ 
  
 
 },
@@ -301,6 +302,7 @@ methods:{
         (res) => {
           // console.log(res.data);
           this.labels = res.data;
+           this.getTaskList();
        
 
           this.loading = false;
@@ -501,6 +503,7 @@ open(event , task) {
 
 .task-box:hover {
   border: 1px solid black;
-  background-color: aquamarine;
+  padding: 1px;
+ /* background-color: aquamarine; */
 }
 </style>

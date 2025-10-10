@@ -164,7 +164,8 @@
               </v-card-text>
             </v-card>
           </div> -->
-          <div v-if="isgetUserCEO()">
+          <!-- <div v-if="isgetUserCEO()"> -->
+             <div >
             <v-card
               width="110px"
               height="100px"
@@ -992,8 +993,44 @@ export default {
 
         case this.propertySummeryType.INSPECTION_REQUIRED: {
           let inspectionRequiredFilter = [];
-          if (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
-            inspectionRequiredFilter = [
+          // if (this.getUser.roles.some((role) => role === UserRoleEnums.CEO)) {
+          //   inspectionRequiredFilter = [
+          //     {
+          //       property: "propertyInspectionStatus",
+          //       value: "Required",
+          //       operator: "STRING_EQUAL",
+          //       groupingOperator: "AND",
+          //     },
+          //     {
+          //     property: "status",
+          //     value: PropertyStatusEnums.REGISTERED,
+          //     operator: "STRING_NOT_EQUAL",
+          //     groupingOperator: "AND",
+          //   },
+          //   ];
+          // } else {
+          //   inspectionRequiredFilter = [
+          //     {
+          //       property: "propertyInspectionStatus",
+          //       value: "Required",
+          //       operator: "STRING_EQUAL",
+          //       groupingOperator: "AND",
+          //     },
+          //     {
+          //       property: "inspectionUser",
+          //       value: this.getUser.id,
+          //       operator: "STRING_EQUAL",
+          //       groupingOperator: "AND",
+          //     },
+          //     {
+          //     property: "status",
+          //     value: PropertyStatusEnums.REGISTERED,
+          //     operator: "STRING_NOT_EQUAL",
+          //     groupingOperator: "AND",
+          //   },
+          //   ];
+          // }
+inspectionRequiredFilter = [
               {
                 property: "propertyInspectionStatus",
                 value: "Required",
@@ -1007,29 +1044,6 @@ export default {
               groupingOperator: "AND",
             },
             ];
-          } else {
-            inspectionRequiredFilter = [
-              {
-                property: "propertyInspectionStatus",
-                value: "Required",
-                operator: "STRING_EQUAL",
-                groupingOperator: "AND",
-              },
-              {
-                property: "inspectionUser",
-                value: this.getUser.id,
-                operator: "STRING_EQUAL",
-                groupingOperator: "AND",
-              },
-              {
-              property: "status",
-              value: PropertyStatusEnums.REGISTERED,
-              operator: "STRING_NOT_EQUAL",
-              groupingOperator: "AND",
-            },
-            ];
-          }
-
           this.getPropertiesCount(
             inspectionRequiredFilter,
             this.propertySummeryType.INSPECTION_REQUIRED
@@ -1456,7 +1470,7 @@ export default {
               //         },
               //       ]
               type === this.propertySummeryType.INSPECTION_REQUIRED
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
+              // ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
                 ? [
                     {
                       property: "propertyInspectionStatus",
@@ -1471,20 +1485,20 @@ export default {
                       groupingOperator: "AND",
                     },
                   ]
-                : [
-                    {
-                      property: "propertyInspectionStatus",
-                      value: "Required",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "inspectionUser",
-                      value: this.getUser.id,
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
+                // : [
+                //     {
+                //       property: "propertyInspectionStatus",
+                //       value: "Required",
+                //       operator: "STRING_EQUAL",
+                //       groupingOperator: "AND",
+                //     },
+                //     {
+                //       property: "inspectionUser",
+                //       value: this.getUser.id,
+                //       operator: "STRING_EQUAL",
+                //       groupingOperator: "AND",
+                //     },
+                //   ]
               : type === this.propertySummeryType.INSPECTION_REQUIRED_OWN
               ? [
                   {

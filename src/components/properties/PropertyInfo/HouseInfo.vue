@@ -1022,7 +1022,7 @@
           <v-row class="rowContainerWrapper" style="display: flex; align-items: center"
             v-if="dataObj.rentOrSell == 'SELL'">
             <v-col class="pa-0" cols="12" md="5">
-              <v-row class="rowContainerWrapper text-label-style">
+              <v-row class="rowContainerWrapper text-label-style"  >
                 To be marketed as Land as well
               </v-row>
             </v-col>
@@ -1037,11 +1037,11 @@
           </v-row>
           <v-row class="rowContainerWrapper" v-if="dataObj.houseAtLandValue && dataObj.referencePropertyId">
             <v-col class="pa-0" cols="12" md="5">
-              <v-row class="rowContainerWrapper text-label-style">Related Land Property ID
+              <v-row class="rowContainerWrapper text-label-style"  style="font-weight: bold; font-size:20px" :style="{ color: primaryColor } ">Related Land Property ID
               </v-row>
             </v-col>
             <v-col class="pa-0" cols="12" md="7">
-              <v-row class="rowContainerWrapper text-value-style">
+              <v-row class="rowContainerWrapper text-value-style"  style="font-weight: bold; font-size:20px"  :style="{ color: primaryColor }">
                 :
                 {{
                   dataObj.referencePropertyId
