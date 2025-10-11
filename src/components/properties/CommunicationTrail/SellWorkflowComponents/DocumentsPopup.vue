@@ -228,17 +228,20 @@ export default {
           if (response.data.length > 0) {
             this.documentWorkflow = response.data[0];
             this.listId = response.data[0].id;
-            this.dataObj = response.data[0].data
+            this.dataObj = response.data[0].data;
           }
 
-          // ✅ Always rebuild dataObj.documents based on documentTypeList
           this.dataObj.documents = this.documents
-            .filter((doc) => !doc.type?.endsWith("_NON_TRANSACTIONAL")) // ✅ exclude non-transactional
-            .sort((a, b) => a.name.localeCompare(b.name)) // ✅ alphabetical sort by name
+            .filter(
+              (doc) =>
+                !doc.type?.endsWith("_NON_TRANSACTIONAL") &&
+                !doc.predefined
+            )
+            .sort((a, b) => a.name.localeCompare(b.name))
             .map((doc) => ({
               name: doc.name,
               description: doc.description,
-              value: !!doc.received, // ✅ true/false from received
+              value: !!doc.received,
             }));
 
           console.log("FINAL DOCUMENTS", this.dataObj.documents);
