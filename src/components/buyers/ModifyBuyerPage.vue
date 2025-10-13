@@ -926,12 +926,14 @@ export default {
     pid: String,
     pClass: String,
     pTransactionType: String,
+    bSalutation: String,
     bName: String,
     bMobile: String,
   },
   created() {
     if (this.isComponent) {
       this.componentMode = this.isComponent;
+      this.salutation = this.bSalutation;
       this.fullName = this.bName;
       this.mobileNumber = this.bMobile;
     }
