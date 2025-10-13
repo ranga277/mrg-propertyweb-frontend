@@ -1,22 +1,46 @@
 <template>
   <v-dialog v-model="showMiniDialog" persistent max-width="400">
     <v-card :loading="loading">
-     <v-card-title class="d-flex justify-space-between align-center">
-  <span>Enter Buyer Info</span>
-  <v-btn icon @click="showMiniDialog=false ; buyerName=null;  buyerMobile=null" size="small" class="ml-2">
-    <v-icon>mdi-close</v-icon>
-  </v-btn>
-</v-card-title>
+      <v-card-title class="d-flex justify-space-between align-center">
+        <span>Enter Buyer Info</span>
+        <v-btn
+          icon
+          @click="
+            showMiniDialog = false;
+            buyerName = null;
+            buyerMobile = null;
+          "
+          size="small"
+          class="ml-2"
+        >
+          <v-icon>mdi-close</v-icon>
+        </v-btn>
+      </v-card-title>
       <v-card-text
         style="display: flex; flex-direction: column; gap: 5px; padding: 10px"
       >
-        <v-text-field
-          v-model="buyerName"
-          label="Name"
-          hide-details
-          density="compact"
-          variant="outlined"
-        />
+        <div style="display: flex; align-items: center; gap: 10px">
+          <v-select
+            class="custom-error-field"
+            :items="salutationList"
+            v-model="salutation"
+            density="compact"
+            variant="outlined"
+            bg-color="white"
+            hide-details
+            style="max-width: max-content"
+            :rules="[(value) => !!value || 'Required']"
+            required
+          ></v-select>
+          <v-text-field
+            v-model="buyerName"
+            label="Name"
+            hide-details
+            density="compact"
+            variant="outlined"
+          />
+        </div>
+
         <v-text-field
           v-model="buyerMobile"
           label="Mobile Number"
@@ -56,6 +80,7 @@
         :pid="pid"
         :pClass="pClass"
         :pTransactionType="pTransactionType"
+        :bSalutation="salutation"
         :bName="buyerName"
         :bMobile="buyerMobile"
       />
@@ -72,6 +97,7 @@ import ApartmentBuyerRequirementCreateJson from "@/components/defaultJsons/apart
 import HouseBuyerRequirementCreateJson from "@/components/defaultJsons/houseBuyerRequirementCreateJson.json";
 import LandBuyerRequirementCreateJson from "@/components/defaultJsons/landBuyerRequirementCreateJson.json";
 import { mapActions } from "vuex";
+import CommonFunctions from "@/commons/CommonFunctions";
 export default {
   name: "BuyerDialogWrapper",
   components: {
@@ -88,6 +114,8 @@ export default {
       pClass: null,
       pTransactionType: null,
       requiredRule: [(v) => !!v || "*Required"],
+      salutation: "Mr.",
+      salutationList: CommonFunctions.getSalutationsList(),
     };
   },
   async mounted() {
@@ -101,37 +129,30 @@ export default {
     ...mapActions(["setProcessing"]),
     async checkBuyer() {
       try {
-       
         const buyers = await this.getBuyersByMobile(this.buyerMobile);
-
 
         const exactMatch = buyers.find(
           (buyer) => buyer.mobileNumber === this.buyerMobile
         );
 
         if (!exactMatch) {
-         
           this.showMiniDialog = false;
           this.showDialog = true;
-       
         } else {
           var reqObj = this.propertyClassChanged(exactMatch.buyerId);
           const reqList = await this.getBuyerRequirementList(
             exactMatch.buyerId
           );
           this.createBuyerRequirement(reqObj, reqList.length);
-    
 
           // alert("Buyer already exists!");
           // Or emit/handle however you need
         }
       } catch (err) {
         console.error("Error checking buyer:", err);
- 
       }
     },
     getBuyersByMobile(mobileNumber) {
-  
       this.loading = true;
 
       const options = {
@@ -169,30 +190,32 @@ export default {
     //   e.preventDefault();
     // },
     isNumberPhoneNumber(e) {
-  const char = String.fromCharCode(e.keyCode || e.which);
-  const currentValue = e.target.value;
+      const char = String.fromCharCode(e.keyCode || e.which);
+      const currentValue = e.target.value;
 
-  if (char >= '0' && char <= '9') {
-    return true; // allow digits
-  }
+      if (char >= "0" && char <= "9") {
+        return true; // allow digits
+      }
 
-  if (
-    char === '+' &&
-    currentValue.length === 0 &&
-    !currentValue.includes('+')
-  ) {
-    return true; // allow only one '+' at the beginning
-  }
+      if (
+        char === "+" &&
+        currentValue.length === 0 &&
+        !currentValue.includes("+")
+      ) {
+        return true; // allow only one '+' at the beginning
+      }
 
-  e.preventDefault(); // block everything else
-},
+      e.preventDefault(); // block everything else
+    },
 
-     preventNonNumericPaste(event) {
-    const pastedText = (event.clipboardData || window.clipboardData).getData('text');
-   if (!/^\+?\d+$/.test(pastedText)) {
-    event.preventDefault(); // Block the paste
-  }
-  },
+    preventNonNumericPaste(event) {
+      const pastedText = (event.clipboardData || window.clipboardData).getData(
+        "text"
+      );
+      if (!/^\+?\d+$/.test(pastedText)) {
+        event.preventDefault(); // Block the paste
+      }
+    },
     getBuyerRequirementList(buyerId) {
       this.setProcessing(true);
 
@@ -310,9 +333,9 @@ export default {
       this.pid = null;
       this.pClass = null;
       this.pTransactionType = null;
-  
-       this.buyerName=null; 
-           this.buyerMobile=null;
+
+      this.buyerName = null;
+      this.buyerMobile = null;
     },
   },
 };
