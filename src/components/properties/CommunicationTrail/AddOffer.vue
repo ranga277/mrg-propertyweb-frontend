@@ -143,7 +143,7 @@
       </v-card-title>
       <v-card-text>
          <v-checkbox color="red-darken-3" hide-details density="compact" v-model="publishForm"
-          label="Click 'Publish' , then click 'Publish' again in the popup window."></v-checkbox>
+          label="Click 'Publish', then click 'Manage', in general access section set 'Anyone with the link' in responder view. Click 'Done' and click 'Publish'"></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="notifyOn"
           label="Notify on form responses"></v-checkbox>
         <v-checkbox color="red-darken-3" hide-details density="compact" v-model="setCEOmail"
