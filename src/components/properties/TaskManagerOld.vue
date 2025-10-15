@@ -19,10 +19,10 @@ UpdateE
      
 
         <!-- Task List -->
-        <v-card
+        <v-card 
           v-for="(task, index) in tasks"
           :key="index"
-          class="mb-2 pa-2"
+          class="mb-2 pa-1"
           :ref="'task_' + index"
         >
           <!-- Task Header -->
@@ -1754,7 +1754,7 @@ UpdateE
                   v-model="selectedVueEventTask.selectedLocation"
                   
                 />
-                <label for="setLocation" class="ma-1">Set The Location</label>
+                <label for="setLocation" class="ma-1">Custom Location</label>
               </div>
               </div>
          
@@ -2747,6 +2747,15 @@ export default {
 
           return;
         }
+        if(! task.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+
+        }
         if (
           task.createEvent &&
           (!task.calendar || (!task.startTime && !task.isAllDay) || !task.startDate)
@@ -3715,6 +3724,14 @@ export default {
         });
         return;
       }
+        if(! this.dialogSubTask.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+        }
       if (
         this.dialogSubTask.createEvent &&
         (!this.dialogSubTask.calendar ||        
