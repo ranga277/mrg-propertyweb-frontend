@@ -299,22 +299,10 @@ export default {
         CommonEnums.SELL_POST_TRANSACTION_FOLLOW_UP_EMAIL_TEMPLATE
       );
       commonKeys.push(
-        CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
+        CommonEnums.SELL_AGREEMENT_CLAUSE_SECTION_ONE
       );
       commonKeys.push(
-        CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
-      );
-      commonKeys.push(
-        CommonEnums.SELL_COMMERCIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
-      );
-      commonKeys.push(
-        CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_ONE
-      );
-      commonKeys.push(
-        CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_TWO
-      );
-      commonKeys.push(
-        CommonEnums.SELL_RESIDENTIAL_LEASE_AGREEMENT_CLAUSE_SECTION_THREE
+        CommonEnums.SELL_AGREEMENT_CLAUSE_SECTION_TWO
       );
     } else if (
       this.checkUserPermissions([
