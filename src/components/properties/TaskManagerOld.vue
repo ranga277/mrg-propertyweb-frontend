@@ -2193,7 +2193,7 @@ export default {
       const options = {
         data: {
           propertyId: this.propertyDetailObj.propertyId,
-          calendarId: eventData.selectedCalendar,
+          calendarId: this.getCalendarId(eventData.selectedCalendar),
           summary: eventData.title,          
         description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
           timeZone: "Asia/Colombo",
