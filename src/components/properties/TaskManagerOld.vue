@@ -1,17 +1,22 @@
 UpdateE
 <template>
+  <div    v-if="activeTab === tabType.TASKS"
+    style="display: flex; flex-direction: column; flex: 1 0 auto">
+    <div class="ml-2 mb-1 ">
+       <v-btn color="primary"  @click="addTask" 
+
+          >Add Main Task</v-btn
+        >
+        </div>
   <div
-    v-if="activeTab === tabType.TASKS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
+ 
     ref="scrollContainer"
     class="scrollabel-div"
   >
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
       <v-container>
         <!-- Add Main Task Button -->
-        <v-btn color="primary" class="mb-4" @click="addTask"
-          >Add Main Task</v-btn
-        >
+     
 
         <!-- Task List -->
         <v-card
@@ -268,7 +273,7 @@ UpdateE
                       </div >
                     
                   </v-col>
-                  <v-col cols="6" class="mt-n5">
+                  <v-col cols="4" class="mt-n5">
                     <span v-if="task.calendar">
                       <!-- {{ getCalendarName(task.calendar) }} -->
                       {{ task.calendar }}
@@ -276,6 +281,19 @@ UpdateE
                     <!-- <span v-else style="color: red;" v-show="task.createEvent">
   You are not signed in to Gmail
 </span> -->
+                  </v-col>
+                       <v-col cols="2" class="mt-n5">
+                           <v-btn color="red"
+                      
+                        @click="openEventDetailsDialog= true , selectedVueEventTask=task"
+                        variant="outlined"
+                       
+                      >
+                       
+                        View Event
+                      </v-btn>
+                        
+      
                   </v-col>
                 </v-row>
               </div>
@@ -461,6 +479,7 @@ UpdateE
                         @click="openAddLabelDialog"
                         variant="outlined"
                         v-if="task.isEditing"
+                        :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
                       >
                         <v-icon color="red" size="30" class="mr-1"
                           >mdi-plus</v-icon
@@ -1040,7 +1059,7 @@ UpdateE
           </v-expand-transition>
         </v-card>
       </v-container>
-      <v-dialog v-model="showSubTaskDialog" persistent max-width="800px">
+      <v-dialog v-model="showSubTaskDialog" persistent max-width="900px">
         <v-card
           :style="{
             backgroundColor: dialogSubTask.isEditing ? 'white' : '#e7e5e5',
@@ -1230,6 +1249,7 @@ UpdateE
                     @click="openAddLabelDialog"
                     variant="outlined"
                     :readonly="!dialogSubTask.isEditing"
+                     :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
                   >
                     <v-icon color="red" size="30" class="mr-1">mdi-plus</v-icon>
                     Label
@@ -1483,7 +1503,7 @@ UpdateE
   </div>
             <v-row class="ma-1">
               
-              <label class="mb-1 mt-3"  v-if="dialogSubTask.createEvent"><strong> General Note</strong> </label>
+              <label class="mb-1 mt-3"  v-if="dialogSubTask.createEvent"><strong> General Note : </strong> </label>
               <br />
               
               <textarea v-model="dialogSubTask.description"  v-if="dialogSubTask.createEvent"  style="
@@ -1592,13 +1612,29 @@ UpdateE
             <v-list density="compact">
               <v-list-item>
                 <v-list-item-title
+              
                   ><b>Start Date:</b>
                   {{
                     formatUnix(currentTask.value.startDate)
                   }}</v-list-item-title
                 >
+                
+              </v-list-item >
+              <v-list-item v-if="currentTask.value.isAllDay">
+              <div class="d-flex align-center">
+    <b class="mr-2">Time:</b>
+    <v-checkbox
+      class="mt-n1"
+      v-model="currentTask.value.isAllDay"
+      label="All day"
+      color="red-darken-3"
+      hide-details
+      density="compact"
+      readonly
+    ></v-checkbox>
+  </div>
               </v-list-item>
-              <v-list-item>
+                 <v-list-item v-else>
                 <v-list-item-title
                   ><b>Start Time:</b>
                   {{
@@ -1666,6 +1702,100 @@ UpdateE
       @set-locations-emitted="setLocationsTriggered"
     />
   </div>
+  </div>
+  <v-dialog v-model="openEventDetailsDialog" max-width="1000">
+      <v-card>
+        <v-card-title>Event Details</v-card-title>
+        <v-card-text>
+          <div class="d-flex">
+          <label class="mr-1"
+                  ><strong
+                    ><span class="mr-1">Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                  </strong></label
+                >
+          
+
+              <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation =='propertyLocation'" >
+                <input
+                  type="radio"
+                  id="propertyLocation"
+                  name="location"
+                  value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                   @change="onLocationChange(selectedVueEventTask)"
+                />
+                <label for="propertyLocation" class="ma-1"
+                  >Property Location</label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='bimsaraHO'">
+                <input
+                  type="radio"
+                  id="bimsaraHO"
+                  name="location"
+                  value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                   @change="onLocationChange(selectedVueEventTask)"
+                />
+                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+              </div>
+
+              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='setLocation'">
+                <input
+                  type="radio"
+                  id="setLocation"
+                  name="location"
+                  value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                  
+                />
+                <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+              </div>
+         
+
+          
+          
+        
+<div v-if="selectedVueEventTask.locationLatitude && selectedVueEventTask.locationLongitude">
+  <b>Appointment Location: </b>
+  <a
+    :href="`https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}`"
+    target="_blank"
+    style="color: #1976d2; text-decoration: underline;"
+  >
+   {{ `https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}` }}
+  </a>
+</div>
+            <div class="mt-2" v-if="selectedVueEventTask.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
+  </div>
+            <v-row class="ma-1">
+              
+              <label class="mb-1 mt-3 mr-1"  v-if="selectedVueEventTask.createEvent"><strong> General Note :</strong> </label>
+              <br />
+              
+              <textarea v-model="selectedVueEventTask.description"  v-if="selectedVueEventTask.createEvent"  style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                 
+                " class="rounded-lg pa-2" readonly></textarea>
+            </v-row>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn text @click="openEventDetailsDialog = false " color="red">Close</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 </template>
 
 <script>
@@ -1753,6 +1883,8 @@ export default {
       showLoactionsDialog: false,
       selectedLocationObj: null,
       selectedTaskForMap:null,
+      openEventDetailsDialog:false,
+      selectedVueEventTask:null,
     
       commentPropertyDetails: "",
     };
@@ -2067,6 +2199,7 @@ export default {
           timeZone: "Asia/Colombo",
           startDateTime: new Date(datetimeStart).getTime() / 1000,
           endDateTime: new Date(datetimeEnd).getTime() / 1000,
+          isAllDay:eventData.isAllDay,
           location:
             eventData.locationLatitude &&
             eventData.locationLongitude
@@ -2306,7 +2439,7 @@ export default {
       comment += `\nComment : ${eventData.task.taskComment}`;
       comment += `\nAssign Date : ${this.getReadableDateTime(
         eventData.task.taskAssignDate
-      )}`;
+      ).split(" ")[0]}`;
       comment += `\nEnd Date : ${
         this.getReadableDateTime(eventData.task.taskAssignDate).split(" ")[0]
       }`;
@@ -2316,8 +2449,15 @@ export default {
         } else {
           comment += "\nTask Appoinment Updated";
         }
+        if(eventData.isAllDay){
+          comment += `\nAppointent Date : ${this.getReadableDateTime(time).split(" ")[0]} AllDay`;
 
-        comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
+        }else{
+          comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
+
+        }
+
+        
         comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
         comment += `\nAppointment Location : ${
   eventData.locationLatitude && eventData.locationLongitude
@@ -2558,8 +2698,8 @@ export default {
       district: "",
       province: "",
       dsDivision: "",
-      locationLatitude: "",
-      locationLongitude: "",
+      locationLatitude: 0,
+      locationLongitude: 0,
       localAuthorityArea: "",
       locationPinValue: "",
 
@@ -2570,6 +2710,7 @@ export default {
       this.expandedTasks.push(this.tasks.length - 1); // expand new task
       // this.expandedTasks.push(0); // expand new task
     },
+    
 
     toggleTaskDetails(index) {
       const i = this.expandedTasks.indexOf(index);
@@ -2748,8 +2889,8 @@ export default {
       district: "",
       province: "",
       dsDivision: "",
-      locationLatitude: "",
-      locationLongitude: "",
+      locationLatitude: 0,
+      locationLongitude: 0,
       localAuthorityArea: "",
       locationPinValue: "",
       };
@@ -2886,6 +3027,7 @@ export default {
                 selectedCalendar: subTask.calendar,
                 locationLatitude:subTask.locationLatitude,
                 locationLongitude:subTask.locationLongitude,
+                isAllDay:subTask.isAllDay,
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
@@ -3003,6 +3145,7 @@ export default {
                 selectedCalendar: subTask.calendar,
                  locationLatitude:subTask.locationLatitude,
                 locationLongitude:subTask.locationLongitude,
+                isAllDay:subTask.isAllDay,
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
