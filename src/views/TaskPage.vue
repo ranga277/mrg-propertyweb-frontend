@@ -153,7 +153,7 @@ sm="4"
         <strong>{{task.tid}} : 
          
         </strong>
-        <p> {{ task.taskName.length > 35 ? task.taskName.substring(0, 32) + '...' : task.taskName }}</p>
+        <p class="ml-1"> {{  task.taskName.length > 35 ?  + task.taskName.substring(0, 32) + '...' :  +task.taskName }}</p>
           
         </div>
       </template>
@@ -176,7 +176,7 @@ sm="4"
   <strong>
     {{ task.tid }} : 
   </strong>
-  <p>{{ task.taskName }}</p>
+  <p  class="ml-1">{{ task.taskName }}</p>
 </div>
 
   </v-col>
@@ -451,7 +451,7 @@ methods:{
   },
 
 open(event , task) {
-  console.log("hffffffffff",task);
+  // console.log("hffffffffff",task);
   // Check if Ctrl (or Cmd on Mac) + Enter is pressed
   if (event.ctrlKey || event.metaKey) {
     const url = this.$router.resolve({

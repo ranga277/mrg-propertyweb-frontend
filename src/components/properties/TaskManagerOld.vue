@@ -2747,6 +2747,15 @@ export default {
 
           return;
         }
+        if(! task.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+
+        }
         if (
           task.createEvent &&
           (!task.calendar || (!task.startTime && !task.isAllDay) || !task.startDate)
@@ -3715,6 +3724,14 @@ export default {
         });
         return;
       }
+        if(! this.dialogSubTask.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+        }
       if (
         this.dialogSubTask.createEvent &&
         (!this.dialogSubTask.calendar ||        
