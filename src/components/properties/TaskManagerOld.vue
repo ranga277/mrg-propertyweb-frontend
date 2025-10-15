@@ -1,23 +1,28 @@
 UpdateE
 <template>
+  <div    v-if="activeTab === tabType.TASKS"
+    style="display: flex; flex-direction: column; flex: 1 0 auto">
+    <div class="ml-2 mb-1 ">
+       <v-btn color="primary"  @click="addTask" 
+
+          >Add Main Task</v-btn
+        >
+        </div>
   <div
-    v-if="activeTab === tabType.TASKS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto"
+ 
     ref="scrollContainer"
     class="scrollabel-div"
   >
     <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
       <v-container>
         <!-- Add Main Task Button -->
-        <v-btn color="primary" class="mb-4" @click="addTask"
-          >Add Main Task</v-btn
-        >
+     
 
         <!-- Task List -->
-        <v-card
+        <v-card 
           v-for="(task, index) in tasks"
           :key="index"
-          class="mb-2 pa-2"
+          class="mb-2 pa-1"
           :ref="'task_' + index"
         >
           <!-- Task Header -->
@@ -205,7 +210,7 @@ UpdateE
                         v-for="(item, colorIndex) in task.labelList"
                         :key="colorIndex"
                       >
-                        <div
+                        <!-- <div
                           style="height: 15px; margin-top: 5px; width: 75px"
                           :style="{
                             backgroundColor: item.color,
@@ -215,7 +220,7 @@ UpdateE
                                 : 'white',
                             // border: '1px solid black',
                           }"
-                        ></div>
+                        ></div> -->
                         <strong style="margin-top: 5px; margin-left: 5px">{{
                           item.label
                         }}</strong>
@@ -251,9 +256,24 @@ UpdateE
                     {{ formatUnix(task.startDate) }}
                   </v-col>
                   <v-col cols="2" class="mt-n5">
-                    {{ formatTime12h(task.startTime) }}
+                      <v-checkbox
+                      class="mt-n3"
+                         v-if="task.isAllDay"
+                        v-model="task.isAllDay"
+                        label="All day"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        readonly
+                    
+                      ></v-checkbox>
+                      <div v-else>
+                        {{ formatTime12h(task.startTime) }}
+
+                      </div >
+                    
                   </v-col>
-                  <v-col cols="6" class="mt-n5">
+                  <v-col cols="4" class="mt-n5">
                     <span v-if="task.calendar">
                       <!-- {{ getCalendarName(task.calendar) }} -->
                       {{ task.calendar }}
@@ -261,6 +281,19 @@ UpdateE
                     <!-- <span v-else style="color: red;" v-show="task.createEvent">
   You are not signed in to Gmail
 </span> -->
+                  </v-col>
+                       <v-col cols="2" class="mt-n5">
+                           <v-btn color="red"
+                      
+                        @click="openEventDetailsDialog= true , selectedVueEventTask=task"
+                        variant="outlined"
+                       
+                      >
+                       
+                        View Event
+                      </v-btn>
+                        
+      
                   </v-col>
                 </v-row>
               </div>
@@ -412,13 +445,14 @@ UpdateE
   
 
   <v-textarea
-    v-model="taskComment"
+ 
+    v-model="task.taskComment"
     placeholder="Enter comment here..."
     rows="3"
     density="compact"
     variant="outlined"
     hide-details
-    :readonly="!isEditing"
+   
   />
 </v-card>
                     </v-col>
@@ -445,6 +479,7 @@ UpdateE
                         @click="openAddLabelDialog"
                         variant="outlined"
                         v-if="task.isEditing"
+                        :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
                       >
                         <v-icon color="red" size="30" class="mr-1"
                           >mdi-plus</v-icon
@@ -563,7 +598,7 @@ UpdateE
                         hide-details
                         variant="outlined"
                         density="compact"
-                        :disabled="task.allDay"
+                        :disabled="task.isAllDay"
                         :rules="[(v) => !!v || 'Start Time is required']"
                         
                         @click="initializeGapi2()"
@@ -573,7 +608,7 @@ UpdateE
                       <v-col cols="2" class="mt-n3">
                         <v-checkbox
                          v-if="task.createEvent"
-                        v-model="task.allDay"
+                        v-model="task.isAllDay"
                         label="All day"
                         color="red-darken-3"
                         hide-details
@@ -635,6 +670,7 @@ UpdateE
                   value="propertyLocation"
                   style="accent-color: red; height: 18px; width: 18px"
                   v-model="task.selectedLocation"
+                   @change="onLocationChange(task)"
                 />
                 <label for="propertyLocation" class="ma-1"
                   >Property Location</label
@@ -649,6 +685,7 @@ UpdateE
                   value="bimsaraHO"
                   style="accent-color: red; height: 18px; width: 18px"
                   v-model="task.selectedLocation"
+                   @change="onLocationChange(task)"
                 />
                 <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
               </div>
@@ -661,6 +698,7 @@ UpdateE
                   value="setLocation"
                   style="accent-color: red; height: 18px; width: 18px"
                   v-model="task.selectedLocation"
+                  
                 />
                 <label for="setLocation" class="ma-1">Set The Location</label>
               </div>
@@ -678,10 +716,10 @@ UpdateE
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                 " class="rounded-lg pa-2" /> -->
 
-              <v-textarea
+              <!-- <v-textarea
                 class="custom-error-field"
                 hide-details
-                v-model="locationPinValue"
+                v-model="task.locationPinValue"
                 placeholder="Location Details"
                 density="compact"
                 variant="solo"
@@ -690,16 +728,26 @@ UpdateE
                 :rules="requiredRule"
                 required
                 rows="2"
-              ></v-textarea>
+              ></v-textarea> -->
 
               <v-icon
                 size="40"
                 style="cursor: pointer"
-                @click="onClickLocationPin"
+                @click="onClickLocationPin(task)"
                 >mdi-map-marker-outline</v-icon
               >
             </v-row>
-
+        
+<div v-if="task.locationLatitude && task.locationLongitude">
+  <b>Appointment Location:</b>
+  <a
+    :href="`https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}`"
+    target="_blank"
+    style="color: #1976d2; text-decoration: underline;"
+  >
+   {{ `https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}` }}
+  </a>
+</div>
             <div v-if="task.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
   </div>
             <v-row class="ma-1">
@@ -959,7 +1007,7 @@ UpdateE
                             "
                           >
                             <!-- Fixed-size color square -->
-                            <div
+                            <!-- <div
                               :style="{
                                 width: '40px',
                                 height: '18px',
@@ -967,7 +1015,7 @@ UpdateE
                                 marginRight: '6px',
                                 flexShrink: 0,
                               }"
-                            ></div>
+                            ></div> -->
 
                             <!-- Label text -->
                             <span style="word-break: break-word">{{
@@ -1011,7 +1059,7 @@ UpdateE
           </v-expand-transition>
         </v-card>
       </v-container>
-      <v-dialog v-model="showSubTaskDialog" persistent max-width="600px">
+      <v-dialog v-model="showSubTaskDialog" persistent max-width="900px">
         <v-card
           :style="{
             backgroundColor: dialogSubTask.isEditing ? 'white' : '#e7e5e5',
@@ -1201,6 +1249,7 @@ UpdateE
                     @click="openAddLabelDialog"
                     variant="outlined"
                     :readonly="!dialogSubTask.isEditing"
+                     :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
                   >
                     <v-icon color="red" size="30" class="mr-1">mdi-plus</v-icon>
                     Label
@@ -1258,7 +1307,7 @@ UpdateE
       Select Color
     </v-btn>
                 </v-col> -->
-                <v-col cols="4" class="mt-n6">
+                <v-col cols="3" class="mt-n6">
                   <v-checkbox
                     v-model="dialogSubTask.createEvent"
                     label="Create event"
@@ -1271,7 +1320,7 @@ UpdateE
                   ></v-checkbox>
                 </v-col>
 
-                <v-col cols="4" class="mt-n6">
+                <v-col cols="3" class="mt-n6">
                   <v-menu
                     v-model="dialogSubTask.startDateMenu"
                     transition="scale-transition"
@@ -1307,7 +1356,7 @@ UpdateE
                     />
                   </v-menu>
                 </v-col>
-                <v-col cols="4" class="mt-n6">
+                <v-col cols="3" class="mt-n6">
                   <v-text-field
                     v-if="dialogSubTask.createEvent"
                     v-model="dialogSubTask.startTime"
@@ -1321,11 +1370,28 @@ UpdateE
                      :readonly="
                      !dialogSubTask.isEditing
                     "
+                    :disabled="dialogSubTask.isAllDay"
                   
                     
                   ></v-text-field>
                 </v-col>
-                <v-col cols="10" class="mt-n4">
+                
+                <v-col cols="3" class="mt-n6">
+                   <v-checkbox
+                         v-if="dialogSubTask.createEvent"
+                        v-model="dialogSubTask.isAllDay"
+                        label="All day"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        :readonly="
+                     !dialogSubTask.isEditing"
+                    
+                      ></v-checkbox>
+
+                </v-col>
+                
+                <v-col cols="7" class="mt-n4">
                   <v-select
                     v-model="dialogSubTask.calendar"
                     class="custom-error-field"
@@ -1346,7 +1412,118 @@ UpdateE
                   >
                   </v-select>
                 </v-col>
+
               </v-row>
+              <v-row>
+            
+                <v-col cols="12">
+                      <div class="d-flex" v-if="dialogSubTask.createEvent" >
+                          <div class="mr-3 d-flex align-center">
+                <label class="mr-r"
+                  ><strong
+                    ><span class="mr-1">Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                  </strong></label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="propertyLocation"
+                  name="location"
+                  value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="dialogSubTask.selectedLocation"
+                   @change="onLocationChange(dialogSubTask)"
+                     :disabled="!dialogSubTask.isEditing"
+                />
+                <label for="propertyLocation" class="ma-1"
+                  >Property Location</label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="bimsaraHO"
+                  name="location"
+                  value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="dialogSubTask.selectedLocation"
+                   @change="onLocationChange(dialogSubTask)"
+                     :disabled="!dialogSubTask.isEditing"
+                />
+                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+              </div>
+
+              <div class="mr-3 d-flex align-center">
+                <input
+                  type="radio"
+                  id="setLocation"
+                  name="location"
+                  value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="dialogSubTask.selectedLocation"
+                    :disabled="!dialogSubTask.isEditing"
+                  
+                />
+                <label for="setLocation" class="ma-1">Set The Location</label>
+              </div>
+                  <div class="mr-3 d-flex align-center" v-if="dialogSubTask.selectedLocation === 'setLocation'">
+                 <v-icon
+                size="40"
+                style="cursor: pointer"
+                @click="onClickLocationPin(dialogSubTask)"
+                 :disabled="!dialogSubTask.isEditing"
+               
+                >mdi-map-marker-outline</v-icon
+              >
+               
+              </div>
+              </div>
+           
+              
+
+                    </v-col>
+                    </v-row>
+         
+        
+                    <div v-if="dialogSubTask.locationLatitude && dialogSubTask.locationLongitude">
+  <b>Appointment Location:</b>
+  <a
+    :href="`https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}`"
+    target="_blank"
+    style="color: #1976d2; text-decoration: underline;"
+  >
+   {{ `https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}` }}
+  </a>
+</div>
+            <div v-if="dialogSubTask.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
+  </div>
+            <v-row class="ma-1">
+              
+              <label class="mb-1 mt-3"  v-if="dialogSubTask.createEvent"><strong> General Note : </strong> </label>
+              <br />
+              
+              <textarea v-model="dialogSubTask.description"  v-if="dialogSubTask.createEvent"  style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                  
+                 
+                " class="rounded-lg pa-2"
+                 :readonly="
+                     !dialogSubTask.isEditing
+                    "
+                
+                ></textarea>
+            </v-row>
+                 
             </v-container>
           </v-card-text>
           <v-card-actions class="mt-n10">
@@ -1435,13 +1612,29 @@ UpdateE
             <v-list density="compact">
               <v-list-item>
                 <v-list-item-title
+              
                   ><b>Start Date:</b>
                   {{
                     formatUnix(currentTask.value.startDate)
                   }}</v-list-item-title
                 >
+                
+              </v-list-item >
+              <v-list-item v-if="currentTask.value.isAllDay">
+              <div class="d-flex align-center">
+    <b class="mr-2">Time:</b>
+    <v-checkbox
+      class="mt-n1"
+      v-model="currentTask.value.isAllDay"
+      label="All day"
+      color="red-darken-3"
+      hide-details
+      density="compact"
+      readonly
+    ></v-checkbox>
+  </div>
               </v-list-item>
-              <v-list-item>
+                 <v-list-item v-else>
                 <v-list-item-title
                   ><b>Start Time:</b>
                   {{
@@ -1509,6 +1702,100 @@ UpdateE
       @set-locations-emitted="setLocationsTriggered"
     />
   </div>
+  </div>
+  <v-dialog v-model="openEventDetailsDialog" max-width="1000">
+      <v-card>
+        <v-card-title>Event Details</v-card-title>
+        <v-card-text>
+          <div class="d-flex">
+          <label class="mr-1"
+                  ><strong
+                    ><span class="mr-1">Location</span>
+                    <!-- <span style="color: red">*</span> -->
+                  </strong></label
+                >
+          
+
+              <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation =='propertyLocation'" >
+                <input
+                  type="radio"
+                  id="propertyLocation"
+                  name="location"
+                  value="propertyLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                   @change="onLocationChange(selectedVueEventTask)"
+                />
+                <label for="propertyLocation" class="ma-1"
+                  >Property Location</label
+                >
+              </div>
+
+              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='bimsaraHO'">
+                <input
+                  type="radio"
+                  id="bimsaraHO"
+                  name="location"
+                  value="bimsaraHO"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                   @change="onLocationChange(selectedVueEventTask)"
+                />
+                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+              </div>
+
+              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='setLocation'">
+                <input
+                  type="radio"
+                  id="setLocation"
+                  name="location"
+                  value="setLocation"
+                  style="accent-color: red; height: 18px; width: 18px"
+                  v-model="selectedVueEventTask.selectedLocation"
+                  
+                />
+                <label for="setLocation" class="ma-1">Custom Location</label>
+              </div>
+              </div>
+         
+
+          
+          
+        
+<div v-if="selectedVueEventTask.locationLatitude && selectedVueEventTask.locationLongitude">
+  <b>Appointment Location: </b>
+  <a
+    :href="`https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}`"
+    target="_blank"
+    style="color: #1976d2; text-decoration: underline;"
+  >
+   {{ `https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}` }}
+  </a>
+</div>
+            <div class="mt-2" v-if="selectedVueEventTask.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
+  </div>
+            <v-row class="ma-1">
+              
+              <label class="mb-1 mt-3 mr-1"  v-if="selectedVueEventTask.createEvent"><strong> General Note :</strong> </label>
+              <br />
+              
+              <textarea v-model="selectedVueEventTask.description"  v-if="selectedVueEventTask.createEvent"  style="
+                  width: 750px;
+                  outline: none;
+                  border: 1px solid gainsboro;
+                  min-height: 100px;
+                  font-size: 14px;
+                  display: flex;
+                  padding: 10px;
+                 
+                " class="rounded-lg pa-2" readonly></textarea>
+            </v-row>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn text @click="openEventDetailsDialog = false " color="red">Close</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 </template>
 
 <script>
@@ -1595,14 +1882,10 @@ export default {
       deleteTask: null,
       showLoactionsDialog: false,
       selectedLocationObj: null,
-      locationCity: "",
-      district: "",
-      province: "",
-      dsDivision: "",
-      locationLatitude: "",
-      locationLongitude: "",
-      localAuthorityArea: "",
-      locationPinValue: "",
+      selectedTaskForMap:null,
+      openEventDetailsDialog:false,
+      selectedVueEventTask:null,
+    
       commentPropertyDetails: "",
     };
   },
@@ -1683,17 +1966,20 @@ export default {
       }
     },
     computedLocation(newVal) {
-      this.locationPinValue = newVal; // Update the value reactively
+      this.selectedTaskForMap.locationPinValue = newVal; // Update the value reactively
     },
-    selectedLocation(newVal) {
-      if (newVal === "propertyLocation") {
-        this.locationLatitude = this.propertyDetailObj.locationLatitude;
-        this.locationLongitude = this.propertyDetailObj.locationLongitude;
-      } else if (newVal === "bimsaraHO") {
-        this.locationLatitude = 6.918645239515895;
-        this.locationLongitude = 79.89480650658733;
-      }
-    },
+    //  'task.selectedLocation'(newVal)  {
+    //   if (newVal === "propertyLocation") {
+        
+    //     this.selectedTaskForMap.locationLatitude = this.propertyDetailObj.locationLatitude;
+    //     this.selectedTaskForMap.locationLongitude = this.propertyDetailObj.locationLongitude;
+
+    //   } else if (newVal === "bimsaraHO") {
+    //     this.selectedTaskForMap.locationLatitude = 6.918645239515895;
+    //     this.selectedTaskForMap.locationLongitude = 79.89480650658733;
+    //     console.log(this.selectedTaskForMap);
+    //   }
+    // },
   },
   computed: {
     // isStartTimeDisabled() {
@@ -1704,19 +1990,19 @@ export default {
     ...mapGetters(["getUser", "getUserDetails"]),
     computedLocation() {
       if (
-        this.province &&
-        this.district &&
-        this.locationCity &&
-        this.dsDivision
+        this.selectedTaskForMap?.province &&
+        this.selectedTaskForMap?.district &&
+        this.selectedTaskForMap?.locationCity &&
+        this.selectedTaskForMap?.dsDivision
       ) {
         return (
-          this.province +
+          this.selectedTaskForMap.province +
           ", " +
-          this.district +
+          this.selectedTaskForMap.district +
           " District, " +
-          this.locationCity +
+          this.selectedTaskForMap.locationCity +
           " City, " +
-          this.dsDivision +
+          this.selectedTaskForMap.dsDivision +
           " District Secretory Division"
         );
       } else return "";
@@ -1725,6 +2011,20 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
+     onLocationChange(task) {
+   this.selectedTaskForMap=task;
+   if (task.selectedLocation  === "propertyLocation") {
+ 
+        
+        this.selectedTaskForMap.locationLatitude = this.propertyDetailObj.locationLatitude;
+        this.selectedTaskForMap.locationLongitude = this.propertyDetailObj.locationLongitude;
+
+      } else if ( task.selectedLocation === "bimsaraHO") {
+        this.selectedTaskForMap.locationLatitude = 6.918645239515895;
+        this.selectedTaskForMap.locationLongitude = 79.89480650658733;
+        console.log(this.selectedTaskForMap);
+      }
+  },
     deleteSubTask() {
       const mainTask = this.tempTask.find(
         (t) => t.id === this.dialogSubTask.parentTaskId
@@ -1827,13 +2127,16 @@ export default {
       }
     },
     epochToIso(epoch) {
-      if (!epoch) return null;
+        if (!epoch) return null;
 
-      // Create Date from epoch (ms)
-      const date = new Date(epoch * 1000);
+  const date = new Date(epoch * 1000);
 
-      // Convert to ISO string and trim milliseconds + Z
-      return date.toISOString().slice(0, 10);
+  // Get time offset for Asia/Colombo (UTC+5:30 = 330 minutes)
+  const offsetMinutes = 330; 
+  const localDate = new Date(date.getTime() + offsetMinutes * 60 * 1000);
+
+  // Format as YYYY-MM-DD
+  return localDate.toISOString().slice(0, 10);
     },
     formatTime12h(time24) {
       if (!time24) return "";
@@ -1846,6 +2149,7 @@ export default {
     },
 
     createAppointment(eventData) {
+      console.log("eventData",eventData);
       // const appointmentTypeMap = {
       //   "Buyer-Appointment": "Buyer Appointment",
       //   "Buyer-LeaseAgreement": "Buyer Appointment-LeaseAgreement",
@@ -1881,7 +2185,7 @@ export default {
       //     toastId: "00003",
       //   });
       //   return;
-      // }
+      // }  
 
       let datetimeStart = eventData.datetimeStart;
       let datetimeEnd = eventData.datetimeEnd;
@@ -1889,17 +2193,18 @@ export default {
       const options = {
         data: {
           propertyId: this.propertyDetailObj.propertyId,
-          calendarId: eventData.selectedCalendar,
-          summary: eventData.title,
-          description: `${this.propertyDetailObj.propertyId}:${eventData.description}`,
+          calendarId: this.getCalendarId(eventData.selectedCalendar),
+          summary: eventData.title,          
+        description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
           timeZone: "Asia/Colombo",
           startDateTime: new Date(datetimeStart).getTime() / 1000,
           endDateTime: new Date(datetimeEnd).getTime() / 1000,
-          // location:
-          //   eventData.locationLatitude &&
-          //   eventData.locationLongitude
-          //     ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
-          //     : this.noLocationMsg,
+          isAllDay:eventData.isAllDay,
+          location:
+            eventData.locationLatitude &&
+            eventData.locationLongitude
+              ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
+              : this.noLocationMsg,
 
           // attendees: eventData.inviteesList
           //   ? eventData.inviteesList.map((invitee) => ({
@@ -1941,78 +2246,158 @@ export default {
         }
       );
     },
+    // createEvent(dbresponse, eventData, datetimeStart, datetimeEnd) {
+    //   // this.dialogVisible = true;
+    //   this.loading = true;
+    //   console.log("selectedCalendar", eventData);
+    //   const options = {
+    //     calendarId: this.getCalendarId(eventData.selectedCalendar),
+    //     // ? eventData.selectedCalendar
+    //     // : this.calendarId,
+    //     data: {
+    //       summary: eventData.title, // Event title
+    //       description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`, // Event description
+    //       start: {
+    //         dateTime: datetimeStart, // Replace with dynamic start time
+    //         timeZone: "Asia/Colombo", // Adjust timezone as needed
+    //       },
+    //       end: {
+    //         dateTime: datetimeEnd, // Replace with dynamic end time
+    //         timeZone: "Asia/Colombo", // Adjust timezone as needed
+    //       },
+    //       ...(eventData.locationLatitude &&
+    //         eventData.locationLongitude && {
+    //           location: `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`,
+    //         }),
+    //       // location:  this.eventData.requestObj.province +
+    //       // " " +
+    //       // this.eventData.requestObj.district +
+    //       // "  " +
+    //       // this.eventData.requestObj.locationCity +
+    //       // " " +
+    //       // this.eventData.requestObj.dsDivision ,
+    //       ...(eventData.inviteesList?.length > 0 && {
+    //         attendees: eventData.inviteesList,
+    //       }),
+    //       // sendUpdates: "all"
+    //     },
+    //   };
+    //   console.log("EVENT_DESCRIPTION",typeof options.data.description,options.data.description); // should log "string"
+
+    //   console.log(JSON.stringify(options));
+    //   Service.createEvent(
+    //     options,
+    //     (response) => {
+    //       this.loading = false;
+    //       console.log("Event created:", response);
+    //       this.createCommunicationTrailAppointment(
+    //         eventData,
+    //         dbresponse.appointmentId,
+    //         dbresponse.appointmentType,
+    //         dbresponse.startDateTime
+    //       );
+
+    //       EventBus.emit("showToast", {
+    //         type: "success",
+    //         message: "Successfully created the calendar event",
+    //         toastId: "00002",
+    //       });
+    //     },
+    //     (error) => {
+    //       this.deleteAppointment(dbresponse.appointmentId);
+    //       EventBus.emit("showToast", {
+    //         type: "error",
+    //         message:
+    //           "Calendar appointment has not been created. Please try again in a few seconds.",
+    //         toastId: "00003",
+    //       });
+    //       this.loading = false;
+    //       console.log("Error creating event:", error);
+    //     }
+    //   );
+    //   // this.dialogVisible = false;
+    //   // this.$refs.childRef.resetForm();
+    // },
     createEvent(dbresponse, eventData, datetimeStart, datetimeEnd) {
-      // this.dialogVisible = true;
-      this.loading = true;
-      console.log("selectedCalendar", eventData);
-      const options = {
-        calendarId: this.getCalendarId(eventData.selectedCalendar),
-        // ? eventData.selectedCalendar
-        // : this.calendarId,
-        data: {
-          summary: eventData.title, // Event title
-          description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`, // Event description
-          start: {
-            dateTime: datetimeStart, // Replace with dynamic start time
-            timeZone: "Asia/Colombo", // Adjust timezone as needed
-          },
-          end: {
-            dateTime: datetimeEnd, // Replace with dynamic end time
-            timeZone: "Asia/Colombo", // Adjust timezone as needed
-          },
-          ...(eventData.locationLatitude &&
-            eventData.locationLongitude && {
-              location: `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`,
-            }),
-          // location:  this.eventData.requestObj.province +
-          // " " +
-          // this.eventData.requestObj.district +
-          // "  " +
-          // this.eventData.requestObj.locationCity +
-          // " " +
-          // this.eventData.requestObj.dsDivision ,
-          ...(eventData.inviteesList?.length > 0 && {
-            attendees: eventData.inviteesList,
-          }),
-          // sendUpdates: "all"
-        },
-      };
-      console.log("EVENT_DESCRIPTION",typeof options.data.description,options.data.description); // should log "string"
+  this.loading = true;
+  console.log("selectedCalendar", eventData);
 
-      console.log(JSON.stringify(options));
-      Service.createEvent(
-        options,
-        (response) => {
-          this.loading = false;
-          console.log("Event created:", response);
-          this.createCommunicationTrailAppointment(
-            eventData,
-            dbresponse.appointmentId,
-            dbresponse.appointmentType,
-            dbresponse.startDateTime
-          );
+  // build event base data
+  const eventDataObj = {
+    summary: eventData.title,
+    description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
+    ...(eventData.locationLatitude &&
+      eventData.locationLongitude && {
+        location: `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`,
+      }),
+    ...(eventData.inviteesList?.length > 0 && {
+      attendees: eventData.inviteesList,
+    }),
+  };
 
-          EventBus.emit("showToast", {
-            type: "success",
-            message: "Successfully created the calendar event",
-            toastId: "00002",
-          });
-        },
-        (error) => {
-          this.deleteAppointment(dbresponse.appointmentId);
-          EventBus.emit("showToast", {
-            type: "error",
-            message:
-              "Calendar appointment has not been created. Please try again in a few seconds.",
-            toastId: "00003",
-          });
-          this.loading = false;
-          console.log("Error creating event:", error);
-        }
+  // set date/time fields based on all-day flag
+  if (eventData.isAllDay) {
+    console.log("eventData.isAllDay")
+    // For all-day events, use date (without time)
+    const startDate = datetimeStart.split("T")[0]; // extract YYYY-MM-DD
+    const endDate = new Date(datetimeEnd);
+    endDate.setDate(endDate.getDate() + 1); // Google Calendar expects end date to be exclusive
+    const endDateStr = endDate.toISOString().split("T")[0];
+
+    eventDataObj.start = { date: startDate };
+    eventDataObj.end = { date: endDateStr };
+  } else {
+    // Normal timed event
+    eventDataObj.start = {
+      dateTime: datetimeStart,
+      timeZone: "Asia/Colombo",
+    };
+    eventDataObj.end = {
+      dateTime: datetimeEnd,
+      timeZone: "Asia/Colombo",
+    };
+  }
+
+  const options = {
+    calendarId: this.getCalendarId(eventData.selectedCalendar),
+    data: eventDataObj,
+  };
+
+  console.log("EVENT_DESCRIPTION", typeof options.data.description, options.data.description);
+  console.log(JSON.stringify(options));
+
+  Service.createEvent(
+    options,
+    (response) => {
+      this.loading = false;
+      console.log("Event created:", response);
+      this.createCommunicationTrailAppointment(
+        eventData,
+        dbresponse.appointmentId,
+        dbresponse.appointmentType,
+        dbresponse.startDateTime
       );
-      // this.dialogVisible = false;
-      // this.$refs.childRef.resetForm();
+
+      EventBus.emit("showToast", {
+        type: "success",
+        message: "Successfully created the calendar event",
+        toastId: "00002",
+      });
     },
+    (error) => {
+      this.deleteAppointment(dbresponse.appointmentId);
+      EventBus.emit("showToast", {
+        type: "error",
+        message:
+          "Calendar appointment has not been created. Please try again in a few seconds.",
+        toastId: "00003",
+      });
+      this.loading = false;
+      console.log("Error creating event:", error);
+    }
+  );
+},
+
     getAllLabels(task) {
       return task.labelList.map((t) => t.label).join(", ");
     },
@@ -2054,7 +2439,7 @@ export default {
       comment += `\nComment : ${eventData.task.taskComment}`;
       comment += `\nAssign Date : ${this.getReadableDateTime(
         eventData.task.taskAssignDate
-      )}`;
+      ).split(" ")[0]}`;
       comment += `\nEnd Date : ${
         this.getReadableDateTime(eventData.task.taskAssignDate).split(" ")[0]
       }`;
@@ -2064,9 +2449,24 @@ export default {
         } else {
           comment += "\nTask Appoinment Updated";
         }
+        if(eventData.isAllDay){
+          comment += `\nAppointent Date : ${this.getReadableDateTime(time).split(" ")[0]} AllDay`;
 
-        comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
+        }else{
+          comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
+
+        }
+
+        
         comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
+        comment += `\nAppointment Location : ${
+  eventData.locationLatitude && eventData.locationLongitude
+    ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
+    : '--'
+}`;
+
+// comment += `\nAppointment Description : ${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`;
+            
       }
       const options = {
         data: {
@@ -2287,12 +2687,22 @@ export default {
         createEvent: false,
         startTime: "",
         startDate: "",
-        allDay: false,
+        isAllDay: false,
         description: "",
         selectedLocation: "",
         labelList: [],
         parentTaskId: "",
         isNewTask: true,
+        locationCity: "",
+      
+      district: "",
+      province: "",
+      dsDivision: "",
+      locationLatitude: 0,
+      locationLongitude: 0,
+      localAuthorityArea: "",
+      locationPinValue: "",
+
       });
       this.$nextTick(() => {
         this.scrollToBottom();
@@ -2300,6 +2710,7 @@ export default {
       this.expandedTasks.push(this.tasks.length - 1); // expand new task
       // this.expandedTasks.push(0); // expand new task
     },
+    
 
     toggleTaskDetails(index) {
       const i = this.expandedTasks.indexOf(index);
@@ -2336,9 +2747,18 @@ export default {
 
           return;
         }
+        if(! task.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+
+        }
         if (
           task.createEvent &&
-          (!task.calendar || !task.startTime || !task.startDate)
+          (!task.calendar || (!task.startTime && !task.isAllDay) || !task.startDate)
         ) {
           EventBus.emit("alert", {
             type: "warning",
@@ -2350,14 +2770,49 @@ export default {
           const startDate = this.epochToIso(task.startDate);
           console.log("task.startDate", task.startDate);
           console.log("task.subTaskAssignDate", task.taskAssignDate);
-          console.log("startDate", startDate);
-          this.taskdatetimeStart = `${startDate}T${task.startTime}:00`;
+          console.log("startDate", task.startTime);
+          if(!task.isAllDay){
+             this.taskdatetimeStart = `${startDate}T${task.startTime}:00`;
+
+          }else{
+             task.startTime="23:59";
+             this.taskdatetimeStart = `${startDate}T23:59:00`;
+             console.log("this.taskdatetimeStart",this.taskdatetimeStart);
+
+          }
+         
           const currentTime = new Date().toLocaleString("en-US", {
             timeZone: "Asia/Colombo",
           });
 
+         
+
+          // if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
+          //   EventBus.emit("showToast", {
+          //     type: "error",
+          //     message: "Invalid End Time",
+          //     toastId: "00003",
+          //   });
+          //   return;
+          // }
+
           if (
-            !this.setCreateEventReadOnly("main", index) &&
+            task.createEvent &&
+            (!tempTask ||
+              tempTask.createEvent != task.createEvent ||
+              tempTask.startDate != task.startDate ||
+              tempTask.startTime != task.startTime || 
+              tempTask.isAllDay != task.isAllDay ||
+              tempTask.calendar != task.calendar ||
+               tempTask.selectedLocation != task.selectedLocation ||
+                  tempTask.locationLatitude !=task.locationLatitude || 
+                  tempTask.locationLongitude !=task.locationLongitude
+            
+            ) 
+                     
+                 
+          ) {
+             if (           
             new Date(this.taskdatetimeStart).getTime() <
               new Date(currentTime).getTime()
           ) {
@@ -2380,23 +2835,6 @@ export default {
             .slice(0, 19)
             .replace("T", "T");
 
-          // if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
-          //   EventBus.emit("showToast", {
-          //     type: "error",
-          //     message: "Invalid End Time",
-          //     toastId: "00003",
-          //   });
-          //   return;
-          // }
-
-          if (
-            task.createEvent &&
-            (!tempTask ||
-              tempTask.createEvent != task.createEvent ||
-              tempTask.startDate != task.startDate ||
-              tempTask.startTime != task.startTime ||
-              tempTask.calendar != task.calendar)
-          ) {
             if (sessionStorage.getItem("loggedIn") == "true") {
               this.currentTask.type = "main";
               this.currentTask.value = task;
@@ -2449,9 +2887,21 @@ export default {
         createEvent: false,
         startTime: "",
         startDate: "",
+        isAllDay: false,
+        description: "",
+        selectedLocation: "",
         labelList: [],
         parentTaskId: task.id,
         isNewTask: true,
+          locationCity: "",
+      
+      district: "",
+      province: "",
+      dsDivision: "",
+      locationLatitude: 0,
+      locationLongitude: 0,
+      localAuthorityArea: "",
+      locationPinValue: "",
       };
 
       // task.subTasks.push(newSubTask);
@@ -2539,6 +2989,11 @@ export default {
           taskComment: task.taskComment,
           createEvent: task.createEvent,
           calendar: task.calendar,
+          locationLatitude: task.locationLatitude,
+          locationLongitude:task.locationLongitude,
+          location:task.selectedLocation,
+          isAllDay:task.isAllDay,
+          eventNote:task.description,
           eventStartAt: this.combineDateAndTime(task.startDate, task.startTime),
           labelList: task.labelList,
           parentTaskId: task.parentTaskId,
@@ -2579,12 +3034,15 @@ export default {
                 title: subTask.taskName,
                 description: subTask.taskComment,
                 selectedCalendar: subTask.calendar,
-                locationLatitude: 0,
-                locationLongitude: 0,
+                locationLatitude:subTask.locationLatitude,
+                locationLongitude:subTask.locationLongitude,
+                isAllDay:subTask.isAllDay,
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
                 tid: response.data.tid,
+                note: task.description,
+                
               };
 
               console.log("subTask?.createEvent", subTask?.createEvent);
@@ -2598,7 +3056,17 @@ export default {
                   this.tempdialogSubTask.startTime !=
                     this.dialogSubTask.startTime ||
                   this.tempdialogSubTask.startDate !=
-                    this.dialogSubTask.startDate)
+                    this.dialogSubTask.startDate ||
+
+                     this.tempdialogSubTask.locationLongitude !=
+                    this.dialogSubTask.locationLongitude ||
+                  this.tempdialogSubTask.locationLatitude !=
+                    this.dialogSubTask.locationLatitude ||
+                  this.tempdialogSubTask.location !=
+                    this.dialogSubTask.location ||
+                     this.tempdialogSubTask.isAllADay !=
+                    this.dialogSubTask.isAllADa
+                  )
               ) {
                 console.log("eventData", eventData);
                 this.createAppointment(eventData);
@@ -2619,13 +3087,16 @@ export default {
                 title: task.taskName,
                 description: task.taskComment,
                 selectedCalendar: task.calendar,
-                locationLatitude: 0,
-                locationLongitude: 0,
+                locationLatitude: task.locationLatitude,
+                locationLongitude:task.locationLongitude,
+                isAllDay:task.isAllDay,
+                
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
                 tid: response.data.tid,
                 note: task.description,
+                
               };
               if (
                 task?.createEvent &&
@@ -2633,7 +3104,12 @@ export default {
                   tempTask.createEvent != task.createEvent ||
                   tempTask.startDate != task.startDate ||
                   tempTask.startTime != task.startTime ||
-                  tempTask.calendar != task.calendar)
+                  tempTask.calendar != task.calendar ||
+                  tempTask.isAllDay != task.isAllDay ||
+                  tempTask.selectedLocation != task.selectedLocation ||
+                  tempTask.locationLatitude !=task.locationLatitude || 
+                  tempTask.locationLongitude !=task.locationLongitude
+                )
               ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
@@ -2676,12 +3152,14 @@ export default {
                 title: subTask.taskName,
                 description: subTask.taskComment,
                 selectedCalendar: subTask.calendar,
-                locationLatitude: 0,
-                locationLongitude: 0,
+                 locationLatitude:subTask.locationLatitude,
+                locationLongitude:subTask.locationLongitude,
+                isAllDay:subTask.isAllDay,
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
                 tid: response.data.tid,
+                note: task.description,
               };
               if (
                 subTask?.createEvent &&
@@ -2692,7 +3170,17 @@ export default {
                   this.tempdialogSubTask.startTime !=
                     this.dialogSubTask.startTime ||
                   this.tempdialogSubTask.startDate !=
-                    this.dialogSubTask.startDate)
+                    this.dialogSubTask.startDate ||
+                     this.tempdialogSubTask.locationLongitude !=
+                    this.dialogSubTask.locationLongitude ||
+                  this.tempdialogSubTask.locationLatitude !=
+                    this.dialogSubTask.locationLatitude ||
+                  this.tempdialogSubTask.location !=
+                    this.dialogSubTask.location ||
+                     this.tempdialogSubTask.isAllADay !=
+                    this.dialogSubTask.isAllADa
+                  
+                  )
               ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
@@ -2713,13 +3201,14 @@ export default {
                 title: task.taskName,
                 description: task.taskComment,
                 selectedCalendar: task.calendar,
-                locationLatitude: 0,
-                locationLongitude: 0,
+                   locationLatitude: task.locationLatitude,
+                locationLongitude:task.locationLongitude,
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
                 tid: response.data.tid,
                 note: task.description,
+                isAllDay:task.isAllDay,
               };
               if (
                 task?.createEvent &&
@@ -2727,7 +3216,12 @@ export default {
                   tempTask.createEvent != task.createEvent ||
                   tempTask.startDate != task.startDate ||
                   tempTask.startTime != task.startTime ||
-                  tempTask.calendar != task.calendar)
+                  tempTask.calendar != task.calendar ||
+                         tempTask.isAllDay != task.isAllDay ||
+                  tempTask.selectedLocation != task.selectedLocation ||
+                  tempTask.locationLatitude !=task.locationLatitude || 
+                  tempTask.locationLongitude !=task.locationLongitude
+                )
               ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
@@ -3040,11 +3534,33 @@ export default {
                   isEditing: false,
                   label: null,
                   isNewTask: false,
+                         isAllDay:sub.isAllDay,
+                locationCity: "",
+      district: "",
+      province: "",
+      dsDivision: "",
+      locationLatitude: sub.locationLatitude,
+      locationLongitude: sub.locationLongitude,
+      selectedLocation:sub.location,
+      description:sub.eventNote,
+      localAuthorityArea: "",
+      locationPinValue: "",
                 };
               }),
               label: null,
               isEditing: false,
               isNewTask: false,
+              isAllDay:task.isAllDay,
+                locationCity: "",
+      district: "",
+      province: "",
+      dsDivision: "",
+      locationLatitude: task.locationLatitude,
+      locationLongitude: task.locationLongitude,
+      selectedLocation:task.location,
+      description:task.eventNote,
+      localAuthorityArea: "",
+      locationPinValue: "",
             };
           });
           console.log("tasksgggggggggg", this.tasks);
@@ -3062,6 +3578,7 @@ export default {
       const midnight = new Date(date);
       midnight.setHours(0, 0, 0, 0);
       const startDate = Math.floor(midnight.getTime() / 1000);
+      console.log("startDatehhhhhhhhhhhhhh",startDate);
 
       return startDate;
     },
@@ -3207,11 +3724,25 @@ export default {
         });
         return;
       }
+        if(! this.dialogSubTask.labelList.length > 0){
+          EventBus.emit("alert", {
+            type: "warning",
+            message: "At least one label is required.",
+            toastId: "00003",
+          });
+          return;
+        }
       if (
         this.dialogSubTask.createEvent &&
-        (!this.dialogSubTask.calendar ||
-          !this.dialogSubTask.startTime ||
-          !this.dialogSubTask.startDate)
+        (!this.dialogSubTask.calendar ||        
+          !this.dialogSubTask.startDate ||
+         (!this.dialogSubTask.startTime && !this.dialogSubTask.isAllDay)  
+   
+
+          
+
+        
+        )
       ) {
         EventBus.emit("alert", {
           type: "warning",
@@ -3235,7 +3766,15 @@ export default {
           this.dialogSubTask.taskAssignDate
         );
         console.log("startDate", startDate);
-        this.subTaskdatetimeStart = `${startDate}T${this.dialogSubTask.startTime}:00`;
+        if(this.dialogSubTask.isAllDay){
+          this.dialogSubTask.startTime="23:59";
+          this.subTaskdatetimeStart = `${startDate}T23:59:00`;
+
+        }else{
+          this.subTaskdatetimeStart = `${startDate}T${this.dialogSubTask.startTime}:00`;
+
+        }
+        
         const currentTime = new Date().toLocaleString("en-US", {
           timeZone: "Asia/Colombo",
         });
@@ -3278,7 +3817,12 @@ export default {
             this.dialogSubTask.createEvent ||
           this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
           this.tempdialogSubTask.startTime != this.dialogSubTask.startTime ||
-          this.tempdialogSubTask.startDate != this.dialogSubTask.startDate
+           this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
+             this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+          this.tempdialogSubTask.location != this.dialogSubTask.loacation ||
+         
+          this.tempdialogSubTask.locationLatitude != this.dialogSubTask.locationLatitude||
+          this.tempdialogSubTask.locationLongitude != this.dialogSubTask.locationLongitude 
         ) {
           if (sessionStorage.getItem("loggedIn") == "true") {
             this.currentTask.type = "sub";
@@ -3304,7 +3848,11 @@ export default {
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
-          (this.dialogSubTask.startTime = "");
+          (this.dialogSubTask.startTime = ""),
+              (this.dialogSubTask.locationLongitude = ""),
+          (this.dialogSubTask.locationLatitude = ""),
+          (this.dialogSubTask.location = ""),
+          (this.dialogSubTask.isAllDay= "");
 
         this.saveSubTaskDialog();
       }
@@ -3442,11 +3990,13 @@ export default {
       this.selectedLocationObj = {};
     },
 
-    onClickLocationPin() {
+    onClickLocationPin(task) {
+      console.log("selectedTaskForMap",task)
+      this.selectedTaskForMap=task;
       if (
-        this.locationCity &&
-        this.locationLatitude &&
-        this.locationLongitude
+        this.selectedTaskForMap.locationCity &&
+        this.selectedTaskForMap.locationLatitude &&
+        this.selectedTaskForMap.locationLongitude
       ) {
         var obj = {};
         // cities: ["colombo"];
@@ -3456,16 +4006,16 @@ export default {
         // longitude: 79.8775086912936;
         // radius: 0;
         // sortIndex: 0;
-        obj.lat = parseFloat(this.locationLatitude);
-        obj.latitude = parseFloat(this.locationLatitude);
-        obj.lng = parseFloat(this.locationLongitude);
-        obj.longitude = parseFloat(this.locationLongitude);
+        obj.lat = parseFloat(this.selectedTaskForMap.locationLatitude);
+        obj.latitude = parseFloat(this.selectedTaskForMap.locationLatitude);
+        obj.lng = parseFloat(this.selectedTaskForMap.locationLongitude);
+        obj.longitude = parseFloat(this.selectedTaskForMap.locationLongitude);
         obj.cities = [];
-        obj.cities.push(this.locationCity);
-        obj.province = this.province;
-        obj.district = this.district;
-        obj.dsDivision = this.dsDivision;
-        obj.localAuthorityArea = this.localAuthorityArea;
+        obj.cities.push(this.selectedTaskForMap.locationCity);
+        obj.province = this.selectedTaskForMap.province;
+        obj.district = this.selectedTaskForMap.district;
+        obj.dsDivision = this.selectedTaskForMap.dsDivision;
+        obj.localAuthorityArea = this.selectedTaskForMap.localAuthorityArea;
         obj.sortIndex = 0;
         this.openAddLocationsDialog("VIEW", obj);
       } else {
@@ -3475,14 +4025,14 @@ export default {
     setLocationsTriggered(item) {
       if (item.locations.length > 0) {
         console.log("setLocationsTriggered");
-        this.locationCity = item.locations[0].cities[0];
-        this.district = item.locations[0].district;
-        this.province = item.locations[0].province;
-        this.dsDivision = item.locations[0].dsDivision;
-        this.locationLatitude = item.locations[0].lat;
-        this.locationLongitude = item.locations[0].lng;
-        this.localAuthorityArea = item.locations[0].localAuthority;
-        console.log("LOCATION PIN", this.locationPinValue);
+        this.selectedTaskForMap.locationCity = item.locations[0].cities[0];
+        this.selectedTaskForMap.district = item.locations[0].district;
+        this.selectedTaskForMap.province = item.locations[0].province;
+        this.selectedTaskForMap.dsDivision = item.locations[0].dsDivision;
+        this.selectedTaskForMap.locationLatitude = item.locations[0].lat;
+        this.selectedTaskForMap.locationLongitude = item.locations[0].lng;
+        this.selectedTaskForMap.localAuthorityArea = item.locations[0].localAuthority;
+        console.log("LOCATION PIN", this.selectedTaskForMap.locationPinValue);
       }
     },
     async getProjectAddress(id) {

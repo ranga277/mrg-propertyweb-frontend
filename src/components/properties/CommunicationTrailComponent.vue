@@ -309,9 +309,9 @@
                           formattedAppointment(appointment).date
                         }}</span>
                         at
-                        <span>{{
-                          formattedAppointment(appointment).time
-                        }}</span>
+                       <span>
+  {{ appointment.isAllDay ? "Allday" : formattedAppointment(appointment).time }}
+</span>
                       </h5>
                     </div>
                   </div>
@@ -423,7 +423,8 @@
                   <strong>Start Time :</strong>
                   {{ formattedAppointment(selectedAppointment).date }}
                   at
-                  {{ formattedAppointment(selectedAppointment).time }}
+                
+                  {{ selectedAppointment.isAllDay ? "AllDay" : formattedAppointment(selectedAppointment).time }}
                 </span>
               </div>
 
