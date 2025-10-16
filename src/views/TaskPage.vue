@@ -146,10 +146,17 @@ sm="4"
       <template #activator="{ props }">
         <div
           v-bind="props"
+           :style="{
+    backgroundColor:
+      getUser.id == task.taskAssignee && getUser.id == task.taskAssignor
+        ? 'lightblue'
+        : ''
+  }"
         
           class="cursor-pointer d-flex task-box"          
           @click="open($event, task)"
         >
+       
         <strong>{{task.tid}} : 
          
         </strong>
@@ -170,9 +177,16 @@ sm="4"
     >
 <div
   v-else
+             :style="{
+    backgroundColor:
+      getUser.id == task.taskAssignee && getUser.id == task.taskAssignor
+        ? 'lightblue'
+        : ''
+  }"
   class="cursor-pointer d-flex task-box"
   @click="open($event, task)"
 >
+
   <strong>
     {{ task.tid }} : 
   </strong>
@@ -332,7 +346,13 @@ methods:{
               groupingOperator: "AND",
               property: "l.label",
               value: currentLabel,
-              operator: "STRING_EQUAL",
+              operator: this.FilteringOperators.STRING_EQUAL,
+            },
+              {
+              groupingOperator: "AND",
+              property: "t.taskAction",
+              value: "Done",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
             },
           ],
         },
@@ -344,14 +364,14 @@ methods:{
             groupingOperator: "AND",
             property: "t.taskAssignor",
             value: this.getUser.id,
-            operator: "STRING_EQUAL",
+            operator: this.FilteringOperators.STRING_EQUAL,
             group: "user",
           },
           {
             groupingOperator: "OR",
             property: "t.taskAssignee",
             value: this.getUser.id,
-            operator: "STRING_EQUAL",
+            operator: this.FilteringOperators.STRING_EQUAL,
             group: "user",
           }
         );
