@@ -160,7 +160,7 @@ sm="4"
         <strong>{{task.tid}} : 
          
         </strong>
-        <p class="ml-1"> {{  task.taskName.length > 35 ?  + task.taskName.substring(0, 32) + '...' :  +task.taskName }}</p>
+        <p class="ml-1"> {{  task.taskName.length > 35 ?   task.taskName.substring(0, 32) + '...' :  task.taskName }}</p>
           
         </div>
       </template>
