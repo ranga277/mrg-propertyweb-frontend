@@ -331,11 +331,11 @@ export default {
       return selected;
     },
 
-    async createGoogleForm(fileName) {
+     createGoogleForm(fileName) {
       // this.enableCreate = true;
       console.log(fileName);
 
-      const { newTitle, copyFolderId } = await this.setTitel();
+      const { newTitle, copyFolderId } = this.setTitel();
 
 
 
@@ -392,7 +392,7 @@ export default {
       // }
     },
 
-    async setTitel() {
+    setTitel() {
 
 
 
@@ -469,7 +469,8 @@ export default {
           "Offer Sheet - " + this.propertyDetailObj.noOfRooms + "-Bedroom Apartment, # "
           + (this.propertyDetailObj.unitNo
             ? this.propertyDetailObj.unitNo + ", "
-            : "") + await this.getProjectAddress(this.propertyDetailObj.projectId)
+            : "")
+            //  + await this.getProjectAddress(this.propertyDetailObj.projectId)
             + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
           
       } else if (
@@ -890,10 +891,10 @@ export default {
       }
     },
 
-    async shareGoogleForm() { 
+     shareGoogleForm() { 
       //  this.setBuyerEmail();
       // this.enableCreate = true;
-      const { newTitle, copyFolderId } = await this.setTitel();
+      const { newTitle, copyFolderId } = this.setTitel();
       console.log(copyFolderId);
 
       // if (this.buyerPrimaryEmail) {
