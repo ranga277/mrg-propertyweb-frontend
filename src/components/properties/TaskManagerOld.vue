@@ -2976,6 +2976,7 @@ export default {
       console.log("datetimeStart, datetimeEnd", datetimeStart, datetimeEnd);
       this.loading = true;
       const appointmentType = "Task Event";
+      const eventStartAt=this.combineDateAndTime(task.startDate, task.startTime);
 
       let options = {
         data: {
@@ -2989,12 +2990,12 @@ export default {
           taskComment: task.taskComment,
           createEvent: task.createEvent,
           calendar: task.calendar,
-          locationLatitude: task.locationLatitude,
-          locationLongitude:task.locationLongitude,
+          locationLatitude: task.locationLatitude ? task.locationLatitude : 0,
+          locationLongitude:task.locationLongitude ? task.locationLongitude: 0 ,
           location:task.selectedLocation,
           isAllDay:task.isAllDay,
           eventNote:task.description,
-          eventStartAt: this.combineDateAndTime(task.startDate, task.startTime),
+          eventStartAt: eventStartAt ? eventStartAt : 0,
           labelList: task.labelList,
           parentTaskId: task.parentTaskId,
           // subTasks: task.subTasks.map(({ assignDateMenu, endDateMenu, isEditing, ...rest }) => rest), // eslint-disable-line no-unused-vars
