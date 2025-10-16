@@ -201,6 +201,7 @@ export default {
       publishForm:false,
       setCEOmail: false,
       SetNotifi1: false,
+      appartmemtAddress:'',
     };
   },
   components: {
@@ -238,6 +239,20 @@ export default {
       },
       deep: true, // Watch for nested changes
     },
+   propertyDetailObj: {
+  async handler(newValue) {
+    console.log("property detail changed");
+    if (
+      newValue.propertyClass === PropertyTypeEnums.APARTMENT &&
+      newValue.rentOrSell === "SELL"
+    ) {
+      this.appartmemtAddress = await this.getProjectAddress(newValue.projectId);
+      console.log("Fetched address:", this.appartmemtAddress);
+    }
+  },
+  deep: true,
+  immediate: true,
+},
     emailTo: {
       handler() {
         this.updateenableCreate();
@@ -333,7 +348,7 @@ export default {
 
      createGoogleForm(fileName) {
       // this.enableCreate = true;
-      console.log(fileName);
+      console.log("fileName",fileName);
 
       const { newTitle, copyFolderId } = this.setTitel();
 
@@ -347,6 +362,7 @@ export default {
         newTitle: newTitle,
         propertyObj: this.propertyDetailObj,
       };
+      console.log("oprions",oprions);
 
 
       // if (this.buyerPrimaryEmail) {
@@ -469,7 +485,7 @@ export default {
           "Offer Sheet - " + this.propertyDetailObj.noOfRooms + "-Bedroom Apartment, # "
           + (this.propertyDetailObj.unitNo
             ? this.propertyDetailObj.unitNo + ", "
-            : "")
+            : "") + this.appartmemtAddress
             //  + await this.getProjectAddress(this.propertyDetailObj.projectId)
             + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
           
@@ -508,8 +524,11 @@ export default {
             : "");
 
 
+           
       }
+      
       newTitle = newTitle.toUpperCase();
+      console.log( " newTitle",newTitle);
       return { newTitle, copyFolderId }
 
     },
@@ -1204,6 +1223,7 @@ export default {
           options,
           (res) => {
             // this.setProcessing(false);
+            console.log("res.data.address",res.data.address)
             resolve(res.data.address);
           },
           (err) => {
