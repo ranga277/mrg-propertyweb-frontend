@@ -140,21 +140,27 @@ sm="4"
    
   >
 
-    <v-tooltip  v-if="task.taskName.length > 35"
+    <v-tooltip  
   location="top"
   class="custom-tooltip">
       <template #activator="{ props }">
         <div
           v-bind="props"
-           :style="{
-    backgroundColor:
-      getUser.id == task.taskAssignee && getUser.id == task.taskAssignor
-        ? 'lightblue'
-        : ''
-  }"
+                      :style="{
+ 
+  backgroundColor:
+    getUser.id === task.taskAssignee && getUser.id === task.taskAssignor
+      ? 'lightblue'
+      : task.taskAction === 'Complete'
+      ? 'lightgreen'
+      : task.taskAction === 'In Progress'
+      ? '#e8f48c'
+      : ''
+}"
         
           class="cursor-pointer d-flex task-box"          
           @click="open($event, task)"
+          @mouseenter="onTaskHover(task)"
         >
        
         <strong>{{task.tid}} : 
@@ -167,7 +173,25 @@ sm="4"
       
     
 <div style="background-color: black; color: white; padding:5px; border-radius: 5px;">
-  <div>Title : {{ task.taskName }}</div>
+ 
+  <div>
+    <p>Task : {{ task.taskName }}</p>
+    <p>Task Des: {{ task.taskComment ? task.taskComment :"-"}}</p> 
+    
+
+
+  </div>
+  <div v-if=loading>
+    <p>Loading other data</p>
+
+  </div >
+  <div v-else>
+    <p>Poperty ID : {{propertyDetailObj?.sellerSalutation }} {{propertyDetailObj?.propertyId }}</p>
+    <p>Seller Name: {{ propertyDetailObj?.sellerName}}</p>
+    <p>Seller Phone: {{ propertyDetailObj?.sellAgentMobile?  propertyDetailObj?.sellAgentMobile : "-"}}</p>
+
+
+  </div>
 
 </div>
                       
@@ -175,8 +199,8 @@ sm="4"
     </v-tooltip 
     
     >
-<div
-  v-else
+<!-- <div
+ 
              :style="{
  
   backgroundColor:
@@ -196,7 +220,7 @@ sm="4"
     {{ task.tid }} : 
   </strong>
   <p  class="ml-1">{{ task.taskName }}</p>
-</div>
+</div> -->
 
   </v-col>
 </v-row>
@@ -258,11 +282,13 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { UserRoleEnums , CommonEnums} from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions, mapGetters } from "vuex";
+import { PropertyTypeEnums } from "@/commons/enums";
 export default {
   data() {
     return {
       UserRoleEnums,
       CommonEnums,
+      PropertyTypeEnums,
       taskLabelDialog:false,
       selectedLabel:"",
       labels : [],
@@ -272,7 +298,10 @@ export default {
         permission: [        
             UserRoleEnums.CEO,          
           ],
+             propertyDetailObj :null,
+    loading:false
     }
+ 
 
 },
 mounted(){
@@ -309,6 +338,107 @@ methods:{
       this.addStaffTaskLabels();
 
     },
+    onTaskHover(task){
+      if(task.propertyClass ===
+PropertyTypeEnums.HOUSE){
+  this.getHouse(task.pid);
+
+}
+    if(task.propertyClass ===
+PropertyTypeEnums.APARTMENT){
+  this.getApartment(task.pid);
+
+}
+    if(task.propertyClass ===
+PropertyTypeEnums.LAND){
+  this.getLand(task.pid);
+
+}
+      console.log(task);
+
+    },
+
+   getApartment(id) {
+      // this.setProcessing(true);
+       this.loading=true;
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getApartment(
+        options,
+        (response) => {
+          this.propertyDetailObj = response.data;
+          // if (this.propertyDetailObj.projectId)
+          //   this.getApartmentProject(this.propertyDetailObj.projectId);
+          // this.setProcessing(false);
+           this.loading=false;
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+           this.loading=false;
+        }
+      );
+    },
+    getHouse(id) {
+      // this.setProcessing(true);
+      this.loading=true;
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getHouse(
+        options,
+        (response) => {
+           this.loading=false;
+          this.propertyDetailObj = response.data;
+          // this.setProcessing(false);
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.loading=false;
+        }
+      );
+    },
+  getLand(id) {
+      // this.setProcessing(true);
+      this.loading=true;
+      const options = {
+        id: id,
+        data: {},
+      };
+
+      Service.getLand(
+        options,
+        (response) => {
+           this.loading=false;
+          this.propertyDetailObj = response.data;
+          // this.setProcessing(false);
+        },
+        (error) => {
+          this.Alert.error(
+            error.response
+              ? error.response.data.fault.description
+              : "Something went wrong !",
+            true
+          );
+          this.loading=false;
+        }
+      );
+    },
+
   getCommon(type) {
       this.loading = true;
       const options = {

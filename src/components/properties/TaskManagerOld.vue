@@ -453,7 +453,7 @@ UpdateE
                       <v-select
                         v-else
                         v-model="task.taskAction"
-                        :items="['Pending', 'In Progress', 'Done' ,'Complete']"
+                        :items="['Pending', 'In Progress', 'Complete' ,'Done' ]"
                         label="Action"
                         A
                         hide-details
@@ -1274,7 +1274,7 @@ UpdateE
                 <v-col cols="12" sm="4">
                   <v-select
                     v-model="dialogSubTask.taskAction"
-                    :items="['Pending', 'In Progress', 'Done' , 'Complete']"
+                    :items="['Pending', 'In Progress', 'Complete' , 'Done'  ]"
                     :rules="[(v) => !!v || 'Action is required']"
                     hide-details
                     variant="outlined"
