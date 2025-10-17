@@ -201,6 +201,7 @@ export default {
       publishForm:false,
       setCEOmail: false,
       SetNotifi1: false,
+      appartmemtAddress:'',
     };
   },
   components: {
@@ -238,6 +239,20 @@ export default {
       },
       deep: true, // Watch for nested changes
     },
+   propertyDetailObj: {
+  async handler(newValue) {
+    console.log("property detail changed");
+    if (
+      newValue.propertyClass === PropertyTypeEnums.APARTMENT &&
+      newValue.rentOrSell === "SELL"
+    ) {
+      this.appartmemtAddress = await this.getProjectAddress(newValue.projectId);
+      console.log("Fetched address:", this.appartmemtAddress);
+    }
+  },
+  deep: true,
+  immediate: true,
+},
     emailTo: {
       handler() {
         this.updateenableCreate();
@@ -331,9 +346,9 @@ export default {
       return selected;
     },
 
-    createGoogleForm(fileName) {
+     createGoogleForm(fileName) {
       // this.enableCreate = true;
-      console.log(fileName);
+      console.log("fileName",fileName);
 
       const { newTitle, copyFolderId } = this.setTitel();
 
@@ -347,6 +362,7 @@ export default {
         newTitle: newTitle,
         propertyObj: this.propertyDetailObj,
       };
+      console.log("oprions",oprions);
 
 
       // if (this.buyerPrimaryEmail) {
@@ -403,18 +419,31 @@ export default {
         this.propertyDetailObj.rentOrSell === "SELL"
       ) {
         copyFolderId = globals.HOUSE_SELL_FOLDER;
+        // Offer Sheet – 3-Bedroom  House, # 60, Lake Road, Boralesgamuwa (Ref: SH15262) 
 
-        newTitle =
-          "Formal Submission of Offer to Purchase the Property at " +
-          (this.propertyDetailObj.addressAssessmentNo
+       newTitle='Offer Sheet - ' + this.propertyDetailObj.noOfBedrooms + "-Bedroom House, # " +(this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
-            : "") +
+            : "") + 
           (this.propertyDetailObj.addressStreetName
             ? this.propertyDetailObj.addressStreetName + ", "
             : "") +
-          (this.propertyDetailObj.addressTown
+              (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
-            : "");
+            : "") +
+            "(Ref: " + this.propertyDetailObj.propertyId + ")";
+
+
+        // newTitle =
+        //   "Formal Submission of Offer to Purchase the Property at " +
+        //   (this.propertyDetailObj.addressAssessmentNo
+        //     ? this.propertyDetailObj.addressAssessmentNo + ", "
+        //     : "") +
+        //   (this.propertyDetailObj.addressStreetName
+        //     ? this.propertyDetailObj.addressStreetName + ", "
+        //     : "") +
+        //   (this.propertyDetailObj.addressTown
+        //     ? this.propertyDetailObj.addressTown + " "
+        //     : "");
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.HOUSE &&
         this.propertyDetailObj.rentOrSell === "RENT"
@@ -451,22 +480,23 @@ export default {
         this.propertyDetailObj.rentOrSell === "SELL"
       ) {
         copyFolderId = globals.APARTMENT_SELL_FOLDER;
+        // Offer Sheet – 3-Bedroom Apartment, # C/5/J, Prime Residencies, Colombo 05 (Ref: SA13821) 
         newTitle =
-          "Formal Submission of Offer to Purchase the Property at " +
-          (this.propertyDetailObj.sellerSalutation &&
-            this.propertyDetailObj.sellerName
-            ? "- OWNED BY " + this.setSellerName(this.propertyDetailObj)
-            : "") +
-          (this.propertyDetailObj.propertyId
-            ? "(" + this.propertyDetailObj.propertyId + ")"
-            : "");
+          "Offer Sheet - " + this.propertyDetailObj.noOfRooms + "-Bedroom Apartment, # "
+          + (this.propertyDetailObj.unitNo
+            ? this.propertyDetailObj.unitNo + ", "
+            : "") + this.appartmemtAddress
+            //  + await this.getProjectAddress(this.propertyDetailObj.projectId)
+            + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
+          
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.LAND &&
         this.propertyDetailObj.rentOrSell === "SELL"
       ) {
         copyFolderId = globals.LAND_SELL_FOLDER;
+        // Offer Sheet – 7.5-Perch Land, # 8/4, 6th Lane, Pagoda Road, Nugegoda (Ref: SL14651) 
         newTitle =
-          "Formal Submission of Offer to Purchase the Property at " +
+          "Offer Sheet - " + this.propertyDetailObj.landAreaPerch + "-Perch Land, # " +
           (this.propertyDetailObj.addressAssessmentNo
             ? this.propertyDetailObj.addressAssessmentNo + ", "
             : "") +
@@ -476,6 +506,7 @@ export default {
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
             : "")
+             + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
 
 
       } else {
@@ -493,8 +524,11 @@ export default {
             : "");
 
 
+           
       }
+      
       newTitle = newTitle.toUpperCase();
+      console.log( " newTitle",newTitle);
       return { newTitle, copyFolderId }
 
     },
@@ -876,7 +910,7 @@ export default {
       }
     },
 
-    shareGoogleForm() {
+     shareGoogleForm() { 
       //  this.setBuyerEmail();
       // this.enableCreate = true;
       const { newTitle, copyFolderId } = this.setTitel();
@@ -893,6 +927,7 @@ export default {
       // this.enableCreate = false;
       // }
     },
+ 
 
     createOfferSheet() {
       const options = {
@@ -1178,6 +1213,26 @@ export default {
     getReadableDateTime(timestamp) {
       // const commonFunctions = new CommonFunctions();
       return CommonFunctions.getReadableDateTime(timestamp);
+    },
+    async getProjectAddress(id) {
+     
+      const options = { id: id, data: {} };
+
+      return new Promise((resolve) => {
+        Service.getApartmentProject(
+          options,
+          (res) => {
+            // this.setProcessing(false);
+            console.log("res.data.address",res.data.address)
+            resolve(res.data.address);
+          },
+          (err) => {
+            // this.setProcessing(false);
+            console.error(err);
+            resolve(""); // fallback address
+          }
+        );
+      });
     },
 
 
