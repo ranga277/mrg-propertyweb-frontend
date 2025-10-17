@@ -178,11 +178,16 @@ sm="4"
 <div
   v-else
              :style="{
-    backgroundColor:
-      getUser.id == task.taskAssignee && getUser.id == task.taskAssignor
-        ? 'lightblue'
-        : ''
-  }"
+ 
+  backgroundColor:
+    getUser.id === task.taskAssignee && getUser.id === task.taskAssignor
+      ? 'lightblue'
+      : task.taskAction === 'Complete'
+      ? 'lightgreen'
+      : task.taskAction === 'In Progress'
+      ? '#e8f48c'
+      : ''
+}"
   class="cursor-pointer d-flex task-box"
   @click="open($event, task)"
 >

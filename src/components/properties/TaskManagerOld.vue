@@ -111,7 +111,8 @@ UpdateE
 
               </div>
             </div>
-            <div>
+            <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
+                    getUser?.id == task.taskAssignor)">
               <v-btn
                 v-if="task.isEditing"
                 small
@@ -141,6 +142,7 @@ UpdateE
               </v-btn>
 
               <v-btn
+               
                 small
                 color="secondary"
                 @click.stop="addSubTask(task), toggleTaskEditDetails(index)"
@@ -155,6 +157,31 @@ UpdateE
                 variant="outlined"
               >
                 Add Subtask
+              </v-btn>
+            </div>
+            <div v-else>
+               <v-btn v-if="task.taskAction === 'Pending'"
+               
+                small
+                  color="secondary"
+                
+                @click.stop="manageInProgress(task), toggleTaskEditDetails(index)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                In Progress
+              </v-btn>
+                  <v-btn v-if="task.taskAction === 'In Progress'"
+               
+                small
+               style="background-color: white; color: #F9A825; border: 1px solid #F9A825;"
+                @click.stop="manageInComplete(task), toggleTaskEditDetails(index)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                Complete
               </v-btn>
             </div>
           </v-card-title>
@@ -426,7 +453,7 @@ UpdateE
                       <v-select
                         v-else
                         v-model="task.taskAction"
-                        :items="['Pending', 'In Progress', 'Done']"
+                        :items="['Pending', 'In Progress', 'Done' ,'Complete']"
                         label="Action"
                         A
                         hide-details
@@ -1081,7 +1108,8 @@ UpdateE
             <v-container>
               <v-row justify="end" class="mt-n14">
                 <v-col cols="auto">
-                  <div class="btn-toggle">
+                  <div class="btn-toggle" v-if="   (checkUserPermissions([UserRoleEnums.CEO]) ||
+                    getUser?.id === dialogSubTask.taskAssignor)">
                     <v-btn
                       :class="{ selected: !dialogSubTask.isEditing }"
                       @click="dialogSubTask.isEditing = false"
@@ -1102,6 +1130,31 @@ UpdateE
                       Edit
                     </v-btn>
                   </div>
+
+                   <div v-else>
+               <v-btn v-if="dialogSubTask.taskAction === 'Pending'"
+               
+                small
+                color="secondary"
+                @click.stop="manageInProgress(dialogSubTask)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                In Progress
+              </v-btn>
+                  <v-btn v-if="dialogSubTask.taskAction === 'In Progress'"
+               
+                small
+                color="blue"
+                @click.stop="manageInComplete(dialogSubTask)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                Complete
+              </v-btn>
+            </div>
                 </v-col>
               </v-row>
               <v-row class="mt-n4">
@@ -1221,7 +1274,7 @@ UpdateE
                 <v-col cols="12" sm="4">
                   <v-select
                     v-model="dialogSubTask.taskAction"
-                    :items="['Pending', 'In Progress', 'Done']"
+                    :items="['Pending', 'In Progress', 'Done' , 'Complete']"
                     :rules="[(v) => !!v || 'Action is required']"
                     hide-details
                     variant="outlined"
@@ -2401,6 +2454,63 @@ export default {
     getAllLabels(task) {
       return task.labelList.map((t) => t.label).join(", ");
     },
+    createCommunicationTrailStateChange(task){
+       let ownerName = "Task Updated"
+         let comment = "";
+         comment =
+        "Task " +task.tid + " Status Updated to " + task.taskAction; 
+        " " 
+       comment += `\nAssignee : ${this.getStaffName(
+        task.taskAssignee
+      )}`;
+
+ 
+       
+       const options = {
+        data: {
+          propertyId: this.propertyDetailObj.pid,
+          type: "Task Event",
+          ownerId: this.getUser.id,
+          ownerName: ownerName,
+          action: "Task Event",
+          comment: comment,
+          actionAt: Math.floor(new Date().getTime() / 1000),
+          attachments: [],
+        },
+      };
+      console.log(options.data);
+      // this.setProcessing(false);
+
+      Service.createCommunicationTrail(
+        options,
+        (response) => {
+          //  this.expandedTasks=[];
+          //    this.$nextTick(() => {
+          // this.scrollToTop();
+          // });
+
+          // this.showSubTaskDialog = false;
+          // this.dialogSubTask = {};
+          this.currentSubTaskTaskIndex = null;
+          this.currentSubTaskIndex = null;
+          console.log(response);
+          // this.getCommunicationTrailsCount();
+          this.loading = false;
+        },
+        (error) => {
+          console.error(error);
+          this.loading = false;
+          EventBus.emit("showToast", {
+            type: "error",
+            message: error.response.data.fault.description,
+            toastId: "00002",
+          });
+        }
+      );
+
+    },
+
+
     createCommunicationTrailAppointment(eventData, id, action, time) {
       this.loading = true;
       const tempTask = this.getMainTampTask(eventData.task);
@@ -2976,7 +3086,12 @@ export default {
       console.log("datetimeStart, datetimeEnd", datetimeStart, datetimeEnd);
       this.loading = true;
       const appointmentType = "Task Event";
-      const eventStartAt=this.combineDateAndTime(task.startDate, task.startTime);
+      let eventStartAt = 0;
+   
+      eventStartAt=this.combineDateAndTime(task.startDate, task.startTime) ;
+
+     
+      
 
       let options = {
         data: {
@@ -4102,6 +4217,121 @@ export default {
         // ${buyer.salutation}${buyer.fullName} - ${buyer.mobileNumber}
         sellerLine;
     },
+    manageInProgress(task){
+      task.taskAction = "In Progress",
+      this.updateTask(task);
+    },
+       manageInComplete(task){
+      task.taskAction = "Complete",
+      this.updateTask(task);
+    },
+    updateTask(task){
+        // const appointmentType = "Task Event";
+        let eventStartAt=0;
+           if(task.createEvent){
+     eventStartAt=this.combineDateAndTime(task.startDate, task.startTime);
+           }
+       let options = {
+        data: {
+          taskId: task.id,
+          pid: this.propertyDetailObj.pid,
+          taskName: task.taskName,
+          taskAssignor: task.taskAssignor,
+          taskAssignee: task.taskAssignee,
+          taskAssignDate: task.taskAssignDate,
+          taskEndDate: task.taskEndDate,
+          taskAction: task.taskAction,
+          taskComment: task.taskComment,
+          createEvent: task.createEvent,
+          calendar: task.calendar,
+          locationLatitude: task.locationLatitude ? task.locationLatitude : 0,
+          locationLongitude:task.locationLongitude ? task.locationLongitude: 0 ,
+          location:task.selectedLocation,
+          isAllDay:task.isAllDay,
+          eventNote:task.description,
+          eventStartAt: eventStartAt ? eventStartAt : 0,
+          labelList: task.labelList,
+          parentTaskId: task.parentTaskId,
+          // subTasks: task.subTasks.map(({ assignDateMenu, endDateMenu, isEditing, ...rest }) => rest), // eslint-disable-line no-unused-vars
+        },
+      };
+
+       Service.updateTask(
+          options,
+          async (response) => {
+            EventBus.emit("showToast", {
+              type: "success",
+              message: `Saved Changes `,
+              toastId: "00001",
+            });
+          
+            console.log(response.data);
+            this.createCommunicationTrailStateChange(task);
+
+            // const subTask = task.parentTaskId ? task : null; 
+    
+
+            // if (subTask) {
+            //   const eventData = {
+            //     datetimeStart: datetimeStart,
+            //     datetimeEnd: datetimeEnd,
+            //     title: subTask.taskName,
+            //     description: subTask.taskComment,
+            //     selectedCalendar: subTask.calendar,
+            //      locationLatitude:subTask.locationLatitude,
+            //     locationLongitude:subTask.locationLongitude,
+            //     isAllDay:subTask.isAllDay,
+            //     taskType: "SubTask",
+            //     inviteesList: [],
+            //     task: subTask,
+            //     tid: response.data.tid,
+            //     note: task.description,
+            //   };
+              
+              
+            //     this.createCommunicationTrailAppointment(
+            //       eventData,
+            //       this.getUser.id,
+            //       appointmentType,
+            //       task.taskAssignDate
+            //     );
+            //     // this.showSubTaskDialog = false;
+              
+            // } else {
+            //   // const tempTask = this.getMainTampTask(task);
+            //   const eventData = {
+            //     datetimeStart: datetimeStart,
+            //     datetimeEnd: datetimeEnd,
+            //     title: task.taskName,
+            //     description: task.taskComment,
+            //     selectedCalendar: task.calendar,
+            //     locationLatitude: task.locationLatitude,
+            //     locationLongitude:task.locationLongitude,
+            //     taskType: "MainTask",
+            //     inviteesList: [],
+            //     task: task,
+            //     tid: response.data.tid,
+            //     note: task.description,
+            //     isAllDay:task.isAllDay,
+            //   };
+         
+            //     this.createCommunicationTrailAppointment(
+            //       eventData,
+            //       this.getUser.id,
+            //       appointmentType,
+            //       task.taskAssignDate
+            //     );
+              
+            // }
+            this.loading = false;
+            this.getTaskList();
+          },
+          (error) => {
+            console.log(error);
+            this.loading = false;
+          }
+        );
+    }
   },
 };
 </script>
