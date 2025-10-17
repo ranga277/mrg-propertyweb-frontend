@@ -177,6 +177,7 @@ sm="4"
   <div>
     <p>Task : {{ task.taskName }}</p>
     <p>Task Des: {{ task.taskComment ? task.taskComment :"-"}}</p> 
+    <p>Task Status: {{ task.taskAction ? task.taskAction :"-"}}</p> 
     
 
 
@@ -186,8 +187,8 @@ sm="4"
 
   </div >
   <div v-else>
-    <p>Poperty ID : {{propertyDetailObj?.sellerSalutation }} {{propertyDetailObj?.propertyId }}</p>
-    <p>Seller Name: {{ propertyDetailObj?.sellerName}}</p>
+    <p>Poperty ID :  {{propertyDetailObj?.propertyId }}</p>
+    <p>Seller Name: {{propertyDetailObj?.sellerSalutation }}{{ propertyDetailObj?.sellerName}}</p>
     <p>Seller Phone: {{ propertyDetailObj?.sellAgentMobile?  propertyDetailObj?.sellAgentMobile : "-"}}</p>
 
 
