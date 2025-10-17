@@ -176,7 +176,7 @@ sm="4"
  
   <div>
     <p>Task : {{ task.taskName }}</p>
-    <p>Task Des: {{ task.taskComment ? task.taskComment :"-"}}</p> 
+    <p>Task Desc: {{ task.taskComment ? task.taskComment :"-"}}</p> 
     <p>Task Status: {{ task.taskAction ? task.taskAction :"-"}}</p> 
     
 
