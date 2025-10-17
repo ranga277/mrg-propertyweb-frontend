@@ -430,7 +430,7 @@ export default {
               (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
             : "") +
-            "(Ref: " + this.propertyDetailObj.propertyId + ")";
+            " (Ref: " + this.propertyDetailObj.propertyId + ")";
 
 
         // newTitle =
@@ -487,7 +487,7 @@ export default {
             ? this.propertyDetailObj.unitNo + ", "
             : "") + this.appartmemtAddress
             //  + await this.getProjectAddress(this.propertyDetailObj.projectId)
-            + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
+            + ' (Ref: ' +this.propertyDetailObj.propertyId+ ')';
           
       } else if (
         this.propertyDetailObj.propertyClass === PropertyTypeEnums.LAND &&
@@ -506,7 +506,7 @@ export default {
           (this.propertyDetailObj.addressTown
             ? this.propertyDetailObj.addressTown + " "
             : "")
-             + '(Ref : ' +this.propertyDetailObj.propertyId+ ')';
+             + ' (Ref: ' +this.propertyDetailObj.propertyId+ ')';
 
 
       } else {

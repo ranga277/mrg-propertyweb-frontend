@@ -90,8 +90,29 @@
                           }}
                         </v-btn>
                       </v-row>
+                      <div style="border: 1px solid black; border-radius: 10px">
+                        <TipTap
+                          :modelValue="clause.value.content"
+                          :readOnlyEditor="
+                            !(
+                              sectionSelections[section]?.includes(
+                                `${section}:${clause.name}`
+                              ) &&
+                              selectedEditClause == `${section}:${clause.name}`
+                            )
+                          "
+                          @update:modelValue="
+                            (val) => {
+                                clause.value.content = val;
+                            }
+                          "
+                          @update:text="
+                             clause.value.contentText = $event
+                          "
+                        />
+                      </div>
 
-                      <v-textarea
+                      <!-- <v-textarea
                         v-if="
                           sectionSelections[section]?.includes(
                             `${section}:${clause.name}`
@@ -114,7 +135,7 @@
                         dense
                         hide-details
                         readonly
-                      />
+                      /> -->
                     </v-col>
                   </v-row>
                 </v-container>
@@ -150,6 +171,7 @@
 import RichTextEditorPopup from "../popups/RichTextEditorPopup.vue";
 import ColorVariables from "@/assets/styles/color-variables.scss?vue&type=style&index=0&lang=scss&module=1";
 import BuyerLogFunctions from "@/utils/BuyerComunicationTrailLogFunctions.js";
+import TipTap from "@/components/TipTap.vue";
 import {
   CommonEnums,
   RichTextEditorEnums,
@@ -160,7 +182,7 @@ import { mapActions } from "vuex";
 
 export default {
   name: "ClauseSelectorDialog",
-  components: { RichTextEditorPopup },
+  components: { RichTextEditorPopup, TipTap },
   props: {
     modelValue: Boolean,
     selectedBuyer: Object,
@@ -187,6 +209,7 @@ export default {
       sectionKeys: ["First", "Second", "Third"],
       type: null,
       selectedEditClause: null,
+      editorHtml: "",
     };
   },
   computed: {
@@ -217,7 +240,7 @@ export default {
           allClauses.forEach((clause) => {
             const key = `${section}:${clause.name}`;
             if (!this.editedClauses[key]) {
-              this.editedClauses[key] = clause.value.contentText;
+              this.editedClauses[key] = clause.value;
             }
           });
         }
@@ -260,9 +283,11 @@ export default {
             sortedData.forEach((clause) => {
               const key = `${section}:${clause.name}`;
               if (!this.editedClauses[key]) {
-                this.editedClauses[key] = clause.value.contentText;
+                this.editedClauses[key] = clause.value;
               }
             });
+
+            // console.log("edited_clauses", this.editedClauses);
 
             this.setProcessing(false);
           }
@@ -359,26 +384,28 @@ export default {
       }
     },
     handleViewDocument() {
+      console.log("SELECTED_CLAUSES", this.sectionSelections);
+      // console.log("EDITTED_CLAUSE", this.editedClauses);
       const getSelectedClauses = (section) => {
         const selected = this.sectionSelections[section] || [];
         const all = this.clauseList(section);
         return selected.map((fullKey) => {
           const [, name] = fullKey.split(":"); // no warning now
           const clause = all.find((c) => c.name === name);
-          const editedText =
-            this.editedClauses[fullKey] || clause?.value?.contentText || "";
+          const editedText = clause?.value || "";
           return {
             name,
             value: {
-              contentText: editedText,
-              content: this.generateHTMLFromText(editedText),
+              contentText: editedText.contentText,
+              content: editedText.content,
             },
           };
         });
       };
 
       if (this.docType && this.docType == "SELL") {
-        const ending = "<p><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\"><strong>IN WITNESS WHEREOF</strong> the said Vendor and Purchaser have<strong> </strong>set their respective hands and have placed their right thumb impression hereunto and to three others of same tenor and date as these presents at Kohuwala on this ………. day of September Two Thousand and Twenty-Five (2025).&nbsp;&nbsp;&nbsp;</span><br></p><p style=\"text-align: center\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\"><strong><u>THE FIRST SCHEDULE ABOVE REFERRED TO:</u></strong></span></p><p><br></p><p style=\"text-align: center\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\"><strong><u>THE SECOND SCHEDULE ABOVE REFERRED TO:</u></strong></span></p><p><br></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\"><strong>W I T N E S S E S;</strong></span><br></p><p style=\"text-align: left\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\">We do hereby declare that we are well&nbsp;acquainted with the executants and know their proper names occupations and residences.</span></p><p><br></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\">1.</span></p><p><br><br></p><p style=\"text-align: justify\"><span style=\"color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif\">2.</span></p><p><br></p>";
+        const ending =
+          '<p><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong>IN WITNESS WHEREOF</strong> the said Vendor and Purchaser have<strong> </strong>set their respective hands and have placed their right thumb impression hereunto and to three others of same tenor and date as these presents at Kohuwala on this ………. day of September Two Thousand and Twenty-Five (2025).&nbsp;&nbsp;&nbsp;</span><br></p><p style="text-align: center"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong><u>THE FIRST SCHEDULE ABOVE REFERRED TO:</u></strong></span></p><p><br></p><p style="text-align: center"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong><u>THE SECOND SCHEDULE ABOVE REFERRED TO:</u></strong></span></p><p><br></p><p style="text-align: justify"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong>W I T N E S S E S;</strong></span><br></p><p style="text-align: left"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif">We do hereby declare that we are well&nbsp;acquainted with the executants and know their proper names occupations and residences.</span></p><p><br></p><p style="text-align: justify"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif">1.</span></p><p><br><br></p><p style="text-align: justify"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif">2.</span></p><p><br></p>';
 
         this.selectedItem = [
           this.buildSection(
@@ -387,9 +414,10 @@ export default {
           ) +
             this.buildSection(
               '<p><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif">Relying on the aforesaid representations and assurances on the part of the Vendor the Purchaser being fully aware of the nature of the Vendor right title and interest in the said land have agreed to enter into this Agreement for the purchase of the said Land and Premises from the Vendor on the terms and conditions hereinafter appearing.</span><br></p><p style="text-align: justify"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong>AND WHEREAS</strong> the Vendor agrees to sell and transfer unto the Purchaser and the Purchaser agrees to purchase from the Vendor land marked Lot ………… depicted in Plan No: …………………. dated ………………………. made by ………………………..Licensed Surveyor bearing Assessment No………………………………… under and by virtue of Deed of Transfer No………….. dated ……………………………. attested by …………………………………. of Colombo Notary Public and more particularly described in the FIRST SCHEDULE hereto together with the right of way in common&nbsp; over along Lot ………………. depicted in Plan No: …………..&nbsp; dated ……………………………. made by ………………….. Licensed Surveyor and Lot …………. depicted in Plan No ……………….&nbsp; more particularly described in the FIRST SCHEDULE&nbsp; (1) hereto at or for the price of <strong>RUPEES ……………………………………. MILLION (Rs. ………….,000,000/-) </strong>to be paid and satisfied to the Vendor as is hereinafter provided and upon the terms, conditions and stipulations herein set forth and contained.</span><br></p><p style="text-align: justify"><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif"><strong>NOW THIS AGREEMENT WITNESSETH</strong> and it is hereby mutually agreed and declared by and between the parties hereto as follows: -</span></p><p><br><span style="color: rgb(0, 0, 0); font-size: 13pt; font-family: Cambria, serif">The Vendor shall sell free from all encumbrances and the Purchaser shall purchase from the Vendor all that allotments of land marked land marked Lot ………… depicted in Plan No: …………………. dated ………………………. made by ………………………..Licensed Surveyor bearing Assessment No………………………………… under and by virtue of Deed of Transfer No………….. dated ……………………………. attested by …………………………………. of Colombo Notary Public and more particularly described in the FIRST SCHEDULE hereto together with the right of way in common&nbsp; over along Lot ………………. depicted in Plan No: …………..&nbsp; dated ……………………………. made by ………………….. Licensed Surveyor and Lot …………. depicted in Plan No ……………….&nbsp; more particularly described in the FIRST SCHEDULE&nbsp; (1) hereto together with everything standing thereon and with all rights ways privileges easements servitudes and appurtenances whatsoever thereto belonging or in anywise appertaining or held to belong or be appurtenant thereto or used or enjoyed therewith (all of which are hereinafter called and referred to as “the said land and premises”) at or for the consideration of the sum of <strong>RUPEES&nbsp; MILLION (Rs. …,000,000/-) </strong>of lawful money of Sri Lanka.</span></p>',
-              getSelectedClauses("Second"), true
-            ) 
-            + `${ending}`
+              getSelectedClauses("Second"),
+              true
+            ) +
+            `${ending}`,
         ];
       } else {
         this.selectedItem = [
@@ -413,15 +441,14 @@ export default {
     buildSection(title, clauses, numbered = false) {
       if (!clauses.length) return "";
       const itemsHTML = clauses
-        .map((c) => `<li>${c.value.contentText}</li>`)
+        .map((c) => `<li>${c.value.content}</li>`)
         .join("");
       if (this.docType == "SELL") {
-        if(numbered){
+        if (numbered) {
           return `${title}<ol>${itemsHTML}</ol><p><br></p>`;
-        } else{
+        } else {
           return `${title}<ol style="list-style-type: lower-alpha">${itemsHTML}</ol><p><br></p>`;
         }
-        
       }
       return `<h3>${title}</h3><ol style="list-style-type: lower-alpha">${itemsHTML}</ol><p><br></p>`;
     },
