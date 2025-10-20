@@ -4341,6 +4341,10 @@ async closeSubtask() {
     await this.$router.replace({
       name: this.$route.name,
       params: this.$route.params,
+       query: {
+        last:"d_l"     
+      
+      },
     });
   }
 
