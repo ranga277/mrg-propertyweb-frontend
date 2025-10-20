@@ -149,12 +149,12 @@ sm="4"
                       :style="{
  
   backgroundColor:
-    getUser.id === task.taskAssignee && getUser.id === task.taskAssignor
-      ? 'lightblue'
-      : task.taskAction === 'Complete'
+    task.taskAction === 'Complete'
       ? 'lightgreen'
       : task.taskAction === 'In Progress'
-      ? '#e8f48c'
+      ? '#e8f48c':
+      getUser.id === task.taskAssignee && getUser.id === task.taskAssignor
+      ? 'lightblue'      
       : ''
 }"
         
@@ -452,7 +452,7 @@ PropertyTypeEnums.LAND){
         (res) => {
           // console.log(res.data);
           this.labels = res.data;
-           this.getTaskList();
+          this.myOwnTaskList();
        
 
           this.loading = false;
@@ -465,9 +465,67 @@ PropertyTypeEnums.LAND){
         }
       );
     },
+    myOwnTaskList(){
+       this.loading = true;
+        this.allMyTask = []; 
+           let options = {
+        data: {
+          skip: 0,
+          limit: 100,
+          filterData: [
+         
+              {
+              groupingOperator: "AND",
+              property: "t.taskAction",
+              value: "Done",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+            },
+              {
+            groupingOperator: "AND",
+            property: "t.taskAssignor",
+            value: this.getUser.id,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            group: "user",
+          },
+          {
+            groupingOperator: "AND",
+            property: "t.taskAssignee",
+            value: this.getUser.id,
+            operator: this.FilteringOperators.STRING_EQUAL,
+            group: "user",
+          }
+          ],
+        },
+      };
+      Service.getTaskList(
+          options,
+          (response) =>{
+          
+              if(response.data.length > 0) {
+           this.allMyTask.push({
+        label: "My Own Tasks",
+        tasks:response.data,
+           });
+      
+
+          }
+          this.getTaskList();
+        },
+          (error) => {
+           console.error("Error loading tasks:", error);
+
+          }
+        
+      );
+    
+      
+
+
+    },
    async getTaskList() {
   this.loading = true;
-  this.allMyTask = []; // reset before fetching
+
+
 
   try {
     for (let i = 0; i < this.labels.length; i++) {
@@ -553,7 +611,7 @@ PropertyTypeEnums.LAND){
           this.myTaskLabels = labels.sort((a, b) => a.createdAt - b.createdAt);
           this.allMyTask=[];
             
-           this.getTaskList();
+          this.myOwnTaskList();
        
 
           this.loading = false;
@@ -583,7 +641,7 @@ PropertyTypeEnums.LAND){
           this.myTaskLabels = res.data.labels;
           this.allMyTask=[];
             
-           this.getTaskList();
+           this.myOwnTaskList();
        
 
           this.loading = false;
