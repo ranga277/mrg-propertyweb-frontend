@@ -1584,7 +1584,7 @@ UpdateE
               color="red darken-1"
                 style="border: 1px solid #E53935; border-radius: 20px;"
               text
-              @click="showSubTaskDialog = false"
+              @click="closeSubtask()"
             >
               Close
             </v-btn>
@@ -2090,7 +2090,8 @@ export default {
         this.confirmDelteDialog = true;
         this.deleteTask = this.dialogSubTask;
       } else {
-        this.showSubTaskDialog = false;
+               this.closeSubtask();
+
       }
     },
     deleteConfirm() {
@@ -2103,7 +2104,7 @@ export default {
         options,
         (response) => {
           console.log("Task deleted successfuly", response);
-          this.showSubTaskDialog = false;
+           this.closeSubtask();
         },
         (error) => {
           console.error("Error Deleting Task", error);
@@ -2601,7 +2602,7 @@ export default {
           // this.scrollToTop();
           // });
 
-          this.showSubTaskDialog = false;
+           this.closeSubtask();
           // this.dialogSubTask = {};
           this.currentSubTaskTaskIndex = null;
           this.currentSubTaskIndex = null;
@@ -4331,8 +4332,22 @@ export default {
             this.loading = false;
           }
         );
-    }
-  },
+    },
+async closeSubtask() {
+  const query = this.$route.query;
+
+  if (query.last === "d_l") {
+    // Wait until the route is fully replaced
+    await this.$router.replace({
+      name: this.$route.name,
+      params: this.$route.params,
+    });
+  }
+
+  // Now safely close the subtask dialog
+  this.showSubTaskDialog = false;
+},
+  } 
 };
 </script>
 <style>
