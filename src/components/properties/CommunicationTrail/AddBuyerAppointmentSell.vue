@@ -1851,16 +1851,16 @@
                   <v-label>completeness of the offer sheet</v-label>
 
                   <v-col cols="12">
-                    <v-checkbox
+                    <!-- <v-checkbox
                       label="Occupation / professional background"
                       color="red-darken-3"
                       hide-details
                       density="compact"
                       class="ma-0 pa-0 mt-n3"
                       v-model="offer.data.offerBackground"
-                    ></v-checkbox>
+                    ></v-checkbox> -->
                     <div style="display: flex; align-items: center; gap: 5px">
-                      <v-checkbox
+                      <!-- <v-checkbox
                         label="Referees"
                         color="red-darken-3"
                         hide-details
@@ -1877,17 +1877,36 @@
                         style="max-width: 100px !important"
                         class="ma-0 pa-0"
                         v-model="offer.data.offerRefereesCount"
-                      ></v-select>
-                    </div>
+                      ></v-select> -->
 
-                    <v-checkbox
+                        <v-checkbox
+                        label="Personal details - Name/Address/Contact Details"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        class="ma-0 pa-0"
+                        v-model="offer.data.personalDetails "
+                      ></v-checkbox>
+                   
+                    
+                    </div>
+                         <v-checkbox
+                        label="Offer"
+                        color="red-darken-3"
+                        hide-details
+                        density="compact"
+                        class="ma-0 pa-0"
+                        v-model="offer.data.offer"
+                      ></v-checkbox>
+
+                    <!-- <v-checkbox
                       label="Current Seller"
                       color="red-darken-3"
                       hide-details
                       density="compact"
                       class="ma-0 pa-0 mt-n2"
                       v-model="offer.data.offerCurrentLandlord"
-                    ></v-checkbox>
+                    ></v-checkbox> -->
                     <!-- <v-radio-group
                           color="red-darken-3"
                           v-model="offer.data.currentLandlordInfoOfTenant"
@@ -2027,17 +2046,17 @@
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="18" class="d-flex">
                                 <div>
-                                  <v-checkbox
+                                  <!-- <v-checkbox
                                     label="Security Deposit"
                                     color="red-darken-3"
                                     density="compact"
                                     hide-details
                                     v-model="offer.data.IsSecurityDepositLR"
                                     class="ma-0 pa-0 mr-2"
-                                  ></v-checkbox>
+                                  ></v-checkbox> -->
                                 </div>
 
-                                <div>
+                                <!-- <div>
                                   <v-text-field
                                     v-model="
                                       offer.data.securityDepositLRFormatted
@@ -2062,14 +2081,14 @@
                                       )
                                     "
                                   ></v-text-field>
-                                </div>
+                                </div> -->
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
                                 <div>
                                   <v-checkbox
-                                    label="Date of Sales"
+                                    label="Settlement date"
                                     color="red-darken-3"
                                     density="compact"
                                     hide-details
@@ -2094,6 +2113,70 @@
                                     density="compact"
                                   />
                                 </div>
+
+                               
+                              </v-col>
+                            </v-row>
+
+                              <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Lawyer"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isLawyerLR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                            
+                                    <div>
+                                  <v-text-field
+                                    v-model="offer.data.LawyerLR"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                
+                                  ></v-text-field>
+                                </div>
+
+                               
+                              </v-col>
+                            </v-row>
+                            
+                              <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Bank"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isBankLR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                            
+                                    <div>
+                                  <v-text-field
+                                    v-model="offer.data.BankLR"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                
+                                  ></v-text-field>
+                                </div>
+
+                               
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
@@ -2198,7 +2281,7 @@
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="18" class="d-flex">
-                                <div>
+                                <!-- <div>
                                   <v-checkbox
                                     label="Security Deposit"
                                     color="red-darken-3"
@@ -2207,9 +2290,9 @@
                                     v-model="offer.data.IsSecurityDepositTR"
                                     class="ma-0 pa-0 mr-2"
                                   ></v-checkbox>
-                                </div>
+                                </div> -->
 
-                                <div>
+                                <!-- <div>
                                   <v-text-field
                                     v-model="
                                       offer.data.securityDepositTRFormatted
@@ -2234,14 +2317,14 @@
                                       )
                                     "
                                   ></v-text-field>
-                                </div>
+                                </div> -->
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
                               <v-col cols="12" md="10" class="d-flex">
                                 <div>
                                   <v-checkbox
-                                    label="Date of Sales"
+                                    label="Settlement date"
                                     color="red-darken-3"
                                     density="compact"
                                     hide-details
@@ -2266,6 +2349,70 @@
                                     density="compact"
                                   />
                                 </div>
+                              </v-col>
+                            </v-row>
+                         
+
+                              <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Lawyer"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isLawyerTR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                            
+                                    <div>
+                                  <v-text-field
+                                    v-model="offer.data.LawyerTR"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                
+                                  ></v-text-field>
+                                </div>
+
+                               
+                              </v-col>
+                            </v-row>
+                          
+
+                              <v-row no-gutters class="ma-0 pa-0">
+                              <v-col cols="12" md="10" class="d-flex">
+                                <div>
+                                  <v-checkbox
+                                    label="Bank"
+                                    color="red-darken-3"
+                                    density="compact"
+                                    hide-details
+                                    v-model="offer.data.isBankTR"
+                                    class="ma-0 pa-0 mr-2"
+                                  ></v-checkbox>
+                                </div>
+                                <!-- </v-col>
+                                  <v-col cols="12" md="4" class="ml-1"> -->
+                            
+                                    <div>
+                                  <v-text-field
+                                    v-model="offer.data.BankTR"
+                                    class="pa-0"
+                                    style="width: 150px; height: 30px"
+                                    hide-details
+                                    density="compact"
+                                    variant="outlined"
+                                
+                                  ></v-text-field>
+                                </div>
+
+                               
                               </v-col>
                             </v-row>
                             <v-row no-gutters class="ma-0 pa-0">
@@ -4334,10 +4481,24 @@ Seller's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-- Date of Sales: ${
+- Settlement date: ${
             offer.data.IsdateOfSalesLR
               ? offer.data.dateOfSalesLR
                 ? offer.data.dateOfSalesLR
+                : "Not specified"
+              : "Not specified"
+          }
+- Bank: ${
+            offer.data.isBankLR
+              ? offer.data.BankLR
+                ? offer.data.BankLR
+                : "Not specified"
+              : "Not specified"
+          }
+- Lawyer: ${
+            offer.data.isLawyerLR
+              ? offer.data.LawyerLR
+                ? offer.data.LawyerLR
                 : "Not specified"
               : "Not specified"
           }
@@ -4373,10 +4534,24 @@ Buyer's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-- Date of Sales: ${
+- Settlement date: ${
             offer.data.IsdateOfSalesTR
               ? offer.data.dateOfSalesTR
                 ? offer.data.dateOfSalesTR
+                : "Not specified"
+              : "Not specified"
+          }
+- Bank: ${
+            offer.data.isBankTR
+              ? offer.data.BankTR
+                ? offer.data.BankTR
+                : "Not specified"
+              : "Not specified"
+          }
+- Lawyer: ${
+            offer.data.isLawyerTR
+              ? offer.data.LawyerTR
+                ? offer.data.LawyerTR
                 : "Not specified"
               : "Not specified"
           }
@@ -4441,7 +4616,9 @@ Buyer's Remarks:
             offer.data.offerRefereesCount !==
               initOffer.data.offerRefereesCount ||
             offer.data.offerCurrentLandlord !==
-              initOffer.data.offerCurrentLandlord
+              initOffer.data.offerCurrentLandlord ||
+               offer.data.personalDetails !== initOffer.data.personalDetails||
+            offer.data.offer !== initOffer.data.offer
           ) {
             if (
               initOffer.data.offerBackground != null ||
@@ -4451,38 +4628,29 @@ Buyer's Remarks:
               offer.data.offerBackground != null ||
               offer.data.offerReferees != null ||
               offer.data.offerRefereesCount != null ||
-              offer.data.offerCurrentLandlord != null
+              offer.data.offerCurrentLandlord != null || 
+              offer.data.offer!= null ||
+              offer.data.personalDetails!= null
             ) {
-              const offerCompletedness = `
--Occupation/ Professional background: ${
-                offer.data.offerBackground !== initOffer.data.offerBackground
-                  ? `${initOffer.data.offerBackground ? "Yes" : "No"} -> ${
-                      offer.data.offerBackground ? "Yes" : "No"
+              const offerCompletedness = `-Personal details - Name/Address/Contact Details: ${
+                offer.data.personalDetails !== initOffer.data.personalDetails
+                  ? `${initOffer.data.personalDetails ? "Yes" : "No"} -> ${
+                      offer.data.personalDetails ? "Yes" : "No"
                     }`
-                  : offer.data.offerBackground
+                  : offer.data.personalDetails
                   ? "Yes"
                   : "No"
               }
--Referees: ${
-                offer.data.offerReferees !== initOffer.data.offerReferees ||
-                offer.data.offerRefereesCount !==
-                  initOffer.data.offerRefereesCount
-                  ? `${initOffer.data.offerReferees ? "Yes" : "No"}${
-                      initOffer.data.offerReferees &&
-                      initOffer.data.offerRefereesCount
-                        ? ` (${initOffer.data.offerRefereesCount})`
-                        : ""
-                    } -> ${offer.data.offerReferees ? "Yes" : "No"}${
-                      offer.data.offerReferees && offer.data.offerRefereesCount
-                        ? ` (${offer.data.offerRefereesCount})`
-                        : ""
+-Occupation/ Professional background: ${
+                offer.data.offer !== initOffer.data.offer
+                  ? `${initOffer.data.offer ? "Yes" : "No"} -> ${
+                      offer.data.offer ? "Yes" : "No"
                     }`
-                  : `${offer.data.offerReferees ? "Yes" : "No"}${
-                      offer.data.offerReferees && offer.data.offerRefereesCount
-                        ? ` (${offer.data.offerRefereesCount})`
-                        : ""
-                    }`
+                  : offer.data.offer
+                  ? "Yes"
+                  : "No"
               }
+
 -Current Seller: ${
                 offer.data.offerCurrentLandlord !==
                 initOffer.data.offerCurrentLandlord
