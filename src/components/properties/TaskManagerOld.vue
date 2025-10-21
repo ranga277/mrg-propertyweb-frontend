@@ -102,9 +102,12 @@ UpdateE
                   hide-details
                   variant="outlined"
                   density="compact"
-                  placeholder="Task name"
+                  placeholder="Task Name"
                   style="flex: 1"
                   :rules="[(v) => !!v || 'Task name is required']"
+                  :class="{ 'error-border': task.isSaveClicked && !task.taskName }"
+
+                 
                 />
                 </div>
                 </div>
@@ -352,6 +355,7 @@ UpdateE
                         :rules="[(v) => !!v || 'User is required']"
                         :menu-props="{ disabled: true }"
                         readonly
+
                       />
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -373,6 +377,7 @@ UpdateE
                         item-title="displayText"
                         item-value="staffId"
                         :rules="[(v) => !!v || 'User is required']"
+                        :class="{ 'error-border': task.isSaveClicked && !task.taskAssignee }"
                       />
                     </v-col>
 
@@ -398,6 +403,7 @@ UpdateE
                             variant="outlined"
                             density="compact"
                             :rules="[(v) => !!v || 'Assign Date is required']"
+                            :class="{ 'error-border': task.isSaveClicked && !task.taskAssignDate }"
                           />
                         </template>
                         <v-date-picker
@@ -433,6 +439,7 @@ UpdateE
                             variant="outlined"
                             density="compact"
                             :rules="[(v) => !!v || 'End Date is required']"
+                             :class="{ 'error-border': task.isSaveClicked && !task.taskEndDate }"
                           />
                         </template>
 
@@ -462,26 +469,27 @@ UpdateE
                         @update:model-value="onTaskActionChange(task, $event)"
                         :rules="[(v) => !!v || 'Action is required']"
                         :readonly="task.isNewTask"
+                         :class="{ 'error-border': task.isSaveClicked && !task.taskAction }"
                       />
                     </v-col>
                     <v-col cols="12" class="mt-n3">
                       <div v-if="!task.isEditing">
                         <strong>Comment:</strong> {{ task.taskComment }}
                       </div>
-                      <v-card variant="outlined" class="pa-2">
+                    
   
 
   <v-textarea
  
     v-model="task.taskComment"
     placeholder="Enter comment here..."
-    rows="3"
+    rows="2"
     density="compact"
     variant="outlined"
     hide-details
    
   />
-</v-card>
+
                     </v-col>
 
                     <v-col cols="6" class="mt-n3">
@@ -498,6 +506,7 @@ UpdateE
                         @update:model-value="onLabelSelected(task, $event)"
                         variant="outlined"
                         hide-details
+                        :class="{ 'error-border': task.isSaveClicked && !task.labelList.length > 0 }"
                       ></v-select>
                     </v-col>
                     <v-col cols="6" class="mt-n3">
@@ -600,6 +609,7 @@ UpdateE
                             density="compact"
                             hide-details
                             @click="initializeGapi2()"
+                            :class="{ 'error-border': task.isSaveClicked && !task.startDate }"
                           />
                         </template>
                         <v-date-picker
@@ -627,6 +637,7 @@ UpdateE
                         density="compact"
                         :disabled="task.isAllDay"
                         :rules="[(v) => !!v || 'Start Time is required']"
+                        :class="{ 'error-border': task.isSaveClicked && (!task.startTime && !task.isAllDay ) }"
                         
                         @click="initializeGapi2()"
                       ></v-text-field>
@@ -674,6 +685,7 @@ UpdateE
                         required
                         :rules="[(v) => !!v || 'calendar is required']"
                        @click="initializeGapi2()"
+                      :class="{ 'error-border': task.isSaveClicked && !task.calendar }"
                         
                       >
                       </v-select>
@@ -1243,6 +1255,7 @@ UpdateE
                     density="compact"
                     hide-details
                     :readonly="!dialogSubTask.isEditing"
+                     :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskName }"
                   />
                 </v-col>
 
@@ -1263,6 +1276,7 @@ UpdateE
                         variant="outlined"
                         density="compact"
                         hide-details
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignDate }"
                       />
                     </template>
                     <v-date-picker
@@ -1292,6 +1306,7 @@ UpdateE
                         variant="outlined"
                         hide-details
                         density="compact"
+                         :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskEndDate }"
                       />
                     </template>
                     <v-date-picker
@@ -1332,6 +1347,7 @@ UpdateE
                     hide-details
                     density="compact"
                     :readonly="!dialogSubTask.isEditing"
+                         :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignee }"
                   />
                 </v-col>
 
@@ -1359,6 +1375,7 @@ UpdateE
                     :readonly="
                       !dialogSubTask.isEditing || dialogSubTask.isNewTask
                     "
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAction }"
                   />
                 </v-col>
                 <v-col cols="5">
@@ -1370,6 +1387,7 @@ UpdateE
                     variant="outlined"
                     hide-details
                     :readonly="!dialogSubTask.isEditing"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.labelList.length >0 }"
                   ></v-select>
                 </v-col>
                 <v-col cols="3">
@@ -1470,6 +1488,7 @@ UpdateE
                         density="compact"
                         hide-details
                          @click="dialogSubTask.isEditing && initializeGapi2()"
+                           :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.startDate }"
                    
                         
                       />
@@ -1500,6 +1519,7 @@ UpdateE
                      !dialogSubTask.isEditing
                     "
                     :disabled="dialogSubTask.isAllDay"
+                    :class="{ 'error-border': dialogSubTask.isSaveClicked && (!dialogSubTask.startTime && !dialogSubTask.isAllDay ) }"
                   
                     
                   ></v-text-field>
@@ -1538,6 +1558,7 @@ UpdateE
                      !dialogSubTask.isEditing
                     "
                     @click="dialogSubTask.isEditing && initializeGapi2()"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.calendar }"
                   >
                   </v-select>
                 </v-col>
@@ -2898,6 +2919,7 @@ export default {
       locationLongitude: 0,
       localAuthorityArea: "",
       locationPinValue: "",
+      isSaveClicked:false,
 
       });
       this.$nextTick(() => {
@@ -2921,6 +2943,7 @@ export default {
       return this.expandedTasks.includes(index);
     },
     toggleEditTask(task, index) {
+       task.isSaveClicked=true;
       console.log("TASK", task);
       const tempTask = this.getMainTampTask(task);
 
@@ -2935,6 +2958,8 @@ export default {
           !task.taskAssignDate ||
           !task.taskEndDate
         ) {
+         
+
           EventBus.emit("alert", {
             type: "warning",
             message: "Some fields are empty.",
@@ -3098,6 +3123,7 @@ export default {
       locationLongitude: 0,
       localAuthorityArea: "",
       locationPinValue: "",
+      isSaveCliaked:false,
       };
 
       // task.subTasks.push(newSubTask);
@@ -3747,6 +3773,7 @@ export default {
       description:sub.eventNote,
       localAuthorityArea: "",
       locationPinValue: "",
+      isSaveClicked:false,
                 };
               }),
               label: null,
@@ -3763,6 +3790,7 @@ export default {
       description:task.eventNote,
       localAuthorityArea: "",
       locationPinValue: "",
+      isSaveClicked:false,
             };
           });
           console.log("tasksgggggggggg", this.tasks);
@@ -3914,6 +3942,7 @@ export default {
       }
     },
     validateSave() {
+      this.dialogSubTask.isSaveClicked=true;
      // const tempSubTask=this.getSubTempTask();
       if (
         !this.dialogSubTask.taskName ||
@@ -4511,5 +4540,9 @@ async closeSubtask() {
   /* selected background */
   color: #fff !important;
   /* selected text */
+}
+.error-border {
+  border: 2px solid red !important;
+  border-radius: 4px;
 }
 </style>
