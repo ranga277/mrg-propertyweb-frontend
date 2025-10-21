@@ -111,7 +111,7 @@ UpdateE
 
               </div>
             </div>
-            <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
+            <!-- <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
                     getUser?.id == task.taskAssignor)">
               <v-btn
                 v-if="task.isEditing"
@@ -183,7 +183,7 @@ UpdateE
               >
                 Complete
               </v-btn>
-            </div>
+            </div> -->
           </v-card-title>
 
           <!-- Task Details -->
@@ -796,6 +796,82 @@ UpdateE
                 </v-form>
               </div>
               <!-- Subtasks -->
+               <v-row class="ma-1">
+                   <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
+                    getUser?.id == task.taskAssignor)">
+              <v-btn
+                v-if="task.isEditing"
+                small
+                @click.stop="cancelEditTask(task, index)"
+                color="#B12721"
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                Cancel
+              </v-btn>
+
+              <v-btn
+                small
+                :color="task.isEditing ? 'primary' : 'blue'"
+                @click.stop="
+                  toggleEditTask(task, index), toggleTaskEditDetails(index)
+                "
+                :disabled="
+                  isAnySubtaskEditing(task) ||
+                  (!checkUserPermissions([UserRoleEnums.CEO]) &&
+                    getUser?.id != task.taskAssignor)
+                "
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                {{ task.isEditing ? "Save" : "Edit" }}
+              </v-btn>
+
+              <v-btn
+               
+                small
+                color="secondary"
+                @click.stop="addSubTask(task), toggleTaskEditDetails(index)"
+                :disabled="
+                  task.isEditing ||
+                  isAnySubtaskEditing(task) ||
+                  task.taskAction !== 'In Progress' ||
+                  (!checkUserPermissions([UserRoleEnums.CEO]) &&
+                    getUser?.id != task.taskAssignor)
+                "
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                Add Subtask
+              </v-btn>
+            </div>
+            <div v-else>
+               <v-btn v-if="task.taskAction === 'Pending'"
+               
+                small
+                  color="secondary"
+                
+                @click.stop="manageInProgress(task), toggleTaskEditDetails(index)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                In Progress
+              </v-btn>
+                  <v-btn v-if="task.taskAction === 'In Progress'"
+               
+                small
+               style="background-color: white; color: #F9A825; border: 1px solid #F9A825;"
+                @click.stop="manageInComplete(task), toggleTaskEditDetails(index)"
+             
+                class="px-4 ma-1"
+                variant="outlined"
+              >
+                Complete
+              </v-btn>
+            </div>
+                 </v-row>
+
 
               <div
                 v-if="task.subTasks && task.subTasks.length > 0"
