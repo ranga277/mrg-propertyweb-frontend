@@ -3926,9 +3926,9 @@ export default {
         });
 
         if (
-          new Date(this.subTaskdatetimeStart).getTime() <
-            new Date(currentTime).getTime() &&
-          !this.setCreateEventReadOnly("sub")
+          (new Date(this.subTaskdatetimeStart).getTime() <
+            new Date(currentTime).getTime()) 
+          
         ) {
           EventBus.emit("showToast", {
             type: "error",
