@@ -2137,7 +2137,7 @@
                                   <v-text-field
                                     v-model="offer.data.LawyerLR"
                                     class="pa-0"
-                                    style="width: 150px; height: 30px"
+                                    style="width: 500px; height: 30px"
                                     hide-details
                                     density="compact"
                                     variant="outlined"
@@ -2168,7 +2168,7 @@
                                   <v-text-field
                                     v-model="offer.data.BankLR"
                                     class="pa-0"
-                                    style="width: 150px; height: 30px"
+                                    style="width: 500px; height: 30px"
                                     hide-details
                                     density="compact"
                                     variant="outlined"
@@ -2372,7 +2372,7 @@
                                   <v-text-field
                                     v-model="offer.data.LawyerTR"
                                     class="pa-0"
-                                    style="width: 150px; height: 30px"
+                                    style="width: 500px; height: 30px"
                                     hide-details
                                     density="compact"
                                     variant="outlined"
@@ -2404,7 +2404,7 @@
                                   <v-text-field
                                     v-model="offer.data.BankTR"
                                     class="pa-0"
-                                    style="width: 150px; height: 30px"
+                                    style="width: 500px; height: 30px"
                                     hide-details
                                     density="compact"
                                     variant="outlined"
@@ -4474,13 +4474,7 @@ Seller's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-- Security Deposit: ${
-            offer.data.IsSecurityDepositLR
-              ? offer.data.securityDepositLRFormatted
-                ? offer.data.securityDepositLRFormatted
-                : "Not specified"
-              : "Not specified"
-          }
+
 - Settlement date: ${
             offer.data.IsdateOfSalesLR
               ? offer.data.dateOfSalesLR
@@ -4527,13 +4521,7 @@ Buyer's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-- Security Deposit: ${
-            offer.data.IsSecurityDepositTR
-              ? offer.data.securityDepositTRFormatted
-                ? offer.data.securityDepositTRFormatted
-                : "Not specified"
-              : "Not specified"
-          }
+
 - Settlement date: ${
             offer.data.IsdateOfSalesTR
               ? offer.data.dateOfSalesTR
