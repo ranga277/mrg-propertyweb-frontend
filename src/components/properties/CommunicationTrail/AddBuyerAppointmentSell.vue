@@ -4474,7 +4474,6 @@ Seller's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-
 - Settlement date: ${
             offer.data.IsdateOfSalesLR
               ? offer.data.dateOfSalesLR
@@ -4521,7 +4520,6 @@ Buyer's Remarks:
                 : "Not specified"
               : "Not specified"
           }
-
 - Settlement date: ${
             offer.data.IsdateOfSalesTR
               ? offer.data.dateOfSalesTR
@@ -4638,7 +4636,6 @@ Buyer's Remarks:
                   ? "Yes"
                   : "No"
               }
-
 -Current Seller: ${
                 offer.data.offerCurrentLandlord !==
                 initOffer.data.offerCurrentLandlord
