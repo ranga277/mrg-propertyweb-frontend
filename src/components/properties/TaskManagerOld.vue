@@ -3838,7 +3838,7 @@ export default {
       }
     },
     validateSave() {
-      const tempSubTask=this.getSubTempTask();
+     // const tempSubTask=this.getSubTempTask();
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -3884,19 +3884,21 @@ export default {
       } else 
          if (
            this.dialogSubTask.createEvent &&
-            (!tempSubTask ||
-              tempSubTask.createEvent != this.dialogSubTask.createEvent ||
-              tempSubTask.startDate != this.dialogSubTask.startDate ||
-              tempSubTask.startTime != this.dialogSubTask.startTime || 
-              tempSubTask.isAllDay != this.dialogSubTask.isAllDay ||
-              tempSubTask.calendar != this.dialogSubTask.calendar ||
-               tempSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
-                  tempSubTask.locationLatitude !=this.dialogSubTask.locationLatitude || 
-                tempSubTask.locationLongitude !=this.dialogSubTask.locationLongitude
+            (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent ||
+              this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
+              this.tempdialogSubTask.startTime != this.dialogSubTask.startTime || 
+              this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+              this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
+               this.tempdialogSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
+                  this.tempdialogSubTask.locationLatitude !=this.dialogSubTask.locationLatitude || 
+                this.tempdialogSubTask.locationLongitude !=this.dialogSubTask.locationLongitude
             
             )) {
+     
+
+
         console.log(
-          "this.tempdialogSubTask.createEvent",
+          "this.tempdialogSubTask",
           this.tempdialogSubTask
         );
         console.log("this.dialogSubTask.createEvent", this.dialogSubTask);
@@ -3924,9 +3926,9 @@ export default {
         });
 
         if (
-          new Date(this.subTaskdatetimeStart).getTime() <
-            new Date(currentTime).getTime() &&
-          !this.setCreateEventReadOnly("sub")
+          (new Date(this.subTaskdatetimeStart).getTime() <
+            new Date(currentTime).getTime()) 
+          
         ) {
           EventBus.emit("showToast", {
             type: "error",
@@ -3988,7 +3990,7 @@ export default {
             this.subTaskdatetimeEnd
           );
         }
-      } else if(!tempSubTask || !this.dialogSubTask.createEvent){
+      } else if(!this.dialogSubTask.createEvent){
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
