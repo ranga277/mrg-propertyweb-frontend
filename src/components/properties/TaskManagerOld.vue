@@ -1584,7 +1584,7 @@ UpdateE
               color="red darken-1"
                 style="border: 1px solid #E53935; border-radius: 20px;"
               text
-              @click="showSubTaskDialog = false"
+              @click="closeSubtask()"
             >
               Close
             </v-btn>
@@ -2090,7 +2090,8 @@ export default {
         this.confirmDelteDialog = true;
         this.deleteTask = this.dialogSubTask;
       } else {
-        this.showSubTaskDialog = false;
+               this.closeSubtask();
+
       }
     },
     deleteConfirm() {
@@ -2103,7 +2104,7 @@ export default {
         options,
         (response) => {
           console.log("Task deleted successfuly", response);
-          this.showSubTaskDialog = false;
+           this.closeSubtask();
         },
         (error) => {
           console.error("Error Deleting Task", error);
@@ -2144,6 +2145,15 @@ export default {
 
     getMainTampTask(task) {
       return this.tempTask.find((t) => t.id == task.id) || null;
+    },
+
+    getSubTempTask(){
+      return this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
+              this.currentSubTaskIndex
+            ] ?  this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
+              this.currentSubTaskIndex
+            ] : null;
+
     },
     setCreateEventReadOnly(task, mainTaskIndex = -1) {
       if (task == "main") {
@@ -2601,7 +2611,7 @@ export default {
           // this.scrollToTop();
           // });
 
-          this.showSubTaskDialog = false;
+           this.closeSubtask();
           // this.dialogSubTask = {};
           this.currentSubTaskTaskIndex = null;
           this.currentSubTaskIndex = null;
@@ -3813,7 +3823,9 @@ export default {
       this.showSubTaskDialog = true;
     },
     validateSubTaskEdit(subTask) {
+    
       const correntTask = this.tasks[this.currentSubTaskTaskIndex];
+      
       if (
         correntTask?.isEditing ||
         correntTask?.taskAction == "Done" ||
@@ -3826,6 +3838,7 @@ export default {
       }
     },
     validateSave() {
+     // const tempSubTask=this.getSubTempTask();
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -3848,6 +3861,8 @@ export default {
           });
           return;
         }
+
+                     
       if (
         this.dialogSubTask.createEvent &&
         (!this.dialogSubTask.calendar ||        
@@ -3866,9 +3881,24 @@ export default {
           toastId: "00003",
         });
         return;
-      } else if (this.dialogSubTask.createEvent) {
+      } else 
+         if (
+           this.dialogSubTask.createEvent &&
+            (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent ||
+              this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
+              this.tempdialogSubTask.startTime != this.dialogSubTask.startTime || 
+              this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+              this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
+               this.tempdialogSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
+                  this.tempdialogSubTask.locationLatitude !=this.dialogSubTask.locationLatitude || 
+                this.tempdialogSubTask.locationLongitude !=this.dialogSubTask.locationLongitude
+            
+            )) {
+     
+
+
         console.log(
-          "this.tempdialogSubTask.createEvent",
+          "this.tempdialogSubTask",
           this.tempdialogSubTask
         );
         console.log("this.dialogSubTask.createEvent", this.dialogSubTask);
@@ -3896,9 +3926,9 @@ export default {
         });
 
         if (
-          new Date(this.subTaskdatetimeStart).getTime() <
-            new Date(currentTime).getTime() &&
-          !this.setCreateEventReadOnly("sub")
+          (new Date(this.subTaskdatetimeStart).getTime() <
+            new Date(currentTime).getTime()) 
+          
         ) {
           EventBus.emit("showToast", {
             type: "error",
@@ -3960,7 +3990,7 @@ export default {
             this.subTaskdatetimeEnd
           );
         }
-      } else {
+      } else if(!this.dialogSubTask.createEvent){
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
@@ -3971,6 +4001,9 @@ export default {
           (this.dialogSubTask.isAllDay= "");
 
         this.saveSubTaskDialog();
+      }else{
+          this.saveSubTaskDialog();
+
       }
     },
 
@@ -4331,8 +4364,26 @@ export default {
             this.loading = false;
           }
         );
-    }
-  },
+    },
+async closeSubtask() {
+  const query = this.$route.query;
+
+  if (query.last === "d_l") {
+    // Wait until the route is fully replaced
+    await this.$router.replace({
+      name: this.$route.name,
+      params: this.$route.params,
+       query: {
+        last:"d_l"     
+      
+      },
+    });
+  }
+
+  // Now safely close the subtask dialog
+  this.showSubTaskDialog = false;
+},
+  } 
 };
 </script>
 <style>

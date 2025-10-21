@@ -5904,6 +5904,8 @@ export default {
               ) {
                 console.log("NotifyAgentDialog:", item.key);
                 this.initializeGapi();
+                
+                this.NotifyAgentDialog = true;
 
                 const time = Math.floor(new Date().getTime() / 1000);
                 this.referenceNo =
@@ -5928,7 +5930,6 @@ export default {
                 this.tempChecklistValues = [];
                 //this.setProcessing(false);
 
-                this.NotifyAgentDialog = true;
               } else {
                 console.log("Checklist Item updated", response.data);
                 this.Alert.success("Checklist updated!", true);
