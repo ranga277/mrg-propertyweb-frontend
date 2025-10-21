@@ -2,34 +2,18 @@
   <div class="content-wrap" style="background-color: white">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <div
-          style="
+        <div style="
             display: flex;
             justify-content: space-between;
             align-items: center;
-          "
-        >
+          ">
           <v-spacer></v-spacer>
-          <v-text-field
-            variant="outlined"
-            density="compact"
-            hide-details
-            v-model="searchStr"
-            @keydown.enter="searchEnterClicked"
-            @click:append-inner="searchEnterClicked"
-            placeholder="ID | Area/City"
-            append-inner-icon="mdi-magnify"
-            rounded
-          >
+          <v-text-field variant="outlined" density="compact" hide-details v-model="searchStr"
+            @keydown.enter="searchEnterClicked" @click:append-inner="searchEnterClicked" placeholder="ID | Area/City"
+            append-inner-icon="mdi-magnify" rounded>
           </v-text-field>
-          <v-btn
-            class="ml-3"
-            style="color: #ea0234; font-weight: 700"
-            variant="outlined"
-            @click="resetFilter"
-            ><v-icon style="color: #ea0234" class="pr-2">mdi-replay</v-icon
-            >Reset Filter</v-btn
-          >
+          <v-btn class="ml-3" style="color: #ea0234; font-weight: 700" variant="outlined" @click="resetFilter"><v-icon
+              style="color: #ea0234" class="pr-2">mdi-replay</v-icon>Reset Filter</v-btn>
           <!-- <v-btn color="white" class="active-button pl-8 pr-8 ma-2">
             <v-icon>mdi-map-search-outline</v-icon>
             <div style="text-decoration: underline">Set on map</div>
@@ -55,39 +39,26 @@
     </v-row>
 
     <v-row class="rowContainerWrapper pb-3 px-3">
-      <div
-        style="
+      <div style="
           display: flex;
           flex-direction: column;
           flex: 1 0 auto;
           width: 100%;
-        "
-      >
+        ">
         <!-- <div style="font-size: 18px; font-weight: bold" class="mb-2">
           Recently Engaged Properties
         </div> -->
         <!-- style="height: 120px; border: 1px solid gainsboro; border-radius: 10px; margin-bottom: 3px;" -->
-        <div
-          style="margin-bottom: 10px; margin-top: 10px"
-          class="d-flex justify-space-around align-center"
-        >
+        <div style="margin-bottom: 10px; margin-top: 10px" class="d-flex justify-space-around align-center">
           <div>
-            <v-card
-              width="120px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.CA_REQUIRED;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.CA_REQUIRED
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="120px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.CA_REQUIRED;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.CA_REQUIRED
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -99,22 +70,14 @@
             </v-card>
           </div>
           <div>
-            <v-card
-              width="110px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.PENDING;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.PENDING
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.PENDING;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.PENDING
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -126,22 +89,14 @@
             </v-card>
           </div>
           <div>
-            <v-card
-              width="120px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.CA_SENT;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.CA_SENT
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="120px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.CA_SENT;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.CA_SENT
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">{{ propertyStatusSummary.caSentCount }}</p>
@@ -165,24 +120,16 @@
             </v-card>
           </div> -->
           <!-- <div v-if="isgetUserCEO()"> -->
-             <div >
-            <v-card
-              width="110px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter ===
-                propertySummeryType.INSPECTION_REQUIRED
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+          <div>
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.INSPECTION_REQUIRED;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter ===
+              propertySummeryType.INSPECTION_REQUIRED
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -194,24 +141,16 @@
             </v-card>
           </div>
           <div>
-            <v-card
-              width="110px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter =
-                  propertySummeryType.INSPECTION_REQUIRED_OWN;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter ===
-                propertySummeryType.INSPECTION_REQUIRED_OWN
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter =
+              propertySummeryType.INSPECTION_REQUIRED_OWN;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter ===
+              propertySummeryType.INSPECTION_REQUIRED_OWN
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -223,22 +162,35 @@
             </v-card>
           </div>
           <div>
-            <v-card
-              width="110px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.PROMOTION_REQUIRED;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.PROMOTION_REQUIRED
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter =
+              propertySummeryType.INSPECTION_DONE
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter ===
+              propertySummeryType.INSPECTION_DONE
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
+              <v-card-text>
+                <div align-self="center" class="text-center">
+                  <p class="text-h4">
+                    {{ propertyStatusSummary.inspectionDoneCount }}
+                  </p>
+                  <p>Inspection Done</p>
+                </div>
+              </v-card-text>
+            </v-card>
+          </div>
+          <div>
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.PROMOTION_REQUIRED;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.PROMOTION_REQUIRED
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -250,51 +202,35 @@
             </v-card>
           </div>
           <div>
-            <v-card
-              width="120px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.PROMOTION_PENDING;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.PROMOTION_PENDING
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="120px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.PROMOTION_PENDING;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.PROMOTION_PENDING
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
                     {{ propertyStatusSummary.promotionPendingCount }}
                   </p>
-                  <p>Promotion PENDING</p>
+                  <p>To be Published</p>
                 </div>
               </v-card-text>
             </v-card>
           </div>
           <div>
-            <v-card
-              width="120px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter =
-                  propertySummeryType.PROMOTION_INPROGRESS;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter ===
-                propertySummeryType.PROMOTION_INPROGRESS
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="120px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter =
+              propertySummeryType.PROMOTION_INPROGRESS;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter ===
+              propertySummeryType.PROMOTION_INPROGRESS
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center" no-gutter>
                   <p class="text-h4">
@@ -306,22 +242,14 @@
             </v-card>
           </div>
           <div v-if="isPermittedUserForPromotionCompleted()">
-            <v-card
-              width="110px"
-              height="100px"
-              style="margin: 0; padding: 0"
-              density="compact"
-              @click="
-                currentSelectedFilter = propertySummeryType.PROMOTION_DONE;
-                currentPage = 1;
-                setFilters();
-              "
-              :color="
-                currentSelectedFilter === propertySummeryType.PROMOTION_DONE
-                  ? '#B12721'
-                  : '#fcbd8e'
-              "
-            >
+            <v-card width="110px" height="100px" style="margin: 0; padding: 0" density="compact" @click="
+              currentSelectedFilter = propertySummeryType.PROMOTION_DONE;
+            currentPage = 1;
+            setFilters();
+            " :color="currentSelectedFilter === propertySummeryType.PROMOTION_DONE
+              ? '#B12721'
+              : '#fcbd8e'
+              ">
               <v-card-text>
                 <div align-self="center" class="text-center">
                   <p class="text-h4">
@@ -333,60 +261,37 @@
             </v-card>
           </div>
         </div>
-        <div
-          style="
+        <div style="
             display: flex;
             flex-direction: column;
             flex: 1 0 auto;
             width: 100%;
             border-radius: 10px;
-          "
-          class="main-v-card-border-color-class list-wrapper-background-color"
-        >
-          <v-card
-            variant="outlined"
-            color="#cbcbcb"
-            style="
+          " class="main-v-card-border-color-class list-wrapper-background-color">
+          <v-card variant="outlined" color="#cbcbcb" style="
               background-color: white;
               display: flex;
               flex-direction: column;
               flex: 1 0 auto;
-            "
-            rounded="lg"
-            class="mx-3 mt-3"
-          >
-            <div
-              style="display: flex; flex-direction: column; flex: 1 0 auto"
-              class="main-txt-color-class"
-            >
-              <v-data-table
-                style="flex: 1 0 auto; height: 100px; overflow-y: auto"
-                :headers="headers"
-                :loading="loading"
-                :items="items"
-                :fixed-header="true"
-                item-value="id"
-                return-object
-                :items-per-page="itemsPerPage"
-                @click:row="openSelectedRowDialog"
-                class="custom-table py-1"
-                hide-default-footer
-                density="compact"
-                :row-props="colorItem"
-              >
+            " rounded="lg" class="mx-3 mt-3">
+            <div style="display: flex; flex-direction: column; flex: 1 0 auto" class="main-txt-color-class">
+              <v-data-table style="flex: 1 0 auto; height: 100px; overflow-y: auto" :headers="headers"
+                :loading="loading" :items="items" :fixed-header="true" item-value="id" return-object
+                :items-per-page="itemsPerPage" @click:row="openSelectedRowDialog" class="custom-table py-1"
+                hide-default-footer density="compact" :row-props="colorItem">
                 <!-- <template v-slot:[`item.imageUrl`]="{ item }">
                   <TableThumbnailImageComponent :item="item" />
                 </template> -->
                 <template v-slot:[`item.sellerName`]="{ item }">
                   <v-tooltip class="custom-tooltip">
-                  <template v-slot:activator="{ props }">
-                    <span v-bind="props" @mouseover="onMouseOver(item)">
-                      <div>
-                        {{ item.sellerName ? item.sellerName : "---" }}
-                      </div>
-                    </span>
-                  </template>
-                  <v-card class="pa-2" elevation="3" style="
+                    <template v-slot:activator="{ props }">
+                      <span v-bind="props" @mouseover="onMouseOver(item)">
+                        <div>
+                          {{ item.sellerName ? item.sellerName : "---" }}
+                        </div>
+                      </span>
+                    </template>
+                    <v-card class="pa-2" elevation="3" style="
                       background-color: #faefce;
                       color: #e74b02;
                       width: 100%;
@@ -394,36 +299,32 @@
                       min-width: 200px;
                       min-height: 100%;
                     ">
-                    <v-card-text>
-                      <div>
-                        <div v-if="isLoadingPropertyDetails == true">
-                          Loading..
-                        </div>
-
-                        <div v-if="isLoadingPropertyDetails == false">
-                           <div>
-                            {{
-                                propertyObj.sellerSalutation && propertyObj.sellerName && propertyObj.sellerName.length < 22 ? propertyObj.sellerSalutation : ""
-                              }}
-                              {{
-                                propertyObj.sellerName && propertyObj.sellerName.length < 22 ? propertyObj.sellerName : "Seller"
-                              }}- {{ item.sellerMobile ? item.sellerMobile : "---" }}
-                            </div>                      
-                          <div v-if="
-                            propertyObj && propertyObj.inspectionPersonContact
-                            ">
-                              {{
-                                propertyObj.inspectionPersonName && propertyObj.inspectionPersonName.length < 22 ? propertyObj.inspectionPersonName : "Inspection Person"
-                              }}- {{
-                                propertyObj.inspectionPersonContact4ewqayt
-                              }}
+                      <v-card-text>
+                        <div>
+                          <div v-if="isLoadingPropertyDetails == true">
+                            Loading..
                           </div>
-                          <div v-else>No other contact numbers</div>
-                        </div>
-                      </div>
-                    </v-card-text>
-                  </v-card>
-                </v-tooltip>
+
+                          <div v-if="isLoadingPropertyDetails == false">
+                            <div>
+                              {{
+                                propertyObj.sellerSalutation && propertyObj.sellerName && propertyObj.sellerName.length <
+                                  22 ? propertyObj.sellerSalutation : "" }} {{ propertyObj.sellerName &&
+                                  propertyObj.sellerName.length < 22 ? propertyObj.sellerName : "Seller" }}- {{
+                                  item.sellerMobile ? item.sellerMobile : "---" }} </div>
+                                <div v-if="
+                                  propertyObj && propertyObj.inspectionPersonContact
+                                ">
+                                  {{
+                                    propertyObj.inspectionPersonName && propertyObj.inspectionPersonName.length < 22 ?
+                                      propertyObj.inspectionPersonName : "Inspection Person" }}- {{
+                                      propertyObj.inspectionPersonContact4ewqayt }} </div>
+                                    <div v-else>No other contact numbers</div>
+                                </div>
+                            </div>
+                      </v-card-text>
+                    </v-card>
+                  </v-tooltip>
                 </template>
                 <template v-slot:[`item.propertyItemCol`]="{ item }">
                   <div style="font-weight: bold">
@@ -440,21 +341,10 @@
                     </h4> -->
                 </template>
                 <template v-slot:[`item.action`]="{ item }">
-                  <v-col
-                    style="display: flex"
-                    class="align-center justify-center"
-                  >
-                    <v-btn
-                      v-if="item"
-                      color="white"
-                      class="active-button pl-8 pr-8 ma-2"
-                      >Inactive
+                  <v-col style="display: flex" class="align-center justify-center">
+                    <v-btn v-if="item" color="white" class="active-button pl-8 pr-8 ma-2">Inactive
                     </v-btn>
-                    <v-btn
-                      v-if="item"
-                      color="white"
-                      class="active-button pl-8 pr-8 ma-2"
-                      >Archive
+                    <v-btn v-if="item" color="white" class="active-button pl-8 pr-8 ma-2">Archive
                     </v-btn>
                   </v-col>
                 </template>
@@ -471,7 +361,7 @@
                     </template>
 
                     <template v-else>
-                      
+
                       <template v-if="!item.commissionAgreementStatus">
                         not Sent
                       </template>
@@ -483,7 +373,7 @@
                       <template v-else-if="item.commissionAgreementStatus === 'Signed'">
                         Signed
                       </template>
-                      
+
                       <template v-else>
                         {{ item.commissionAgreementStatus }}
                       </template>
@@ -500,7 +390,8 @@
                         </div>
                       </span>
                     </template>
-                    <v-card v-if="item.propertyClass === 'HOUSE' || item.propertyClass === 'LAND'" class="pa-2" elevation="3" style="
+                    <v-card v-if="item.propertyClass === 'HOUSE' || item.propertyClass === 'LAND'" class="pa-2"
+                      elevation="3" style="
                         background-color: #faefce;
                         color: #e74b02;
                         width: 100%;
@@ -515,9 +406,10 @@
                           </div>
 
                           <div v-if="isLoadingPropertyDetails == false">
-                            <div v-if="propertyObj && (propertyObj.addressAssessmentNo || propertyObj.addressStreetName || propertyObj.addressTown)">
-                               Address- 
-                               <div v-if="propertyObj && propertyObj.addressAssessmentNo">
+                            <div
+                              v-if="propertyObj && (propertyObj.addressAssessmentNo || propertyObj.addressStreetName || propertyObj.addressTown)">
+                              Address-
+                              <div v-if="propertyObj && propertyObj.addressAssessmentNo">
                                 {{ propertyObj.addressAssessmentNo }}
                                 {{ propertyObj.addressStreetName || item.addressStreetName ? "," : "" }}
                               </div>
@@ -527,15 +419,15 @@
                               </div>
                               <div v-if="propertyObj && propertyObj.addressTown">
                                 {{ propertyObj.addressTown }}
-                              </div>                      
+                              </div>
                               <div v-if="
                                 propertyObj && propertyObj.addressTown
-                                ">
-                                  Town- {{
-                                    propertyObj.addressTown
-                                  }}
+                              ">
+                                Town- {{
+                                  propertyObj.addressTown
+                                }}
                               </div>
-                            </div> 
+                            </div>
                             <div v-else>No address details</div>
                           </div>
                         </div>
@@ -546,60 +438,34 @@
               </v-data-table>
             </div>
           </v-card>
-          <div
-            style="
+          <div style="
               display: flex;
               justify-content: space-between;
               align-items: center;
-            "
-            class="main-btn-theme-class"
-          >
+            " class="main-btn-theme-class">
             <div>
-              <v-btn
-                density="compact"
-                style="min-width: 0; padding: 0; margin: 5px"
-              >
+              <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px">
                 <v-icon style="min-width: 0; padding: 0">mdi-tune</v-icon>
               </v-btn>
 
-              <v-btn
-                density="compact"
-                style="min-width: 0; padding: 0; margin: 5px"
-                @click="reloadList"
-              >
+              <v-btn density="compact" style="min-width: 0; padding: 0; margin: 5px" @click="reloadList">
                 <v-icon style="min-width: 0; padding: 0">mdi-refresh</v-icon>
               </v-btn>
             </div>
 
             <div>
               <div class="pagination">
-                <v-btn
-                  variant="text"
-                  @click="firstPage"
-                  :disabled="currentPage === 1"
-                >
+                <v-btn variant="text" @click="firstPage" :disabled="currentPage === 1">
                   <v-icon>mdi-page-first</v-icon>
                 </v-btn>
-                <v-btn
-                  variant="text"
-                  @click="prevPage"
-                  :disabled="currentPage === 1"
-                >
+                <v-btn variant="text" @click="prevPage" :disabled="currentPage === 1">
                   <v-icon>mdi-chevron-left</v-icon>
                 </v-btn>
                 <span> {{ currentPage }} of {{ totalPages }}</span>
-                <v-btn
-                  variant="text"
-                  @click="nextPage"
-                  :disabled="currentPage === totalPages"
-                >
+                <v-btn variant="text" @click="nextPage" :disabled="currentPage === totalPages">
                   <v-icon>mdi-chevron-right</v-icon>
                 </v-btn>
-                <v-btn
-                  variant="text"
-                  @click="lastPage"
-                  :disabled="currentPage === totalPages"
-                >
+                <v-btn variant="text" @click="lastPage" :disabled="currentPage === totalPages">
                   <v-icon>mdi-page-last</v-icon>
                 </v-btn>
               </div>
@@ -633,14 +499,15 @@ export default {
     return {
       headers: [
         // { title: "Image", key: "imageUrl", width: "120px" },
-        { title: "ID", 
+        {
+          title: "ID",
           key: "propertyId",
-          minWidth: "150px", 
+          minWidth: "150px",
         },
         {
           title: "Seller Name",
           key: "sellerName",
-          minWidth: "150px", 
+          minWidth: "150px",
         },
         {
           title: "CA",
@@ -678,8 +545,8 @@ export default {
         //   key: "sourceType",
         //   minWidth: "75px",
         // },
-        
-        
+
+
         // {
         //   title: "Last Com. Trail Note",
         //   key: "lastCom.TrailNote",
@@ -712,6 +579,7 @@ export default {
         promotionPendingCount: 0,
         promotionInProgressCount: 0,
         promotionDoneCount: 0,
+        inspectionDoneCount: 0,
       },
       currentSelectedFilter: null,
       currentFilters: [],
@@ -726,15 +594,16 @@ export default {
         PROMOTION_PENDING: "promotionPending",
         PROMOTION_INPROGRESS: "promotionInProgress",
         PROMOTION_DONE: "promotionDone",
+        INSPECTION_DONE: "inspectionDone",
       },
       propertyObj: {},
       isLoadingPropertyDetails: false,
     };
   },
   created() {
-    if(this.$route.query.currentSelectedFilter) {
+    if (this.$route.query.currentSelectedFilter) {
       this.currentSelectedFilter = this.$route.query.currentSelectedFilter;
-    }else {
+    } else {
       this.getPropertiesCount();
       this.getPropertiesList(this.currentPage, this.itemsPerPage);
     }
@@ -748,7 +617,8 @@ export default {
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_INPROGRESS);
     this.getPropertySummeries(this.propertySummeryType.PROMOTION_DONE);
     this.getPropertySummeries(this.propertySummeryType.CA_REQUIRED);
-    
+    this.getPropertySummeries(this.propertySummeryType.INSPECTION_DONE);
+
   },
   computed: {
     totalPages() {
@@ -760,10 +630,10 @@ export default {
     this.selectedProperty = localStorage.getItem("selectedId");
     this.currentSelectedFilter = localStorage.getItem("selectedFilter");
     this.setFilters();
-    EventBus.on("Back-to-Dashboard",this.setFilters)
+    EventBus.on("Back-to-Dashboard", this.setFilters)
   },
   methods: {
-    editUser() {},
+    editUser() { },
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
@@ -1030,20 +900,20 @@ export default {
           //   },
           //   ];
           // }
-inspectionRequiredFilter = [
-              {
-                property: "propertyInspectionStatus",
-                value: "Required",
-                operator: "STRING_EQUAL",
-                groupingOperator: "AND",
-              },
-              {
+          inspectionRequiredFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: "STRING_EQUAL",
+              groupingOperator: "AND",
+            },
+            {
               property: "status",
               value: PropertyStatusEnums.REGISTERED,
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
-            ];
+          ];
           this.getPropertiesCount(
             inspectionRequiredFilter,
             this.propertySummeryType.INSPECTION_REQUIRED
@@ -1139,6 +1009,12 @@ inspectionRequiredFilter = [
               operator: "STRING_NOT_EQUAL",
               groupingOperator: "AND",
             },
+            {
+              property: "status",
+              value: PropertyStatusEnums.READY_TO_SELL,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
           ];
           this.getPropertiesCount(
             promotionRequiredFilter,
@@ -1213,7 +1089,7 @@ inspectionRequiredFilter = [
                 groupingOperator: "AND",
               },
             ];
-          } 
+          }
           else {
             promotionInProgressFilter = [
               {
@@ -1303,6 +1179,35 @@ inspectionRequiredFilter = [
           );
           break;
         }
+        case this.propertySummeryType.INSPECTION_DONE: {
+          let inspectionDoneFilter = [];
+          inspectionDoneFilter = [
+            {
+              property: "propertyInspectionStatus",
+              value: "Required",
+              operator: this.FilteringOperators.STRING_NOT_EQUAL,
+              groupingOperator: "AND",
+            },
+            {
+              property: "status",
+              value: PropertyStatusEnums.PENDING,
+              operator: this.FilteringOperators.STRING_EQUAL,
+              groupingOperator: "AND",
+            },
+
+          ];
+          this.getPropertiesCount(
+            inspectionDoneFilter,
+            this.propertySummeryType.INSPECTION_DONE
+          );
+          this.getPropertiesList(
+            this.currentPage,
+            this.itemsPerPage,
+            inspectionDoneFilter,
+            this.propertySummeryType.INSPECTION_DONE
+          );
+          break;
+        }
 
         default:
           break;
@@ -1315,54 +1220,54 @@ inspectionRequiredFilter = [
           filterData: [
             ...(type === this.propertySummeryType.CA_REQUIRED
               ? [
-                  {
-                    property: "caRequired",
-                    value: true,
-                    operator: "EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  // {
-                  //   property: "commissionAgreementStatus",
-                  //   value: "",
-                  //   operator: "STRING_EQUAL",
-                  //   groupingOperator: "AND",
-                  // },
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Informed",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Sent",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Signed",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                ]
+                {
+                  property: "caRequired",
+                  value: true,
+                  operator: "EQUAL",
+                  groupingOperator: "AND",
+                },
+                // {
+                //   property: "commissionAgreementStatus",
+                //   value: "",
+                //   operator: "STRING_EQUAL",
+                //   groupingOperator: "AND",
+                // },
+                {
+                  property: "commissionAgreementStatus",
+                  value: "Informed",
+                  operator: "STRING_NOT_EQUAL",
+                  groupingOperator: "AND",
+                },
+                {
+                  property: "commissionAgreementStatus",
+                  value: "Sent",
+                  operator: "STRING_NOT_EQUAL",
+                  groupingOperator: "AND",
+                },
+                {
+                  property: "commissionAgreementStatus",
+                  value: "Signed",
+                  operator: "STRING_NOT_EQUAL",
+                  groupingOperator: "AND",
+                },
+                {
+                  property: "own",
+                  value: this.isfilterByOwn([
+                    UserRoleEnums.BDE,
+                    UserRoleEnums.FRANCHISEE,
+                  ]),
+                  operator: this.FilteringOperators.CUSTOM,
+                  groupingOperator: "AND",
+                },
+                {
+                  property: "status",
+                  value: PropertyStatusEnums.REGISTERED,
+                  operator: "STRING_NOT_EQUAL",
+                  groupingOperator: "AND",
+                },
+              ]
               : type === this.propertySummeryType.PENDING
-              ? [
+                ? [
                   {
                     property: "status",
                     value: PropertyStatusEnums.PENDING,
@@ -1409,241 +1314,12 @@ inspectionRequiredFilter = [
                     groupingOperator: "AND",
                   },
                 ]
-              : type === this.propertySummeryType.CA_SENT
-              ? [
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Sent",
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : type === this.propertySummeryType.CA_INFORM
-              ? [
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Informed",
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : // : type === this.propertySummeryType.INSPECTION_REQUIRED
-              //   ? (this.getUser.roles.some((role) => role === UserRoleEnums.CEO))
-              //     ? [
-              //         {
-              //           "property": "propertyInspectionStatus",
-              //           "value": "Required",
-              //           "operator": "STRING_EQUAL",
-              //           "groupingOperator": "AND"
-              //         },
-              //       ]
-              //     : [
-              //         {
-              //           "property": "propertyInspectionStatus",
-              //           "value": "Required",
-              //           "operator": "STRING_EQUAL",
-              //           "groupingOperator": "AND"
-              //         },
-              //         {
-              //           "property": "inspectionUser",
-              //           "value": this.getUser.id,
-              //           "operator": "STRING_EQUAL",
-              //           "groupingOperator": "AND",
-              //         },
-              //       ]
-              type === this.propertySummeryType.INSPECTION_REQUIRED
-              // ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
-                ? [
+                : type === this.propertySummeryType.CA_SENT
+                  ? [
                     {
-                      property: "propertyInspectionStatus",
-                      value: "Required",
+                      property: "commissionAgreementStatus",
+                      value: "Sent",
                       operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "status",
-                      value: PropertyStatusEnums.REGISTERED,
-                      operator: "STRING_NOT_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
-                // : [
-                //     {
-                //       property: "propertyInspectionStatus",
-                //       value: "Required",
-                //       operator: "STRING_EQUAL",
-                //       groupingOperator: "AND",
-                //     },
-                //     {
-                //       property: "inspectionUser",
-                //       value: this.getUser.id,
-                //       operator: "STRING_EQUAL",
-                //       groupingOperator: "AND",
-                //     },
-                //   ]
-              : type === this.propertySummeryType.INSPECTION_REQUIRED_OWN
-              ? [
-                  {
-                    property: "propertyInspectionStatus",
-                    value: "Required",
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "inspectionUser",
-                    value: this.getUser.id,
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "status",
-                    value: PropertyStatusEnums.REGISTERED,
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                      ]
-              : type === this.propertySummeryType.PROMOTION_REQUIRED
-              ? [
-                  {
-                    property: "propertyInspectionStatus",
-                    value: "Required",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "commissionAgreementStatus",
-                    value: "Signed",
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "caStatusType",
-                    value: "Within - Private NE",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "caStatusType",
-                    value: "Outside - Private NE",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "promotionPlanStatus",
-                    value: "PENDING",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "promotionPlanStatus",
-                    value: "INPROGRESS",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "promotionPlanStatus",
-                    value: "DONE",
-                    operator: "STRING_NOT_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
-                ]
-              : type === this.propertySummeryType.PROMOTION_PENDING
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
-                ? [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "PENDING",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
-                : [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "PENDING",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "promotionUser",
-                      value: this.getUser.id,
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
-              : type === this.propertySummeryType.PROMOTION_INPROGRESS
-              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
-                ? [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "INPROGRESS",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                    property: "own",
-                    value: this.isfilterByOwn([
-                      UserRoleEnums.BDE,
-                      UserRoleEnums.FRANCHISEE,
-                    ]),
-                    operator: this.FilteringOperators.CUSTOM,
-                    groupingOperator: "AND",
-                  },
-                  ]
-                : [
-                  {
-                    property: "promotionPlanStatus",
-                    value: "INPROGRESS",
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                  {
-                    property: "promotionUser",
-                    value: this.getUser.id,
-                    operator: "STRING_EQUAL",
-                    groupingOperator: "AND",
-                  },
-                ]
-              : type === this.propertySummeryType.PROMOTION_DONE
-              ? this.getUser.roles.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
-                ? [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "DONE",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "promotionPlanCompleteStatus",
-                      value: false,
-                      operator: "EQUAL",
                       groupingOperator: "AND",
                     },
                     {
@@ -1656,27 +1332,280 @@ inspectionRequiredFilter = [
                       groupingOperator: "AND",
                     },
                   ]
-                : [
-                    {
-                      property: "promotionPlanStatus",
-                      value: "DONE",
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "promotionPlanCompleteStatus",
-                      value: false,
-                      operator: "EQUAL",
-                      groupingOperator: "AND",
-                    },
-                    {
-                      property: "promotionUser",
-                      value: this.getUser.id,
-                      operator: "STRING_EQUAL",
-                      groupingOperator: "AND",
-                    },
-                  ]
-              : []),
+                  : type === this.propertySummeryType.CA_INFORM
+                    ? [
+                      {
+                        property: "commissionAgreementStatus",
+                        value: "Informed",
+                        operator: "STRING_EQUAL",
+                        groupingOperator: "AND",
+                      },
+                      {
+                        property: "own",
+                        value: this.isfilterByOwn([
+                          UserRoleEnums.BDE,
+                          UserRoleEnums.FRANCHISEE,
+                        ]),
+                        operator: this.FilteringOperators.CUSTOM,
+                        groupingOperator: "AND",
+                      },
+                    ]
+                    : // : type === this.propertySummeryType.INSPECTION_REQUIRED
+                    //   ? (this.getUser.roles.some((role) => role === UserRoleEnums.CEO))
+                    //     ? [
+                    //         {
+                    //           "property": "propertyInspectionStatus",
+                    //           "value": "Required",
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND"
+                    //         },
+                    //       ]
+                    //     : [
+                    //         {
+                    //           "property": "propertyInspectionStatus",
+                    //           "value": "Required",
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND"
+                    //         },
+                    //         {
+                    //           "property": "inspectionUser",
+                    //           "value": this.getUser.id,
+                    //           "operator": "STRING_EQUAL",
+                    //           "groupingOperator": "AND",
+                    //         },
+                    //       ]
+                    type === this.propertySummeryType.INSPECTION_REQUIRED
+                      // ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
+                      ? [
+                        {
+                          property: "propertyInspectionStatus",
+                          value: "Required",
+                          operator: "STRING_EQUAL",
+                          groupingOperator: "AND",
+                        },
+                        {
+                          property: "status",
+                          value: PropertyStatusEnums.REGISTERED,
+                          operator: "STRING_NOT_EQUAL",
+                          groupingOperator: "AND",
+                        },
+                      ]
+                      // : [
+                      //     {
+                      //       property: "propertyInspectionStatus",
+                      //       value: "Required",
+                      //       operator: "STRING_EQUAL",
+                      //       groupingOperator: "AND",
+                      //     },
+                      //     {
+                      //       property: "inspectionUser",
+                      //       value: this.getUser.id,
+                      //       operator: "STRING_EQUAL",
+                      //       groupingOperator: "AND",
+                      //     },
+                      //   ]
+                      : type === this.propertySummeryType.INSPECTION_REQUIRED_OWN
+                        ? [
+                          {
+                            property: "propertyInspectionStatus",
+                            value: "Required",
+                            operator: "STRING_EQUAL",
+                            groupingOperator: "AND",
+                          },
+                          {
+                            property: "inspectionUser",
+                            value: this.getUser.id,
+                            operator: "STRING_EQUAL",
+                            groupingOperator: "AND",
+                          },
+                          {
+                            property: "status",
+                            value: PropertyStatusEnums.REGISTERED,
+                            operator: "STRING_NOT_EQUAL",
+                            groupingOperator: "AND",
+                          },
+                        ]
+                        : type === this.propertySummeryType.PROMOTION_REQUIRED
+                          ? [
+                            {
+                              property: "propertyInspectionStatus",
+                              value: "Required",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "commissionAgreementStatus",
+                              value: "Signed",
+                              operator: "STRING_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "caStatusType",
+                              value: "Within - Private NE",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "caStatusType",
+                              value: "Outside - Private NE",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "promotionPlanStatus",
+                              value: "PENDING",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "promotionPlanStatus",
+                              value: "INPROGRESS",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "promotionPlanStatus",
+                              value: "DONE",
+                              operator: "STRING_NOT_EQUAL",
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "status",
+                              value: PropertyStatusEnums.READY_TO_SELL,
+                              operator: this.FilteringOperators.STRING_EQUAL,
+                              groupingOperator: "AND",
+                            },
+                            {
+                              property: "own",
+                              value: this.isfilterByOwn([
+                                UserRoleEnums.BDE,
+                                UserRoleEnums.FRANCHISEE,
+                              ]),
+                              operator: this.FilteringOperators.CUSTOM,
+                              groupingOperator: "AND",
+                            },
+                          ]
+                          : type === this.propertySummeryType.PROMOTION_PENDING
+                            ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO)
+                              ? [
+                                {
+                                  property: "promotionPlanStatus",
+                                  value: "PENDING",
+                                  operator: "STRING_EQUAL",
+                                  groupingOperator: "AND",
+                                },
+                              ]
+                              : [
+                                {
+                                  property: "promotionPlanStatus",
+                                  value: "PENDING",
+                                  operator: "STRING_EQUAL",
+                                  groupingOperator: "AND",
+                                },
+                                {
+                                  property: "promotionUser",
+                                  value: this.getUser.id,
+                                  operator: "STRING_EQUAL",
+                                  groupingOperator: "AND",
+                                },
+                              ]
+                            : type === this.propertySummeryType.PROMOTION_INPROGRESS
+                              ? this.getUser.roles.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
+                                ? [
+                                  {
+                                    property: "promotionPlanStatus",
+                                    value: "INPROGRESS",
+                                    operator: "STRING_EQUAL",
+                                    groupingOperator: "AND",
+                                  },
+                                  {
+                                    property: "own",
+                                    value: this.isfilterByOwn([
+                                      UserRoleEnums.BDE,
+                                      UserRoleEnums.FRANCHISEE,
+                                    ]),
+                                    operator: this.FilteringOperators.CUSTOM,
+                                    groupingOperator: "AND",
+                                  },
+                                ]
+                                : [
+                                  {
+                                    property: "promotionPlanStatus",
+                                    value: "INPROGRESS",
+                                    operator: "STRING_EQUAL",
+                                    groupingOperator: "AND",
+                                  },
+                                  {
+                                    property: "promotionUser",
+                                    value: this.getUser.id,
+                                    operator: "STRING_EQUAL",
+                                    groupingOperator: "AND",
+                                  },
+                                ]
+                              : type === this.propertySummeryType.PROMOTION_DONE
+                                ? this.getUser.roles.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
+                                  ? [
+                                    {
+                                      property: "promotionPlanStatus",
+                                      value: "DONE",
+                                      operator: "STRING_EQUAL",
+                                      groupingOperator: "AND",
+                                    },
+                                    {
+                                      property: "promotionPlanCompleteStatus",
+                                      value: false,
+                                      operator: "EQUAL",
+                                      groupingOperator: "AND",
+                                    },
+                                    {
+                                      property: "own",
+                                      value: this.isfilterByOwn([
+                                        UserRoleEnums.BDE,
+                                        UserRoleEnums.FRANCHISEE,
+                                      ]),
+                                      operator: this.FilteringOperators.CUSTOM,
+                                      groupingOperator: "AND",
+                                    },
+                                  ]
+                                  : [
+                                    {
+                                      property: "promotionPlanStatus",
+                                      value: "DONE",
+                                      operator: "STRING_EQUAL",
+                                      groupingOperator: "AND",
+                                    },
+                                    {
+                                      property: "promotionPlanCompleteStatus",
+                                      value: false,
+                                      operator: "EQUAL",
+                                      groupingOperator: "AND",
+                                    },
+                                    {
+                                      property: "promotionUser",
+                                      value: this.getUser.id,
+                                      operator: "STRING_EQUAL",
+                                      groupingOperator: "AND",
+                                    },
+                                  ]
+                                : type === this.propertySummeryType.INSPECTION_DONE
+                                  // ? this.getUser.roles.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
+                                  ? [
+                                    {
+                                      property: "propertyInspectionStatus",
+                                      value: "Required",
+                                      operator: this.FilteringOperators.STRING_NOT_EQUAL,
+                                      groupingOperator: "AND",
+                                    },
+                                    {
+                                      property: "status",
+                                      value: PropertyStatusEnums.PENDING,
+                                      operator: this.FilteringOperators.STRING_EQUAL,
+                                      groupingOperator: "AND",
+                                    },
+
+                                  ]
+
+                                  : []),
           ],
         },
       };
@@ -1719,6 +1648,10 @@ inspectionRequiredFilter = [
               break;
             case this.propertySummeryType.PROMOTION_DONE:
               this.propertyStatusSummary.promotionDoneCount =
+                response.data.count;
+              break;
+            case this.propertySummeryType.INSPECTION_DONE:
+              this.propertyStatusSummary.inspectionDoneCount =
                 response.data.count;
               break;
             default:
@@ -1859,11 +1792,11 @@ inspectionRequiredFilter = [
 
       !filterArray
         ? options.data.filterData.push({
-            property: "status",
-            value: PropertyStatusEnums.INACTIVE,
-            operator: "STRING_NOT_EQUAL",
-            groupingOperator: "AND",
-          })
+          property: "status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: "STRING_NOT_EQUAL",
+          groupingOperator: "AND",
+        })
         : null;
 
       Service.getPropertiesCount(
@@ -2016,11 +1949,11 @@ inspectionRequiredFilter = [
 
       !filterArray
         ? options.data.filterData.push({
-            property: "status",
-            value: PropertyStatusEnums.INACTIVE,
-            operator: "STRING_NOT_EQUAL",
-            groupingOperator: "AND",
-          })
+          property: "status",
+          value: PropertyStatusEnums.INACTIVE,
+          operator: "STRING_NOT_EQUAL",
+          groupingOperator: "AND",
+        })
         : null;
 
       Service.getPropertiesList(
@@ -2060,12 +1993,12 @@ inspectionRequiredFilter = [
     },
     isPermittedUserForPromotionInprogress() {
       return (
-        this.getUser?.roles?.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN || this.getUser.id === "promotionUser") 
+        this.getUser?.roles?.some((role) => role === UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN || this.getUser.id === "promotionUser")
       );
     },
     isPermittedUserForPromotionCompleted() {
       return (
-        this.getUser?.roles?.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN) 
+        this.getUser?.roles?.some((role) => UserRoleEnums.CEO || role === UserRoleEnums.FRANCHISEE || role === UserRoleEnums.BDE || role === UserRoleEnums.MANAGER || role === UserRoleEnums.SUPER_ADMIN)
       );
     },
     colorItem(item) {
@@ -2206,9 +2139,11 @@ canvas.custom-canvas {
   right: 0px;
   z-index: 1000;
 }
+
 .selected-row {
   background-color: #6d9ced !important;
 }
+
 .custom-tooltip {
   --v-theme-surface-variant: #f5e6b8 !important;
 }
