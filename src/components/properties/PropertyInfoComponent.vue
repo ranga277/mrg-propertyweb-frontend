@@ -79,7 +79,7 @@
             :isPublic="isPublic"
             :isBuyerRequirementMode="isBuyerRequirementMode"
             :unitRequestObj="unitRequestObj"
-            v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE"
+            v-if="unitRequestObj.propertyClass == PropertyTypeEnums.HOUSE "
             :hideContactInfo="hideContactInfo"
           />
           <LandInfo

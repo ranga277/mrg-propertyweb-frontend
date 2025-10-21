@@ -38,7 +38,7 @@
       <div class="main-v-card-border-color-class" :style="{
         borderRadius: '10px',
         backgroundColor: (propertyDetailObj.status === 'READY_TO_SELL' && (propertyDetailObj.commissionAgreementStatus !== 'Signed' || !propertyDetailObj.propertyInspectionStatus || !propertyDetailObj.propertyGrade || !propertyDetailObj.locationVerified)) ? '#FFCCCC' : 'white'
-      }" v-if="!showOnlySubTabs">
+      }" v-if="!showOnlySubTabs"  v-show="propertyDetailObj.pid !=  getTaskPID">
         <v-row class="rowContainerWrapper" style="
             display: flex;
             align-items: center;
@@ -496,7 +496,8 @@
             position: relative;
           ">
           <div>
-            <v-tabs v-model="activeTab" :items="tabs" :color="primaryColor">
+            <!-- <v-tabs v-model="activeTab" :items="tabs"  :color="primaryColor"> -->
+               <v-tabs v-model="activeTab"  :items="filteredTabs" :color="primaryColor">
               <template v-slot:tab="{ item }">
                 <v-tab :disabled="item.value == tabType.PROPERTY_DOCS &&
                   propertyDetailObj.status == PropertyStatusEnums.REGISTERED || isUnsavedPromotion
@@ -660,6 +661,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import ViewAcceptableLocationDialog from "@/components/ViewAcceptableLocationDialog.vue";
 import StarRatingComponent from "../utils/StarRatingComponent.vue";
+import globals from "@/globals";
 
 export default {
   data() {
@@ -757,6 +759,18 @@ export default {
     backgroundColor() {
       return this.loggedIn ? "green" : "grey";
     },
+     filteredTabs() {
+    // Show only "Tasks" tab if pId matches
+    if (this.propertyDetailObj?.pid === globals.TASK_CREATE_PROPERTY) {
+      // return this.tabs.filter(tab => tab.value === "TASKS");
+      return [];
+    }
+    // Otherwise, show all tabs
+    return this.tabs;
+  },
+     getTaskPID(){
+      return globals.TASK_CREATE_PROPERTY;
+    }
   },
   created() {
     if (this.initSelectedTab && this.isPublic) {
@@ -1532,6 +1546,7 @@ export default {
       console.log("unsavedPromotionAlert", value);
       this.isUnsavedPromotion = value;
     },
+   
   },
 };
 </script>

@@ -384,13 +384,32 @@ export default {
           ],
         },
          {
+          title: "Tasks Dashboard",
+          value: "Tasks Dashboard",
+          prependIcon: "mdi-clipboard-list",
+          appendIcon: "mdi-chevron-right",
+          activeColor: "#19CAD0",
+          baseColor: "#3A3A3A",
+          redirect: "/tasks",
+          permission: [
+            UserRoleEnums.STAFF,
+            UserRoleEnums.BDE,
+            UserRoleEnums.TC,
+            UserRoleEnums.CEO,
+            UserRoleEnums.MANAGER,
+            UserRoleEnums.DATA_ENTRY,
+            UserRoleEnums.FRANCHISEE,
+          ],
+          
+        },
+        {
           title: "Tasks",
           value: "Tasks",
           prependIcon: "mdi-clipboard-check",
           appendIcon: "mdi-chevron-right",
           activeColor: "#19CAD0",
           baseColor: "#3A3A3A",
-          redirect: "/tasks",
+          redirect: `/properties/${globals.TASK_CREATE_PROPERTY}/HOUSE?ActiveTab=TASKS`,
           permission: [
             UserRoleEnums.STAFF,
             UserRoleEnums.BDE,
