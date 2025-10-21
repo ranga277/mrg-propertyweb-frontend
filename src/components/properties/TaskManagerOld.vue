@@ -225,7 +225,7 @@ UpdateE
                   <v-col sm="2" class="mt-n6">
                     <strong>Comment:</strong>
                   </v-col>
-                  <v-col sm="10" class="mt-n6"> :{{ task.taskComment }} </v-col>
+                  <v-col sm="10" class="mt-n6"> : {{ task.taskComment }} </v-col>
                   <v-col sm="2" class="mt-n6">
                     <strong style="font-size: 18px">Labels</strong>
                   </v-col>
