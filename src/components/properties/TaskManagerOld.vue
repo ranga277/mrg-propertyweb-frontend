@@ -2146,6 +2146,15 @@ export default {
     getMainTampTask(task) {
       return this.tempTask.find((t) => t.id == task.id) || null;
     },
+
+    getSubTempTask(){
+      return this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
+              this.currentSubTaskIndex
+            ] ?  this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
+              this.currentSubTaskIndex
+            ] : null;
+
+    },
     setCreateEventReadOnly(task, mainTaskIndex = -1) {
       if (task == "main") {
         if (this.tempTask[mainTaskIndex]?.createEvent) {
@@ -3814,7 +3823,9 @@ export default {
       this.showSubTaskDialog = true;
     },
     validateSubTaskEdit(subTask) {
+    
       const correntTask = this.tasks[this.currentSubTaskTaskIndex];
+      
       if (
         correntTask?.isEditing ||
         correntTask?.taskAction == "Done" ||
@@ -3827,6 +3838,7 @@ export default {
       }
     },
     validateSave() {
+      const tempSubTask=this.getSubTempTask();
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -3849,6 +3861,8 @@ export default {
           });
           return;
         }
+
+                     
       if (
         this.dialogSubTask.createEvent &&
         (!this.dialogSubTask.calendar ||        
@@ -3867,7 +3881,20 @@ export default {
           toastId: "00003",
         });
         return;
-      } else if (this.dialogSubTask.createEvent) {
+      } else 
+         if (
+           this.dialogSubTask.createEvent &&
+            (!tempSubTask ||
+              tempSubTask.createEvent != this.dialogSubTask.createEvent ||
+              tempSubTask.startDate != this.dialogSubTask.startDate ||
+              tempSubTask.startTime != this.dialogSubTask.startTime || 
+              tempSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+              tempSubTask.calendar != this.dialogSubTask.calendar ||
+               tempSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
+                  tempSubTask.locationLatitude !=this.dialogSubTask.locationLatitude || 
+                tempSubTask.locationLongitude !=this.dialogSubTask.locationLongitude
+            
+            )) {
         console.log(
           "this.tempdialogSubTask.createEvent",
           this.tempdialogSubTask
@@ -3961,7 +3988,7 @@ export default {
             this.subTaskdatetimeEnd
           );
         }
-      } else {
+      } else if(!tempSubTask || !this.dialogSubTask.createEvent){
         this.dialogSubTask.createEvent = false;
         (this.dialogSubTask.calendar = ""),
           (this.dialogSubTask.startDate = ""),
@@ -3972,6 +3999,9 @@ export default {
           (this.dialogSubTask.isAllDay= "");
 
         this.saveSubTaskDialog();
+      }else{
+          this.saveSubTaskDialog();
+
       }
     },
 
