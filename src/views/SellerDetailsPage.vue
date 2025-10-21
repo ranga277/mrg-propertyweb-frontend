@@ -879,7 +879,7 @@
     >
       <v-icon @click="closeNaviationDrawer"> mdi-close </v-icon>
       <div class="main-txt-color-class" style="font-size: 18px">
-        Property Details
+        Property Details 
       </div>
     </v-row>
     <!-- <PropertyDetailsComponent

@@ -8,16 +8,16 @@
             justify-content: space-between;
             align-items: center;
           ">
-          <div style="display: flex; align-items: center">
+          <div style="display: flex; align-items: center" v-show="propertyDetailObj.pid !=  getTaskPID">
             <v-icon class="mr-3 pa-4 main-txt-color-class main-border-color-class" @click="goToProperyiesPage" size="30"
               style="border-radius: 8px">
               mdi-chevron-left
             </v-icon>
             <div style="font-size: 23px; font-weight: bold" class="main-txt-color-class">
-              Property Details
+              Property Details 
             </div>
           </div>
-          <div style="display: flex; gap: 10px; align-items: center">
+          <div style="display: flex; gap: 10px; align-items: center" v-show="propertyDetailObj.pid !=  getTaskPID">
 
 
             <v-btn @click.stop="openBuyerDialog(propertyDetailObj)"
@@ -43,14 +43,14 @@
         <v-row class="rowContainerWrapper">
           <v-col class="pa-0" style="display: flex; flex-direction: column">
            
-            <v-row class="rowContainerWrapper">
+            <v-row class="rowContainerWrapper" >
               <div style="
                   display: flex;
                   flex-direction: column;
                   flex: 1 0 auto;
                   width: 100%;
                   border-radius: 10px;
-                " class="main-v-card-border-color-class list-wrapper-background-color">
+                " class="main-v-card-border-color-class list-wrapper-background-color" >
                 <PropertyDetailsComponent :selectedProperty="selectedProperty" :isPublic="false" :initSelectedTab="ActiveTab"
                   :scrollNotNeeded="false" :isBuyerRequirementMode="false" />
               </div>
@@ -134,6 +134,7 @@ import CommonFunctions from "@/commons/CommonFunctions";
 import { mapGetters } from "vuex";
 import Service from "@/services/api.service";
 import BuyerDialogWrapper from '@/views/BuyerDialogWrapper.vue'
+import globals from "@/globals";
 
 export default {
   data() {
@@ -164,6 +165,9 @@ export default {
   },
   computed: {
     ...mapGetters(["getUser", "getUserDetails"]),
+     getTaskPID(){
+      return globals.TASK_CREATE_PROPERTY;
+    }
   },
 
   created() {
@@ -387,6 +391,7 @@ export default {
       this.$refs.buyerDialog.openBuyerDialog(item);
 
     },
+   
   },
 };
 </script>
