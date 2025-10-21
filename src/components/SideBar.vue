@@ -384,8 +384,8 @@ export default {
           ],
         },
          {
-          title: "Tasks Dashboard",
-          value: "Tasks Dashboard",
+          title: "TasksBoard",
+          value: "TasksBoard",
           prependIcon: "mdi-clipboard-list",
           appendIcon: "mdi-chevron-right",
           activeColor: "#19CAD0",
