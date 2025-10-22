@@ -1,120 +1,84 @@
 UpdateE
 <template>
-  <div    v-if="activeTab === tabType.TASKS"
-    style="display: flex; flex-direction: column; flex: 1 0 auto">
+  <div v-if="activeTab === tabType.TASKS" style="display: flex; flex-direction: column; flex: 1 0 auto">
     <div class="ml-2 mb-1 ">
-       <v-btn color="primary"  @click="addTask" 
+      <v-btn color="primary" @click="addTask">Add Main Task</v-btn>
+    </div>
+    <div ref="scrollContainer" class="scrollabel-div">
+      <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
+        <v-container>
+          <!-- Add Main Task Button -->
 
-          >Add Main Task</v-btn
-        >
-        </div>
-  <div
- 
-    ref="scrollContainer"
-    class="scrollabel-div"
-  >
-    <v-row class="rowContainerWrapper" style="display: flex; flex: 1 0 auto">
-      <v-container>
-        <!-- Add Main Task Button -->
-     
 
-        <!-- Task List -->
-        <v-card 
-          v-for="(task, index) in tasks"
-          :key="index"
-          class="mb-2 pa-1"
-          :ref="'task_' + index"
-        >
-          <!-- Task Header -->
-          <v-card-title class="d-flex justify-space-between align-center">
-            <div
-              style="
+          <!-- Task List -->
+          <v-card v-for="(task, index) in tasks" :key="index" class="mb-2 pa-1" :ref="'task_' + index">
+            <!-- Task Header -->
+            <v-card-title class="d-flex justify-space-between align-center">
+              <div style="
                 cursor: pointer;
                 font-weight: bold;
                 display: flex;
                 align-items: center;
-              "
-            >
-              <!-- Arrow changes based on expanded state -->
-              <v-icon
-                small
-                @click="toggleTaskDetails(index)"
-                style="margin-right: 4px"
-              >
-                {{ isTaskExpanded(index) ? "mdi-menu-down" : "mdi-menu-right" }}
-              </v-icon>
+              ">
+                <!-- Arrow changes based on expanded state -->
+                <v-icon small @click="toggleTaskDetails(index)" style="margin-right: 4px">
+                  {{ isTaskExpanded(index) ? "mdi-menu-down" : "mdi-menu-right" }}
+                </v-icon>
 
-              <!-- Task Name -->
-              <div style="display: flex; align-items: center; width: 600px">
-                <!-- Display mode -->
-                <div
-                  v-if="!task.isEditing"
-                  style="
+                <!-- Task Name -->
+                <div style="display: flex; align-items: center; width: 600px">
+                  <!-- Display mode -->
+                  <div v-if="!task.isEditing" style="
                     flex: 1;
                     white-space: nowrap;
                     overflow: hidden;
                     text-overflow: ellipsis;
-                  "
-                  @click="toggleTaskDetails(index)"
-                >
-                  <div v-if="task.taskName && task.taskName.length > 53">
-                    <v-tooltip location="top" class="custom-tooltip">
-                      <template v-slot:activator="{ props }">
-                        <span v-bind="props">
-                          <div>
-                            {{ task.tid ? task.tid :"<Task Id>"  }} {{  " - " + task.taskName.substring(0, 50) + "..." }}
-                          </div>
-                        </span>
-                      </template>
-                      <v-card
-                        class="pa-2"
-                        elevation="3"
-                        style="
+                  " @click="toggleTaskDetails(index)">
+                    <div v-if="task.taskName && task.taskName.length > 53">
+                      <v-tooltip location="top" class="custom-tooltip">
+                        <template v-slot:activator="{ props }">
+                          <span v-bind="props">
+                            <div>
+                              {{ task.tid ? task.tid : "<Task Id>" }} {{ " - " + task.taskName.substring(0, 50) + "..."
+                                }}
+                            </div>
+                          </span>
+                        </template>
+                        <v-card class="pa-2" elevation="3" style="
                           background-color: #faefce;
                           color: #e74b02;
                           width: 100%;
                           max-width: 500px;
                           min-width: 200px;
                           min-height: 100%;
-                        "
-                      >
-                        <v-card-text>
-                          <span>{{ task.tid ? task.tid :"<Task Id>" }} {{  " - " + task.taskName }}</span>
-                        </v-card-text>
-                      </v-card>
-                    </v-tooltip>
+                        ">
+                          <v-card-text>
+                            <span>{{ task.tid ? task.tid : "<Task Id>" }} {{ " - " + task.taskName }}</span>
+                          </v-card-text>
+                        </v-card>
+                      </v-tooltip>
+                    </div>
+                    <div v-else>
+                      {{ task.tid ? task.tid : "<Task Id>" }}
+                        {{ " - " + task.taskName }}
+                    </div>
                   </div>
-                  <div v-else>
-                    {{ task.tid ? task.tid :"<Task Id>"   }}
-                    {{  " - " + task.taskName }}
+                  <div v-else class="d-flex">
+                    <div style="font-size: 16px; font-weight: bold; margin-top: 5px; margin-right: 6px; ">
+                      {{ task.tid ? task.tid : " " }}
+                    </div>
+                    <div style="width:500px">
+
+
+                      <v-text-field v-model="task.taskName" hide-details variant="outlined" density="compact"
+                        placeholder="Task Name" style="flex: 1" :rules="[(v) => !!v || 'Task name is required']"
+                        :class="{ 'error-border': task.isSaveClicked && !task.taskName }" />
+                    </div>
                   </div>
-                </div>
-                <div  v-else class="d-flex">
-                <div style="font-size: 16px; font-weight: bold; margin-top: 5px; margin-right: 6px; ">
-  {{ task.tid ? task.tid : " " }}
-</div>
-                   <div style="width:500px">
 
-                   
-                <v-text-field
-                 
-                  v-model="task.taskName"
-                  hide-details
-                  variant="outlined"
-                  density="compact"
-                  placeholder="Task Name"
-                  style="flex: 1"
-                  :rules="[(v) => !!v || 'Task name is required']"
-                  :class="{ 'error-border': task.isSaveClicked && !task.taskName }"
-
-                 
-                />
                 </div>
-                </div>
-
               </div>
-            </div>
-            <!-- <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
+              <!-- <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
                     getUser?.id == task.taskAssignor)">
               <v-btn
                 v-if="task.isEditing"
@@ -187,60 +151,70 @@ UpdateE
                 Complete
               </v-btn>
             </div> -->
-          </v-card-title>
+            </v-card-title>
 
-          <!-- Task Details -->
-          <v-expand-transition>
-            <v-card-text v-if="isTaskExpanded(index)" class="pl-4">
-              <div v-if="!task.isEditing">
-                <v-row>
-                  
-                  <v-col sm="2" class="mt-n2">
-                    <strong>Assignor</strong>
-                  </v-col>
-                  <v-col sm="4" class="mt-n2">
-                    : {{ getStaffName(task.taskAssignor) }}
-                  </v-col>
-                  <v-col sm="2" class="mt-n2">
-                    <strong>Assignee</strong>
-                  </v-col>
-                  <v-col sm="4" class="mt-n2">
-                    : {{ getStaffName(task.taskAssignee) }}
-                  </v-col>
+            <!-- Task Details -->
+            <v-expand-transition>
+              <v-card-text v-if="isTaskExpanded(index)" class="pl-4">
+                <div v-if="!task.isEditing">
+                  <v-row>
+                    <v-col sm="2" class="mt-n2">
+                      <strong>Task Details:</strong>
+                    </v-col>
+                    <v-col sm="6" class="mt-n2"> : {{ task.taskComment ? task.taskComment : "-" }} </v-col>
+                     <v-col sm="4" class="mt-n2">  </v-col>
 
-                  <v-col sm="2" class="mt-n6">
-                    <strong>Assign Date</strong>
-                  </v-col>
-                  <v-col sm="4" class="mt-n6">
-                    : {{ formatUnix(task.taskAssignDate) }}
-                  </v-col>
-                  <v-col sm="2" class="mt-n6">
-                    <strong>End Date</strong>
-                  </v-col>
-                  <v-col sm="4" class="mt-n6">
-                    : {{ formatUnix(task.taskEndDate) }}
-                  </v-col>
-                  <v-col sm="2" class="mt-n6">
-                    <strong>Status</strong>
-                  </v-col>
-                  <v-col sm="9" class="mt-n6"> : {{ task.taskAction }} </v-col>
+                    <v-col sm="2" class="mt-n6">
+                      <strong>Assignor</strong>
+                    </v-col>
+                    <v-col sm="4" class="mt-n6">
+                      : {{ getStaffName(task.taskAssignor) }}
+                    </v-col>
+                    <v-col sm="2" class="mt-n6">
+                      <strong>Assignee</strong>
+                    </v-col>
+                    <v-col sm="4" class="mt-n6">
+                      : {{ getStaffName(task.taskAssignee) }}
+                    </v-col>
 
-                  <v-col sm="2" class="mt-n6">
-                    <strong>Comment:</strong>
-                  </v-col>
-                  <v-col sm="10" class="mt-n6"> : {{ task.taskComment }} </v-col>
-                  <v-col sm="2" class="mt-n6">
-                    <strong style="font-size: 18px">Labels</strong>
-                  </v-col>
-                  <v-col sm="10" class="mt-n6">
-                    :
-                    <div class="mt-n6 ml-2">
-                      <div
-                        class="d-flex ml-1"
-                        v-for="(item, colorIndex) in task.labelList"
-                        :key="colorIndex"
-                      >
-                        <!-- <div
+                    <v-col sm="2" class="mt-n6">
+                      <strong>Assign Date</strong>
+                    </v-col>
+                    <v-col sm="4" class="mt-n6">
+                      : {{ formatUnix(task.taskAssignDate) }}
+                    </v-col>
+                    <v-col sm="2" class="mt-n6">
+                      <strong>End Date</strong>
+                    </v-col>
+                    <v-col sm="4" class="mt-n6">
+                      : {{ formatUnix(task.taskEndDate) }}
+                    </v-col>
+                    <v-col sm="2" class="mt-n6">
+                      <strong>Status</strong>
+                    </v-col>
+                    <v-col sm="9" class="mt-n6"> : {{ task.taskAction }} </v-col>
+                    <v-col sm="2" class="mt-n6">
+                      <strong>Comment</strong>
+                    </v-col>
+                    <v-col sm="4" class="mt-n6"> : {{ task.taskAssigneeComment ? task.taskAssigneeComment : "-" }}
+                    </v-col>
+                    <v-col sm="6" class="mt-n10">
+                      <v-btn small color="red"
+                        @click="openAddComment(task)" :disabled="getUser?.id != task.taskAssignee" class="px-4 ma-1"
+                        variant="outlined">
+                        {{ task.taskAssigneeComment ? "Edit Comment" : "Add Comment" }}
+                      </v-btn>
+                    </v-col>
+
+
+                    <v-col sm="2" class="mt-n8">
+                      <strong style="font-size: 18px">Labels</strong>
+                    </v-col>
+                    <v-col sm="10" class="mt-n7">
+                      :
+                      <div class="mt-n6 ml-2">
+                        <div class="d-flex ml-1" v-for="(item, colorIndex) in task.labelList" :key="colorIndex">
+                          <!-- <div
                           style="height: 15px; margin-top: 5px; width: 75px"
                           :style="{
                             backgroundColor: item.color,
@@ -251,10 +225,10 @@ UpdateE
                             // border: '1px solid black',
                           }"
                         ></div> -->
-                        <strong style="margin-top: 5px; margin-left: 5px">{{
-                          item.label
-                        }}</strong>
-                        <!-- <v-btn @click="colorDialogOn(task, colorIndex)" :style="{
+                          <strong style="margin-top: 5px; margin-left: 5px">{{
+                            item.label
+                            }}</strong>
+                          <!-- <v-btn @click="colorDialogOn(task, colorIndex)" :style="{
                         backgroundColor: item.color,
                         color:
                           item.color?.toLowerCase() === '#ffffff'
@@ -265,274 +239,164 @@ UpdateE
                       }">
                         {{ "" }}
                       </v-btn> -->
+                        </div>
                       </div>
-                    </div>
-                  </v-col>
-                  <v-col cols="2" class="mt-n7">
-                    <v-checkbox
-                      v-model="task.createEvent"
-                      label="Create event"
-                      color="red-darken-3"
-                      hide-details
-                      density="compact"
-                      :readonly="
-                       !task.isEditing
-                      "
-                      @update:model-value="onChangedCreateEvent(task, $event)"
-                    ></v-checkbox>
-                  </v-col>
+                    </v-col>
+                    <v-col cols="2" class="mt-n7">
+                      <v-checkbox v-model="task.createEvent" label="Create event" color="red-darken-3" hide-details
+                        density="compact" :readonly="!task.isEditing
+                          " @update:model-value="onChangedCreateEvent(task, $event)"></v-checkbox>
+                    </v-col>
 
-                  <v-col cols="2" class="mt-n5">
-                    {{ formatUnix(task.startDate) }}
-                  </v-col>
-                  <v-col cols="2" class="mt-n5">
-                      <v-checkbox
-                      class="mt-n3"
-                         v-if="task.isAllDay"
-                        v-model="task.isAllDay"
-                        label="All day"
-                        color="red-darken-3"
-                        hide-details
-                        density="compact"
-                        readonly
-                    
-                      ></v-checkbox>
+                    <v-col cols="2" class="mt-n5">
+                      {{ formatUnix(task.startDate) }}
+                    </v-col>
+                    <v-col cols="2" class="mt-n5">
+                      <v-checkbox class="mt-n3" v-if="task.isAllDay" v-model="task.isAllDay" label="All day"
+                        color="red-darken-3" hide-details density="compact" readonly></v-checkbox>
                       <div v-else>
                         {{ formatTime12h(task.startTime) }}
 
-                      </div >
-                    
-                  </v-col>
-                  <v-col cols="4" class="mt-n5">
-                    <span v-if="task.calendar">
-                      <!-- {{ getCalendarName(task.calendar) }} -->
-                      {{ task.calendar }}
-                    </span>
-                    <!-- <span v-else style="color: red;" v-show="task.createEvent">
+                      </div>
+
+                    </v-col>
+                    <v-col cols="4" class="mt-n5">
+                      <span v-if="task.calendar">
+                        <!-- {{ getCalendarName(task.calendar) }} -->
+                        {{ task.calendar }}
+                      </span>
+                      <!-- <span v-else style="color: red;" v-show="task.createEvent">
   You are not signed in to Gmail
 </span> -->
-                  </v-col>
-                       <v-col cols="2" class="mt-n5">
-                           <v-btn color="red"
-                      
-                        @click="openEventDetailsDialog= true , selectedVueEventTask=task"
-                        variant="outlined"
-                       
-                      >
-                       
+                    </v-col>
+                    <v-col cols="2" class="mt-n5">
+                      <v-btn color="red" @click="openEventDetailsDialog = true, selectedVueEventTask = task"
+                        variant="outlined">
+
                         View Event
                       </v-btn>
-                        
-      
-                  </v-col>
-                </v-row>
-              </div>
 
-              <div v-else>
-                <!-- Main Task Details -->
-                <v-form
-                  :ref="'taskForm-' + index"
-                  v-model="taskFormValidity[index]"
-                >
-                  <v-row>
-                    <v-col cols="12" sm="6">
-                      <div v-if="!task.isEditing">
-                        <strong>Assignor:</strong>
-                        {{ getStaffName(task.taskAssignor) }}
-                      </div>
-                      <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
-                    density="compact" /> -->
-                      <v-select
-                        v-else
-                        v-model="task.taskAssignor"
-                        :items="staffList"
-                        label="Assignor"
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                        item-title="displayText"
-                        item-value="staffId"
-                        :rules="[(v) => !!v || 'User is required']"
-                        :menu-props="{ disabled: true }"
-                        readonly
 
-                      />
                     </v-col>
-                    <v-col cols="12" sm="6">
-                      <div v-if="!task.isEditing">
-                        <strong>Assignee:</strong>
-                        {{ getStaffName(task.taskAssignee) }}
-                      </div>
-                      <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
+                  </v-row>
+                </div>
+
+                <div v-else>
+                  <!-- Main Task Details -->
+                  <v-form :ref="'taskForm-' + index" v-model="taskFormValidity[index]">
+                    <v-row>
+                          <v-col cols="12" >
+                        <div v-if="!task.isEditing">
+                          <strong>Comment:</strong> {{ task.taskComment }}
+                        </div>
+
+
+
+                        <v-textarea v-model="task.taskComment" placeholder="Enter Task Detail here..." rows="2"
+                          density="compact" variant="outlined" hide-details />
+
+                      </v-col>
+                      <v-col cols="12" sm="6">
+                        <div v-if="!task.isEditing">
+                          <strong>Assignor:</strong>
+                          {{ getStaffName(task.taskAssignor) }}
+                        </div>
+                        <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
+                    density="compact" /> -->
+                        <v-select v-else v-model="task.taskAssignor" :items="staffList" label="Assignor" hide-details
+                          variant="outlined" density="compact" item-title="displayText" item-value="staffId"
+                          :rules="[(v) => !!v || 'User is required']" :menu-props="{ disabled: true }" readonly />
+                      </v-col>
+                      <v-col cols="12" sm="6">
+                        <div v-if="!task.isEditing">
+                          <strong>Assignee:</strong>
+                          {{ getStaffName(task.taskAssignee) }}
+                        </div>
+                        <!-- <v-text-field v-else v-model="task.taskUser" label="Task User" hide-details variant="outlined"
                     density="compact" /> -->
 
-                      <v-select
-                        v-else
-                        v-model="task.taskAssignee"
-                        :items="staffList"
-                        label="Assignee"
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                        item-title="displayText"
-                        item-value="staffId"
-                        :rules="[(v) => !!v || 'User is required']"
-                        :class="{ 'error-border': task.isSaveClicked && !task.taskAssignee }"
-                      />
-                    </v-col>
+                        <v-select v-else v-model="task.taskAssignee" :items="staffList" label="Assignee" hide-details
+                          variant="outlined" density="compact" item-title="displayText" item-value="staffId"
+                          :rules="[(v) => !!v || 'User is required']"
+                          :class="{ 'error-border': task.isSaveClicked && !task.taskAssignee }" />
+                      </v-col>
 
-                    <v-col cols="12" sm="2">
-                      <div v-if="!task.isEditing">
-                        <strong>Assign:</strong>
-                        {{ formatUnix(task.taskAssignDate) }}
-                      </div>
-                      <v-menu
-                        v-else
-                        v-model="task.assignDateMenu"
-                        transition="scale-transition"
-                        offset-y
-                        :close-on-content-click="false"
-                      >
-                        <template #activator="{ props }">
-                          <v-text-field
-                            v-bind="props"
-                            :model-value="formatUnix(task.taskAssignDate)"
-                            label="Assign Date"
-                            readonly
-                            hide-details
-                            variant="outlined"
-                            density="compact"
-                            :rules="[(v) => !!v || 'Assign Date is required']"
-                            :class="{ 'error-border': task.isSaveClicked && !task.taskAssignDate }"
-                          />
-                        </template>
-                        <v-date-picker
-                          :model-value="toDate(task.taskAssignDate)"
-                          :max="toDate(task.taskEndDate)"
-                          :show-current="true"
-                          @update:model-value="
-                            task.taskAssignDate = toTimestamp($event);
+                      <v-col cols="12" sm="2">
+                        <div v-if="!task.isEditing">
+                          <strong>Assign:</strong>
+                          {{ formatUnix(task.taskAssignDate) }}
+                        </div>
+                        <v-menu v-else v-model="task.assignDateMenu" transition="scale-transition" offset-y
+                          :close-on-content-click="false">
+                          <template #activator="{ props }">
+                            <v-text-field v-bind="props" :model-value="formatUnix(task.taskAssignDate)"
+                              label="Assign Date" readonly hide-details variant="outlined" density="compact"
+                              :rules="[(v) => !!v || 'Assign Date is required']"
+                              :class="{ 'error-border': task.isSaveClicked && !task.taskAssignDate }" />
+                          </template>
+                          <v-date-picker :model-value="toDate(task.taskAssignDate)" :max="toDate(task.taskEndDate)"
+                            :show-current="true" @update:model-value="
+                              task.taskAssignDate = toTimestamp($event);
                             task.assignDateMenu = false;
-                          "
-                        />
-                      </v-menu>
-                    </v-col>
-                    <v-col cols="12" sm="2">
-                      <div v-if="!task.isEditing">
-                        <strong>Done:</strong>
-                        {{ formatUnix(task.taskEndDate) }}
-                      </div>
-                      <v-menu
-                        v-else
-                        v-model="task.endDateMenu"
-                        transition="scale-transition"
-                        offset-y
-                        :close-on-content-click="false"
-                      >
-                        <template #activator="{ props }">
-                          <v-text-field
-                            v-bind="props"
-                            :model-value="formatUnix(task.taskEndDate)"
-                            label="End Date"
-                            readonly
-                            hide-details
-                            variant="outlined"
-                            density="compact"
-                            :rules="[(v) => !!v || 'End Date is required']"
-                             :class="{ 'error-border': task.isSaveClicked && !task.taskEndDate }"
-                          />
-                        </template>
+                            " />
+                        </v-menu>
+                      </v-col>
+                      <v-col cols="12" sm="2">
+                        <div v-if="!task.isEditing">
+                          <strong>Done:</strong>
+                          {{ formatUnix(task.taskEndDate) }}
+                        </div>
+                        <v-menu v-else v-model="task.endDateMenu" transition="scale-transition" offset-y
+                          :close-on-content-click="false">
+                          <template #activator="{ props }">
+                            <v-text-field v-bind="props" :model-value="formatUnix(task.taskEndDate)" label="End Date"
+                              readonly hide-details variant="outlined" density="compact"
+                              :rules="[(v) => !!v || 'End Date is required']"
+                              :class="{ 'error-border': task.isSaveClicked && !task.taskEndDate }" />
+                          </template>
 
-                        <v-date-picker
-                          :model-value="toDate(task.taskEndDate)"
-                          :min="toDate(task.taskAssignDate)"
-                          @update:model-value="
-                            task.taskEndDate = toTimestamp($event);
+                          <v-date-picker :model-value="toDate(task.taskEndDate)" :min="toDate(task.taskAssignDate)"
+                            @update:model-value="
+                              task.taskEndDate = toTimestamp($event);
                             task.endDateMenu = false;
-                          "
-                        />
-                      </v-menu>
-                    </v-col>
-                    <v-col cols="12" sm="3">
-                      <div v-if="!task.isEditing">
-                        <strong>Action:</strong> {{ task.taskAction }}
-                      </div>
-                      <v-select
-                        v-else
-                        v-model="task.taskAction"
-                        :items="['Pending', 'In Progress', 'Complete' ,'Done' ]"
-                        label="Action"
-                        A
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                        @update:model-value="onTaskActionChange(task, $event)"
-                        :rules="[(v) => !!v || 'Action is required']"
-                        :readonly="task.isNewTask"
-                         :class="{ 'error-border': task.isSaveClicked && !task.taskAction }"
-                      />
-                    </v-col>
-                    <v-col cols="12" class="mt-n3">
-                      <div v-if="!task.isEditing">
-                        <strong>Comment:</strong> {{ task.taskComment }}
-                      </div>
-                    
-  
+                            " />
+                        </v-menu>
+                      </v-col>
+                      <v-col cols="12" sm="3">
+                        <div v-if="!task.isEditing">
+                          <strong>Action:</strong> {{ task.taskAction }}
+                        </div>
+                        <v-select v-else v-model="task.taskAction"
+                          :items="['Pending', 'In Progress', 'Complete', 'Done']" label="Action" A hide-details
+                          variant="outlined" density="compact" @update:model-value="onTaskActionChange(task, $event)"
+                          :rules="[(v) => !!v || 'Action is required']" :readonly="task.isNewTask"
+                          :class="{ 'error-border': task.isSaveClicked && !task.taskAction }" />
+                      </v-col>
+                  
 
-  <v-textarea
- 
-    v-model="task.taskComment"
-    placeholder="Enter comment here..."
-    rows="2"
-    density="compact"
-    variant="outlined"
-    hide-details
-   
-  />
+                      <v-col cols="6" class="mt-n3">
+                        <div v-if="!task.isEditing">
+                          <strong style="font-size: 20px">Labels:</strong>
+                        </div>
 
-                    </v-col>
-
-                    <v-col cols="6" class="mt-n3">
-                      <div v-if="!task.isEditing">
-                        <strong style="font-size: 20px">Labels:</strong>
-                      </div>
-
-                      <v-select
-                        v-model="task.label"
-                        :items="labels"
-                        placeholder="Select a Label"
-                        density="compact"
-                        v-if="task.isEditing"
-                        @update:model-value="onLabelSelected(task, $event)"
-                        variant="outlined"
-                        hide-details
-                        :class="{ 'error-border': task.isSaveClicked && !task.labelList.length > 0 }"
-                      ></v-select>
-                    </v-col>
-                    <v-col cols="6" class="mt-n3">
-                      <v-btn
-                        class="mt-1"
-                        @click="openAddLabelDialog"
-                        variant="outlined"
-                        v-if="task.isEditing"
-                        :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
-                      >
-                        <v-icon color="red" size="30" class="mr-1"
-                          >mdi-plus</v-icon
-                        >
-                        Label
-                      </v-btn>
-                    </v-col>
-                    <v-col cols="12" class="mt-n3">
-                      <div
-                        class="d-flex mt-1"
-                        v-for="(item, colorIndex) in task.labelList"
-                        :key="colorIndex"
-                      >
-                        <strong style="width: 600px; margin-top: 5px">{{
-                          item.label
-                        }}</strong>
-                        <!-- <v-btn
+                        <v-select v-model="task.label" :items="labels" placeholder="Select a Label" density="compact"
+                          v-if="task.isEditing" @update:model-value="onLabelSelected(task, $event)" variant="outlined"
+                          hide-details
+                          :class="{ 'error-border': task.isSaveClicked && !task.labelList.length > 0 }"></v-select>
+                      </v-col>
+                      <v-col cols="6" class="mt-n3">
+                        <v-btn class="mt-1" @click="openAddLabelDialog" variant="outlined" v-if="task.isEditing"
+                          :disabled="!checkUserPermissions([UserRoleEnums.CEO])">
+                          <v-icon color="red" size="30" class="mr-1">mdi-plus</v-icon>
+                          Label
+                        </v-btn>
+                      </v-col>
+                      <v-col cols="12" class="mt-n3">
+                        <div class="d-flex mt-1" v-for="(item, colorIndex) in task.labelList" :key="colorIndex">
+                          <strong style="width: 600px; margin-top: 5px">{{
+                            item.label
+                            }}</strong>
+                          <!-- <v-btn
                           @click="colorDialogOn(task, colorIndex)"
                           :style="{
                             backgroundColor: item.color,
@@ -546,17 +410,11 @@ UpdateE
                         >
                           {{ task.isEditing ? "Change Color" : "" }}
                         </v-btn> -->
-                        <v-btn
-                          class="ml-2 pb-2"
-                          icon="mdi-close"
-                          color="red"
-                          variant="text"
-                          @click="removeMainTaskLabel(task, colorIndex)"
-                          v-if="task.isEditing"
-                        ></v-btn>
-                      </div>
-                    </v-col>
-                    <!-- <v-col cols="6">             
+                          <v-btn class="ml-2 pb-2" icon="mdi-close" color="red" variant="text"
+                            @click="removeMainTaskLabel(task, colorIndex)" v-if="task.isEditing"></v-btn>
+                        </div>
+                      </v-col>
+                      <!-- <v-col cols="6">             
    
                  
    <v-btn @click="colorDialog = true" :style="{ 
@@ -569,185 +427,102 @@ UpdateE
       Select Color
     </v-btn>
                 </v-col> -->
-                    <v-col cols="2" class="mt-n3">
-                      <v-checkbox
-                        v-model="task.createEvent"
-                        label="Create event"
-                        color="red-darken-3"
-                        hide-details
-                        density="compact"
-                        :readonly="
-                         
-                          !task.isEditing
-                        "
-                        @update:model-value="onChangedCreateEvent(task, $event)"
-                      ></v-checkbox>
-                    </v-col>
-
-                    <v-col cols="2" class="mt-n3">
-                      <div v-if="!task.isEditing" class="mt-3">
-                        {{ formatUnix(task.startDate) }}
-                      </div>
-
-                      <v-menu
-                        v-model="task.startDateMenu"
-                        transition="scale-transition"
-                        offset-y
-                        :close-on-content-click="false"
-                        v-else-if="task.createEvent"
-                      
-                       
-                      >
-                        <template #activator="{ props }">
-                          <v-text-field
-                            v-bind="props"
-                            :model-value="formatUnix(task.startDate)"
-                            label="Start Date"
-                            readonly
-                            :rules="[(v) => !!v || 'Start Date is required']"
-                            variant="outlined"
-                            density="compact"
-                            hide-details
-                            @click="initializeGapi2()"
-                            :class="{ 'error-border': task.isSaveClicked && !task.startDate }"
-                          />
-                        </template>
-                        <v-date-picker
-                          :model-value="toDate(task.startDate)"
-                         
-                          @update:model-value="
-                            task.startDate = toTimestamp($event);
-                            task.startDateMenu = false; 
-                          "
-                          
-                        />
-                      </v-menu>
-                    </v-col>
-                    <v-col cols="2" class="mt-n3">
-                      <div v-if="!task.isEditing" class="mt-3">
-                        {{ formatTime12h(task.startTime) }}
-                      </div>
-                      <v-text-field
-                        v-else-if="task.createEvent"
-                        v-model="task.startTime"
-                        label="Start time"
-                        type="time"
-                        hide-details
-                        variant="outlined"
-                        density="compact"
-                        :disabled="task.isAllDay"
-                        :rules="[(v) => !!v || 'Start Time is required']"
-                        :class="{ 'error-border': task.isSaveClicked && (!task.startTime && !task.isAllDay ) }"
-                        
-                        @click="initializeGapi2()"
-                      ></v-text-field>
-                    </v-col>
+                      <v-col cols="2" class="mt-n3">
+                        <v-checkbox v-model="task.createEvent" label="Create event" color="red-darken-3" hide-details
+                          density="compact" :readonly="!task.isEditing
+                            " @update:model-value="onChangedCreateEvent(task, $event)"></v-checkbox>
+                      </v-col>
 
                       <v-col cols="2" class="mt-n3">
-                        <v-checkbox
-                         v-if="task.createEvent"
-                        v-model="task.isAllDay"
-                        label="All day"
-                        color="red-darken-3"
-                        hide-details
-                        density="compact"
-                        :readonly="
-                          !task.isEditing
-                        "
-                    
-                      ></v-checkbox>
-                       
-                    </v-col>
-                  
-                  </v-row>
-                       <v-row class="d-flex ma-1">
-                          <v-col cols="5" class="mt-n3">
-                      <div v-if="!task.isEditing" class="mt-3">
-                        <span v-if="task.calendar">
-                          <!-- {{ getCalendarName(task.calendar) }} -->
-                          {{ task.calendar }}
-                        </span>
-                        <span v-else style="color: red">
-                          You are not signed in to Gmail
-                        </span>
-                      </div>
-                      <v-select
-                        v-model="task.calendar"
-                        class="custom-error-field"
-                        v-else-if="task.createEvent"
-                        density="compact"
-                        variant="outlined"
-                        hide-details
-                        :items="calendarList"
-                        item-title="summary"
-                        item-value="summary"
-                        placeholder="Select a calendar"
-                        required
-                        :rules="[(v) => !!v || 'calendar is required']"
-                       @click="initializeGapi2()"
-                      :class="{ 'error-border': task.isSaveClicked && !task.calendar }"
-                        
-                      >
-                      </v-select>
-                    </v-col>
-                    <v-col cols="7">
-                      <div class="d-flex" v-if="task.createEvent" >
+                        <div v-if="!task.isEditing" class="mt-3">
+                          {{ formatUnix(task.startDate) }}
+                        </div>
+
+                        <v-menu v-model="task.startDateMenu" transition="scale-transition" offset-y
+                          :close-on-content-click="false" v-else-if="task.createEvent">
+                          <template #activator="{ props }">
+                            <v-text-field v-bind="props" :model-value="formatUnix(task.startDate)" label="Start Date"
+                              readonly :rules="[(v) => !!v || 'Start Date is required']" variant="outlined"
+                              density="compact" hide-details @click="initializeGapi2()"
+                              :class="{ 'error-border': task.isSaveClicked && !task.startDate }" />
+                          </template>
+                          <v-date-picker :model-value="toDate(task.startDate)" @update:model-value="
+                            task.startDate = toTimestamp($event);
+                          task.startDateMenu = false;
+                          " />
+                        </v-menu>
+                      </v-col>
+                      <v-col cols="2" class="mt-n3">
+                        <div v-if="!task.isEditing" class="mt-3">
+                          {{ formatTime12h(task.startTime) }}
+                        </div>
+                        <v-text-field v-else-if="task.createEvent" v-model="task.startTime" label="Start time"
+                          type="time" hide-details variant="outlined" density="compact" :disabled="task.isAllDay"
+                          :rules="[(v) => !!v || 'Start Time is required']"
+                          :class="{ 'error-border': task.isSaveClicked && (!task.startTime && !task.isAllDay) }"
+                          @click="initializeGapi2()"></v-text-field>
+                      </v-col>
+
+                      <v-col cols="2" class="mt-n3">
+                        <v-checkbox v-if="task.createEvent" v-model="task.isAllDay" label="All day" color="red-darken-3"
+                          hide-details density="compact" :readonly="!task.isEditing
+                            "></v-checkbox>
+
+                      </v-col>
+
+                    </v-row>
+                    <v-row class="d-flex ma-1">
+                      <v-col cols="5" class="mt-n3">
+                        <div v-if="!task.isEditing" class="mt-3">
+                          <span v-if="task.calendar">
+                            <!-- {{ getCalendarName(task.calendar) }} -->
+                            {{ task.calendar }}
+                          </span>
+                          <span v-else style="color: red">
+                            You are not signed in to Gmail
+                          </span>
+                        </div>
+                        <v-select v-model="task.calendar" class="custom-error-field" v-else-if="task.createEvent"
+                          density="compact" variant="outlined" hide-details :items="calendarList" item-title="summary"
+                          item-value="summary" placeholder="Select a calendar" required
+                          :rules="[(v) => !!v || 'calendar is required']" @click="initializeGapi2()"
+                          :class="{ 'error-border': task.isSaveClicked && !task.calendar }">
+                        </v-select>
+                      </v-col>
+                      <v-col cols="7">
+                        <div class="d-flex" v-if="task.createEvent">
                           <div class="mr-3 d-flex align-center">
-                <label class="mr-r"
-                  ><strong
-                    ><span class="mr-1">Location</span>
-                    <!-- <span style="color: red">*</span> -->
-                  </strong></label
-                >
-              </div>
+                            <label class="mr-r"><strong><span class="mr-1">Location</span>
+                                <!-- <span style="color: red">*</span> -->
+                              </strong></label>
+                          </div>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="propertyLocation"
-                  name="location"
-                  value="propertyLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="task.selectedLocation"
-                   @change="onLocationChange(task)"
-                />
-                <label for="propertyLocation" class="ma-1"
-                  >Property Location</label
-                >
-              </div>
+                          <div class="mr-3 d-flex align-center">
+                            <input type="radio" id="propertyLocation" name="location" value="propertyLocation"
+                              style="accent-color: red; height: 18px; width: 18px" v-model="task.selectedLocation"
+                              @change="onLocationChange(task)" />
+                            <label for="propertyLocation" class="ma-1">Property Location</label>
+                          </div>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="bimsaraHO"
-                  name="location"
-                  value="bimsaraHO"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="task.selectedLocation"
-                   @change="onLocationChange(task)"
-                />
-                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
-              </div>
+                          <div class="mr-3 d-flex align-center">
+                            <input type="radio" id="bimsaraHO" name="location" value="bimsaraHO"
+                              style="accent-color: red; height: 18px; width: 18px" v-model="task.selectedLocation"
+                              @change="onLocationChange(task)" />
+                            <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+                          </div>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="setLocation"
-                  name="location"
-                  value="setLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="task.selectedLocation"
-                  
-                />
-                <label for="setLocation" class="ma-1">Set The Location</label>
-              </div>
-              </div>
+                          <div class="mr-3 d-flex align-center">
+                            <input type="radio" id="setLocation" name="location" value="setLocation"
+                              style="accent-color: red; height: 18px; width: 18px" v-model="task.selectedLocation" />
+                            <label for="setLocation" class="ma-1">Set The Location</label>
+                          </div>
+                        </div>
 
-                    </v-col>
-          
-            </v-row>
-            <v-row class="ma-1" v-if="task.selectedLocation === 'setLocation'">
-              <!-- <input type="text" placeholder="Google Maps Location Coordinates" style="
+                      </v-col>
+
+                    </v-row>
+                    <v-row class="ma-1" v-if="task.selectedLocation === 'setLocation'">
+                      <!-- <input type="text" placeholder="Google Maps Location Coordinates" style="
                   width: 100% ;
                   height: 40px;
                   border: none;
@@ -755,7 +530,7 @@ UpdateE
                   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
                 " class="rounded-lg pa-2" /> -->
 
-              <!-- <v-textarea
+                      <!-- <v-textarea
                 class="custom-error-field"
                 hide-details
                 v-model="task.locationPinValue"
@@ -769,32 +544,26 @@ UpdateE
                 rows="2"
               ></v-textarea> -->
 
-              <v-icon
-                size="40"
-                style="cursor: pointer"
-                @click="onClickLocationPin(task)"
-                >mdi-map-marker-outline</v-icon
-              >
-            </v-row>
-        
-<div v-if="task.locationLatitude && task.locationLongitude">
-  <b>Appointment Location:</b>
-  <a
-    :href="`https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}`"
-    target="_blank"
-    style="color: #1976d2; text-decoration: underline;"
-  >
-   {{ `https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}` }}
-  </a>
-</div>
-            <div v-if="task.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
-  </div>
-            <v-row class="ma-1">
-              
-              <label class="mb-1 mt-3"  v-if="task.createEvent"><strong> General Note</strong> </label>
-              <br />
-              
-              <textarea v-model="task.description"  v-if="task.createEvent"  style="
+                      <v-icon size="40" style="cursor: pointer"
+                        @click="onClickLocationPin(task)">mdi-map-marker-outline</v-icon>
+                    </v-row>
+
+                    <div v-if="task.locationLatitude && task.locationLongitude">
+                      <b>Appointment Location:</b>
+                      <a :href="`https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}`"
+                        target="_blank" style="color: #1976d2; text-decoration: underline;">
+                        {{ `https://maps.google.com/?q=${task.locationLatitude},${task.locationLongitude}` }}
+                      </a>
+                    </div>
+                    <div v-if="task.createEvent" v-html="commentPropertyDetails"
+                      style="white-space: pre-line; font-family: inherit;">
+                    </div>
+                    <v-row class="ma-1">
+
+                      <label class="mb-1 mt-3" v-if="task.createEvent"><strong> General Note</strong> </label>
+                      <br />
+
+                      <textarea v-model="task.description" v-if="task.createEvent" style="
                   width: 750px;
                   outline: none;
                   border: 1px solid gainsboro;
@@ -804,325 +573,248 @@ UpdateE
                   padding: 10px;
                  
                 " class="rounded-lg pa-2"></textarea>
-            </v-row>
-                </v-form>
-              </div>
-              <!-- Subtasks -->
-               <v-row class="ma-1">
-                   <div v-if="(checkUserPermissions([UserRoleEnums.CEO])  ||
+                    </v-row>
+                  </v-form>
+                </div>
+                <!-- Subtasks -->
+                <v-row class="ma-1">
+                  <div v-if="(checkUserPermissions([UserRoleEnums.CEO]) ||
                     getUser?.id == task.taskAssignor)">
-              <v-btn
-                v-if="task.isEditing"
-                small
-                @click.stop="cancelEditTask(task, index)"
-                color="#B12721"
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                Cancel
-              </v-btn>
+                    <v-btn v-if="task.isEditing" small @click.stop="cancelEditTask(task, index)" color="#B12721"
+                      class="px-4 ma-1" variant="outlined">
+                      Cancel
+                    </v-btn>
 
-              <v-btn
-                small
-                :color="task.isEditing ? 'primary' : 'blue'"
-                @click.stop="
-                  toggleEditTask(task, index), toggleTaskEditDetails(index)
-                "
-                :disabled="
-                  isAnySubtaskEditing(task) ||
+                    <v-btn small :color="task.isEditing ? 'primary' : 'blue'" @click.stop="
+                      toggleEditTask(task, index), toggleTaskEditDetails(index)
+                      " :disabled="isAnySubtaskEditing(task) ||
                   (!checkUserPermissions([UserRoleEnums.CEO]) &&
                     getUser?.id != task.taskAssignor)
-                "
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                {{ task.isEditing ? "Save" : "Edit" }}
-              </v-btn>
+                  " class="px-4 ma-1" variant="outlined">
+                      {{ task.isEditing ? "Save" : "Edit" }}
+                    </v-btn>
 
-              <v-btn
-               
-                small
-                color="secondary"
-                @click.stop="addSubTask(task), toggleTaskEditDetails(index)"
-                :disabled="
-                  task.isEditing ||
-                  isAnySubtaskEditing(task) ||
-                  task.taskAction !== 'In Progress' ||
-                  (!checkUserPermissions([UserRoleEnums.CEO]) &&
-                    getUser?.id != task.taskAssignor)
-                "
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                Add Subtask
-              </v-btn>
-            </div>
-            <div v-else>
-               <v-btn v-if="task.taskAction === 'Pending'"
-               
-                small
-                  color="secondary"
-                
-                @click.stop="manageInProgress(task), toggleTaskEditDetails(index)"
-             
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                In Progress
-              </v-btn>
-                  <v-btn v-if="task.taskAction === 'In Progress'"
-               
-                small
-               style="background-color: white; color: #F9A825; border: 1px solid #F9A825;"
-                @click.stop="manageInComplete(task), toggleTaskEditDetails(index)"
-             
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                Complete
-              </v-btn>
-            </div>
-                 </v-row>
+                    <v-btn small color="secondary" @click.stop="addSubTask(task), toggleTaskEditDetails(index)"
+                      :disabled="task.isEditing ||
+                        isAnySubtaskEditing(task) ||
+                        task.taskAction !== 'In Progress' ||
+                        (!checkUserPermissions([UserRoleEnums.CEO]) &&
+                          getUser?.id != task.taskAssignor)
+                        " class="px-4 ma-1" variant="outlined">
+                      Add Subtask
+                    </v-btn>
+                  </div>
+                  <div v-else>
+                    <v-btn v-if="task.taskAction === 'Pending'" small 
+                      style="background-color: #e8f48c; color: black ; border: 1px solid black;"
+                      @click.stop="manageInProgress(task), toggleTaskEditDetails(index)" class="px-4 ma-1"
+                      variant="outlined">
+                      In Progress
+                    </v-btn>
+                    <v-btn v-if="task.taskAction === 'In Progress'" small
+                      style="background-color: lightgreen ; color: black ; border: 1px solid black;"
+                      @click.stop="manageInComplete(task), toggleTaskEditDetails(index)" class="px-4 ma-1"
+                      variant="outlined">
+                      Complete
+                    </v-btn>
+                  </div>
+                </v-row>
 
 
-              <div
-                v-if="task.subTasks && task.subTasks.length > 0"
-                class="mt-4"
-              >
-                <strong>Subtasks:</strong>
-                <div style="overflow-x: auto; max-width: 100%">
-                  <v-table density="compact" style="min-width: 1600px">
-                    <thead>
-                      <tr>
-                         <th style="font-weight: bold">Task ID</th>
-                        <th style="font-weight: bold">Task Name</th>
-                        <th style="font-weight: bold">Assignor</th>
-                        <th style="font-weight: bold">Assignee</th>
-                        <th style="font-weight: bold">Assign Date</th>
-                        <th style="font-weight: bold">End Date</th>
-                        <th style="font-weight: bold">Status</th>
-                        <th style="font-weight: bold">Comment</th>
-                        <th style="font-weight: bold">Label</th>
-                        <th style="font-weight: bold">
-                          Calendar Event Created
-                        </th>
+                <div v-if="task.subTasks && task.subTasks.length > 0" class="mt-4">
+                  <strong>Subtasks:</strong>
+                  <div style="overflow-x: auto; max-width: 100%">
+                    <v-table density="compact" style="min-width: 1600px">
+                      <thead>
+                        <tr>
+                          <th style="font-weight: bold">Task ID</th>
+                          <th style="font-weight: bold">Task Name</th>
+                          <th style="font-weight: bold">Assignor</th>
+                          <th style="font-weight: bold">Assignee</th>
+                          <th style="font-weight: bold">Assign Date</th>
+                          <th style="font-weight: bold">End Date</th>
+                          <th style="font-weight: bold">Status</th>
+                          <th style="font-weight: bold">Comment</th>
+                          <th style="font-weight: bold">Label</th>
+                          <th style="font-weight: bold">
+                            Calendar Event Created
+                          </th>
 
-                        <th style="width: 50px; font-weight: bold">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr
-                        v-for="(sub, subIndex) in task.subTasks"
-                        :key="subIndex"
-                      >
-                        <!-- Name -->
+                          <th style="width: 50px; font-weight: bold">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(sub, subIndex) in task.subTasks" :key="subIndex">
+                          <!-- Name -->
                           <td>
-                          <div>{{ sub.tid }}</div>
-                        </td>
-                        <td>
-                          <div v-if="sub.taskName && sub.taskName.length > 25">
-                            <v-tooltip location="top" class="custom-tooltip">
-                              <template v-slot:activator="{ props }">
-                                <span v-bind="props">
-                                  <div>
-                                    {{ sub.taskName.substring(0, 22) + "..." }}
-                                  </div>
-                                </span>
-                              </template>
-                              <v-card
-                                class="pa-2"
-                                elevation="3"
-                                style="
+                            <div>{{ sub.tid }}</div>
+                          </td>
+                          <td>
+                            <div v-if="sub.taskName && sub.taskName.length > 25">
+                              <v-tooltip location="top" class="custom-tooltip">
+                                <template v-slot:activator="{ props }">
+                                  <span v-bind="props">
+                                    <div>
+                                      {{ sub.taskName.substring(0, 22) + "..." }}
+                                    </div>
+                                  </span>
+                                </template>
+                                <v-card class="pa-2" elevation="3" style="
                                   background-color: #faefce;
                                   color: #e74b02;
                                   width: 100%;
                                   max-width: 230px;
                                   min-width: 200px;
                                   min-height: 100%;
-                                "
-                              >
-                                <v-card-text>
-                                  <span>{{ sub.taskName }}</span>
-                                </v-card-text>
-                              </v-card>
-                            </v-tooltip>
-                          </div>
-                          <div
-                            v-else
-                            style="max-width: 150px; white-space: pre-line"
-                          >
-                            {{ sub.taskName || "New Task" }}
-                          </div>
-                        </td>
+                                ">
+                                  <v-card-text>
+                                    <span>{{ sub.taskName }}</span>
+                                  </v-card-text>
+                                </v-card>
+                              </v-tooltip>
+                            </div>
+                            <div v-else style="max-width: 150px; white-space: pre-line">
+                              {{ sub.taskName || "New Task" }}
+                            </div>
+                          </td>
 
-                        <!-- User -->
-                        <td>
-                          <div
-                            v-if="
+                          <!-- User -->
+                          <td>
+                            <div v-if="
                               getStaffName(sub.taskAssignor) &&
                               getStaffName(sub.taskAssignor).length > 18
-                            "
-                          >
-                            <v-tooltip location="top" class="custom-tooltip">
-                              <template v-slot:activator="{ props }">
-                                <span v-bind="props">
-                                  <div>
-                                    {{
-                                      getStaffName(sub.taskAssignor).substring(
-                                        0,
-                                        15
-                                      ) + "..."
-                                    }}
-                                  </div>
-                                </span>
-                              </template>
-                              <v-card
-                                class="pa-2"
-                                elevation="3"
-                                style="
+                            ">
+                              <v-tooltip location="top" class="custom-tooltip">
+                                <template v-slot:activator="{ props }">
+                                  <span v-bind="props">
+                                    <div>
+                                      {{
+                                        getStaffName(sub.taskAssignor).substring(
+                                          0,
+                                          15
+                                        ) + "..."
+                                      }}
+                                    </div>
+                                  </span>
+                                </template>
+                                <v-card class="pa-2" elevation="3" style="
                                   background-color: #faefce;
                                   color: #e74b02;
                                   width: 100%;
                                   max-width: 300px;
                                   min-width: 200px;
                                   min-height: 100%;
-                                "
-                              >
-                                <v-card-text>
-                                  <span>{{
-                                    getStaffName(sub.taskAssignee)
-                                  }}</span>
-                                </v-card-text>
-                              </v-card>
-                            </v-tooltip>
-                          </div>
-                          <div
-                            v-else
-                            style="max-width: 150px; white-space: pre-line"
-                          >
-                            {{ getStaffName(sub.taskAssignee) }}
-                          </div>
-                        </td>
-                        <td>
-                          <div
-                            v-if="
+                                ">
+                                  <v-card-text>
+                                    <span>{{
+                                      getStaffName(sub.taskAssignee)
+                                      }}</span>
+                                  </v-card-text>
+                                </v-card>
+                              </v-tooltip>
+                            </div>
+                            <div v-else style="max-width: 150px; white-space: pre-line">
+                              {{ getStaffName(sub.taskAssignee) }}
+                            </div>
+                          </td>
+                          <td>
+                            <div v-if="
                               getStaffName(sub.taskAssignee) &&
                               getStaffName(sub.taskAssignee).length > 18
-                            "
-                          >
-                            <v-tooltip location="top" class="custom-tooltip">
-                              <template v-slot:activator="{ props }">
-                                <span v-bind="props">
-                                  <div>
-                                    {{
-                                      getStaffName(sub.taskAssignee).substring(
-                                        0,
-                                        15
-                                      ) + "..."
-                                    }}
-                                  </div>
-                                </span>
-                              </template>
-                              <v-card
-                                class="pa-2"
-                                elevation="3"
-                                style="
+                            ">
+                              <v-tooltip location="top" class="custom-tooltip">
+                                <template v-slot:activator="{ props }">
+                                  <span v-bind="props">
+                                    <div>
+                                      {{
+                                        getStaffName(sub.taskAssignee).substring(
+                                          0,
+                                          15
+                                        ) + "..."
+                                      }}
+                                    </div>
+                                  </span>
+                                </template>
+                                <v-card class="pa-2" elevation="3" style="
                                   background-color: #faefce;
                                   color: #e74b02;
                                   width: 100%;
                                   max-width: 300px;
                                   min-width: 200px;
                                   min-height: 100%;
-                                "
-                              >
-                                <v-card-text>
-                                  <span>{{
-                                    getStaffName(sub.taskAssignee)
-                                  }}</span>
-                                </v-card-text>
-                              </v-card>
-                            </v-tooltip>
-                          </div>
-                          <div
-                            v-else
-                            style="max-width: 150px; white-space: pre-line"
-                          >
-                            {{ getStaffName(sub.taskAssignee) }}
-                          </div>
-                        </td>
+                                ">
+                                  <v-card-text>
+                                    <span>{{
+                                      getStaffName(sub.taskAssignee)
+                                      }}</span>
+                                  </v-card-text>
+                                </v-card>
+                              </v-tooltip>
+                            </div>
+                            <div v-else style="max-width: 150px; white-space: pre-line">
+                              {{ getStaffName(sub.taskAssignee) }}
+                            </div>
+                          </td>
 
-                        <!-- Assign Date -->
-                        <td>
-                          <div>{{ formatUnix(sub.taskAssignDate) }}</div>
-                        </td>
+                          <!-- Assign Date -->
+                          <td>
+                            <div>{{ formatUnix(sub.taskAssignDate) }}</div>
+                          </td>
 
-                        <!-- End Date -->
-                        <td>
-                          <div>{{ formatUnix(sub.taskEndDate) }}</div>
-                        </td>
+                          <!-- End Date -->
+                          <td>
+                            <div>{{ formatUnix(sub.taskEndDate) }}</div>
+                          </td>
 
-                        <!-- Action -->
-                        <td>
-                          <div>{{ sub.taskAction }}</div>
-                        </td>
+                          <!-- Action -->
+                          <td>
+                            <div>{{ sub.taskAction }}</div>
+                          </td>
 
-                        <!-- Comment -->
-                        <td>
-                          <div
-                            v-if="
+                          <!-- Comment -->
+                          <td>
+                            <div v-if="
                               sub.taskComment && sub.taskComment.length > 18
-                            "
-                          >
-                            <v-tooltip location="top" class="custom-tooltip">
-                              <template v-slot:activator="{ props }">
-                                <span v-bind="props">
-                                  <div>
-                                    {{
-                                      sub.taskComment.substring(0, 15) + "..."
-                                    }}
-                                  </div>
-                                </span>
-                              </template>
-                              <v-card
-                                class="pa-2"
-                                elevation="3"
-                                style="
+                            ">
+                              <v-tooltip location="top" class="custom-tooltip">
+                                <template v-slot:activator="{ props }">
+                                  <span v-bind="props">
+                                    <div>
+                                      {{
+                                        sub.taskComment.substring(0, 15) + "..."
+                                      }}
+                                    </div>
+                                  </span>
+                                </template>
+                                <v-card class="pa-2" elevation="3" style="
                                   background-color: #faefce;
                                   color: #e74b02;
                                   width: 100%;
                                   max-width: 300px;
                                   min-width: 200px;
                                   min-height: 100%;
-                                "
-                              >
-                                <v-card-text>
-                                  <span>{{ sub.taskComment }}</span>
-                                </v-card-text>
-                              </v-card>
-                            </v-tooltip>
-                          </div>
+                                ">
+                                  <v-card-text>
+                                    <span>{{ sub.taskComment }}</span>
+                                  </v-card-text>
+                                </v-card>
+                              </v-tooltip>
+                            </div>
 
-                          <div
-                            v-else
-                            style="max-width: 150px; white-space: pre-line"
-                          >
-                            {{ sub.taskComment }}
-                          </div>
-                        </td>
+                            <div v-else style="max-width: 150px; white-space: pre-line">
+                              {{ sub.taskComment }}
+                            </div>
+                          </td>
 
-                        <td>
-                          <div
-                            v-for="(item, index) in sub.labelList"
-                            :key="index"
-                            style="
+                          <td>
+                            <div v-for="(item, index) in sub.labelList" :key="index" style="
                               display: flex;
                               align-items: center;
                               margin-bottom: 4px;
                               max-width: 250px;
-                            "
-                          >
-                            <!-- Fixed-size color square -->
-                            <!-- <div
+                            ">
+                              <!-- Fixed-size color square -->
+                              <!-- <div
                               :style="{
                                 width: '40px',
                                 height: '18px',
@@ -1132,286 +824,183 @@ UpdateE
                               }"
                             ></div> -->
 
-                            <!-- Label text -->
-                            <span style="word-break: break-word">{{
-                              item.label
-                            }}</span>
-                          </div>
-                        </td>
-                        <td>
-                          <v-checkbox
-                            v-model="sub.createEvent"
-                            :readonly="true"
-                            color="red-darken-2"
-                          />
-                        </td>
+                              <!-- Label text -->
+                              <span style="word-break: break-word">{{
+                                item.label
+                                }}</span>
+                            </div>
+                          </td>
+                          <td>
+                            <v-checkbox v-model="sub.createEvent" :readonly="true" color="red-darken-2" />
+                          </td>
 
-                        <!-- Action Buttons -->
-                        <td>
-                          <!-- <v-btn small color="blue" class="px-3 ma-1" variant="outlined"
+                          <!-- Action Buttons -->
+                          <td>
+                            <!-- <v-btn small color="blue" class="px-3 ma-1" variant="outlined"
                             @click.stop="openSubTaskDialog(task, sub, subIndex)" :disabled="task.isEditing ||
                               task.taskAction == 'Done' ||
                               isAnySubtaskWithoustThisEditing(task, sub)
                               ">
                             Edit
                           </v-btn> -->
-                          <v-btn
-                            small
-                            color="blue"
-                            class="px-3 ma-1"
-                            variant="outlined"
-                            @click.stop="openSubTaskDialog(task, sub, subIndex)"
-                          >
-                            View
-                          </v-btn>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </v-table>
+                            <v-btn small color="blue" class="px-3 ma-1" variant="outlined"
+                              @click.stop="openSubTaskDialog(task, sub, subIndex)">
+                              View
+                            </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </v-table>
+                  </div>
                 </div>
-              </div>
-            </v-card-text>
-          </v-expand-transition>
-        </v-card>
-      </v-container>
-      <v-dialog v-model="showSubTaskDialog" persistent max-width="900px">
-        <v-card
-          :style="{
+              </v-card-text>
+            </v-expand-transition>
+          </v-card>
+        </v-container>
+        <v-dialog v-model="showSubTaskDialog" persistent max-width="900px">
+          <v-card :style="{
             backgroundColor: dialogSubTask.isEditing ? 'white' : '#e7e5e5',
             border: dialogSubTask.isEditing ? 'none' : '3px solid blue',
-          }"
-        >
-          <v-card-title>
-            <span class="text-h5">
-              {{ 
-                dialogSubTask.isEditing
-                  ? dialogSubTask.isNewTask
-                    ? "Add Subtask"
-                    : "Edit SubTask - " + dialogSubTask.tid  
-                  : "View Subtask - " +  dialogSubTask.tid  
-              }}</span
-            >
-          </v-card-title>
-          <v-card-text>
-            <v-container>
-              <v-row justify="end" class="mt-n14">
-                <v-col cols="auto">
-                  <div class="btn-toggle" v-if="   (checkUserPermissions([UserRoleEnums.CEO]) ||
-                    getUser?.id === dialogSubTask.taskAssignor)">
-                    <v-btn
-                      :class="{ selected: !dialogSubTask.isEditing }"
-                      @click="dialogSubTask.isEditing = false"
-                      variant="flat"
-                      size="small"
-                      :disabled="dialogSubTask.isNewTask"
-                    >
-                      View
-                    </v-btn>
+          }">
+            <v-card-title>
+              <span class="text-h5">
+                {{
+                  dialogSubTask.isEditing
+                    ? dialogSubTask.isNewTask
+                      ? "Add Subtask"
+                      : "Edit SubTask - " + dialogSubTask.tid
+                    : "View Subtask - " + dialogSubTask.tid
+                }}</span>
+            </v-card-title>
+            <v-card-text>
+              <v-container>
+                <v-row justify="end" class="mt-n14">
+                  <v-col cols="auto">
+                    <div class="btn-toggle" v-if="(checkUserPermissions([UserRoleEnums.CEO]) ||
+                      getUser?.id === dialogSubTask.taskAssignor)">
+                      <v-btn :class="{ selected: !dialogSubTask.isEditing }" @click="dialogSubTask.isEditing = false"
+                        variant="flat" size="small" :disabled="dialogSubTask.isNewTask">
+                        View
+                      </v-btn>
 
-                    <v-btn
-                      :class="{ selected: dialogSubTask.isEditing }"
-                      @click="dialogSubTask.isEditing = true"
-                      variant="flat"
-                      size="small"
-                      :disabled="validateSubTaskEdit(dialogSubTask)"
-                    >
-                      Edit
-                    </v-btn>
-                  </div>
+                      <v-btn :class="{ selected: dialogSubTask.isEditing }" @click="dialogSubTask.isEditing = true"
+                        variant="flat" size="small" :disabled="validateSubTaskEdit(dialogSubTask)">
+                        Edit
+                      </v-btn>
+                    </div>
 
-                   <div v-else>
-               <v-btn v-if="dialogSubTask.taskAction === 'Pending'"
-               
-                small
-                color="secondary"
-                @click.stop="manageInProgress(dialogSubTask)"
-             
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                In Progress
-              </v-btn>
-                  <v-btn v-if="dialogSubTask.taskAction === 'In Progress'"
-               
-                small
-                color="blue"
-                @click.stop="manageInComplete(dialogSubTask)"
-             
-                class="px-4 ma-1"
-                variant="outlined"
-              >
-                Complete
-              </v-btn>
-            </div>
-                </v-col>
-              </v-row>
-              <v-row class="mt-n4">
-                <v-col cols="12" sm="12">
-                  <v-text-field
-                    v-model="dialogSubTask.taskName"
-                    label="Task Name"
-                    :rules="[(v) => !!v || 'Name is required']"
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    :readonly="!dialogSubTask.isEditing"
-                     :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskName }"
-                  />
-                </v-col>
+                    <div v-else>
+                      <v-btn v-if="dialogSubTask.taskAction === 'Pending'" small 
+                        style="background-color: #e8f48c; color: black ; border: 1px solid black;"
+                        @click.stop="manageInProgress(dialogSubTask)" class="px-4 ma-1" variant="outlined">
+                        In Progress
+                      </v-btn>
+                      <v-btn v-if="dialogSubTask.taskAction === 'In Progress'" small 
+                        style="background-color: lightgreen ; color: black ; border: 1px solid black;"
+                        @click.stop="manageInComplete(dialogSubTask)" class="px-4 ma-1" variant="outlined">
+                        Complete
+                      </v-btn>
+                    </div>
+                  </v-col>
+                </v-row>
+                <v-row class="mt-n4">
+                  <v-col cols="12" sm="12">
+                    <v-text-field v-model="dialogSubTask.taskName" label="Task Name"
+                      :rules="[(v) => !!v || 'Name is required']" variant="outlined" density="compact" hide-details
+                      :readonly="!dialogSubTask.isEditing"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskName }" />
+                  </v-col>
+                  <v-col cols="12">
+                    <v-textarea v-model="dialogSubTask.taskComment" rows="2" label="Task Details" variant="outlined"
+                      class="custom-error-field" hide-details density="compact" :readonly="!dialogSubTask.isEditing" />
+                  </v-col>
 
-                <v-col cols="12" sm="6">
-                  <v-menu
-                    v-model="dialogSubTask.assignDateMenu"
-                    transition="scale-transition"
-                    offset-y
-                    :close-on-content-click="false"
-                  >
-                    <template #activator="{ props }">
-                      <v-text-field
-                        v-bind="props"
-                        :model-value="formatUnix(dialogSubTask.taskAssignDate)"
-                        label="Assign Date"
-                        readonly
-                        :rules="[(v) => !!v || 'Assign Date is required']"
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignDate }"
-                      />
-                    </template>
-                    <v-date-picker
-                      :model-value="toDate(dialogSubTask.taskAssignDate)"
-                      v-if="dialogSubTask.isEditing"
-                      @update:model-value="
-                        dialogSubTask.taskAssignDate = toTimestamp($event);
+
+
+                  <v-col cols="12" sm="6">
+                    <v-menu v-model="dialogSubTask.assignDateMenu" transition="scale-transition" offset-y
+                      :close-on-content-click="false">
+                      <template #activator="{ props }">
+                        <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.taskAssignDate)"
+                          label="Assign Date" readonly :rules="[(v) => !!v || 'Assign Date is required']"
+                          variant="outlined" density="compact" hide-details
+                          :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignDate }" />
+                      </template>
+                      <v-date-picker :model-value="toDate(dialogSubTask.taskAssignDate)" v-if="dialogSubTask.isEditing"
+                        @update:model-value="
+                          dialogSubTask.taskAssignDate = toTimestamp($event);
                         dialogSubTask.assignDateMenu = false;
-                      "
-                    />
-                  </v-menu>
-                </v-col>
-                <v-col cols="12" sm="6">
-                  <v-menu
-                    v-model="dialogSubTask.endDateMenu"
-                    transition="scale-transition"
-                    offset-y
-                    :close-on-content-click="false"
-                  >
-                    <template #activator="{ props }">
-                      <v-text-field
-                        v-bind="props"
-                        :model-value="formatUnix(dialogSubTask.taskEndDate)"
-                        label="End Date"
-                        readonly
-                        :rules="[(v) => !!v || 'End Date is required']"
-                        variant="outlined"
-                        hide-details
-                        density="compact"
-                         :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskEndDate }"
-                      />
-                    </template>
-                    <v-date-picker
-                      :model-value="toDate(dialogSubTask.taskEndDate)"
-                      v-if="dialogSubTask.isEditing"
-                      :min="toDate(dialogSubTask.taskAssignDate)"
-                      @update:model-value="
-                        dialogSubTask.taskEndDate = toTimestamp($event);
+                        " />
+                    </v-menu>
+                  </v-col>
+                  <v-col cols="12" sm="6">
+                    <v-menu v-model="dialogSubTask.endDateMenu" transition="scale-transition" offset-y
+                      :close-on-content-click="false">
+                      <template #activator="{ props }">
+                        <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.taskEndDate)"
+                          label="End Date" readonly :rules="[(v) => !!v || 'End Date is required']" variant="outlined"
+                          hide-details density="compact"
+                          :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskEndDate }" />
+                      </template>
+                      <v-date-picker :model-value="toDate(dialogSubTask.taskEndDate)" v-if="dialogSubTask.isEditing"
+                        :min="toDate(dialogSubTask.taskAssignDate)" @update:model-value="
+                          dialogSubTask.taskEndDate = toTimestamp($event);
                         dialogSubTask.endDateMenu = false;
-                      "
-                    />
-                  </v-menu>
-                </v-col>
-                <v-col cols="12" sm="6">
-                  <v-select
-                    v-model="dialogSubTask.taskAssignor"
-                    :items="staffList"
-                    item-title="displayText"
-                    item-value="staffId"
-                    label="Assignor"
-                    :rules="[(v) => !!v || 'Assignor is required']"
-                    variant="outlined"
-                    hide-details
-                    density="compact"
-                    :menu-props="{ disabled: true }"
-                    readonly
-                  />
-                </v-col>
-                <v-col cols="12" sm="6">
-                  <v-select
-                    v-model="dialogSubTask.taskAssignee"
-                    :items="staffList"
-                    item-title="displayText"
-                    item-value="staffId"
-                    label="Assignee"
-                    :rules="[(v) => !!v || 'Assignee is required']"
-                    variant="outlined"
-                    hide-details
-                    density="compact"
-                    :readonly="!dialogSubTask.isEditing"
-                         :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignee }"
-                  />
-                </v-col>
+                        " />
+                    </v-menu>
+                  </v-col>
+                  <v-col cols="12" sm="6">
+                    <v-select v-model="dialogSubTask.taskAssignor" :items="staffList" item-title="displayText"
+                      item-value="staffId" label="Assignor" :rules="[(v) => !!v || 'Assignor is required']"
+                      variant="outlined" hide-details density="compact" :menu-props="{ disabled: true }" readonly />
+                  </v-col>
+                  <v-col cols="12" sm="6">
+                    <v-select v-model="dialogSubTask.taskAssignee" :items="staffList" item-title="displayText"
+                      item-value="staffId" label="Assignee" :rules="[(v) => !!v || 'Assignee is required']"
+                      variant="outlined" hide-details density="compact" :readonly="!dialogSubTask.isEditing"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAssignee }" />
+                  </v-col>
 
-                <v-col cols="12">
-                  <v-textarea
-                    v-model="dialogSubTask.taskComment"
-                    rows="2"
-                    label="Comment"
-                    variant="outlined"
-                    class="custom-error-field"
-                    hide-details
-                    density="compact"
-                    :readonly="!dialogSubTask.isEditing"
-                  />
-                </v-col>
-                <v-col cols="12" sm="4">
-                  <v-select
-                    v-model="dialogSubTask.taskAction"
-                    :items="['Pending', 'In Progress', 'Complete' , 'Done'  ]"
-                    :rules="[(v) => !!v || 'Action is required']"
-                    hide-details
-                    variant="outlined"
-                    density="compact"
-                    label="Action"
-                    :readonly="
-                      !dialogSubTask.isEditing || dialogSubTask.isNewTask
-                    "
-                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAction }"
-                  />
-                </v-col>
-                <v-col cols="5">
-                  <v-select
-                    v-model="dialogSubTask.label"
-                    :items="labels"
-                    placeholder="Select a Label"
-                    density="compact"
-                    variant="outlined"
-                    hide-details
-                    :readonly="!dialogSubTask.isEditing"
-                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.labelList.length >0 }"
-                  ></v-select>
-                </v-col>
-                <v-col cols="3">
-                  <v-btn
-                    class="mt-1"
-                    @click="openAddLabelDialog"
-                    variant="outlined"
-                    :readonly="!dialogSubTask.isEditing"
-                     :disabled="!checkUserPermissions([UserRoleEnums.CEO])"
-                  >
-                    <v-icon color="red" size="30" class="mr-1">mdi-plus</v-icon>
-                    Label
-                  </v-btn>
-                </v-col>
-                <v-col cols="12">
-                  <div
-                    class="d-flex ma-2"
-                    v-for="(item, index) in dialogSubTask.labelList"
-                    :key="index"
-                  >
-                    <strong style="width: 330px; margin-top: 10px">{{
-                      item.label
-                    }}</strong>
-                    <!-- <v-btn
+
+                  <v-col cols="12" sm="4">
+                    <v-select v-model="dialogSubTask.taskAction"
+                      :items="['Pending', 'In Progress', 'Complete', 'Done']"
+                      :rules="[(v) => !!v || 'Action is required']" hide-details variant="outlined" density="compact"
+                      label="Action" :readonly="!dialogSubTask.isEditing || dialogSubTask.isNewTask
+                        " :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.taskAction }" />
+                  </v-col>
+                  <v-col cols="12" sm="9">
+                    <v-textarea v-show="!dialogSubTask.isEditing" v-model="dialogSubTask.taskAssigneeComment" rows="2"
+                      label="Comment" variant="outlined" class="custom-error-field" hide-details density="compact"
+                      readonly />
+                  </v-col>
+                  <v-col cols="12" sm="2">
+                    <v-btn v-show="!dialogSubTask.isEditing" small
+                      color="red"
+                      @click="openAddComment(dialogSubTask)" :disabled="getUser?.id != dialogSubTask.taskAssignee"
+                      class="px-4 ma-1" variant="outlined">
+                      {{ dialogSubTask.taskAssigneeComment ? "Edit Comment" : "Add Comment" }}
+                    </v-btn>
+
+                  </v-col>
+                  <v-col cols="5">
+                    <v-select v-model="dialogSubTask.label" :items="labels" placeholder="Select a Label"
+                      density="compact" variant="outlined" hide-details :readonly="!dialogSubTask.isEditing"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.labelList.length > 0 }"></v-select>
+                  </v-col>
+                  <v-col cols="3">
+                    <v-btn class="mt-1" @click="openAddLabelDialog" variant="outlined"
+                      :readonly="!dialogSubTask.isEditing" :disabled="!checkUserPermissions([UserRoleEnums.CEO])">
+                      <v-icon color="red" size="30" class="mr-1">mdi-plus</v-icon>
+                      Label
+                    </v-btn>
+                  </v-col>
+                  <v-col cols="12">
+                    <div class="d-flex ma-2" v-for="(item, index) in dialogSubTask.labelList" :key="index">
+                      <strong style="width: 330px; margin-top: 10px">{{
+                        item.label
+                        }}</strong>
+                      <!-- <v-btn
                       @click="
                         colorDialog = true;
                         selectedLabelIndex = index;
@@ -1431,17 +1020,11 @@ UpdateE
                     >
                       {{ dialogSubTask.isEditing ? "Change Color" : "" }}
                     </v-btn> -->
-                    <v-btn
-                      class="ml-2 pb-2"
-                      icon="mdi-close"
-                      color="red"
-                      variant="text"
-                      v-show="dialogSubTask.isEditing"
-                      @click="removeLabel(index)"
-                    ></v-btn>
-                  </div>
-                </v-col>
-                <!-- <v-col cols="6">             
+                      <v-btn class="ml-2 pb-2" icon="mdi-close" color="red" variant="text"
+                        v-show="dialogSubTask.isEditing" @click="removeLabel(index)"></v-btn>
+                    </div>
+                  </v-col>
+                  <!-- <v-col cols="6">             
    
                  
    <v-btn @click="colorDialog = true" :style="{ 
@@ -1454,209 +1037,115 @@ UpdateE
       Select Color
     </v-btn>
                 </v-col> -->
-                <v-col cols="3" class="mt-n6">
-                  <v-checkbox
-                    v-model="dialogSubTask.createEvent"
-                    label="Create event"
-                    color="red-darken-3"
-                    hide-details
-                    density="compact"
-                    :readonly="
-                     !dialogSubTask.isEditing
-                    "
-                  ></v-checkbox>
-                </v-col>
+                  <v-col cols="3" class="mt-n6">
+                    <v-checkbox v-model="dialogSubTask.createEvent" label="Create event" color="red-darken-3"
+                      hide-details density="compact" :readonly="!dialogSubTask.isEditing
+                        "></v-checkbox>
+                  </v-col>
 
-                <v-col cols="3" class="mt-n6">
-                  <v-menu
-                    v-model="dialogSubTask.startDateMenu"
-                    transition="scale-transition"
-                    offset-y
-                    :close-on-content-click="false"
-                    v-if="dialogSubTask.createEvent"
-                   
-                    
-                  >
-                    <template #activator="{ props }">
-                      <v-text-field
-                        v-bind="props"
-                        :model-value="formatUnix(dialogSubTask.startDate)"
-                        label="Start Date"
-                        readonly
-                        :rules="[(v) => !!v || 'Assign Date is required']"
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                         @click="dialogSubTask.isEditing && initializeGapi2()"
-                           :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.startDate }"
-                   
-                        
-                      />
-                    </template>
-                    <v-date-picker
-                    v-if="dialogSubTask.isEditing"
-                    
-                      :model-value="toDate(dialogSubTask.startDate)"
-                      @update:model-value="
-                        dialogSubTask.startDate = toTimestamp($event);
+                  <v-col cols="3" class="mt-n6">
+                    <v-menu v-model="dialogSubTask.startDateMenu" transition="scale-transition" offset-y
+                      :close-on-content-click="false" v-if="dialogSubTask.createEvent">
+                      <template #activator="{ props }">
+                        <v-text-field v-bind="props" :model-value="formatUnix(dialogSubTask.startDate)"
+                          label="Start Date" readonly :rules="[(v) => !!v || 'Assign Date is required']"
+                          variant="outlined" density="compact" hide-details
+                          @click="dialogSubTask.isEditing && initializeGapi2()"
+                          :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.startDate }" />
+                      </template>
+                      <v-date-picker v-if="dialogSubTask.isEditing" :model-value="toDate(dialogSubTask.startDate)"
+                        @update:model-value="
+                          dialogSubTask.startDate = toTimestamp($event);
                         dialogSubTask.startDateMenu = false;
-                      "
-                    />
-                  </v-menu>
-                </v-col>
-                <v-col cols="3" class="mt-n6">
-                  <v-text-field
-                    v-if="dialogSubTask.createEvent"
-                    v-model="dialogSubTask.startTime"
-                    label="Start a time"
-                    type="time"
-                    hide-details
-                    variant="outlined"
-                    density="compact"
-                    @click="dialogSubTask.isEditing && initializeGapi2()"
-                    :rules="[(v) => !!v || 'Start Time is required']"
-                     :readonly="
-                     !dialogSubTask.isEditing
-                    "
-                    :disabled="dialogSubTask.isAllDay"
-                    :class="{ 'error-border': dialogSubTask.isSaveClicked && (!dialogSubTask.startTime && !dialogSubTask.isAllDay ) }"
-                  
-                    
-                  ></v-text-field>
-                </v-col>
-                
-                <v-col cols="3" class="mt-n6">
-                   <v-checkbox
-                         v-if="dialogSubTask.createEvent"
-                        v-model="dialogSubTask.isAllDay"
-                        label="All day"
-                        color="red-darken-3"
-                        hide-details
-                        density="compact"
-                        :readonly="
-                     !dialogSubTask.isEditing"
-                    
-                      ></v-checkbox>
+                        " />
+                    </v-menu>
+                  </v-col>
+                  <v-col cols="3" class="mt-n6">
+                    <v-text-field v-if="dialogSubTask.createEvent" v-model="dialogSubTask.startTime"
+                      label="Start a time" type="time" hide-details variant="outlined" density="compact"
+                      @click="dialogSubTask.isEditing && initializeGapi2()"
+                      :rules="[(v) => !!v || 'Start Time is required']" :readonly="!dialogSubTask.isEditing
+                        " :disabled="dialogSubTask.isAllDay"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && (!dialogSubTask.startTime && !dialogSubTask.isAllDay) }"></v-text-field>
+                  </v-col>
 
-                </v-col>
-                
-                <v-col cols="7" class="mt-n4">
-                  <v-select
-                    v-model="dialogSubTask.calendar"
-                    class="custom-error-field"
-                    v-if="dialogSubTask.createEvent"
-                    density="compact"
-                    variant="outlined"
-                    hide-details
-                    :items="calendarList"
-                    item-title="summary"
-                    item-value="summary"
-                    placeholder="Select a calendar"
-                    required
-                    :rules="[(v) => !!v || 'calendar is required']"
-                 :readonly="
-                     !dialogSubTask.isEditing
-                    "
-                    @click="dialogSubTask.isEditing && initializeGapi2()"
-                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.calendar }"
-                  >
-                  </v-select>
-                </v-col>
+                  <v-col cols="3" class="mt-n6">
+                    <v-checkbox v-if="dialogSubTask.createEvent" v-model="dialogSubTask.isAllDay" label="All day"
+                      color="red-darken-3" hide-details density="compact" :readonly="!dialogSubTask.isEditing"></v-checkbox>
 
-              </v-row>
-              <v-row>
-            
-                <v-col cols="12">
-                      <div class="d-flex" v-if="dialogSubTask.createEvent" >
-                          <div class="mr-3 d-flex align-center">
-                <label class="mr-r"
-                  ><strong
-                    ><span class="mr-1">Location</span>
-                    <!-- <span style="color: red">*</span> -->
-                  </strong></label
-                >
-              </div>
+                  </v-col>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="propertyLocation"
-                  name="location"
-                  value="propertyLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="dialogSubTask.selectedLocation"
-                   @change="onLocationChange(dialogSubTask)"
-                     :disabled="!dialogSubTask.isEditing"
-                />
-                <label for="propertyLocation" class="ma-1"
-                  >Property Location</label
-                >
-              </div>
+                  <v-col cols="7" class="mt-n4">
+                    <v-select v-model="dialogSubTask.calendar" class="custom-error-field"
+                      v-if="dialogSubTask.createEvent" density="compact" variant="outlined" hide-details
+                      :items="calendarList" item-title="summary" item-value="summary" placeholder="Select a calendar"
+                      required :rules="[(v) => !!v || 'calendar is required']" :readonly="!dialogSubTask.isEditing
+                        " @click="dialogSubTask.isEditing && initializeGapi2()"
+                      :class="{ 'error-border': dialogSubTask.isSaveClicked && !dialogSubTask.calendar }">
+                    </v-select>
+                  </v-col>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="bimsaraHO"
-                  name="location"
-                  value="bimsaraHO"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="dialogSubTask.selectedLocation"
-                   @change="onLocationChange(dialogSubTask)"
-                     :disabled="!dialogSubTask.isEditing"
-                />
-                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
-              </div>
+                </v-row>
+                <v-row>
 
-              <div class="mr-3 d-flex align-center">
-                <input
-                  type="radio"
-                  id="setLocation"
-                  name="location"
-                  value="setLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="dialogSubTask.selectedLocation"
-                    :disabled="!dialogSubTask.isEditing"
-                  
-                />
-                <label for="setLocation" class="ma-1">Set The Location</label>
-              </div>
-                  <div class="mr-3 d-flex align-center" v-if="dialogSubTask.selectedLocation === 'setLocation'">
-                 <v-icon
-                size="40"
-                style="cursor: pointer"
-                @click="onClickLocationPin(dialogSubTask)"
-                 :disabled="!dialogSubTask.isEditing"
-               
-                >mdi-map-marker-outline</v-icon
-              >
-               
-              </div>
-              </div>
-           
-              
+                  <v-col cols="12">
+                    <div class="d-flex" v-if="dialogSubTask.createEvent">
+                      <div class="mr-3 d-flex align-center">
+                        <label class="mr-r"><strong><span class="mr-1">Location</span>
+                            <!-- <span style="color: red">*</span> -->
+                          </strong></label>
+                      </div>
 
-                    </v-col>
-                    </v-row>
-         
-        
-                    <div v-if="dialogSubTask.locationLatitude && dialogSubTask.locationLongitude">
-  <b>Appointment Location:</b>
-  <a
-    :href="`https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}`"
-    target="_blank"
-    style="color: #1976d2; text-decoration: underline;"
-  >
-   {{ `https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}` }}
-  </a>
-</div>
-            <div v-if="dialogSubTask.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
-  </div>
-            <v-row class="ma-1">
-              
-              <label class="mb-1 mt-3"  v-if="dialogSubTask.createEvent"><strong> General Note : </strong> </label>
-              <br />
-              
-              <textarea v-model="dialogSubTask.description"  v-if="dialogSubTask.createEvent"  style="
+                      <div class="mr-3 d-flex align-center">
+                        <input type="radio" id="propertyLocation" name="location" value="propertyLocation"
+                          style="accent-color: red; height: 18px; width: 18px" v-model="dialogSubTask.selectedLocation"
+                          @change="onLocationChange(dialogSubTask)" :disabled="!dialogSubTask.isEditing" />
+                        <label for="propertyLocation" class="ma-1">Property Location</label>
+                      </div>
+
+                      <div class="mr-3 d-flex align-center">
+                        <input type="radio" id="bimsaraHO" name="location" value="bimsaraHO"
+                          style="accent-color: red; height: 18px; width: 18px" v-model="dialogSubTask.selectedLocation"
+                          @change="onLocationChange(dialogSubTask)" :disabled="!dialogSubTask.isEditing" />
+                        <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+                      </div>
+
+                      <div class="mr-3 d-flex align-center">
+                        <input type="radio" id="setLocation" name="location" value="setLocation"
+                          style="accent-color: red; height: 18px; width: 18px" v-model="dialogSubTask.selectedLocation"
+                          :disabled="!dialogSubTask.isEditing" />
+                        <label for="setLocation" class="ma-1">Set The Location</label>
+                      </div>
+                      <div class="mr-3 d-flex align-center" v-if="dialogSubTask.selectedLocation === 'setLocation'">
+                        <v-icon size="40" style="cursor: pointer" @click="onClickLocationPin(dialogSubTask)"
+                          :disabled="!dialogSubTask.isEditing">mdi-map-marker-outline</v-icon>
+
+                      </div>
+                    </div>
+
+
+
+                  </v-col>
+                </v-row>
+
+
+                <div v-if="dialogSubTask.locationLatitude && dialogSubTask.locationLongitude">
+                  <b>Appointment Location:</b>
+                  <a :href="`https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}`"
+                    target="_blank" style="color: #1976d2; text-decoration: underline;">
+                    {{ `https://maps.google.com/?q=${dialogSubTask.locationLatitude},${dialogSubTask.locationLongitude}`
+                    }}
+                  </a>
+                </div>
+                <div v-if="dialogSubTask.createEvent" v-html="commentPropertyDetails"
+                  style="white-space: pre-line; font-family: inherit;">
+                </div>
+                <v-row class="ma-1">
+
+                  <label class="mb-1 mt-3" v-if="dialogSubTask.createEvent"><strong> General Note : </strong> </label>
+                  <br />
+
+                  <textarea v-model="dialogSubTask.description" v-if="dialogSubTask.createEvent" style="
                   width: 750px;
                   outline: none;
                   border: 1px solid gainsboro;
@@ -1666,270 +1155,194 @@ UpdateE
                   padding: 10px;
                   
                  
-                " class="rounded-lg pa-2"
-                 :readonly="
-                     !dialogSubTask.isEditing
-                    "
-                
-                ></textarea>
-            </v-row>
-                 
-            </v-container>
-          </v-card-text>
-          <v-card-actions class="mt-n10">
-            <v-btn
-              color="red darken-1"
-                style="border: 1px solid #E53935; border-radius: 20px;"
-              text
-              @click="closeSubtask()"
-            >
-              Close
-            </v-btn>
-            <v-btn
-              color="blue darken-1"
-              text
-              @click="validateSave"
-              v-show="dialogSubTask.isEditing"
-                style="border: 1px solid #1E88E5; border-radius: 20px;"
-            >
-              Save
-            </v-btn>
-            <!-- <v-btn color="red darken-1" text @click="deleteSubTask" :disabled="dialogSubTask.isEditing" >
+                " class="rounded-lg pa-2" :readonly="!dialogSubTask.isEditing
+                  "></textarea>
+                </v-row>
+
+              </v-container>
+            </v-card-text>
+            <v-card-actions class="mt-n10">
+              <v-btn color="red darken-1" style="border: 1px solid #E53935; border-radius: 20px;" text
+                @click="closeSubtask()">
+                Close
+              </v-btn>
+              <v-btn color="blue darken-1" text @click="validateSave" v-show="dialogSubTask.isEditing"
+                style="border: 1px solid #1E88E5; border-radius: 20px;">
+                Save
+              </v-btn>
+              <!-- <v-btn color="red darken-1" text @click="deleteSubTask" :disabled="dialogSubTask.isEditing" >
               Delete
             </v-btn> -->
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-      <v-dialog v-model="colorDialog" max-width="400">
-        <v-card>
-          <v-card-title>Select a Color</v-card-title>
-          <v-card-text>
-            <div class="d-flex flex-wrap">
-              <v-btn
-                v-for="(color, index) in colors"
-                :key="index"
-                :style="{
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+        <v-dialog v-model="colorDialog" max-width="400">
+          <v-card>
+            <v-card-title>Select a Color</v-card-title>
+            <v-card-text>
+              <div class="d-flex flex-wrap">
+                <v-btn v-for="(color, index) in colors" :key="index" :style="{
                   backgroundColor: color,
                   minWidth: '50px',
                   minHeight: '50px',
-                }"
-                class="ma-2"
-                @click="selectColor(color)"
-              ></v-btn>
-            </div>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn text @click="colorDialog = false">Close</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-      <v-dialog v-model="addLabelDialog" max-width="400" persistent>
-        <v-card>
-          <v-card-title>Add New Label</v-card-title>
-          <v-card-text>
-            <v-text-field
-              v-model="newLabelName"
-              label="Label Name"
-              dense
-              hide-details
-              variant="outlined"
-              density="compact"
-            ></v-text-field>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn text @click="addLabelDialog = false">Cancel</v-btn>
-            <v-btn
-              color="blue"
-              @click="saveLabel"
-              :disabled="!newLabelName.trim()"
-              >Add</v-btn
-            >
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-      <v-dialog v-model="confirmDialog" max-width="500">
-        <v-card>
-          <v-card-title class="text-h6"> Confirm Event Creation </v-card-title>
+                }" class="ma-2" @click="selectColor(color)"></v-btn>
+              </div>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn text @click="colorDialog = false">Close</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+        <v-dialog v-model="addLabelDialog" max-width="400" persistent>
+          <v-card>
+            <v-card-title>Add New Label</v-card-title>
+            <v-card-text>
+              <v-text-field v-model="newLabelName" label="Label Name" dense hide-details variant="outlined"
+                density="compact"></v-text-field>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn text @click="addLabelDialog = false">Cancel</v-btn>
+              <v-btn color="blue" @click="saveLabel" :disabled="!newLabelName.trim()">Add</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+        <v-dialog v-model="confirmDialog" max-width="500">
+          <v-card>
+            <v-card-title class="text-h6"> Confirm Event Creation </v-card-title>
 
-          <v-card-text>
-            <p style="color: red">
-              Once you create this,  <b>  a Google Calendar event will be generated.</b>
-              Please review the details carefully.
-            </p>
+            <v-card-text>
+              <p style="color: red">
+                Once you create this, <b> a Google Calendar event will be generated.</b>
+                Please review the details carefully.
+              </p>
 
-            <v-list density="compact">
-              <v-list-item>
-                <v-list-item-title
-              
-                  ><b>Start Date:</b>
-                  {{
-                    formatUnix(currentTask.value.startDate)
-                  }}</v-list-item-title
-                >
-                
-              </v-list-item >
-              <v-list-item v-if="currentTask.value.isAllDay">
-              <div class="d-flex align-center">
-    <b class="mr-2">Time:</b>
-    <v-checkbox
-      class="mt-n1"
-      v-model="currentTask.value.isAllDay"
-      label="All day"
-      color="red-darken-3"
-      hide-details
-      density="compact"
-      readonly
-    ></v-checkbox>
-  </div>
-              </v-list-item>
-                 <v-list-item v-else>
-                <v-list-item-title
-                  ><b>Start Time:</b>
-                  {{
-                    formatTime12h(currentTask.value.startTime)
-                  }}</v-list-item-title
-                >
-              </v-list-item>
-              <v-list-item>
-                <v-list-item-title
-                  ><b>Calendar:</b>
-                  <!-- {{ getCalendarName(currentTask.value.calendar) }} -->
-                  {{ currentTask.value.calendar }}
-                </v-list-item-title>
-              </v-list-item>
-            </v-list>
-          </v-card-text>
+              <v-list density="compact">
+                <v-list-item>
+                  <v-list-item-title><b>Start Date:</b>
+                    {{
+                      formatUnix(currentTask.value.startDate)
+                    }}</v-list-item-title>
 
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn variant="text" color="blue" @click="confirmDialog = false">
-              Cancel
-            </v-btn>
-            <v-btn variant="text" color="red" @click="saveConfirm">
-              Confirm
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-      <v-dialog v-model="confirmDelteDialog" max-width="500">
-        <v-card>
-          <v-card-title class="text-h6"> Confirm Event Creation </v-card-title>
+                </v-list-item>
+                <v-list-item v-if="currentTask.value.isAllDay">
+                  <div class="d-flex align-center">
+                    <b class="mr-2">Time:</b>
+                    <v-checkbox class="mt-n1" v-model="currentTask.value.isAllDay" label="All day" color="red-darken-3"
+                      hide-details density="compact" readonly></v-checkbox>
+                  </div>
+                </v-list-item>
+                <v-list-item v-else>
+                  <v-list-item-title><b>Start Time:</b>
+                    {{
+                      formatTime12h(currentTask.value.startTime)
+                    }}</v-list-item-title>
+                </v-list-item>
+                <v-list-item>
+                  <v-list-item-title><b>Calendar:</b>
+                    <!-- {{ getCalendarName(currentTask.value.calendar) }} -->
+                    {{ currentTask.value.calendar }}
+                  </v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-card-text>
 
-          <v-card-text>
-            <p style="color: red">
-              Are you sure you want to delete This Task? This will also delete
-              all related subtasks.
-            </p>
-          </v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn variant="text" color="blue" @click="confirmDialog = false">
+                Cancel
+              </v-btn>
+              <v-btn variant="text" color="red" @click="saveConfirm">
+                Confirm
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+        <v-dialog v-model="confirmDelteDialog" max-width="500">
+          <v-card>
+            <v-card-title class="text-h6"> Confirm Event Creation </v-card-title>
 
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn
-              variant="text"
-              color="blue"
-              @click="confirmDelteDialog = false"
-            >
-              Cancel
-            </v-btn>
-            <v-btn variant="text" color="red" @click="deleteConfirm">
-              Confirm
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-    </v-row>
-    <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
-        <SetAcceptableLocation
-      :title="'Set Acceptable Location'"
-      :locationSelectTopic="'Select Location'"
-      :isRadiusInputAvailable="false"
-      :showLoactionsDialog="showLoactionsDialog"
-      :locationPinsLimit="1"
-      :selectedLocationObj="selectedLocationObj"
-      @close-dialog-set-location="closeAddLocationsDialog"
-      @set-locations-emitted="setLocationsTriggered"
-    />
-  </div>
+            <v-card-text>
+              <p style="color: red">
+                Are you sure you want to delete This Task? This will also delete
+                all related subtasks.
+              </p>
+            </v-card-text>
+
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn variant="text" color="blue" @click="confirmDelteDialog = false">
+                Cancel
+              </v-btn>
+              <v-btn variant="text" color="red" @click="deleteConfirm">
+                Confirm
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+      </v-row>
+      <LoadingComponent :loadingText="'Please Wait...'" :loading="loading" />
+      <SetAcceptableLocation :title="'Set Acceptable Location'" :locationSelectTopic="'Select Location'"
+        :isRadiusInputAvailable="false" :showLoactionsDialog="showLoactionsDialog" :locationPinsLimit="1"
+        :selectedLocationObj="selectedLocationObj" @close-dialog-set-location="closeAddLocationsDialog"
+        @set-locations-emitted="setLocationsTriggered" />
+    </div>
   </div>
   <v-dialog v-model="openEventDetailsDialog" max-width="1000">
-      <v-card>
-        <v-card-title>Event Details</v-card-title>
-        <v-card-text>
-          <div class="d-flex">
-          <label class="mr-1"
-                  ><strong
-                    ><span class="mr-1">Location</span>
-                    <!-- <span style="color: red">*</span> -->
-                  </strong></label
-                >
-          
+    <v-card>
+      <v-card-title>Event Details</v-card-title>
+      <v-card-text>
+        <div class="d-flex">
+          <label class="mr-1"><strong><span class="mr-1">Location</span>
+              <!-- <span style="color: red">*</span> -->
+            </strong></label>
 
-              <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation =='propertyLocation'" >
-                <input
-                  type="radio"
-                  id="propertyLocation"
-                  name="location"
-                  value="propertyLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedVueEventTask.selectedLocation"
-                   @change="onLocationChange(selectedVueEventTask)"
-                />
-                <label for="propertyLocation" class="ma-1"
-                  >Property Location</label
-                >
-              </div>
 
-              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='bimsaraHO'">
-                <input
-                  type="radio"
-                  id="bimsaraHO"
-                  name="location"
-                  value="bimsaraHO"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedVueEventTask.selectedLocation"
-                   @change="onLocationChange(selectedVueEventTask)"
-                />
-                <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
-              </div>
+          <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation == 'propertyLocation'">
+            <input type="radio" id="propertyLocation" name="location" value="propertyLocation"
+              style="accent-color: red; height: 18px; width: 18px" v-model="selectedVueEventTask.selectedLocation"
+              @change="onLocationChange(selectedVueEventTask)" />
+            <label for="propertyLocation" class="ma-1">Property Location</label>
+          </div>
 
-              <div class="mr-3 d-flex align-center mt-n1"  v-if="selectedVueEventTask.selectedLocation =='setLocation'">
-                <input
-                  type="radio"
-                  id="setLocation"
-                  name="location"
-                  value="setLocation"
-                  style="accent-color: red; height: 18px; width: 18px"
-                  v-model="selectedVueEventTask.selectedLocation"
-                  
-                />
-                <label for="setLocation" class="ma-1">Custom Location</label>
-              </div>
-              </div>
-         
+          <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation == 'bimsaraHO'">
+            <input type="radio" id="bimsaraHO" name="location" value="bimsaraHO"
+              style="accent-color: red; height: 18px; width: 18px" v-model="selectedVueEventTask.selectedLocation"
+              @change="onLocationChange(selectedVueEventTask)" />
+            <label for="bimsaraHO" class="ma-1">Bimsara HO</label>
+          </div>
 
-          
-          
-        
-<div v-if="selectedVueEventTask.locationLatitude && selectedVueEventTask.locationLongitude">
-  <b>Appointment Location: </b>
-  <a
-    :href="`https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}`"
-    target="_blank"
-    style="color: #1976d2; text-decoration: underline;"
-  >
-   {{ `https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}` }}
-  </a>
-</div>
-            <div class="mt-2" v-if="selectedVueEventTask.createEvent" v-html="commentPropertyDetails" style="white-space: pre-line; font-family: inherit;">
-  </div>
-            <v-row class="ma-1">
-              
-              <label class="mb-1 mt-3 mr-1"  v-if="selectedVueEventTask.createEvent"><strong> General Note :</strong> </label>
-              <br />
-              
-              <textarea v-model="selectedVueEventTask.description"  v-if="selectedVueEventTask.createEvent"  style="
+          <div class="mr-3 d-flex align-center mt-n1" v-if="selectedVueEventTask.selectedLocation == 'setLocation'">
+            <input type="radio" id="setLocation" name="location" value="setLocation"
+              style="accent-color: red; height: 18px; width: 18px" v-model="selectedVueEventTask.selectedLocation" />
+            <label for="setLocation" class="ma-1">Custom Location</label>
+          </div>
+        </div>
+
+
+
+
+
+        <div v-if="selectedVueEventTask.locationLatitude && selectedVueEventTask.locationLongitude">
+          <b>Appointment Location: </b>
+          <a :href="`https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}`"
+            target="_blank" style="color: #1976d2; text-decoration: underline;">
+            {{
+              `https://maps.google.com/?q=${selectedVueEventTask.locationLatitude},${selectedVueEventTask.locationLongitude}`
+            }}
+          </a>
+        </div>
+        <div class="mt-2" v-if="selectedVueEventTask.createEvent" v-html="commentPropertyDetails"
+          style="white-space: pre-line; font-family: inherit;">
+        </div>
+        <v-row class="ma-1">
+
+          <label class="mb-1 mt-3 mr-1" v-if="selectedVueEventTask.createEvent"><strong> General Note :</strong>
+          </label>
+          <br />
+
+          <textarea v-model="selectedVueEventTask.description" v-if="selectedVueEventTask.createEvent" style="
                   width: 750px;
                   outline: none;
                   border: 1px solid gainsboro;
@@ -1939,13 +1352,35 @@ UpdateE
                   padding: 10px;
                  
                 " class="rounded-lg pa-2" readonly></textarea>
-            </v-row>
-        </v-card-text>
-        <v-card-actions>
-          <v-btn text @click="openEventDetailsDialog = false " color="red">Close</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+        </v-row>
+      </v-card-text>
+      <v-card-actions>
+        <v-btn text @click="openEventDetailsDialog = false" color="red">Close</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+  <v-dialog v-model="showAddCommentDialog" max-width="800">
+    <v-card>
+      <v-card-title class="text-h6"> Add Your Comment </v-card-title>
+
+      <v-card-text>
+
+        <v-textarea v-model="this.tempAddComentTask.taskAssigneeComment" placeholder="Enter Comment here ..." rows="2"
+          density="compact" variant="outlined" hide-details />
+
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn variant="text" color="blue" @click="showAddCommentDialog = false">
+          Cancel
+        </v-btn>
+        <v-btn variant="text" color="red" @click="saveComment(this.tempAddComentTask)">
+          Save
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script>
@@ -2032,10 +1467,12 @@ export default {
       deleteTask: null,
       showLoactionsDialog: false,
       selectedLocationObj: null,
-      selectedTaskForMap:null,
-      openEventDetailsDialog:false,
-      selectedVueEventTask:null,
-    
+      selectedTaskForMap: null,
+      openEventDetailsDialog: false,
+      selectedVueEventTask: null,
+      tempAddComentTask: "",
+      showAddCommentDialog: false,
+
       commentPropertyDetails: "",
     };
   },
@@ -2120,7 +1557,7 @@ export default {
     },
     //  'task.selectedLocation'(newVal)  {
     //   if (newVal === "propertyLocation") {
-        
+
     //     this.selectedTaskForMap.locationLatitude = this.propertyDetailObj.locationLatitude;
     //     this.selectedTaskForMap.locationLongitude = this.propertyDetailObj.locationLongitude;
 
@@ -2161,20 +1598,20 @@ export default {
 
   methods: {
     ...mapActions(["setProcessing"]),
-     onLocationChange(task) {
-   this.selectedTaskForMap=task;
-   if (task.selectedLocation  === "propertyLocation") {
- 
-        
+    onLocationChange(task) {
+      this.selectedTaskForMap = task;
+      if (task.selectedLocation === "propertyLocation") {
+
+
         this.selectedTaskForMap.locationLatitude = this.propertyDetailObj.locationLatitude;
         this.selectedTaskForMap.locationLongitude = this.propertyDetailObj.locationLongitude;
 
-      } else if ( task.selectedLocation === "bimsaraHO") {
+      } else if (task.selectedLocation === "bimsaraHO") {
         this.selectedTaskForMap.locationLatitude = 6.918645239515895;
         this.selectedTaskForMap.locationLongitude = 79.89480650658733;
         console.log(this.selectedTaskForMap);
       }
-  },
+    },
     deleteSubTask() {
       const mainTask = this.tempTask.find(
         (t) => t.id === this.dialogSubTask.parentTaskId
@@ -2187,7 +1624,7 @@ export default {
         this.confirmDelteDialog = true;
         this.deleteTask = this.dialogSubTask;
       } else {
-               this.closeSubtask();
+        this.closeSubtask();
 
       }
     },
@@ -2201,7 +1638,7 @@ export default {
         options,
         (response) => {
           console.log("Task deleted successfuly", response);
-           this.closeSubtask();
+          this.closeSubtask();
         },
         (error) => {
           console.error("Error Deleting Task", error);
@@ -2244,12 +1681,12 @@ export default {
       return this.tempTask.find((t) => t.id == task.id) || null;
     },
 
-    getSubTempTask(){
+    getSubTempTask() {
       return this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
-              this.currentSubTaskIndex
-            ] ?  this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
-              this.currentSubTaskIndex
-            ] : null;
+        this.currentSubTaskIndex
+      ] ? this.tempTask[this.currentSubTaskTaskIndex]?.subTasks[
+      this.currentSubTaskIndex
+      ] : null;
 
     },
     setCreateEventReadOnly(task, mainTaskIndex = -1) {
@@ -2287,16 +1724,16 @@ export default {
       }
     },
     epochToIso(epoch) {
-        if (!epoch) return null;
+      if (!epoch) return null;
 
-  const date = new Date(epoch * 1000);
+      const date = new Date(epoch * 1000);
 
-  // Get time offset for Asia/Colombo (UTC+5:30 = 330 minutes)
-  const offsetMinutes = 330; 
-  const localDate = new Date(date.getTime() + offsetMinutes * 60 * 1000);
+      // Get time offset for Asia/Colombo (UTC+5:30 = 330 minutes)
+      const offsetMinutes = 330;
+      const localDate = new Date(date.getTime() + offsetMinutes * 60 * 1000);
 
-  // Format as YYYY-MM-DD
-  return localDate.toISOString().slice(0, 10);
+      // Format as YYYY-MM-DD
+      return localDate.toISOString().slice(0, 10);
     },
     formatTime12h(time24) {
       if (!time24) return "";
@@ -2309,7 +1746,7 @@ export default {
     },
 
     createAppointment(eventData) {
-      console.log("eventData",eventData);
+      console.log("eventData", eventData);
       // const appointmentTypeMap = {
       //   "Buyer-Appointment": "Buyer Appointment",
       //   "Buyer-LeaseAgreement": "Buyer Appointment-LeaseAgreement",
@@ -2354,15 +1791,15 @@ export default {
         data: {
           propertyId: this.propertyDetailObj.propertyId,
           calendarId: this.getCalendarId(eventData.selectedCalendar),
-          summary: eventData.title,          
-        description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
+          summary: eventData.title,
+          description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
           timeZone: "Asia/Colombo",
           startDateTime: new Date(datetimeStart).getTime() / 1000,
           endDateTime: new Date(datetimeEnd).getTime() / 1000,
-          isAllDay:eventData.isAllDay,
+          isAllDay: eventData.isAllDay,
           location:
             eventData.locationLatitude &&
-            eventData.locationLongitude
+              eventData.locationLongitude
               ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
               : this.noLocationMsg,
 
@@ -2479,101 +1916,95 @@ export default {
     //   // this.$refs.childRef.resetForm();
     // },
     createEvent(dbresponse, eventData, datetimeStart, datetimeEnd) {
-  this.loading = true;
-  console.log("selectedCalendar", eventData);
+      this.loading = true;
+      console.log("selectedCalendar", eventData);
 
-  // build event base data
-  const eventDataObj = {
-    summary: eventData.title,
-    description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
-    ...(eventData.locationLatitude &&
-      eventData.locationLongitude && {
-        location: `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`,
-      }),
-    ...(eventData.inviteesList?.length > 0 && {
-      attendees: eventData.inviteesList,
-    }),
-  };
+      // build event base data
+      const eventDataObj = {
+        summary: eventData.title,
+        description: `${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`,
+        ...(eventData.locationLatitude &&
+          eventData.locationLongitude && {
+          location: `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`,
+        }),
+        ...(eventData.inviteesList?.length > 0 && {
+          attendees: eventData.inviteesList,
+        }),
+      };
 
-  // set date/time fields based on all-day flag
-  if (eventData.isAllDay) {
-    console.log("eventData.isAllDay")
-    // For all-day events, use date (without time)
-    const startDate = datetimeStart.split("T")[0]; // extract YYYY-MM-DD
-    const endDate = new Date(datetimeEnd);
-    endDate.setDate(endDate.getDate() + 1); // Google Calendar expects end date to be exclusive
-    const endDateStr = endDate.toISOString().split("T")[0];
+      // set date/time fields based on all-day flag
+      if (eventData.isAllDay) {
+        console.log("eventData.isAllDay")
+        // For all-day events, use date (without time)
+        const startDate = datetimeStart.split("T")[0]; // extract YYYY-MM-DD
+        const endDate = new Date(datetimeEnd);
+        endDate.setDate(endDate.getDate() + 1); // Google Calendar expects end date to be exclusive
+        const endDateStr = endDate.toISOString().split("T")[0];
 
-    eventDataObj.start = { date: startDate };
-    eventDataObj.end = { date: endDateStr };
-  } else {
-    // Normal timed event
-    eventDataObj.start = {
-      dateTime: datetimeStart,
-      timeZone: "Asia/Colombo",
-    };
-    eventDataObj.end = {
-      dateTime: datetimeEnd,
-      timeZone: "Asia/Colombo",
-    };
-  }
+        eventDataObj.start = { date: startDate };
+        eventDataObj.end = { date: endDateStr };
+      } else {
+        // Normal timed event
+        eventDataObj.start = {
+          dateTime: datetimeStart,
+          timeZone: "Asia/Colombo",
+        };
+        eventDataObj.end = {
+          dateTime: datetimeEnd,
+          timeZone: "Asia/Colombo",
+        };
+      }
 
-  const options = {
-    calendarId: this.getCalendarId(eventData.selectedCalendar),
-    data: eventDataObj,
-  };
+      const options = {
+        calendarId: this.getCalendarId(eventData.selectedCalendar),
+        data: eventDataObj,
+      };
 
-  console.log("EVENT_DESCRIPTION", typeof options.data.description, options.data.description);
-  console.log(JSON.stringify(options));
+      console.log("EVENT_DESCRIPTION", typeof options.data.description, options.data.description);
+      console.log(JSON.stringify(options));
 
-  Service.createEvent(
-    options,
-    (response) => {
-      this.loading = false;
-      console.log("Event created:", response);
-      this.createCommunicationTrailAppointment(
-        eventData,
-        dbresponse.appointmentId,
-        dbresponse.appointmentType,
-        dbresponse.startDateTime
+      Service.createEvent(
+        options,
+        (response) => {
+          this.loading = false;
+          console.log("Event created:", response);
+          this.createCommunicationTrailAppointment(
+            eventData,
+            dbresponse.appointmentId,
+            dbresponse.appointmentType,
+            dbresponse.startDateTime
+          );
+
+          EventBus.emit("showToast", {
+            type: "success",
+            message: "Successfully created the calendar event",
+            toastId: "00002",
+          });
+        },
+        (error) => {
+          this.deleteAppointment(dbresponse.appointmentId);
+          EventBus.emit("showToast", {
+            type: "error",
+            message:
+              "Calendar appointment has not been created. Please try again in a few seconds.",
+            toastId: "00003",
+          });
+          this.loading = false;
+          console.log("Error creating event:", error);
+        }
       );
-
-      EventBus.emit("showToast", {
-        type: "success",
-        message: "Successfully created the calendar event",
-        toastId: "00002",
-      });
     },
-    (error) => {
-      this.deleteAppointment(dbresponse.appointmentId);
-      EventBus.emit("showToast", {
-        type: "error",
-        message:
-          "Calendar appointment has not been created. Please try again in a few seconds.",
-        toastId: "00003",
-      });
-      this.loading = false;
-      console.log("Error creating event:", error);
-    }
-  );
-},
 
     getAllLabels(task) {
       return task.labelList.map((t) => t.label).join(", ");
     },
-    createCommunicationTrailStateChange(task){
-       let ownerName = "Task Updated"
-         let comment = "";
-         comment =
-        "Task " +task.tid + " Status Updated to " + task.taskAction; 
-        " " 
-       comment += `\nAssignee : ${this.getStaffName(
-        task.taskAssignee
-      )}`;
+    createCommunicationTrailTaskUpdated(comment) {
+      let ownerName = "Task Updated"
 
- 
-       
-       const options = {
+
+
+
+      const options = {
         data: {
           propertyId: this.propertyDetailObj.pid,
           type: "Task Event",
@@ -2600,6 +2031,8 @@ export default {
           // this.dialogSubTask = {};
           this.currentSubTaskTaskIndex = null;
           this.currentSubTaskIndex = null;
+          this.showAddCommentDialog =false;
+
           console.log(response);
           // this.getCommunicationTrailsCount();
           this.loading = false;
@@ -2657,33 +2090,31 @@ export default {
       comment += `\nAssign Date : ${this.getReadableDateTime(
         eventData.task.taskAssignDate
       ).split(" ")[0]}`;
-      comment += `\nEnd Date : ${
-        this.getReadableDateTime(eventData.task.taskAssignDate).split(" ")[0]
-      }`;
+      comment += `\nEnd Date : ${this.getReadableDateTime(eventData.task.taskAssignDate).split(" ")[0]
+        }`;
       if (id != this.getUser.id) {
         if (!tempTask || !tempTask.createEvent) {
           comment += "\nTask Appoinment Created";
         } else {
           comment += "\nTask Appoinment Updated";
         }
-        if(eventData.isAllDay){
+        if (eventData.isAllDay) {
           comment += `\nAppointent Date : ${this.getReadableDateTime(time).split(" ")[0]} AllDay`;
 
-        }else{
+        } else {
           comment += `\nAppointent Date : ${this.getReadableDateTime(time)}`;
 
         }
 
-        
-        comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
-        comment += `\nAppointment Location : ${
-  eventData.locationLatitude && eventData.locationLongitude
-    ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
-    : '--'
-}`;
 
-// comment += `\nAppointment Description : ${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`;
-            
+        comment += `\nAppointent Calendar : ${eventData.task.calendar}`;
+        comment += `\nAppointment Location : ${eventData.locationLatitude && eventData.locationLongitude
+            ? `https://maps.google.com/?q=${eventData.locationLatitude},${eventData.locationLongitude}`
+            : '--'
+          }`;
+
+        // comment += `\nAppointment Description : ${this.propertyDetailObj.propertyId}:<br>${this.commentPropertyDetails}<br><b>- Note:</b>${eventData.note}`;
+
       }
       const options = {
         data: {
@@ -2708,7 +2139,7 @@ export default {
           // this.scrollToTop();
           // });
 
-           this.closeSubtask();
+          this.closeSubtask();
           // this.dialogSubTask = {};
           this.currentSubTaskTaskIndex = null;
           this.currentSubTaskIndex = null;
@@ -2895,6 +2326,7 @@ export default {
         taskEndDate: null,
         taskAction: "Pending",
         taskComment: "",
+        taskAssigneeComment: "",
         isEditing: true,
         assignDateMenu: false,
         endDateMenu: false,
@@ -2911,15 +2343,15 @@ export default {
         parentTaskId: "",
         isNewTask: true,
         locationCity: "",
-      
-      district: "",
-      province: "",
-      dsDivision: "",
-      locationLatitude: 0,
-      locationLongitude: 0,
-      localAuthorityArea: "",
-      locationPinValue: "",
-      isSaveClicked:false,
+
+        district: "",
+        province: "",
+        dsDivision: "",
+        locationLatitude: 0,
+        locationLongitude: 0,
+        localAuthorityArea: "",
+        locationPinValue: "",
+        isSaveClicked: false,
 
       });
       this.$nextTick(() => {
@@ -2928,7 +2360,7 @@ export default {
       this.expandedTasks.push(this.tasks.length - 1); // expand new task
       // this.expandedTasks.push(0); // expand new task
     },
-    
+
 
     toggleTaskDetails(index) {
       const i = this.expandedTasks.indexOf(index);
@@ -2943,7 +2375,7 @@ export default {
       return this.expandedTasks.includes(index);
     },
     toggleEditTask(task, index) {
-       task.isSaveClicked=true;
+      task.isSaveClicked = true;
       console.log("TASK", task);
       const tempTask = this.getMainTampTask(task);
 
@@ -2958,7 +2390,7 @@ export default {
           !task.taskAssignDate ||
           !task.taskEndDate
         ) {
-         
+
 
           EventBus.emit("alert", {
             type: "warning",
@@ -2968,7 +2400,7 @@ export default {
 
           return;
         }
-        if(! task.labelList.length > 0){
+        if (!task.labelList.length > 0) {
           EventBus.emit("alert", {
             type: "warning",
             message: "At least one label is required.",
@@ -2992,21 +2424,21 @@ export default {
           console.log("task.startDate", task.startDate);
           console.log("task.subTaskAssignDate", task.taskAssignDate);
           console.log("startDate", task.startTime);
-          if(!task.isAllDay){
-             this.taskdatetimeStart = `${startDate}T${task.startTime}:00`;
+          if (!task.isAllDay) {
+            this.taskdatetimeStart = `${startDate}T${task.startTime}:00`;
 
-          }else{
-             task.startTime="23:59";
-             this.taskdatetimeStart = `${startDate}T23:59:00`;
-             console.log("this.taskdatetimeStart",this.taskdatetimeStart);
+          } else {
+            task.startTime = "23:59";
+            this.taskdatetimeStart = `${startDate}T23:59:00`;
+            console.log("this.taskdatetimeStart", this.taskdatetimeStart);
 
           }
-         
+
           const currentTime = new Date().toLocaleString("en-US", {
             timeZone: "Asia/Colombo",
           });
 
-         
+
 
           // if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
           //   EventBus.emit("showToast", {
@@ -3022,39 +2454,39 @@ export default {
             (!tempTask ||
               tempTask.createEvent != task.createEvent ||
               tempTask.startDate != task.startDate ||
-              tempTask.startTime != task.startTime || 
+              tempTask.startTime != task.startTime ||
               tempTask.isAllDay != task.isAllDay ||
               tempTask.calendar != task.calendar ||
-               tempTask.selectedLocation != task.selectedLocation ||
-                  tempTask.locationLatitude !=task.locationLatitude || 
-                  tempTask.locationLongitude !=task.locationLongitude
-            
-            ) 
-                     
-                 
+              tempTask.selectedLocation != task.selectedLocation ||
+              tempTask.locationLatitude != task.locationLatitude ||
+              tempTask.locationLongitude != task.locationLongitude
+
+            )
+
+
           ) {
-             if (           
-            new Date(this.taskdatetimeStart).getTime() <
+            if (
+              new Date(this.taskdatetimeStart).getTime() <
               new Date(currentTime).getTime()
-          ) {
-            EventBus.emit("showToast", {
-              type: "error",
-              message: "Selected time is in the past or now.",
-              toastId: "00003",
-            });
-            return;
-          }
-          const date = new Date(this.taskdatetimeStart);
-          console.log("date", date);
+            ) {
+              EventBus.emit("showToast", {
+                type: "error",
+                message: "Selected time is in the past or now.",
+                toastId: "00003",
+              });
+              return;
+            }
+            const date = new Date(this.taskdatetimeStart);
+            console.log("date", date);
 
-          // date.setTime(date.getTime() + 3600000 * 6.5);
-          // date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
-          date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
+            // date.setTime(date.getTime() + 3600000 * 6.5);
+            // date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
+            date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
 
-          this.taskdatetimeEnd = date
-            .toISOString()
-            .slice(0, 19)
-            .replace("T", "T");
+            this.taskdatetimeEnd = date
+              .toISOString()
+              .slice(0, 19)
+              .replace("T", "T");
 
             if (sessionStorage.getItem("loggedIn") == "true") {
               this.currentTask.type = "main";
@@ -3099,6 +2531,7 @@ export default {
         taskEndDate: null,
         taskAction: "Pending",
         taskComment: "",
+        taskAssigneeComment: "",
         isEditing: true,
         assignDateMenu: false,
         endDateMenu: false,
@@ -3114,16 +2547,16 @@ export default {
         labelList: [],
         parentTaskId: task.id,
         isNewTask: true,
-          locationCity: "",
-      
-      district: "",
-      province: "",
-      dsDivision: "",
-      locationLatitude: 0,
-      locationLongitude: 0,
-      localAuthorityArea: "",
-      locationPinValue: "",
-      isSaveCliaked:false,
+        locationCity: "",
+
+        district: "",
+        province: "",
+        dsDivision: "",
+        locationLatitude: 0,
+        locationLongitude: 0,
+        localAuthorityArea: "",
+        locationPinValue: "",
+        isSaveCliaked: false,
       };
 
       // task.subTasks.push(newSubTask);
@@ -3199,11 +2632,11 @@ export default {
       this.loading = true;
       const appointmentType = "Task Event";
       let eventStartAt = 0;
-   
-      eventStartAt=this.combineDateAndTime(task.startDate, task.startTime) ;
 
-     
-      
+      eventStartAt = this.combineDateAndTime(task.startDate, task.startTime);
+
+
+
 
       let options = {
         data: {
@@ -3215,13 +2648,14 @@ export default {
           taskEndDate: task.taskEndDate,
           taskAction: task.taskAction,
           taskComment: task.taskComment,
+          taskAssigneeComment: task.taskAssigneeComment,
           createEvent: task.createEvent,
           calendar: task.calendar,
           locationLatitude: task.locationLatitude ? task.locationLatitude : 0,
-          locationLongitude:task.locationLongitude ? task.locationLongitude: 0 ,
-          location:task.selectedLocation,
-          isAllDay:task.isAllDay,
-          eventNote:task.description,
+          locationLongitude: task.locationLongitude ? task.locationLongitude : 0,
+          location: task.selectedLocation,
+          isAllDay: task.isAllDay,
+          eventNote: task.description,
           eventStartAt: eventStartAt ? eventStartAt : 0,
           labelList: task.labelList,
           parentTaskId: task.parentTaskId,
@@ -3262,15 +2696,16 @@ export default {
                 title: subTask.taskName,
                 description: subTask.taskComment,
                 selectedCalendar: subTask.calendar,
-                locationLatitude:subTask.locationLatitude,
-                locationLongitude:subTask.locationLongitude,
-                isAllDay:subTask.isAllDay,
+                locationLatitude: subTask.locationLatitude,
+                locationLongitude: subTask.locationLongitude,
+                isAllDay: subTask.isAllDay,
+
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
                 tid: response.data.tid,
                 note: task.description,
-                
+
               };
 
               console.log("subTask?.createEvent", subTask?.createEvent);
@@ -3280,21 +2715,21 @@ export default {
                 (this.tempdialogSubTask.createEvent !=
                   this.dialogSubTask.createEvent ||
                   this.tempdialogSubTask.calendar !=
-                    this.dialogSubTask.calendar ||
+                  this.dialogSubTask.calendar ||
                   this.tempdialogSubTask.startTime !=
-                    this.dialogSubTask.startTime ||
+                  this.dialogSubTask.startTime ||
                   this.tempdialogSubTask.startDate !=
-                    this.dialogSubTask.startDate ||
+                  this.dialogSubTask.startDate ||
 
-                     this.tempdialogSubTask.locationLongitude !=
-                    this.dialogSubTask.locationLongitude ||
+                  this.tempdialogSubTask.locationLongitude !=
+                  this.dialogSubTask.locationLongitude ||
                   this.tempdialogSubTask.locationLatitude !=
-                    this.dialogSubTask.locationLatitude ||
+                  this.dialogSubTask.locationLatitude ||
                   this.tempdialogSubTask.location !=
-                    this.dialogSubTask.location ||
-                     this.tempdialogSubTask.isAllADay !=
-                    this.dialogSubTask.isAllADa
-                  )
+                  this.dialogSubTask.location ||
+                  this.tempdialogSubTask.isAllADay !=
+                  this.dialogSubTask.isAllADa
+                )
               ) {
                 console.log("eventData", eventData);
                 this.createAppointment(eventData);
@@ -3316,15 +2751,16 @@ export default {
                 description: task.taskComment,
                 selectedCalendar: task.calendar,
                 locationLatitude: task.locationLatitude,
-                locationLongitude:task.locationLongitude,
-                isAllDay:task.isAllDay,
-                
+                locationLongitude: task.locationLongitude,
+                isAllDay: task.isAllDay,
+
+
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
                 tid: response.data.tid,
                 note: task.description,
-                
+
               };
               if (
                 task?.createEvent &&
@@ -3335,8 +2771,8 @@ export default {
                   tempTask.calendar != task.calendar ||
                   tempTask.isAllDay != task.isAllDay ||
                   tempTask.selectedLocation != task.selectedLocation ||
-                  tempTask.locationLatitude !=task.locationLatitude || 
-                  tempTask.locationLongitude !=task.locationLongitude
+                  tempTask.locationLatitude != task.locationLatitude ||
+                  tempTask.locationLongitude != task.locationLongitude
                 )
               ) {
                 // console.log("eventData",eventData)
@@ -3380,9 +2816,9 @@ export default {
                 title: subTask.taskName,
                 description: subTask.taskComment,
                 selectedCalendar: subTask.calendar,
-                 locationLatitude:subTask.locationLatitude,
-                locationLongitude:subTask.locationLongitude,
-                isAllDay:subTask.isAllDay,
+                locationLatitude: subTask.locationLatitude,
+                locationLongitude: subTask.locationLongitude,
+                isAllDay: subTask.isAllDay,
                 taskType: "SubTask",
                 inviteesList: [],
                 task: subTask,
@@ -3394,21 +2830,21 @@ export default {
                 (this.tempdialogSubTask.createEvent !=
                   this.dialogSubTask.createEvent ||
                   this.tempdialogSubTask.calendar !=
-                    this.dialogSubTask.calendar ||
+                  this.dialogSubTask.calendar ||
                   this.tempdialogSubTask.startTime !=
-                    this.dialogSubTask.startTime ||
+                  this.dialogSubTask.startTime ||
                   this.tempdialogSubTask.startDate !=
-                    this.dialogSubTask.startDate ||
-                     this.tempdialogSubTask.locationLongitude !=
-                    this.dialogSubTask.locationLongitude ||
+                  this.dialogSubTask.startDate ||
+                  this.tempdialogSubTask.locationLongitude !=
+                  this.dialogSubTask.locationLongitude ||
                   this.tempdialogSubTask.locationLatitude !=
-                    this.dialogSubTask.locationLatitude ||
+                  this.dialogSubTask.locationLatitude ||
                   this.tempdialogSubTask.location !=
-                    this.dialogSubTask.location ||
-                     this.tempdialogSubTask.isAllADay !=
-                    this.dialogSubTask.isAllADa
-                  
-                  )
+                  this.dialogSubTask.location ||
+                  this.tempdialogSubTask.isAllADay !=
+                  this.dialogSubTask.isAllADa
+
+                )
               ) {
                 // console.log("eventData",eventData)
                 this.createAppointment(eventData);
@@ -3429,14 +2865,14 @@ export default {
                 title: task.taskName,
                 description: task.taskComment,
                 selectedCalendar: task.calendar,
-                   locationLatitude: task.locationLatitude,
-                locationLongitude:task.locationLongitude,
+                locationLatitude: task.locationLatitude,
+                locationLongitude: task.locationLongitude,
                 taskType: "MainTask",
                 inviteesList: [],
                 task: task,
                 tid: response.data.tid,
                 note: task.description,
-                isAllDay:task.isAllDay,
+                isAllDay: task.isAllDay,
               };
               if (
                 task?.createEvent &&
@@ -3445,10 +2881,10 @@ export default {
                   tempTask.startDate != task.startDate ||
                   tempTask.startTime != task.startTime ||
                   tempTask.calendar != task.calendar ||
-                         tempTask.isAllDay != task.isAllDay ||
+                  tempTask.isAllDay != task.isAllDay ||
                   tempTask.selectedLocation != task.selectedLocation ||
-                  tempTask.locationLatitude !=task.locationLatitude || 
-                  tempTask.locationLongitude !=task.locationLongitude
+                  tempTask.locationLatitude != task.locationLatitude ||
+                  tempTask.locationLongitude != task.locationLongitude
                 )
               ) {
                 // console.log("eventData",eventData)
@@ -3727,6 +3163,7 @@ export default {
               taskEndDate: task.taskEndDate,
               taskAction: task.taskAction,
               taskComment: task.taskComment,
+              taskAssigneeComment: task.taskAssigneeComment ? task.taskAssigneeComment : "",
               createEvent: task.createEvent,
               calendar: task.calendar,
               startDate: hasEvent
@@ -3749,6 +3186,7 @@ export default {
                   taskEndDate: sub.taskEndDate,
                   taskAction: sub.taskAction,
                   taskComment: sub.taskComment,
+                  taskAssigneeComment: sub.taskAssigneeComment ? sub.taskAssigneeComment : "",
                   createEvent: sub.createEvent,
                   calendar: sub.calendar,
                   startDate: hasSubEvent
@@ -3762,35 +3200,35 @@ export default {
                   isEditing: false,
                   label: null,
                   isNewTask: false,
-                         isAllDay:sub.isAllDay,
-                locationCity: "",
-      district: "",
-      province: "",
-      dsDivision: "",
-      locationLatitude: sub.locationLatitude,
-      locationLongitude: sub.locationLongitude,
-      selectedLocation:sub.location,
-      description:sub.eventNote,
-      localAuthorityArea: "",
-      locationPinValue: "",
-      isSaveClicked:false,
+                  isAllDay: sub.isAllDay,
+                  locationCity: "",
+                  district: "",
+                  province: "",
+                  dsDivision: "",
+                  locationLatitude: sub.locationLatitude,
+                  locationLongitude: sub.locationLongitude,
+                  selectedLocation: sub.location,
+                  description: sub.eventNote,
+                  localAuthorityArea: "",
+                  locationPinValue: "",
+                  isSaveClicked: false,
                 };
               }),
               label: null,
               isEditing: false,
               isNewTask: false,
-              isAllDay:task.isAllDay,
-                locationCity: "",
-      district: "",
-      province: "",
-      dsDivision: "",
-      locationLatitude: task.locationLatitude,
-      locationLongitude: task.locationLongitude,
-      selectedLocation:task.location,
-      description:task.eventNote,
-      localAuthorityArea: "",
-      locationPinValue: "",
-      isSaveClicked:false,
+              isAllDay: task.isAllDay,
+              locationCity: "",
+              district: "",
+              province: "",
+              dsDivision: "",
+              locationLatitude: task.locationLatitude,
+              locationLongitude: task.locationLongitude,
+              selectedLocation: task.location,
+              description: task.eventNote,
+              localAuthorityArea: "",
+              locationPinValue: "",
+              isSaveClicked: false,
             };
           });
           console.log("tasksgggggggggg", this.tasks);
@@ -3808,7 +3246,7 @@ export default {
       const midnight = new Date(date);
       midnight.setHours(0, 0, 0, 0);
       const startDate = Math.floor(midnight.getTime() / 1000);
-      console.log("startDatehhhhhhhhhhhhhh",startDate);
+      console.log("startDatehhhhhhhhhhhhhh", startDate);
 
       return startDate;
     },
@@ -3927,9 +3365,9 @@ export default {
       this.showSubTaskDialog = true;
     },
     validateSubTaskEdit(subTask) {
-    
+
       const correntTask = this.tasks[this.currentSubTaskTaskIndex];
-      
+
       if (
         correntTask?.isEditing ||
         correntTask?.taskAction == "Done" ||
@@ -3942,8 +3380,8 @@ export default {
       }
     },
     validateSave() {
-      this.dialogSubTask.isSaveClicked=true;
-     // const tempSubTask=this.getSubTempTask();
+      this.dialogSubTask.isSaveClicked = true;
+      // const tempSubTask=this.getSubTempTask();
       if (
         !this.dialogSubTask.taskName ||
         !this.dialogSubTask.taskAssignor ||
@@ -3958,26 +3396,26 @@ export default {
         });
         return;
       }
-        if(! this.dialogSubTask.labelList.length > 0){
-          EventBus.emit("alert", {
-            type: "warning",
-            message: "At least one label is required.",
-            toastId: "00003",
-          });
-          return;
-        }
+      if (!this.dialogSubTask.labelList.length > 0) {
+        EventBus.emit("alert", {
+          type: "warning",
+          message: "At least one label is required.",
+          toastId: "00003",
+        });
+        return;
+      }
 
-                     
+
       if (
         this.dialogSubTask.createEvent &&
-        (!this.dialogSubTask.calendar ||        
+        (!this.dialogSubTask.calendar ||
           !this.dialogSubTask.startDate ||
-         (!this.dialogSubTask.startTime && !this.dialogSubTask.isAllDay)  
-   
+          (!this.dialogSubTask.startTime && !this.dialogSubTask.isAllDay)
 
-          
 
-        
+
+
+
         )
       ) {
         EventBus.emit("alert", {
@@ -3986,130 +3424,130 @@ export default {
           toastId: "00003",
         });
         return;
-      } else 
-         if (
-           this.dialogSubTask.createEvent &&
-            (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent ||
-              this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
-              this.tempdialogSubTask.startTime != this.dialogSubTask.startTime || 
-              this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
-              this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
-               this.tempdialogSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
-                  this.tempdialogSubTask.locationLatitude !=this.dialogSubTask.locationLatitude || 
-                this.tempdialogSubTask.locationLongitude !=this.dialogSubTask.locationLongitude
-            
-            )) {
-     
-
-
-        console.log(
-          "this.tempdialogSubTask",
-          this.tempdialogSubTask
-        );
-        console.log("this.dialogSubTask.createEvent", this.dialogSubTask);
-        const startDate = this.epochToIso(this.dialogSubTask.startDate);
-        console.log(
-          "this.dialogSubTask.startDate",
-          this.dialogSubTask.startDate
-        );
-        console.log(
-          "dialogSubTask.subTaskAssignDate",
-          this.dialogSubTask.taskAssignDate
-        );
-        console.log("startDate", startDate);
-        if(this.dialogSubTask.isAllDay){
-          this.dialogSubTask.startTime="23:59";
-          this.subTaskdatetimeStart = `${startDate}T23:59:00`;
-
-        }else{
-          this.subTaskdatetimeStart = `${startDate}T${this.dialogSubTask.startTime}:00`;
-
-        }
-        
-        const currentTime = new Date().toLocaleString("en-US", {
-          timeZone: "Asia/Colombo",
-        });
-
+      } else
         if (
-          (new Date(this.subTaskdatetimeStart).getTime() <
-            new Date(currentTime).getTime()) 
-          
-        ) {
-          EventBus.emit("showToast", {
-            type: "error",
-            message: "Selected time is in the past or now.",
-            toastId: "00003",
-          });
-          return;
-        }
-        const date = new Date(this.subTaskdatetimeStart);
-        console.log("date", date);
+          this.dialogSubTask.createEvent &&
+          (this.tempdialogSubTask.createEvent != this.dialogSubTask.createEvent ||
+            this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
+            this.tempdialogSubTask.startTime != this.dialogSubTask.startTime ||
+            this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+            this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
+            this.tempdialogSubTask.selectedLocation != this.dialogSubTask.selectedLocation ||
+            this.tempdialogSubTask.locationLatitude != this.dialogSubTask.locationLatitude ||
+            this.tempdialogSubTask.locationLongitude != this.dialogSubTask.locationLongitude
 
-        // date.setTime(date.getTime() + 3600000 * 6.5);
-        // date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
-        date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
+          )) {
 
-        this.subTaskdatetimeEnd = date
-          .toISOString()
-          .slice(0, 19)
-          .replace("T", "T");
 
-        // if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
-        //   EventBus.emit("showToast", {
-        //     type: "error",
-        //     message: "Invalid End Time",
-        //     toastId: "00003",
-        //   });
-        //   return;
-        // }
 
-        if (
-          this.tempdialogSubTask.createEvent !=
-            this.dialogSubTask.createEvent ||
-          this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
-          this.tempdialogSubTask.startTime != this.dialogSubTask.startTime ||
-           this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
-             this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
-          this.tempdialogSubTask.location != this.dialogSubTask.loacation ||
-         
-          this.tempdialogSubTask.locationLatitude != this.dialogSubTask.locationLatitude||
-          this.tempdialogSubTask.locationLongitude != this.dialogSubTask.locationLongitude 
-        ) {
-          if (sessionStorage.getItem("loggedIn") == "true") {
-            this.currentTask.type = "sub";
-            this.currentTask.value = this.dialogSubTask;
-            this.confirmDialog = true;
+          console.log(
+            "this.tempdialogSubTask",
+            this.tempdialogSubTask
+          );
+          console.log("this.dialogSubTask.createEvent", this.dialogSubTask);
+          const startDate = this.epochToIso(this.dialogSubTask.startDate);
+          console.log(
+            "this.dialogSubTask.startDate",
+            this.dialogSubTask.startDate
+          );
+          console.log(
+            "dialogSubTask.subTaskAssignDate",
+            this.dialogSubTask.taskAssignDate
+          );
+          console.log("startDate", startDate);
+          if (this.dialogSubTask.isAllDay) {
+            this.dialogSubTask.startTime = "23:59";
+            this.subTaskdatetimeStart = `${startDate}T23:59:00`;
+
           } else {
-            EventBus.emit("alert", {
-              type: "warning",
-              message: "You are not logged into your Gmail account.",
+            this.subTaskdatetimeStart = `${startDate}T${this.dialogSubTask.startTime}:00`;
+
+          }
+
+          const currentTime = new Date().toLocaleString("en-US", {
+            timeZone: "Asia/Colombo",
+          });
+
+          if (
+            (new Date(this.subTaskdatetimeStart).getTime() <
+              new Date(currentTime).getTime())
+
+          ) {
+            EventBus.emit("showToast", {
+              type: "error",
+              message: "Selected time is in the past or now.",
               toastId: "00003",
             });
-            this.initializeGapi2();
             return;
           }
-        } else {
-          this.confirmDialog = false;
-          this.saveSubTaskDialog(
-            this.subTaskdatetimeStart,
-            this.subTaskdatetimeEnd
-          );
-        }
-      } else if(!this.dialogSubTask.createEvent){
-        this.dialogSubTask.createEvent = false;
-        (this.dialogSubTask.calendar = ""),
-          (this.dialogSubTask.startDate = ""),
-          (this.dialogSubTask.startTime = ""),
-              (this.dialogSubTask.locationLongitude = ""),
-          (this.dialogSubTask.locationLatitude = ""),
-          (this.dialogSubTask.location = ""),
-          (this.dialogSubTask.isAllDay= "");
+          const date = new Date(this.subTaskdatetimeStart);
+          console.log("date", date);
 
-        this.saveSubTaskDialog();
-      }else{
+          // date.setTime(date.getTime() + 3600000 * 6.5);
+          // date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
+          date.setTime(date.getTime() + 3600000 * 5.5 + 60000 * 45);
+
+          this.subTaskdatetimeEnd = date
+            .toISOString()
+            .slice(0, 19)
+            .replace("T", "T");
+
+          // if (new Date(datetimeStart).getTime() > new Date(datetimeEnd).getTime()) {
+          //   EventBus.emit("showToast", {
+          //     type: "error",
+          //     message: "Invalid End Time",
+          //     toastId: "00003",
+          //   });
+          //   return;
+          // }
+
+          if (
+            this.tempdialogSubTask.createEvent !=
+            this.dialogSubTask.createEvent ||
+            this.tempdialogSubTask.calendar != this.dialogSubTask.calendar ||
+            this.tempdialogSubTask.startTime != this.dialogSubTask.startTime ||
+            this.tempdialogSubTask.startDate != this.dialogSubTask.startDate ||
+            this.tempdialogSubTask.isAllDay != this.dialogSubTask.isAllDay ||
+            this.tempdialogSubTask.location != this.dialogSubTask.loacation ||
+
+            this.tempdialogSubTask.locationLatitude != this.dialogSubTask.locationLatitude ||
+            this.tempdialogSubTask.locationLongitude != this.dialogSubTask.locationLongitude
+          ) {
+            if (sessionStorage.getItem("loggedIn") == "true") {
+              this.currentTask.type = "sub";
+              this.currentTask.value = this.dialogSubTask;
+              this.confirmDialog = true;
+            } else {
+              EventBus.emit("alert", {
+                type: "warning",
+                message: "You are not logged into your Gmail account.",
+                toastId: "00003",
+              });
+              this.initializeGapi2();
+              return;
+            }
+          } else {
+            this.confirmDialog = false;
+            this.saveSubTaskDialog(
+              this.subTaskdatetimeStart,
+              this.subTaskdatetimeEnd
+            );
+          }
+        } else if (!this.dialogSubTask.createEvent) {
+          this.dialogSubTask.createEvent = false;
+          (this.dialogSubTask.calendar = ""),
+            (this.dialogSubTask.startDate = ""),
+            (this.dialogSubTask.startTime = ""),
+            (this.dialogSubTask.locationLongitude = ""),
+            (this.dialogSubTask.locationLatitude = ""),
+            (this.dialogSubTask.location = ""),
+            (this.dialogSubTask.isAllDay = "");
+
+          this.saveSubTaskDialog();
+        } else {
           this.saveSubTaskDialog();
 
-      }
+        }
     },
 
     saveConfirm() {
@@ -4245,8 +3683,8 @@ export default {
     },
 
     onClickLocationPin(task) {
-      console.log("selectedTaskForMap",task)
-      this.selectedTaskForMap=task;
+      console.log("selectedTaskForMap", task)
+      this.selectedTaskForMap = task;
       if (
         this.selectedTaskForMap.locationCity &&
         this.selectedTaskForMap.locationLatitude &&
@@ -4355,21 +3793,25 @@ export default {
         // ${buyer.salutation}${buyer.fullName} - ${buyer.mobileNumber}
         sellerLine;
     },
-    manageInProgress(task){
+    manageInProgress(task) {
       task.taskAction = "In Progress",
-      this.updateTask(task);
+        this.updateTask(task, "Status");
     },
-       manageInComplete(task){
+    manageInComplete(task) {
       task.taskAction = "Complete",
-      this.updateTask(task);
+        this.updateTask(task, "Status");
     },
-    updateTask(task){
-        // const appointmentType = "Task Event";
-        let eventStartAt=0;
-           if(task.createEvent){
-     eventStartAt=this.combineDateAndTime(task.startDate, task.startTime);
-           }
-       let options = {
+    saveComment(task) {
+      this.updateTask(task, "Comment");
+
+    },
+    updateTask(task, method) {
+      // const appointmentType = "Task Event";
+      let eventStartAt = 0;
+      if (task.createEvent) {
+        eventStartAt = this.combineDateAndTime(task.startDate, task.startTime);
+      }
+      let options = {
         data: {
           taskId: task.id,
           pid: this.propertyDetailObj.pid,
@@ -4380,13 +3822,14 @@ export default {
           taskEndDate: task.taskEndDate,
           taskAction: task.taskAction,
           taskComment: task.taskComment,
+          taskAssigneeComment: task.taskAssigneeComment,
           createEvent: task.createEvent,
           calendar: task.calendar,
           locationLatitude: task.locationLatitude ? task.locationLatitude : 0,
-          locationLongitude:task.locationLongitude ? task.locationLongitude: 0 ,
-          location:task.selectedLocation,
-          isAllDay:task.isAllDay,
-          eventNote:task.description,
+          locationLongitude: task.locationLongitude ? task.locationLongitude : 0,
+          location: task.selectedLocation,
+          isAllDay: task.isAllDay,
+          eventNote: task.description,
           eventStartAt: eventStartAt ? eventStartAt : 0,
           labelList: task.labelList,
           parentTaskId: task.parentTaskId,
@@ -4394,101 +3837,130 @@ export default {
         },
       };
 
-       Service.updateTask(
-          options,
-          async (response) => {
-            EventBus.emit("showToast", {
-              type: "success",
-              message: `Saved Changes `,
-              toastId: "00001",
-            });
+      Service.updateTask(
+        options,
+        async (response) => {
+          EventBus.emit("showToast", {
+            type: "success",
+            message: `Saved Changes `,
+            toastId: "00001",
+          });
+          let comment = "";
+          console.log(response.data);
           
-            console.log(response.data);
-            this.createCommunicationTrailStateChange(task);
+          if (method == "Status") {
+            comment =
+              "Task " + task.tid + " Status Updated to " + task.taskAction;
+            " "
+            comment += `\nAssignee : ${this.getStaffName(
+              task.taskAssignee
+            )}`;
 
-            // const subTask = task.parentTaskId ? task : null; 
-    
+          } else if (method == "Comment") {
+            if(task.parentTaskId){
+              this.dialogSubTask.taskAssigneeComment=task.taskAssigneeComment;
 
-            // if (subTask) {
-            //   const eventData = {
-            //     datetimeStart: datetimeStart,
-            //     datetimeEnd: datetimeEnd,
-            //     title: subTask.taskName,
-            //     description: subTask.taskComment,
-            //     selectedCalendar: subTask.calendar,
-            //      locationLatitude:subTask.locationLatitude,
-            //     locationLongitude:subTask.locationLongitude,
-            //     isAllDay:subTask.isAllDay,
-            //     taskType: "SubTask",
-            //     inviteesList: [],
-            //     task: subTask,
-            //     tid: response.data.tid,
-            //     note: task.description,
-            //   };
-              
-              
-            //     this.createCommunicationTrailAppointment(
-            //       eventData,
-            //       this.getUser.id,
-            //       appointmentType,
-            //       task.taskAssignDate
-            //     );
-            //     // this.showSubTaskDialog = false;
-              
-            // } else {
-            //   // const tempTask = this.getMainTampTask(task);
-            //   const eventData = {
-            //     datetimeStart: datetimeStart,
-            //     datetimeEnd: datetimeEnd,
-            //     title: task.taskName,
-            //     description: task.taskComment,
-            //     selectedCalendar: task.calendar,
-            //     locationLatitude: task.locationLatitude,
-            //     locationLongitude:task.locationLongitude,
-            //     taskType: "MainTask",
-            //     inviteesList: [],
-            //     task: task,
-            //     tid: response.data.tid,
-            //     note: task.description,
-            //     isAllDay:task.isAllDay,
-            //   };
-         
-            //     this.createCommunicationTrailAppointment(
-            //       eventData,
-            //       this.getUser.id,
-            //       appointmentType,
-            //       task.taskAssignDate
-            //     );
-              
-            // }
-            this.loading = false;
-            this.getTaskList();
-          },
-          (error) => {
-            console.log(error);
-            this.loading = false;
+            }
+           
+            comment =
+              "Task " + task.tid + " Comment Updated : " + task.taskAssigneeComment;
+            " "
+            comment += `\nAssignee : ${this.getStaffName(
+              task.taskAssignee)
+
+              }`;
           }
-        );
+
+          this.createCommunicationTrailTaskUpdated(comment);
+
+          // const subTask = task.parentTaskId ? task : null; 
+
+
+          // if (subTask) {
+          //   const eventData = {
+          //     datetimeStart: datetimeStart,
+          //     datetimeEnd: datetimeEnd,
+          //     title: subTask.taskName,
+          //     description: subTask.taskComment,
+          //     selectedCalendar: subTask.calendar,
+          //      locationLatitude:subTask.locationLatitude,
+          //     locationLongitude:subTask.locationLongitude,
+          //     isAllDay:subTask.isAllDay,
+          //     taskType: "SubTask",
+          //     inviteesList: [],
+          //     task: subTask,
+          //     tid: response.data.tid,
+          //     note: task.description,
+          //   };
+
+
+          //     this.createCommunicationTrailAppointment(
+          //       eventData,
+          //       this.getUser.id,
+          //       appointmentType,
+          //       task.taskAssignDate
+          //     );
+          //     // this.showSubTaskDialog = false;
+
+          // } else {
+          //   // const tempTask = this.getMainTampTask(task);
+          //   const eventData = {
+          //     datetimeStart: datetimeStart,
+          //     datetimeEnd: datetimeEnd,
+          //     title: task.taskName,
+          //     description: task.taskComment,
+          //     selectedCalendar: task.calendar,
+          //     locationLatitude: task.locationLatitude,
+          //     locationLongitude:task.locationLongitude,
+          //     taskType: "MainTask",
+          //     inviteesList: [],
+          //     task: task,
+          //     tid: response.data.tid,
+          //     note: task.description,
+          //     isAllDay:task.isAllDay,
+          //   };
+
+          //     this.createCommunicationTrailAppointment(
+          //       eventData,
+          //       this.getUser.id,
+          //       appointmentType,
+          //       task.taskAssignDate
+          //     );
+
+          // }
+          this.loading = false;
+          this.getTaskList();
+        },
+        (error) => {
+          console.log(error);
+          this.loading = false;
+        }
+      );
     },
-async closeSubtask() {
-  const query = this.$route.query;
+    async closeSubtask() {
+      const query = this.$route.query;
 
-  if (query.last === "d_l") {
-    // Wait until the route is fully replaced
-    await this.$router.replace({
-      name: this.$route.name,
-      params: this.$route.params,
-       query: {
-        last:"d_l"     
-      
-      },
-    });
+      if (query.last === "d_l") {
+        // Wait until the route is fully replaced
+        await this.$router.replace({
+          name: this.$route.name,
+          params: this.$route.params,
+          query: {
+            last: "d_l"
+
+          },
+        });
+      }
+
+      // Now safely close the subtask dialog
+      this.showSubTaskDialog = false;
+    },
+    openAddComment(task) {
+      this.tempAddComentTask = JSON.parse(JSON.stringify(task));
+      this.showAddCommentDialog = true;
+
+    },
   }
-
-  // Now safely close the subtask dialog
-  this.showSubTaskDialog = false;
-},
-  } 
 };
 </script>
 <style>
@@ -4541,6 +4013,7 @@ async closeSubtask() {
   color: #fff !important;
   /* selected text */
 }
+
 .error-border {
   border: 2px solid red !important;
   border-radius: 4px;
