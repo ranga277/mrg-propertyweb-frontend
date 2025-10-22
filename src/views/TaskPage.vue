@@ -182,16 +182,17 @@ sm="4"
 
 
   </div>
-  <div v-if=loading>
+  <div v-if="task.pid != getTaskCreatedPropety">
+  <div v-if=loading >
     <p>Loading other data</p>
 
   </div >
-  <div v-else>
+  <div v-else >
     <p>Poperty ID :  {{propertyDetailObj?.propertyId }}</p>
     <p>Seller Name: {{propertyDetailObj?.sellerSalutation }}{{ propertyDetailObj?.sellerName}}</p>
     <p>Seller Phone: {{ propertyDetailObj?.sellAgentMobile?  propertyDetailObj?.sellAgentMobile : "-"}}</p>
 
-
+</div>
   </div>
 
 </div>
@@ -284,12 +285,14 @@ import { UserRoleEnums , CommonEnums} from "@/commons/enums";
 import Service from "@/services/api.service";
 import { mapActions, mapGetters } from "vuex";
 import { PropertyTypeEnums } from "@/commons/enums";
+import globals from "@/globals";
 export default {
   data() {
     return {
       UserRoleEnums,
       CommonEnums,
       PropertyTypeEnums,
+      globals,
       taskLabelDialog:false,
       selectedLabel:"",
       labels : [],
@@ -315,6 +318,12 @@ mounted(){
   computed: {
  
     ...mapGetters(["getUser", "getUserDetails"]),
+       getTaskCreatedPropety(){
+        return globals.TASK_CREATE_PROPERTY;
+      },
+   
+    
+
   },
 
 methods:{
