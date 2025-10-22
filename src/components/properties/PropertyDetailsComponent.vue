@@ -518,7 +518,7 @@
             " location="bottom">
             <template #activator="{ props }">
               <div class="btn-online-status" v-bind="props">
-                <v-icon :color="backgroundColor">mdi-account</v-icon>
+                <v-icon :color="backgroundColor" @click="getLogin()">mdi-account</v-icon>
               </div>
             </template>
           </v-tooltip>
@@ -861,6 +861,45 @@ export default {
     handleGoogleLogin(loggedIn) {
       this.loggedIn = loggedIn;
       this.userEmail = sessionStorage.getItem("userEmail");
+    },
+    getLogin(){
+
+      if(!this.userEmail){
+        this.initializeGapi();
+
+      }
+
+    },
+     initializeGapi() {
+      console.log("Calling initializeGapi>>>>>>>");
+      // Check if the user is already logged in
+      if (sessionStorage.getItem("loggedIn") == "true") {
+        this.handleGoogleLogin("true")
+        
+
+        console.log("User is already signed in");
+        // return this.getCalendarsList();
+      }
+
+      // If GAPI is already initialized, attempt to sign in
+      if (Service.initialized) {
+        return Service.signIn(
+          () => {
+          
+          
+            this.handleGoogleLogin("true")
+          },
+
+          (error) => {
+            console.error("Sign-in error:", error);
+       
+          }
+        );
+      }
+
+      console.log("User not logged in or GAPI not initialized");
+      this.dialogSubTask.createEvent = false;
+      this.isLoggedIn = false;
     },
    
     viewLocation() {
