@@ -724,9 +724,16 @@ rentOrSell<template>
                 </v-tooltip>
               </template>
               <template v-slot:[`item.sellerMobile`]="{ item }">
-                <v-tooltip class="custom-tooltip">
+                <v-tooltip class="custom-tooltip" v-model="item.tooltipVisible"
+                 :open-on-hover="false" 
+    :open-on-click="false"
+                
+                >
                   <template v-slot:activator="{ props }">
-                    <span v-bind="props" @mouseover="onSellerMobileMouseOver(item)">
+                    <span v-bind="props" 
+                    
+                    @mouseenter="onMouseEnter(item)"
+            @mouseleave="onMouseLeave(item)">
                       <div>
                         {{ item.sellerMobile ? item.sellerMobile : "---" }}
                       </div>
@@ -2052,6 +2059,8 @@ export default {
           // console.log("response", response);
           if (response.data.length > 0) {
             response.data.forEach((element) => {
+               element.tooltipVisible = false;
+                  element.tooltipTimer = null;
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
@@ -4693,6 +4702,30 @@ export default {
 
       console.log("Mouse over sellerMobile:", item.sellerMobile);
       // Add your logic here
+    },
+      onMouseEnter(item) {
+      // clear previous timer if exists
+           this.propertyObj = {};
+       this.isLoadingSellerDetails = true;
+      clearTimeout(item.tooltipTimer);
+
+      // set new timer to show tooltip after 2 seconds
+      item.tooltipTimer = setTimeout(() => {
+       
+           item.tooltipVisible = true;
+
+        
+       
+      
+      this.getSeller(item);
+      }, 700);
+    },
+
+    onMouseLeave(item) {
+      // clear timer and hide tooltip immediately
+      clearTimeout(item.tooltipTimer);
+      item.tooltipVisible = false;
+       item.tooltipVisibleAddress = false;
     },
     normalizePropertyGrade(grade) {
       const parsed = parseInt(grade);

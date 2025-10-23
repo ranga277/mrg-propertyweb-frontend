@@ -283,9 +283,10 @@
                   <TableThumbnailImageComponent :item="item" />
                 </template> -->
                 <template v-slot:[`item.sellerName`]="{ item }">
-                  <v-tooltip class="custom-tooltip">
+                  <v-tooltip class="custom-tooltip" v-model="item.tooltipVisible" :open-on-hover="false"
+                    :open-on-click="false">
                     <template v-slot:activator="{ props }">
-                      <span v-bind="props" @mouseover="onMouseOver(item)">
+                      <span v-bind="props" @mouseenter="onMouseEnter(item, 'Name')" @mouseleave="onMouseLeave(item)">
                         <div>
                           {{ item.sellerName ? item.sellerName : "---" }}
                         </div>
@@ -382,9 +383,11 @@
                   </span>
                 </template>
                 <template v-slot:[`item.locationCity`]="{ item }">
-                  <v-tooltip class="custom-tooltip">
+                  <v-tooltip class="custom-tooltip" v-model="item.tooltipVisibleAddress" :open-on-hover="false"
+                    :open-on-click="false">
                     <template v-slot:activator="{ props }">
-                      <span v-bind="props" @mouseover="onMouseOver(item)">
+                      <span v-bind="props" @mouseenter="onMouseEnter(item, 'Address')"
+                        @mouseleave="onMouseLeave(item)">
                         <div>
                           {{ item.locationCity ? item.locationCity : "---" }}
                         </div>
@@ -1961,12 +1964,19 @@ export default {
         (response) => {
           if (response.data.length > 0) {
             response.data.forEach((element) => {
+              element.tooltipVisible = false;
+              element.tooltipTimer = null;
+              element.tooltipVisibleAddress = false;
+
               element.createdAtReadable = CommonFunctions.getReadableDateTime(
                 element.createdAt
               );
               if (element.previewImageUrl)
                 element.imageUrl = globals.API_URL + element.previewImageUrl;
+
             });
+
+
           }
           this.items = response.data;
           this.loading = false;
@@ -2020,6 +2030,33 @@ export default {
 
       console.log("Mouse over sellerMobile:", item.sellerMobile);
       // Add your logic here
+    },
+    onMouseEnter(item, coloumn) {
+      // clear previous timer if exists
+      this.propertyObj = {};
+      this.isLoadingPropertyDetails = true;
+      clearTimeout(item.tooltipTimer);
+
+      // set new timer to show tooltip after 2 seconds
+      item.tooltipTimer = setTimeout(() => {
+        if (coloumn == 'Name') {
+          item.tooltipVisible = true;
+
+        } else if (coloumn == 'Address') {
+          item.tooltipVisibleAddress = true;
+
+        }
+
+
+        this.getProperty(item);
+      }, 700);
+    },
+
+    onMouseLeave(item) {
+      // clear timer and hide tooltip immediately
+      clearTimeout(item.tooltipTimer);
+      item.tooltipVisible = false;
+      item.tooltipVisibleAddress = false;
     },
     getProperty(item) {
       console.log("Inside get property");
