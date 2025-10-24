@@ -430,7 +430,7 @@ export default {
       let options = {
         data: {
           skip: 0,
-          limit: 100,
+          limit: 1000,
           filterData: [
             {
               groupingOperator: "AND",
@@ -490,7 +490,7 @@ export default {
           let options = {
             data: {
               skip: 0,
-              limit: 100,
+              limit: 1000,
               filterData: [
                 {
                   groupingOperator: "AND",
