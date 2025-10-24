@@ -424,13 +424,12 @@ export default {
         }
       );
     },
-    myOwnTaskList() {
+    async myOwnTaskList() {
       this.loading = true;
       this.allMyTask = [];
       let options = {
         data: {
-          skip: 0,
-          limit: 1000,
+        
           filterData: [
             {
               groupingOperator: "AND",
@@ -455,6 +454,15 @@ export default {
           ],
         },
       };
+       const responseCount = await new Promise((resolve, reject) => {
+            Service.getTaskCount(
+              options,
+              (responseCount) => resolve(responseCount.data.count),
+              (error) => reject(error)
+            );
+          });
+            options.data.skip= 0;
+          options.data.limit= responseCount;
       Service.getTaskList(
         options,
         (response) => {
@@ -489,8 +497,7 @@ export default {
 
           let options = {
             data: {
-              skip: 0,
-              limit: 1000,
+        
               filterData: [
                 {
                   groupingOperator: "AND",
@@ -528,7 +535,20 @@ export default {
           }
 
           // Wrap Service.getTaskList in a Promise
+
+             
+          const responseCount = await new Promise((resolve, reject) => {
+            Service.getTaskCount(
+              options,
+              (responseCount) => resolve(responseCount.data.count),
+              (error) => reject(error)
+            );
+          });
+
+
           const responseTasks = await new Promise((resolve, reject) => {
+          options.data.skip= 0;
+          options.data.limit= responseCount;
             Service.getTaskList(
               options,
               (response) => resolve(response.data),

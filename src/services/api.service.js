@@ -1308,6 +1308,11 @@ class Service {
     options.method = Methods.POST;
     CALLERS.caller(options, callback, errorCallback);
   }
+  getTaskCount(options, callback, errorCallback) {
+    options.url = `/properties/task/count`;
+    options.method = Methods.POST;
+    CALLERS.caller(options, callback, errorCallback);
+  }
 
   getTask(options, callback, errorCallback) {
     options.url = `/properties/task/${options.id}`;
