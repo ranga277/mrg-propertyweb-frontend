@@ -3060,6 +3060,7 @@ export default {
     //     }
     //   );
     // },
+    
 
     getTaskList() {
       this.loading = true;
@@ -3067,8 +3068,7 @@ export default {
 
       const options = {
         data: {
-          skip: 0,
-          limit: 1000,
+          
           filterData: [
             //   {
             //    groupingOperator:"AND",
@@ -3103,6 +3103,11 @@ export default {
           // orderFields: ["t.createdAt desc"],
         },
       };
+      Service.getTaskCount(
+         options,
+        (countResponse) =>{
+          options.data.skip= 0;
+          options.data.limit= countResponse.data.count;
 
       Service.getTaskList(
         options,
@@ -3240,6 +3245,12 @@ export default {
           this.loading = false;
         }
       );
+        },
+        (error) => {
+          console.log(error);
+          this.loading = false;
+        }
+      ); 
     },
     convertEpochToDate(epochSeconds) {
       const date = new Date(epochSeconds * 1000);
