@@ -151,8 +151,8 @@
                             border-radius: 5px;
                           ">
                           <p>Task : {{ task.taskName }}</p>
-                          <p>Task Desc: {{ task.taskComment || "-" }}</p>
-                          <p>Task Status: {{ task.taskAction || "-" }}</p>
+                          <p>Task Desc : {{ task.taskComment || "-" }}</p>
+                          <p>Task Status : {{ task.taskAction || "-" }}</p>
 
                           <div v-if="task.pid != getTaskCreatedPropety">
                             <div v-if="!this.propertyDetailObj">
@@ -160,15 +160,15 @@
                             </div>
                             <div v-else>
                               <p>
-                                Property ID: {{ propertyDetailObj?.propertyId }}
+                                Property ID : {{ propertyDetailObj?.propertyId }}
                               </p>
                               <p>
-                                Seller Name:
+                                Seller Name :
                                 {{ propertyDetailObj?.sellerSalutation
                                 }}{{ propertyDetailObj?.sellerName }}
                               </p>
                               <p>
-                                Seller Phone:
+                                Seller Phone :
                                 {{ propertyDetailObj?.sellAgentMobile || "-" }}
                               </p>
                             </div>
@@ -254,8 +254,7 @@ export default {
       permission: [UserRoleEnums.CEO],
       propertyDetailObj: null,
       loading: false,
-      tooltipVisible: [], // Array to track visibility per tooltip
-      tooltipTimers: [], // Array to store timers per tooltip
+    
     };
   },
   mounted() {
@@ -485,6 +484,8 @@ export default {
       try {
         for (let i = 0; i < this.labels.length; i++) {
           const currentLabel = this.labels[i];
+          const backslashEscapedLabel = currentLabel.replace(/'/g, "\\'");
+          
 
           let options = {
             data: {
@@ -494,7 +495,7 @@ export default {
                 {
                   groupingOperator: "AND",
                   property: "l.label",
-                  value: currentLabel,
+                  value: backslashEscapedLabel,
                   operator: this.FilteringOperators.STRING_EQUAL,
                 },
                 {
