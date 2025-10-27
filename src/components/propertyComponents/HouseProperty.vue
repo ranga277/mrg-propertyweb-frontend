@@ -4404,6 +4404,14 @@ export default {
     },
     update() {
       console.log("UPDATE Called");
+       if((this.requestObj.rentOrSell=="SELL" && !this.requestObj.sellInformation )|| (this.requestObj.rentOrSell=="RENT" && !this.requestObj.rentInformation)){
+        this.Alert.error("Something went wrong !", true);
+        console.log("Sell or Rent information is missing", this.requestObj)
+        return;
+
+        
+
+      }
       try {
         this.$refs.formHouseProperty.validate();
         this.scrollIntoErrorField();
@@ -4411,6 +4419,7 @@ export default {
         console.error("Validation error:", error);
       }
       let caTypeValaidate = true;
+    
 
       if (this.requestObj.caRequired && !this.requestObj.caType) {
         caTypeValaidate = false;
