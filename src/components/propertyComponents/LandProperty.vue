@@ -3754,6 +3754,14 @@ export default {
       );
     },
     update() {
+       if((this.requestObj.rentOrSell=="SELL" && !this.requestObj.sellInformation )|| (this.requestObj.rentOrSell=="RENT" && !this.requestObj.rentInformation)){
+        this.Alert.error("Something went wrong !", true);
+        console.log("Sell or Rent information is missing", this.requestObj)
+        return;
+
+        
+
+      }
       this.$refs.formLandProperty.validate();
       this.scrollIntoErrorField();
       console.log(

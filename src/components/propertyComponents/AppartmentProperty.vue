@@ -2847,6 +2847,7 @@ export default {
 
         }
         if (this.id != "x") {
+          
           this.update();
         } else {
           this.save();
@@ -3088,6 +3089,14 @@ export default {
       this.$refs.formApartmentProperty.validate();
       this.scrollIntoErrorField();
       let caTypeValaidate = true;
+      if((this.requestObj.rentOrSell=="SELL" && !this.requestObj.sellInformation )|| (this.requestObj.rentOrSell=="RENT" && !this.requestObj.rentInformation)){
+        this.Alert.error("Something went wrong !", true);
+        console.log("Sell or Rent information is missing", this.requestObj)
+        return;
+
+        
+
+      }
 
       if (this.requestObj.caRequired && !this.requestObj.caType) {
         caTypeValaidate = false;
