@@ -1365,12 +1365,12 @@
                                 </v-text-field>
                               </v-row>
                             </v-col>
-                            <v-col class="pa-0 pl-4" cols="12" md="7">
+                            <v-col class="pa-0 pl-4 custom-error-field" cols="12" md="7" >
                               <div style="
                                   display: flex;
                                   align-items: center;
                                   gap: 3%;
-                                ">
+                                " >
                                 <v-checkbox v-model="requestObj.rentInformation
                                     .includeManagementFee
                                   " @click="
@@ -1381,23 +1381,26 @@
                                   :color="primaryColor" @update:modelValue="
                                     includeManagementFeeChanged('rent')
                                     "></v-checkbox>
-                                <v-radio-group class="custom-error-field" v-model="requestObj.rentInformation.negotiable
-                                  " inline hide-details density="compact" :color="primaryColor" required
-                                  :rules="requiredRadioRule">
-                                  <div style="
-                                      display: flex;
-                                      align-items: center;
-                                      flex: 1;
-                                      gap: 20px;
-                                    ">
-                                    <div style="display: flex; gap: 5px">
-                                      Negotiable
-                                      <div style="color: red">*</div>
-                                    </div>
-                                    <v-radio label="Yes" :value="true"></v-radio>
-                                    <v-radio label="No" :value="false"></v-radio>
-                                  </div>
-                                </v-radio-group>
+  <v-radio-group
+
+  v-model="requestObj.rentInformation.negotiable"
+  inline
+  hide-details
+  density="compact"
+  :color="primaryColor"
+  required
+  :rules="requiredRadioRule"
+>
+  <div style="display: flex; align-items: center; gap: 20px;" :class="{ 'custom-error-field-custom': requestObj.rentInformation.negotiable == null &&  isUpdateClick }">
+    <div style="display: flex; gap: 5px">
+      Negotiable <span style="color:red">*</span>
+    </div>
+
+    <v-radio label="Yes" :value="true"></v-radio>
+    <v-radio label="No" :value="false"></v-radio>
+  </div>
+</v-radio-group>
+
                                 <!-- <v-checkbox
                                   v-model="
                                     requestObj.rentInformation.negotiable
@@ -1699,7 +1702,10 @@
                                     align-items: center;
                                     flex: 1;
                                     gap: 20px;
-                                  ">
+                                  "
+                                   :class="{ 'custom-error-field-custom': requestObj.sellInformation.negotiable == null &&  isUpdateClick }"
+                                  >
+                                  
                                   <div style="display: flex; gap: 5px">
                                     Negotiable
                                     <div style="color: red">*</div>
@@ -2410,6 +2416,7 @@ export default {
         NON_EXCLUSIVE: "#90EE90", // light green
         PRIVATE_NE: "#FAFAD2", // light yellow
       },
+       isUpdateClick:false,
     };
   },
   mounted() {
@@ -2811,6 +2818,7 @@ export default {
       this.requestObj.type = PropertyTypeEnums.APARTMENT;
     },
     actionButtonClicked(type) {
+      this.isUpdateClick=true;
       if (type == PropertyTypeEnums.APARTMENT) {
         if (
           this.requestObj.ownership == "Joint Owners" ||
@@ -2937,6 +2945,7 @@ export default {
           options,
           (res) => {
             res;
+             this.isUpdateClick=false;
             this.Alert.success("Apartment created!", true);
             //this.showConfirmationDialog(res.data);
             this.goToBackPage();
@@ -3160,6 +3169,7 @@ export default {
           options,
           (res) => {
             console.log(res.data);
+             this.isUpdateClick=false;
             this.Alert.success("Apartment updated!", true);
             if (
               this.requestObj.commissionAgreementStatus !==
