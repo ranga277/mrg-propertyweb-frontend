@@ -6594,9 +6594,13 @@ export default {
               )
               : 0;
           //this.promotionObj.designCost = CommonFunctions.getArrayAsCommaSeperatedString(this.promotionObj.designCost);
-          if (this.promotionObj.adContent) {
-            this.attachments = this.promotionObj.adContent.attachments;
-          }
+          // if (this.promotionObj.adContent) {
+          //   this.attachments = this.promotionObj.adContent.attachments;
+          // }
+
+          if (this.promotionObj.adContent && Object.keys(this.promotionObj.adContent).length > 0) {
+  this.attachments = this.promotionObj.adContent.attachments ?? [];
+}
           if (this.propertyDetailObj.attachedPhotos) {
             this.propertyImages = this.propertyDetailObj.attachedPhotos;
           }
@@ -7114,51 +7118,101 @@ export default {
       );
       this.deletedAttachments.push(item);
     },
-    createDocument(file) {
-      this.loading = true;
-      let formData = new FormData();
-      // formData.append("referenceId", this.detailObj.pid);
-      // formData.append("name", this.documentName);
-      // formData.append("description", this.description);
-      console.log("Media type:", this.getMediaType(file));
-      if (file) {
-        formData.append("file", file);
-        formData.append("mediaType", this.getMediaType(file));
-      }
-      formData.append("type", "_COMMON");
+    // createDocument(file) {
+    //   this.loading = true;
+    //   let formData = new FormData();
+    //   // formData.append("referenceId", this.detailObj.pid);
+    //   // formData.append("name", this.documentName);
+    //   // formData.append("description", this.description);
+    //   console.log("Media type:", this.getMediaType(file));
+    //   if (file) {
+    //     formData.append("file", file);
+    //     formData.append("mediaType", this.getMediaType(file));
+    //   }
+    //   formData.append("type", "_COMMON");
 
-      const options = {
-        data: formData,
-      };
-      Service.createDocument(
-        options,
-        (response) => {
-          if (response.status === 200) {
-            this.Alert.success("Document added successfully!", false);
-            this.documentId = response.data.documentId;
-            this.attachments.push(response.data);
-            this.isattachnemt = true;
+    //   const options = {
+    //     data: formData,
+    //   };
+    //   Service.createDocument(
+    //     options,
+    //     (response) => {
+    //       if (response.status === 200) {
+    //         this.Alert.success("Document added successfully!", false);
+    //         this.documentId = response.data.documentId;
+    //         this.attachments.push(response.data);
+    //         this.isattachnemt = true;
 
-            //this.promotionObj.finalAdImage = response.data.documentId;
-            console.log("event send", response.data);
-            console.log("Got DocumentId", this.documentId);
-            EventBus.emit("new-document-upload-data-emitted", response.data);
+    //         //this.promotionObj.finalAdImage = response.data.documentId;
+    //         console.log("event send", response.data);
+    //         console.log("Got DocumentId", this.documentId);
+    //         EventBus.emit("new-document-upload-data-emitted", response.data);
 
-            //this.resetData();
-            this.loading = false;
-          }
-        },
-        (error) => {
-          this.Alert.error(
-            error.response
-              ? error.response.data.fault.description
-              : "Something went wrong !",
-            true
-          );
+    //         //this.resetData();
+    //         this.loading = false;
+    //       }
+    //     },
+    //     (error) => {
+    //       this.Alert.error(
+    //         error.response
+    //           ? error.response.data.fault.description
+    //           : "Something went wrong !",
+    //         true
+    //       );
+    //       this.loading = false;
+    //     }
+    //   );
+    // },
+    async createDocument(file) {
+  this.loading = true;
+  let formData = new FormData();
+
+  console.log("Media type:", this.getMediaType(file));
+
+  if (file) {
+    formData.append("file", file);
+    formData.append("mediaType", this.getMediaType(file));
+  }
+  
+  formData.append("type", "_COMMON");
+
+  const options = {
+    data: formData,
+  };
+
+  return new Promise((resolve, reject) => {
+    Service.createDocument(
+      options,
+      (response) => {
+        if (response.status === 200) {
+          this.Alert.success("Document added successfully!", false);
+          this.documentId = response.data.documentId;
+          this.attachments.push(response.data);
+          this.isattachnemt = true;
+
+          console.log("event send", response.data);
+          console.log("Got DocumentId", this.documentId);
+
+          EventBus.emit("new-document-upload-data-emitted", response.data);
+
           this.loading = false;
+          resolve(response.data);   // ✅ resolve here
         }
-      );
-    },
+      },
+      (error) => {
+        this.Alert.error(
+          error.response
+            ? error.response.data.fault.description
+            : "Something went wrong !",
+          true
+        );
+        this.loading = false;
+        reject(error);  
+      }
+    );
+  });
+},
+
     deleteDocument(document) {
       this.setProcessing(true);
       const options = {

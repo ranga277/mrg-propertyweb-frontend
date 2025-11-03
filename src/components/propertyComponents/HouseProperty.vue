@@ -2243,7 +2243,9 @@ item, idx
                                           align-items: center;
                                           flex: 1;
                                           gap: 20px;
-                                        ">
+                                        "
+                                         :class="{ 'custom-error-field-custom': requestObj.rentInformation.negotiable == null &&  isUpdateClick }"
+                                        >
                                         <div style="display: flex; gap: 5px">
                                           Negotiable
                                           <div style="color: red">*</div>
@@ -2455,7 +2457,9 @@ item, idx
                                         align-items: center;
                                         flex: 1;
                                         gap: 20px;
-                                      ">
+                                      "
+                                       :class="{ 'custom-error-field-custom': requestObj.sellInformation.negotiable == null &&  isUpdateClick }"
+                                      >
                                       <div style="display: flex; gap: 5px">
                                         Negotiable
                                         <div style="color: red">*</div>
@@ -3600,6 +3604,7 @@ export default {
         NON_EXCLUSIVE: "#90EE90", // light green
         PRIVATE_NE: "#FAFAD2", // light yellow
       },
+      isUpdateClick:false,
 
     };
   },
@@ -4100,6 +4105,7 @@ export default {
       // }
     },
     actionButtonClicked(type) {
+       this.isUpdateClick=true;
       if (type == PropertyTypeEnums.HOUSE) {
         if (
           this.requestObj.ownership == "Joint Owners" ||
@@ -4173,6 +4179,7 @@ export default {
     save() {
       this.$refs.formHouseProperty.validate();
       this.scrollIntoErrorField();
+      
 
 
 
@@ -4232,6 +4239,7 @@ export default {
         Service.createHouse(
           options,
           (res) => {
+             this.isUpdateClick=false;
             console.log(res.data);
             this.Alert.success("House created!", true);
             // this.showConfirmationDialog(res.data);
@@ -4484,6 +4492,7 @@ export default {
           options,
           (res) => {
             console.log(res.data);
+            this.isUpdateClick=false;
             this.Alert.success("House updated!", true);
             if (
               this.requestObj.commissionAgreementStatus !==

@@ -203,7 +203,14 @@ canvas.custom-canvas {
   border: 2px solid red !important;
   border-radius: 25px !important;
 }
-
+.custom-error-field-custom{
+ 
+  border: 3px solid red !important;
+  width: 50%;
+   border-radius: 5px !important;
+  height: 40px;
+  padding:5px;
+}
 
 .main-bg-color-class {
   background-color: $main-txt-color;
