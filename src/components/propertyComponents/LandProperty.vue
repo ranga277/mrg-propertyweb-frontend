@@ -1680,14 +1680,16 @@ item, idx
                                       "
                                     ></v-checkbox> -->
                                     <v-radio-group class="custom-error-field" v-model="requestObj.rentInformation.negotiable
-                                      " inline hide-details density="compact" :color="primaryColor" required
+                                      " inline hide-details density="compact" :color="primaryColor" required 
                                       :rules="requiredRadioRule">
                                       <div style="
                                           display: flex;
                                           align-items: center;
                                           flex: 1;
                                           gap: 20px;
-                                        ">
+                                        "
+                                         :class="{ 'custom-error-field-custom': requestObj.rentInformation.negotiable == null &&  isUpdateClick }"
+                                        >
                                         <div style="display: flex; gap: 5px">
                                           Negotiable
                                           <div style="color: red">*</div>
@@ -1973,13 +1975,15 @@ item, idx
                                 <v-col class="pa-0 pl-4" cols="12" md="3">
                                   <v-radio-group class="custom-error-field" v-model="requestObj.sellInformation.negotiable
                                     " inline hide-details density="compact" :color="primaryColor" required
-                                    :rules="requiredRadioRule">
+                                    :rules="requiredRadioRule" >
                                     <div style="
                                         display: flex;
                                         align-items: center;
                                         flex: 1;
                                         gap: 20px;
-                                      ">
+                                      "
+                                       :class="{ 'custom-error-field-custom': requestObj.sellInformation.negotiable == null &&  isUpdateClick }"
+                                      >
                                       <div style="display: flex; gap: 5px">
                                         Negotiable
                                         <div style="color: red">*</div>
@@ -3124,6 +3128,7 @@ export default {
                       NON_EXCLUSIVE: "#90EE90", // light green
                       PRIVATE_NE: "#FAFAD2", // light yellow
                     },
+      isUpdateClick:false,
 
     };
   },
@@ -3472,6 +3477,7 @@ export default {
       this.requestObj.type = PropertyTypeEnums.LAND;
     },
     actionButtonClicked(type) {
+      this.isUpdateClick=true;
       if (type == PropertyTypeEnums.LAND) {
         if (
           this.requestObj.ownership == "Joint Owners" ||
@@ -3597,6 +3603,7 @@ export default {
         Service.createLand(
           options,
           (res) => {
+             this.isUpdateClick=false;
             console.log(res.data);
             this.Alert.success("Land created!", true);
             // this.showConfirmationDialog(res.data);
@@ -3827,6 +3834,7 @@ export default {
         Service.updateLand(
           options,
           (res) => {
+             this.isUpdateClick=false;
             console.log(res.data);
             this.Alert.success("Land updated!", true);
             if (
