@@ -208,7 +208,7 @@
             "
             >Unit Number</span
           >
-          <span>Location Verified</span>
+          <!-- <span>Location Verified</span> -->
         </div>
         <v-row
           class="rowContainerWrapper d-flex align-center justify-center"
