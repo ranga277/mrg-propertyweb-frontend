@@ -639,9 +639,9 @@
                         <v-checkbox :disabled="!requestObj.rentOrSell" v-if="requestObj.towerNoOrName" hide-details
                           :color="primaryColor" v-model="requestObj.isLocationCanShare" density="compact"
                           label="Can share Location"></v-checkbox>
-                        <v-checkbox :disabled="!requestObj.rentOrSell" hide-details :color="primaryColor"
+                        <!-- <v-checkbox :disabled="!requestObj.rentOrSell" hide-details :color="primaryColor"
                           v-model="requestObj.locationVerified" density="compact"
-                          label="Location Verified"></v-checkbox>
+                          label="Location Verified"></v-checkbox> -->
                       </div>
                     </v-col>
                   </v-row>

@@ -425,7 +425,7 @@
           </div>
         </v-col>
       </v-row> -->
-      <v-row class="rowContainerWrapper">
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Location Verified</div>
         </v-col>
@@ -434,7 +434,7 @@
             : {{ dataObj.locationVerified ? "Yes" : "No" }}
           </div>
         </v-col>
-      </v-row>
+      </v-row> -->
       <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">CA Status</div>
@@ -509,7 +509,7 @@
           </div>
         </v-col>
       </v-row>
-      <v-row class="rowContainerWrapper">
+      <!-- <v-row class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <div class="text-label-style">Location Verified</div>
         </v-col>
@@ -518,7 +518,7 @@
             : {{ dataObj.locationVerified ? "Yes" : "No" }}
           </div>
         </v-col>
-      </v-row>
+      </v-row> -->
       <v-row v-if="dataObj.obsoleteURL" class="rowContainerWrapper">
         <v-col class="pa-0" cols="12" md="2">
           <v-row class="rowContainerWrapper text-label-style">
