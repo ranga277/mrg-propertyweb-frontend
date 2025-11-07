@@ -124,13 +124,14 @@
                             backgroundColor:
                               task.taskAction === 'Complete'
                                 ? 'lightgreen'
+                                : getCurrentDate > convertTimetoDateInSecond(task.taskEndDate) ? 'red' 
+                                    : getEndDateisClosetoCurrentDate(task.taskEndDate) ? 'orange' 
                                 : task.taskAction === 'In Progress'
                                   ? '#e8f48c'
                                   : getUser.id === task.taskAssignee &&
                                     getUser.id === task.taskAssignor
                                     ? 'lightblue'
-                                    : getCurrentDate > convertTimetoDateInSecond(task.taskEndDate) ? 'red' 
-                                    : getEndDateisClosetoCurrentDate(task.taskEndDate) ? 'orange' :'',
+                                    :'',
                           }" @click="open($event, task)" @mouseenter="startTooltipTimer(task)"
                             @mouseleave="cancelTooltipTimer(task)">
                             <strong>{{ task.tid }} :</strong>
