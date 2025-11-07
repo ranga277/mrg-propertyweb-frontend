@@ -2,23 +2,30 @@
   <div class="content-wrap">
     <v-row class="rowContainerWrapper" style="flex: 0">
       <v-col cols="12" class="colContainerWrapper px-3 pb-0">
-        <div style="display: flex; justify-content: flex-start">
-          <!-- <v-btn
-            class="pa-3 main-btn-theme-class"
-            variant="outlined"
-            style="
-              font-weight: 600;
-              font-size: 20px;
-              display: flex;
-              background-color: white;
-            "
-            hide-details
-            @click="taskLabelDialog=true"
-          >
-            <v-icon class="mr-3">mdi-plus-box</v-icon>
-            Add Label Widget
-          </v-btn> -->
-        </div>
+<div
+  style="
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    flex-wrap: nowrap;
+  "
+>
+  <div
+    v-for="(background, index) in backgroundColors"
+    :key="index"
+    style="display: flex; align-items: center; gap: 8px;"
+  >
+    <div
+      style="width: 20px; height: 20px; border-radius: 4px;"
+      :style="{ backgroundColor: background.color }"
+    ></div>
+    <div>{{ background.status }}</div>
+  </div>
+</div>
+
+
+
       </v-col>
     </v-row>
     <v-row class="mt-4 mx-0 mb-0 pb-3 px-3">
@@ -256,6 +263,16 @@ export default {
       permission: [UserRoleEnums.CEO],
       propertyDetailObj: null,
       loading: false,
+
+       backgroundColors:[
+        {status:'Complete', color:'lightgreen'},
+        {status:'In Progress', color:'#e8f48c'},
+        {status:'My own task' , color: 'lightblue'},
+        {status:'The end date has passed' , color: 'red'},
+        {status:'The end date will expire in 2 days' , color: 'orange'},
+
+
+       ]                              
 
     };
   },
