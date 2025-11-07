@@ -129,7 +129,8 @@
                                   : getUser.id === task.taskAssignee &&
                                     getUser.id === task.taskAssignor
                                     ? 'lightblue'
-                                    : '',
+                                    : getCurrentDate > convertTimetoDateInSecond(task.taskEndDate) ? 'red' 
+                                    : getEndDateisClosetoCurrentDate(task.taskEndDate) ? 'orange' :'',
                           }" @click="open($event, task)" @mouseenter="startTooltipTimer(task)"
                             @mouseleave="cancelTooltipTimer(task)">
                             <strong>{{ task.tid }} :</strong>
@@ -254,7 +255,7 @@ export default {
       permission: [UserRoleEnums.CEO],
       propertyDetailObj: null,
       loading: false,
-    
+
     };
   },
   mounted() {
@@ -266,6 +267,17 @@ export default {
     getTaskCreatedPropety() {
       return globals.TASK_CREATE_PROPERTY;
     },
+    getCurrentDate() {
+      const now = new Date();
+      const elevenFiftyNine = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 0);
+
+      // Convert to seconds
+      const elevenFiftyNineInSeconds = Math.floor(elevenFiftyNine.getTime() / 1000);
+      console.log(elevenFiftyNineInSeconds);
+      return elevenFiftyNineInSeconds;
+
+    },
+   
   },
 
   methods: {
@@ -273,6 +285,38 @@ export default {
     checkUserPermissions(permission) {
       return CommonFunctions.checkUserPermissions(this.getUser, permission);
     },
+        convertTimetoDateInSecond(epochSeconds) {
+
+      // Convert to Date
+      const date = new Date(epochSeconds * 1000);
+
+      // Set time to 11:59 PM
+      date.setHours(23, 59, 0, 0);
+
+      // Convert back to seconds
+      const elevenFiftyNineInSeconds = Math.floor(date.getTime() / 1000);
+      console.log(elevenFiftyNineInSeconds);
+      return elevenFiftyNineInSeconds;
+
+    },
+     getEndDateisClosetoCurrentDate(taskEndDate){
+      const currentDate = this.getCurrentDate; // computed property
+const taskDate = this.convertTimetoDateInSecond(taskEndDate);
+
+// Find the difference in seconds
+const diffInSeconds = taskDate - currentDate;
+
+console.log("diffInSeconds",diffInSeconds);
+
+// Convert to days
+const diffInDays = diffInSeconds / (60 * 60 * 24);
+
+if ((diffInDays <= 2 && diffInDays >= 0) || diffInDays==0) {
+  console.log("✅ Task ends within 2 days");
+  return true;
+} 
+    },
+
     confirmSelection() {
       this.myTaskLabels.push({
         label: this.selectedLabel,
@@ -429,7 +473,7 @@ export default {
       this.allMyTask = [];
       let options = {
         data: {
-        
+
           filterData: [
             {
               groupingOperator: "AND",
@@ -454,15 +498,15 @@ export default {
           ],
         },
       };
-       const responseCount = await new Promise((resolve, reject) => {
-            Service.getTaskCount(
-              options,
-              (responseCount) => resolve(responseCount.data.count),
-              (error) => reject(error)
-            );
-          });
-            options.data.skip= 0;
-          options.data.limit= responseCount;
+      const responseCount = await new Promise((resolve, reject) => {
+        Service.getTaskCount(
+          options,
+          (responseCount) => resolve(responseCount.data.count),
+          (error) => reject(error)
+        );
+      });
+      options.data.skip = 0;
+      options.data.limit = responseCount;
       Service.getTaskList(
         options,
         (response) => {
@@ -493,11 +537,11 @@ export default {
         for (let i = 0; i < this.labels.length; i++) {
           const currentLabel = this.labels[i];
           const backslashEscapedLabel = currentLabel.replace(/'/g, "\\'");
-          
+
 
           let options = {
             data: {
-        
+
               filterData: [
                 {
                   groupingOperator: "AND",
@@ -536,7 +580,7 @@ export default {
 
           // Wrap Service.getTaskList in a Promise
 
-             
+
           const responseCount = await new Promise((resolve, reject) => {
             Service.getTaskCount(
               options,
@@ -547,8 +591,8 @@ export default {
 
 
           const responseTasks = await new Promise((resolve, reject) => {
-          options.data.skip= 0;
-          options.data.limit= responseCount;
+            options.data.skip = 0;
+            options.data.limit = responseCount;
             Service.getTaskList(
               options,
               (response) => resolve(response.data),
